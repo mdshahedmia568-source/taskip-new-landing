@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@source "../app/**/*.tsx";
+@source "../app/**/*.ts";
+@source "../components/**/*.tsx";
+@source "../components/**/*.ts";
+
+/* Inter Tight is self-hosted instead of loaded through next/font/google. Next 16.3's
+ * Turbopack dev server fails to resolve Google's variable-font URL (it contains an
+ * unencoded "&", which the font import map splits into multiple entries). Serving the
+ * same files from /public keeps the family name and rendering identical, removes the
+ * build-time Google fetch, and avoids the dev-only failure. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-tight-v9-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-tight-v9-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+
+  /* Core palette */
+  --color-white:     #FFFFFF;
+  --color-gray-50:   #F8FAFC;
+  --color-gray-100:  #F1F5F9;
+  --color-gray-200:  #E2E8F0;
+  --color-gray-300:  #CBD5E1;
+  --color-gray-400:  #94A3B8;
+  --color-gray-500:  #64748B;
+  --color-gray-600:  #475569;
+  --color-gray-700:  #334155;
+  --color-gray-800:  #1E293B;
+  --color-gray-900:  #0F172A;
+  --color-gray-950:  #0A0A0F;
+
+  /* Brand */
+  --color-brand:       #1DB894;
+  --color-brand-dark:  #17A085;
+  --color-brand-light: #E8FBF6;
+
+  /* Status */
+  --color-green:  #22C55E;
+  --color-amber:  #F59E0B;
+  --color-red:    #EF4444;
+  --color-blue:   #3B82F6;
+  --color-purple: #8B5CF6;
+
+  /* Border */
+  --color-border: #E2E8F0;
+
+  /* Homepage redesign (Figma "Taskip Redesign"). New names only, so no existing page changes. */
+  --color-home-primary: #00B289;
+  --color-home-bg:      #FBFBFB;
+  --color-home-900:     #191E25;
+  --color-home-800:     #1F262F;
+  --color-home-600:     #2F3847;
+  --color-home-400:     #5B6472;
+  --color-home-muted:   #636E7E;
+  --color-home-100:     #CFD2D6;
+  --color-home-50:      #EBECEE;
+  --color-home-line:    #E5E5E5;
+  --color-home-shade:   #F1F1F1;
+  --color-home-g2:      #FF492C;
+  --font-home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 1400px: the 1320px column plus room for the guide lines. */
+  --breakpoint-wide: 87.5rem;
+}
+
+/* JetBrains Mono Bold: only used by the homepage "do it" badge. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-700.woff2') format('woff2');
+}
+
+:root {
+  /* Fixed announcement bar height — single source of truth for Topbar height,
+     Navbar's top offset, and <main> paddingTop in app/layout.tsx */
+  --topbar-h: 46px;
+}
+
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #000000;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ── Button component styles ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  border-width: 1px;
+  border-style: solid;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  line-height: 1;
+}
+.btn-sm { padding: 6px 16px;  font-size: 13px; }
+.btn-md { padding: 9px 20px;  font-size: 14px; }
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+
+.btn-primary { background-color: #1DB894; color: #FFFFFF; border-color: transparent; }
+.btn-primary:hover { background-color: #17A085; }
+
+.btn-outline { background-color: #FFFFFF; color: #374151; border-color: #D1D5DB; }
+.btn-outline:hover { border-color: #1DB894; background-color: #F9FAFB; color: #111827; }
+
+.btn-ghost { background-color: transparent; color: #374151; border-color: transparent; }
+.btn-ghost:hover { background-color: #F3F4F6; color: #111827; }
+
+/* ── Width constraints ── */
+.w-heading { max-width: 900px; }
+.w-subtitle { max-width: 650px; }
+
+/* ── Container — plain CSS wins over Tailwind's layered responsive rules ── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+::selection {
+  background-color: rgba(29,184,148,0.15);
+  color: #0F172A;
+}
+
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #F8FAFC; }
+::-webkit-scrollbar-thumb  { background: #CBD5E1; border-radius: 4px; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* BFCM bar: shimmer sweep and seconds-tile flip. */
+@keyframes bfcmShimmer {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(520%); }
+}
+.bfcm-shimmer { left: 0; animation: bfcmShimmer 5s ease-in-out infinite; }
+@keyframes bfcmFlip {
+  from { transform: translateY(-40%); opacity: 0.3; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.bfcm-flip { animation: bfcmFlip 0.25s ease-out; }
+@keyframes bfcmPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--badge-glow), 0 0 0 0 var(--badge-glow); }
+  50% { box-shadow: 0 0 18px var(--badge-glow), 0 0 0 4px transparent; }
+}
+.bfcm-badge { animation: bfcmPulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bfcm-shimmer, .bfcm-flip, .bfcm-badge { animation: none; }
+}
+
+/* Text caret in the animated product screens (app/(homepage)/_mockups). */
+@keyframes caret {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
