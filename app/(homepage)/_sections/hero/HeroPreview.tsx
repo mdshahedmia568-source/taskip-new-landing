@@ -9,14 +9,14 @@ import FlutedBackground from '../../_ui/FlutedBackground';
 import { HERO } from '../../_content/home';
 import TaspiComposition from './taspi/TaspiComposition';
 
-/* The Taspi tab is the Figma composition, animated; the other two tabs reuse the live site's animated mockups. */
-const DashboardMockup = dynamic(() => import('../../_components/DashboardMockup'), { ssr: false });
-const WorkflowMockup = dynamic(() => import('../../_components/WorkflowMockup'), { ssr: false });
+/* The Taspi tab is the Figma composition; the other two tabs play screens of the redesigned app. */
+const PlatformTour = dynamic(() => import('./PlatformTour'), { ssr: false });
+const WorkflowScreen = dynamic(() => import('./WorkflowScreen'), { ssr: false });
 
 function MockupFrame({ children }: { children: ReactNode }) {
   return (
     <div className="relative px-4 py-8 sm:px-10 sm:py-12 lg:px-[150px] lg:py-[60px]">
-      <div className="overflow-hidden rounded-[15px] border-[10px] border-white/35 bg-white shadow-[12.8px_6.4px_39px_rgba(0,80,47,0.24)] sm:border-[16px]">
+      <div className="overflow-hidden rounded-[15px] border-[10px] border-white/35 bg-[#F9F8F6] bg-clip-padding shadow-[12.8px_6.4px_39px_rgba(0,80,47,0.24)] sm:border-[16px]">
         {children}
       </div>
     </div>
@@ -55,12 +55,12 @@ export default function HeroPreview() {
             {tab === 'taspi' && <TaspiComposition />}
             {tab === 'platform' && (
               <MockupFrame>
-                <DashboardMockup />
+                <PlatformTour />
               </MockupFrame>
             )}
             {tab === 'workflow' && (
               <MockupFrame>
-                <WorkflowMockup />
+                <WorkflowScreen />
               </MockupFrame>
             )}
           </div>

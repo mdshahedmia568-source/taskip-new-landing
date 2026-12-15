@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Container, HRule } from '../../_ui/layout';
 import PillButton from '../../_ui/PillButton';
+import { DashboardStill } from '../../_mockups/app/Stills';
 import { ASSETS } from '../../_content/assets';
 import { FOOTER, LINKS } from '../../_content/home';
 
@@ -25,14 +26,14 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 function CtaBand() {
   const c = FOOTER.cta;
   return (
-    <div className="relative overflow-hidden bg-white lg:h-[458px]">
+    <div className="relative overflow-hidden bg-white xl:h-[458px]">
       <div className="absolute inset-0 overflow-hidden">
         <span className="absolute inset-x-0" style={{ height: '158.95%', top: '-13.32%' }}>
           <Image src={F.ctaBackground} alt="" fill sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover object-top" />
         </span>
       </div>
-      <div className="relative flex flex-col gap-10 p-6 sm:p-10 lg:absolute lg:inset-0 lg:block lg:p-0">
-        <div className="flex max-w-[309px] flex-col gap-6 lg:absolute lg:max-xl:max-w-[260px] lg:top-[calc(50%+50.5px)] lg:left-12 lg:-translate-y-1/2">
+      <div className="relative flex flex-col gap-10 p-6 sm:p-10 xl:absolute xl:inset-0 xl:block xl:p-0">
+        <div className="flex max-w-[309px] flex-col gap-6 xl:absolute xl:max-wide:max-w-[264px] xl:top-[calc(50%+50.5px)] xl:left-12 xl:-translate-y-1/2">
           <div className="flex flex-col gap-3 text-home-800">
             <h2 className="text-[20px] leading-[1.15] font-medium">
               {c.titleLines[0]}
@@ -45,10 +46,10 @@ function CtaBand() {
             {c.button}
           </PillButton>
         </div>
-        <div className="relative aspect-[944/439] w-full overflow-hidden rounded-xl lg:absolute lg:top-[60px] lg:left-[340px] lg:w-[944px] wide:left-[409px]">
-          <span className="absolute inset-x-0" style={{ height: '161.28%', top: '0.08%' }}>
-            <Image src={F.ctaDashboard} alt="Taskip dashboard overview" fill sizes="(min-width: 1024px) 944px, 92vw" className="object-cover object-top" />
-          </span>
+        <div className="relative aspect-[944/439] w-full overflow-hidden rounded-xl xl:absolute xl:top-[60px] xl:left-[340px] xl:w-[944px] wide:left-[409px]">
+          <div role="img" aria-label="Taskip dashboard overview" className="absolute inset-0">
+            <DashboardStill h={670} />
+          </div>
         </div>
       </div>
     </div>
@@ -58,16 +59,16 @@ function CtaBand() {
 /** Homepage footer: CTA band, brand column, link columns and the legal row. */
 export default function HomeFooter() {
   return (
-    <footer className="pt-16 lg:pt-[162px]">
+    <footer className="pt-16 xl:pt-[162px]">
       <HRule />
       <Container>
         <CtaBand />
       </Container>
       <HRule />
 
-      <Container className="pt-14 lg:pt-[100px]">
-        <div className="flex flex-col gap-12 lg:flex-row lg:gap-12 wide:gap-[138px]">
-          <div className="flex flex-col gap-10 lg:w-[310px] lg:shrink-0 lg:gap-12">
+      <Container className="pt-14 xl:pt-[100px]">
+        <div className="flex flex-col gap-12 xl:flex-row xl:gap-12 wide:gap-[138px]">
+          <div className="flex flex-col gap-10 xl:w-[310px] xl:shrink-0 xl:gap-12">
             <div className="flex flex-col gap-5">
               <Image src="/logo.svg" alt="Taskip" width={131} height={40} className="h-10 w-auto self-start" />
               <p className="text-[14px] leading-[1.4] text-home-600">{FOOTER.about}</p>
@@ -92,9 +93,9 @@ export default function HomeFooter() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="grid flex-1 grid-cols-1 gap-10 min-[480px]:grid-cols-2 md:grid-cols-3 lg:flex lg:justify-between lg:gap-0">
+          <nav aria-label="Footer" className="grid flex-1 grid-cols-1 gap-10 min-[480px]:grid-cols-2 md:grid-cols-3 xl:flex xl:justify-between xl:gap-0">
             {FOOTER.columns.map((col, i) => (
-              <div key={i} className={i === 2 ? 'flex flex-col gap-10 lg:w-[257px]' : 'flex flex-col gap-10 lg:w-[165px]'}>
+              <div key={i} className={i === 2 ? 'flex flex-col gap-10 xl:w-[257px]' : 'flex flex-col gap-10 xl:w-[165px]'}>
                 {col.map((g) => (
                   <div key={g.heading} className="flex flex-col gap-2">
                     <p className="text-[18px] leading-[1.7] font-medium text-home-800 uppercase">{g.heading}</p>
@@ -113,7 +114,7 @@ export default function HomeFooter() {
         </div>
       </Container>
 
-      <Container className="mt-14 lg:mt-[100px]">
+      <Container className="mt-14 xl:mt-[100px]">
         <div className="h-px bg-home-line" />
         <div className="flex flex-col-reverse items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-4 text-[14px] leading-[1.4] text-home-800">

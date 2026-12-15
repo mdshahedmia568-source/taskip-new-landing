@@ -88,8 +88,8 @@ export const HERO = {
     { id: 'workflow', label: 'Workflow Automation' },
   ],
   cards: {
-    invoicePaid: { title: 'Invoice paid $2,600', sub: 'Aome Corp via Stripe' },
-    quotations: { title: 'Quatations' },
+    invoicePaid: { title: 'Invoice paid $2,600', sub: 'Acme Corp via Stripe' },
+    quotations: { title: 'Quotations' },
     portal: { title: 'portal.northwindstudio.com', sub: 'Your logo, colors and domain' },
     mcp: { title: 'Connected to Claude via MCP', sub: 'Also ChatGPT and Cursor' },
   },
@@ -221,7 +221,8 @@ export const BUILT_FOR = {
   title: 'Built for Everyone Who Works with Clients',
   sub: 'No matter your industry, Taskip adapts to how your team works — from solo freelancers to 200-person agencies.',
   cta: 'Try Taskip for free',
-  /* Figma designs the Digital Marketing content; the other tabs use the live site's copy for that industry. */
+  /* Figma designs the Digital Marketing content; the other tabs use the live site's copy and
+     customer stories for that industry. `screen` picks the app screen shown for the tab. */
   defaultTab: 'digital-marketing',
   industries: [
     {
@@ -236,6 +237,8 @@ export const BUILT_FOR = {
         'Share live dashboards with clients through the branded portal',
         'Bill clients accurately with milestone-linked invoices',
       ],
+      screen: 'dashboard',
+      story: { kind: 'figma' },
     },
     {
       id: 'advertising',
@@ -249,6 +252,8 @@ export const BUILT_FOR = {
         'Keep budgets and invoices tied to each campaign',
         'Give clients one portal for files, feedback, and billing',
       ],
+      screen: 'agreement',
+      story: { kind: 'review', quote: '“The dashboard instantly gives you clarity over your revenue, clients, and projects.”', person: 'Verified User', role: 'Marketing & Advertising agency' },
     },
     {
       id: 'design',
@@ -262,6 +267,8 @@ export const BUILT_FOR = {
         'Turn approved scopes into invoices in one click',
         'Keep briefs, assets, and feedback in a single thread',
       ],
+      screen: 'kanban',
+      story: { kind: 'case', brand: 'Panze Studio', stat: '3×', label: 'project capacity, from 5 to 15 concurrent projects', person: 'Mahmudul Hasan', role: 'Founder', photo: 'panze', href: '/case-studies/panze-studio/' },
     },
     {
       id: 'creative',
@@ -275,6 +282,8 @@ export const BUILT_FOR = {
         'Automate recurring retainers and status updates',
         'Onboard new clients with ready-made intake forms',
       ],
+      screen: 'inbox',
+      story: { kind: 'review', quote: '“I look forward to streamlining all my client data, contracts, and invoicing.”', person: 'Ramie C.', role: 'Owner, Kinetic Timing' },
     },
     {
       id: 'development',
@@ -288,9 +297,13 @@ export const BUILT_FOR = {
         'Invoice by milestone the moment work is accepted',
         'Give clients a portal for tickets, docs, and payments',
       ],
+      screen: 'invoice',
+      story: { kind: 'case', brand: 'CoderMoon', stat: '2×', label: 'client capacity, plus 5+ hours saved weekly on admin', person: 'Eyasin Sheikh Rony', role: 'CEO & Founder', photo: 'codermoon', href: '/case-studies/codermoon/' },
     },
   ],
+  /* Figma story card (Digital Marketing tab). */
   story: { quote: '“Taskip helped me to unsubscribe 9+ paid tools”', cta: 'Read their story', href: '/case-studies/' },
+  reviewCta: 'Read reviews on G2',
 };
 
 /* ── Integrations ── */

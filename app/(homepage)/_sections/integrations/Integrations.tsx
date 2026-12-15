@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Abs, Container, Stage, u } from '../../_ui/layout';
 import Reveal from '../../_ui/Reveal';
+import { IntegrationsStill } from '../../_mockups/app/Stills';
 import { ASSETS } from '../../_content/assets';
 import { INTEGRATIONS } from '../../_content/home';
 
@@ -24,14 +25,14 @@ const TILES: { src: string; x: number; y: number; s: number; r?: number; crop?: 
 /** "Connects with 20+ Tools You Already Use": grey panel that joins the case study below it. */
 export default function Integrations() {
   return (
-    <section className="pt-16 lg:pt-[140px]">
+    <section className="pt-16 xl:pt-[140px]">
       <Container>
-        <div className="relative overflow-hidden rounded-t-xl bg-home-shade px-4 pt-12 sm:px-8 lg:px-0 lg:pt-0">
-          <Reveal className="mx-auto flex max-w-[654px] flex-col items-center gap-4 text-center lg:absolute lg:top-20 lg:left-1/2 lg:z-10 lg:-translate-x-1/2">
-            <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-0.02em] text-home-800 sm:text-[40px] lg:text-[48px]">{INTEGRATIONS.title}</h2>
+        <div className="relative overflow-hidden rounded-t-xl bg-home-shade px-4 pt-12 sm:px-8 xl:px-0 xl:pt-0">
+          <Reveal className="mx-auto flex max-w-[654px] flex-col items-center gap-4 text-center xl:absolute xl:top-20 xl:left-1/2 xl:z-10 xl:-translate-x-1/2">
+            <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-0.02em] text-home-800 sm:text-[40px] xl:text-[48px]">{INTEGRATIONS.title}</h2>
             <p className="text-[15px] leading-[1.7] text-home-600 sm:text-[16px]">{INTEGRATIONS.sub}</p>
           </Reveal>
-          <Stage w={1320} h={847} className="mx-auto max-lg:-mt-[12%]">
+          <Stage w={1320} h={847} className="mx-auto max-xl:-mt-[12%]">
             <Abs
               x={148}
               y={314}
@@ -40,16 +41,8 @@ export default function Integrations() {
               className="overflow-hidden border border-home-100 shadow-[0_4px_32px_rgba(0,0,0,0.12)]"
               style={{ borderRadius: u(12) }}
             >
-              <Link href={INTEGRATIONS.href} aria-label="See all integrations" className="absolute inset-0">
-                <Image
-                  src={I.screen}
-                  alt="Integrations settings in Taskip"
-                  width={2046}
-                  height={1536}
-                  sizes="(min-width: 1400px) 1023px, 78vw"
-                  className="absolute top-0 left-0 w-full max-w-none"
-                  style={{ height: '168.26%', top: '-11.43%' }}
-                />
+              <Link href={INTEGRATIONS.href} aria-label="See all integrations: the Integrations settings page in Taskip" className="absolute inset-0 block">
+                <IntegrationsStill />
               </Link>
             </Abs>
             {TILES.map((t, i) => (

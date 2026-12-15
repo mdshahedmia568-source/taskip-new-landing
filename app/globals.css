@@ -78,7 +78,7 @@
   --color-home-g2:      #FF492C;
   --font-home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* 1400px: the 1320px column plus room for the guide lines. */
-  --breakpoint-wide: 87.5rem;
+  --breakpoint-wide: 95.5rem; /* 1528px: the full 1320px column fits (2 x 80px gutter + 2 x 24px edge) */
 }
 
 /* JetBrains Mono Bold: only used by the homepage "do it" badge. */
@@ -130,6 +130,12 @@
   p {
     font-size: 1rem;
     color: #000000;
+  }
+
+  /* Product screens (the app mockups) inherit size and colour like the real app does. */
+  .app-ui p {
+    font-size: inherit;
+    color: inherit;
   }
 
   button:not(:disabled) {
@@ -217,3 +223,10 @@
   0%, 50% { opacity: 1; }
   50.01%, 100% { opacity: 0; }
 }
+
+/* Homepage grid. --gutter: space between the content column (max 1320px) and each vertical
+   guide line: 16px phone, 32px tablet and small laptops, 80px desktop (1280px and up).
+   --edge: space between each guide line and the viewport edge. */
+:root { --gutter: 16px; --edge: 8px; }
+@media (min-width: 640px) { :root { --gutter: 32px; --edge: 16px; } }
+@media (min-width: 1280px) { :root { --gutter: 80px; --edge: 24px; } }

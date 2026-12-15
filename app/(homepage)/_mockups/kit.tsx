@@ -250,3 +250,26 @@ export async function clickAt(
   await s.wait(hold);
   set({ x, y, down: false, shown: true });
 }
+
+/**
+ * Centre of the element marked `data-t="<id>"` inside a ScaleFrame, in design px of that frame.
+ * Scripts use it to aim the cursor at real elements instead of hard-coded coordinates.
+ */
+export function at(root: HTMLElement | null, id: string, dx = 0, dy = 0): { x: number; y: number } {
+  const frame = root?.matches('[data-screen]') ? root : root?.querySelector<HTMLElement>('[data-screen]');
+  const inner = frame?.firstElementChild as HTMLElement | null;
+  const el = frame?.querySelector<HTMLElement>(`[data-t="${id}"]`);
+  if (!frame || !inner || !el) return { x: 0, y: 0 };
+  const f = inner.getBoundingClientRect();
+  const w = inner.offsetWidth || 1;
+  const s = f.width / w;
+  const r = el.getBoundingClientRect();
+  return { x: (r.left + r.width / 2 - f.left) / s + dx, y: (r.top + r.height / 2 - f.top) / s + dy };
+}
+
+/** Move the cursor to the element `id` (see `at`) and click it. */
+export async function clickOn(s: Script, root: HTMLElement | null, set: (c: CursorState) => void, id: string, opts?: { travel?: number; hold?: number; dx?: number; dy?: number }) {
+  const p = at(root, id, opts?.dx, opts?.dy);
+  await clickAt(s, set, p.x, p.y, opts);
+}
+

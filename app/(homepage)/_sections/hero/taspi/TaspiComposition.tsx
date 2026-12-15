@@ -6,9 +6,9 @@ import { Abs, Stage, u } from '../../../_ui/layout';
 import { ASSETS } from '../../../_content/assets';
 import { HERO } from '../../../_content/home';
 import { ScaleFrame, useScript } from '../../../_mockups/kit';
-import ClientDashboard from './ClientDashboard';
-import NavPanel from './NavPanel';
-import TaspiPanel, { REPLY, TASPI_DONE, TASPI_START, type TaspiState } from './TaspiPanel';
+import { AppShell } from '../../../_mockups/app/ui';
+import DashboardContent from '../../../_mockups/app/Dashboard';
+import TaspiPanel, { ASK, REPLY, TASPI_DONE, TASPI_START, type TaspiState } from '../../../_mockups/app/Taspi';
 
 const P = ASSETS.hero.preview;
 
@@ -70,10 +70,10 @@ function FloatCard({
 }
 
 /**
- * Hero "Taspi (Ai Assistant)" tab: the client dashboard, the expanded menu, the Taspi panel and
- * four floating cards, laid out as in Figma. The dashboard charts draw in, Taspi takes the
- * request, thinks, replies and builds the draft invoice line by line, then the "Invoice paid"
- * card pops in. Floating cards drift gently. Reduced motion shows the finished Figma scene.
+ * Hero "Taspi (Ai Assistant)" tab, laid out as in Figma with the redesigned app inside: the
+ * dashboard (charts draw in) and the Taspi panel. The request is typed and sent, Taspi works
+ * through its steps, replies and builds the draft invoice line by line, then the "Invoice paid"
+ * card pops in. Floating cards drift gently. Reduced motion shows the finished scene.
  */
 export default function TaspiComposition() {
   const c = HERO.cards;
@@ -85,30 +85,32 @@ export default function TaspiComposition() {
 
   useScript(
     ref,
-    async (s) => {
+    async (k) => {
       setDrawn(true);
-      await s.wait(1400);
-      set({ asked: true });
-      await s.wait(900);
-      set({ thinking: true });
-      await s.wait(1300);
-      set({ thinking: false });
-      await s.type((v) => set({ reply: v }), REPLY, 14);
-      await s.wait(300);
+      await k.wait(1500);
+      await k.type((v) => set({ typed: v }), ASK, 24);
+      await k.wait(350);
+      set({ typed: '', asked: true, steps: 0 });
+      for (let i = 1; i <= 3; i++) {
+        await k.wait(850);
+        set({ steps: i });
+      }
+      await k.type((v) => set({ reply: v }), REPLY, 13);
+      await k.wait(300);
       set({ card: true });
       for (let i = 1; i <= 3; i++) {
-        await s.wait(380);
+        await k.wait(380);
         set({ lines: i });
       }
-      await s.wait(400);
+      await k.wait(400);
       set({ total: true });
-      await s.wait(700);
+      await k.wait(700);
       set({ pulse: true });
-      await s.wait(900);
+      await k.wait(800);
       set({ pulse: false });
-      await s.wait(500);
+      await k.wait(500);
       setPaid(true);
-      await s.wait(3400);
+      await k.wait(3600);
     },
     {
       reset: () => (setDrawn(false), setT(TASPI_START), setPaid(false)),
@@ -138,15 +140,12 @@ export default function TaspiComposition() {
           }}
         >
           <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: u(14.707) }}>
-            <ScaleFrame w={1920} h={1080}>
-              <ClientDashboard drawn={drawn} />
+            <ScaleFrame w={1440} h={764}>
+              <AppShell w={1440} h={764} nav="menu" menuActive="Dashboard" crumbs={[]} taspiOn>
+                <DashboardContent drawn={drawn} />
+              </AppShell>
             </ScaleFrame>
           </div>
-          <Abs x={0} y={0} w={149.823} h={564.039}>
-            <ScaleFrame w={287} h={1080}>
-              <NavPanel />
-            </ScaleFrame>
-          </Abs>
           <FloatCard
             x={12.79}
             y={418.21}
@@ -169,8 +168,8 @@ export default function TaspiComposition() {
           y={50}
           w={409.763}
           h={677}
-          className="overflow-hidden bg-white"
-          style={{ borderRadius: u(18.555), boxShadow: `${u(-7.731)} ${u(18.555)} ${u(46.388)} rgba(16,60,46,0.21)` }}
+          className="overflow-hidden"
+          style={{ borderRadius: u(18.555), background: '#F9F8F6', boxShadow: `${u(-7.731)} ${u(18.555)} ${u(46.388)} rgba(16,60,46,0.21)` }}
         >
           <ScaleFrame w={460} h={760}>
             <TaspiPanel s={t} />

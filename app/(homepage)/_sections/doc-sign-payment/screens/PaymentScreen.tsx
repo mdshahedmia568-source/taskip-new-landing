@@ -1,281 +1,146 @@
 'use client';
 
-import Image from 'next/image';
+import { CheckCircle2, CreditCard, Eye, Lock, Send } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Check, CircleCheck, Download, Lock } from 'lucide-react';
-import { ASSETS } from '../../../_content/assets';
-import { B, C, Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, Spinner, clickAt, useScript, type CursorState } from '../../../_mockups/kit';
+import { ScaleFrame, Spinner, useScript } from '../../../_mockups/kit';
+import { AppShell, Confetti, T, Toast, rise } from '../../../_mockups/app/ui';
+import { InvoiceBar, InvoiceDoc, ITEMS } from '../../../_mockups/app/Invoice';
 
-/* "Get Paid Instantly": the client's payment page for the invoice, in the Figma app style, animated. */
+const W = 1440;
+const H = 804;
 
-const M = ASSETS.mockups;
+type State = { viewed: boolean; paying: boolean; card: boolean; paid: boolean; party: boolean };
+const DONE: State = { viewed: true, paying: false, card: false, paid: true, party: false };
+const START: State = { viewed: false, paying: false, card: false, paid: false, party: false };
 
-type State = {
-  method: '' | 'card' | 'paypal' | 'bank';
-  typing: '' | 'number' | 'expiry' | 'cvc';
-  number: string;
-  expiry: string;
-  cvc: string;
-  pay: 'idle' | 'busy' | 'done';
-  toast: boolean;
-};
-
-const START: State = { method: '', typing: '', number: '', expiry: '', cvc: '', pay: 'idle', toast: false };
-const DONE: State = { method: 'card', typing: '', number: '4242 4242 4242 4242', expiry: '12 / 28', cvc: '123', pay: 'done', toast: false };
-
-const ITEMS = [
-  { l: 'Subtotal', v: '$550,00' },
-  { l: 'Tax (5%)', v: '$50' },
-  { l: 'Discount', v: '- $10' },
-];
-
-function Input({ label, value, placeholder, active, x, y, w, extra }: { label: string; value: string; placeholder: string; active: boolean; x: number; y: number; w: number; extra?: React.ReactNode }) {
-  return (
-    <>
-      <B x={x} y={y} className="text-[14px] font-medium" style={{ color: C.text }}>
-        {label}
-      </B>
-      <B
-        x={x}
-        y={y + 26}
-        w={w}
-        h={44}
-        className="flex items-center rounded-[6px] border bg-white px-[14px] text-[16px] transition-shadow duration-200"
-        style={{ borderColor: active ? C.green : C.line, boxShadow: active ? `0 0 0 3px ${C.green}22` : undefined }}
-      >
-        <span className="flex-1 tracking-[0.02em]" style={{ color: value ? C.ink : C.faint }}>
-          {value || placeholder}
-          <Caret on={active} />
-        </span>
-        {extra}
-      </B>
-    </>
-  );
-}
-
+/**
+ * "Get Paid Instantly": the sent invoice. The client opens it and pays by card; the status turns
+ * Paid, the stamp lands and the activity log records the payment.
+ */
 export default function PaymentScreen() {
   const ref = useRef<HTMLDivElement>(null);
   const [s, setS] = useState<State>(DONE);
-  const [cursor, setCursor] = useState<CursorState>(CURSOR_HIDDEN);
-  const set = (patch: Partial<State>) => setS((p) => ({ ...p, ...patch }));
+  const [toast, setToast] = useState(false);
+  const set = (p: Partial<State>) => setS((o) => ({ ...o, ...p }));
 
   useScript(
     ref,
-    async (sc) => {
-      setCursor({ x: 1000, y: 260, down: false, shown: true });
-      await sc.wait(500);
-      await clickAt(sc, setCursor, 868, 351);
-      set({ method: 'card' });
-      await sc.wait(500);
-      await clickAt(sc, setCursor, 1000, 448, { travel: 550 });
-      set({ typing: 'number' });
-      await sc.type((v) => set({ number: v }), '4242 4242 4242 4242', 45);
-      await clickAt(sc, setCursor, 905, 538, { travel: 450 });
-      set({ typing: 'expiry' });
-      await sc.type((v) => set({ expiry: v }), '12 / 28', 60);
-      await clickAt(sc, setCursor, 1150, 538, { travel: 450 });
-      set({ typing: 'cvc' });
-      await sc.type((v) => set({ cvc: v }), '123', 80);
-      set({ typing: '' });
-      await sc.wait(400);
-      await clickAt(sc, setCursor, 1032, 704);
-      set({ pay: 'busy' });
-      await sc.wait(1300);
-      set({ pay: 'done', toast: true });
-      setCursor((c) => ({ ...c, shown: false }));
-      await sc.wait(2800);
-      set({ toast: false });
+    async (k) => {
+      await k.wait(1200);
+      set({ viewed: true });
+      await k.wait(1200);
+      set({ card: true });
+      await k.wait(1300);
+      set({ paying: true });
+      await k.wait(1500);
+      set({ paying: false, card: false, paid: true, party: true });
+      setToast(true);
+      await k.wait(2000);
+      set({ party: false });
+      await k.wait(2400);
     },
-    { reset: () => (setS(START), setCursor(CURSOR_HIDDEN)), finish: () => (setS(DONE), setCursor(CURSOR_HIDDEN)) },
+    {
+      reset: () => {
+        setS(START);
+        setToast(false);
+      },
+      finish: () => {
+        setS(DONE);
+        setToast(false);
+      },
+      loopDelay: 400,
+    },
   );
 
-  const paid = s.pay === 'done';
+  const feed = [
+    { on: s.paid, I: CheckCircle2, c: T.green, t: 'Payment received', d: '$9,750.00 via Stripe · just now' },
+    { on: s.viewed, I: Eye, c: T.blueHi, t: 'Viewed by Olivia Brooks', d: 'Toronto, CA · just now' },
+    { on: true, I: Send, c: T.muted, t: 'Sent to olivia@meadowlane.co', d: 'Today, 9:14 AM' },
+    { on: true, I: CheckCircle2, c: T.muted, t: 'Invoice INV-1048 created', d: 'Today, 9:12 AM' },
+  ];
 
   return (
     <div ref={ref}>
-      <ScaleFrame w={1440} h={804} className="bg-white">
-        <div className="absolute inset-0 text-left" style={{ color: C.ink, background: C.soft }}>
-          {/* Client-facing top bar */}
-          <B x={0} y={0} w={1440} h={70} className="border-b bg-white" style={{ borderColor: C.line }} />
-          <B x={160} y={17} className="flex items-center gap-[10px]">
-            <Image src={M.xgenious} alt="" width={72} height={72} className="size-[36px] rounded-[5px]" />
-            <span className="text-[22px] font-bold tracking-[-0.01em]">Xgenious</span>
-          </B>
-          <B x={1130} y={15} w={150} h={40} className="flex items-center justify-center gap-[8px] rounded-[6px] border bg-white text-[15px] font-medium" style={{ borderColor: C.line }}>
-            <Download className="size-[17px]" strokeWidth={1.7} /> Download PDF
-          </B>
-
-          {/* Heading */}
-          <B x={160} y={96} className="flex items-center gap-[14px]">
-            <span className="text-[26px] leading-[34px] font-semibold">Invoice #0001</span>
-            <span
-              className="inline-flex h-[26px] items-center gap-[6px] rounded-full px-[12px] text-[13px] font-semibold transition-colors duration-300"
-              style={{ background: paid ? '#D1FAE5' : '#FEE2E2', color: paid ? '#047857' : '#B91C1C' }}
-            >
-              {paid && <Check className="size-[14px]" strokeWidth={2.6} />}
-              {paid ? 'Paid' : 'Unpaid'}
-            </span>
-          </B>
-          <B x={160} y={136} className="text-[15px]" style={{ color: C.muted }}>
-            Issued 06-08-2025 · Due 20-08-2025
-          </B>
-
-          {/* Invoice summary */}
-          <B x={160} y={180} w={600} h={600} className="rounded-[12px] border bg-white" style={{ borderColor: C.line }} />
-          {[
-            { x: 192, l: 'Billed to', name: 'The Walt Disney Company', sub: 'deanna.curtis@example.com' },
-            { x: 480, l: 'From', name: 'Nurency', sub: 'mosharaf@gmail.com' },
-          ].map((p) => (
-            <B key={p.l} x={p.x} y={210} className="leading-[22px]">
-              <p className="text-[13px] font-medium" style={{ color: C.faint }}>
-                {p.l.toUpperCase()}
-              </p>
-              <p className="mt-[4px] text-[15px] font-semibold">{p.name}</p>
-              <p className="text-[14px]" style={{ color: C.muted }}>
-                {p.sub}
-              </p>
-            </B>
-          ))}
-          <B x={192} y={306} w={536} h={38} className="flex items-center rounded-[6px] px-[14px] text-[14px] font-medium" style={{ background: C.soft }}>
-            <span className="flex-1">Item</span>
-            <span className="w-[50px]">Qty</span>
-            <span className="w-[90px]">Rate</span>
-            <span className="w-[80px] text-right">Amount</span>
-          </B>
-          <B x={192} y={356} w={536} className="flex px-[14px] text-[15px]">
-            <span className="flex-1 leading-[22px]">
-              <span className="font-medium">Website Redesign &amp; Prototype</span>
-              <br />
-              <span className="text-[13px] leading-[18px]" style={{ color: C.muted }}>
-                Modernize your site and preview it with
-                <br />
-                an interactive prototype.
-              </span>
-            </span>
-            <span className="w-[50px]" style={{ color: C.muted }}>
-              1
-            </span>
-            <span className="w-[90px]" style={{ color: C.muted }}>
-              $500,00
-            </span>
-            <span className="w-[80px] text-right font-medium">$550,00</span>
-          </B>
-          <B x={192} y={434} w={536} h={1} style={{ background: C.line }} />
-          {ITEMS.map((r, i) => (
-            <B key={r.l} x={440} y={452 + i * 36} w={288} className="flex justify-between text-[15px]">
-              <span style={{ color: C.muted }}>{r.l}</span>
-              <span>{r.v}</span>
-            </B>
-          ))}
-          <B x={440} y={566} w={288} h={44} className="flex items-center justify-between rounded-[6px] px-[14px] text-[16px] font-semibold" style={{ background: C.soft }}>
-            <span>Total due</span>
-            <span>$540,00</span>
-          </B>
-          <B x={192} y={660} w={536} className="border-t pt-[16px] text-[14px] leading-[22px]" style={{ borderColor: C.line, color: C.muted }}>
-            Thank you for your business. Payment is due by the specified date.
-          </B>
-
-          {/* Payment card */}
-          <B x={784} y={180} w={496} h={600} className="overflow-hidden rounded-[12px] border bg-white" style={{ borderColor: C.line }}>
-            {/* Form */}
-            <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: paid ? 0 : 1 }}>
-              <p className="absolute top-[28px] left-[32px] text-[15px]" style={{ color: C.muted }}>
-                Amount due
-              </p>
-              <p className="absolute top-[50px] left-[32px] text-[36px] leading-[44px] font-bold tracking-[-0.02em]">$540,00</p>
-              <p className="absolute top-[118px] left-[32px] text-[14px] font-medium" style={{ color: C.text }}>
-                Payment method
-              </p>
-              {[
-                { id: 'card', l: 'Card', logo: M.stripe, lw: 47 },
-                { id: 'paypal', l: 'PayPal', logo: M.paypal, lw: 22 },
-                { id: 'bank', l: 'Bank', logo: M.bank, lw: 22 },
-              ].map((m, i) => {
-                const on = s.method === m.id;
-                return (
-                  <span
-                    key={m.id}
-                    className="absolute flex h-[56px] w-[138px] items-center justify-between rounded-[8px] border bg-white px-[14px] text-[15px] font-medium transition-colors duration-300"
-                    style={{ left: 32 + i * 147, top: 143, borderColor: on ? C.green : C.line, boxShadow: on ? `inset 0 0 0 1px ${C.green}` : undefined }}
-                  >
-                    {m.l}
-                    <Image src={m.logo} alt="" width={m.lw * 2} height={48} style={{ width: m.lw, height: 24 }} />
-                  </span>
-                );
-              })}
+      <ScaleFrame w={W} h={H}>
+        <AppShell w={W} h={H} active="docs" crumbs={['Invoices', 'INV-1048']}>
+          <div className="px-[24px] pt-[16px]">
+            <InvoiceBar mode="view" status={s.paid ? 'Paid' : 'Sent'} statusPressed={s.paid && s.party} />
+            <div className="mt-[16px] flex gap-[24px]">
+              <div className="flex flex-1 justify-center">
+                <InvoiceDoc rows={ITEMS.map((item) => ({ item, on: true }))} stamp={s.paid} />
+              </div>
+              <div className="w-[300px] shrink-0">
+                <div className="rounded-[8px] border p-[14px]" style={{ borderColor: T.line, background: T.bg }}>
+                  <p className="border-b pb-[10px] text-[13.5px] font-medium" style={{ borderColor: T.line }}>
+                    Activity
+                  </p>
+                  <div className="mt-[12px] flex flex-col gap-[12px]">
+                    {feed.map((f) => (
+                      <div key={f.t} className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: f.on ? '1fr' : '0fr' }}>
+                        <div className="overflow-hidden">
+                          <div className="flex gap-[10px]" style={rise(f.on, 6)}>
+                            <span className="flex size-[24px] shrink-0 items-center justify-center rounded-full" style={{ background: f.c === T.muted ? T.soft : f.c, color: f.c === T.muted ? T.muted : '#fff' }}>
+                              <f.I className="size-[12px]" strokeWidth={2.2} />
+                            </span>
+                            <div className="text-[12.5px] leading-[1.35]">
+                              <p className="font-medium">{f.t}</p>
+                              <p className="text-[11.5px]" style={{ color: T.muted }}>
+                                {f.d}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-[12px] rounded-[8px] border bg-white p-[14px]" style={{ borderColor: T.line }}>
+                  <p className="text-[12px]" style={{ color: T.muted }}>
+                    Amount due
+                  </p>
+                  <p className="text-[24px] font-bold tabular-nums">{s.paid ? '$0.00' : '$9,750.00'}</p>
+                  <div className="mt-[8px] h-[6px] overflow-hidden rounded-full" style={{ background: T.soft }}>
+                    <div className="h-full rounded-full transition-[width] duration-700" style={{ width: s.paid ? '100%' : '0%', background: T.green }} />
+                  </div>
+                  <p className="mt-[6px] text-[12px]" style={{ color: s.paid ? '#15803D' : T.muted }}>
+                    {s.paid ? 'Paid in full · Dec 15, 2026' : 'Due Dec 29, 2026'}
+                  </p>
+                </div>
+              </div>
             </div>
-          </B>
-          <div className="transition-opacity duration-500" style={{ opacity: paid ? 0 : s.method === 'card' ? 1 : 0.45 }}>
-            <Input
-              label="Card number"
-              value={s.number}
-              placeholder="1234 1234 1234 1234"
-              active={s.typing === 'number'}
-              x={816}
-              y={400}
-              w={432}
-              extra={
-                <span className="rounded-[4px] px-[6px] py-[2px] text-[12px] font-bold italic transition-opacity duration-300" style={{ background: '#1A1F71', color: '#fff', opacity: s.number.length > 3 ? 1 : 0 }}>
-                  VISA
-                </span>
-              }
-            />
-            <Input label="Expiry" value={s.expiry} placeholder="MM / YY" active={s.typing === 'expiry'} x={816} y={490} w={208} />
-            <Input label="CVC" value={s.cvc} placeholder="CVC" active={s.typing === 'cvc'} x={1040} y={490} w={208} />
-            <Input label="Name on card" value={s.method === 'card' ? 'Deanna Curtis' : ''} placeholder="Full name" active={false} x={816} y={580} w={432} />
-            <B
-              x={816}
-              y={680}
-              w={432}
-              h={48}
-              className="flex items-center justify-center gap-[8px] rounded-[8px] text-[16px] font-semibold text-white"
-              style={{ background: C.green, filter: s.pay === 'busy' ? 'brightness(.92)' : undefined }}
-            >
-              {s.pay === 'busy' ? (
-                <>
-                  <Spinner size={17} /> Processing…
-                </>
-              ) : (
-                <>
-                  <Lock className="size-[17px]" strokeWidth={2} /> Pay $540,00
-                </>
-              )}
-            </B>
-            <B x={816} y={740} w={432} className="flex items-center justify-center gap-[6px] text-[13px]" style={{ color: C.muted }}>
-              <Lock className="size-[13px]" strokeWidth={2} /> Payments are processed securely by Stripe
-            </B>
           </div>
+        </AppShell>
 
-          {/* Success */}
-          <B x={784} y={180} w={496} h={600} className="flex flex-col items-center justify-center text-center transition-all duration-500" style={{ opacity: paid ? 1 : 0, transform: paid ? 'none' : 'scale(.96)' }}>
-            <span className="flex size-[84px] items-center justify-center rounded-full" style={{ background: '#D1FAE5' }}>
-              <Check className="size-[44px]" style={{ color: C.green }} strokeWidth={2.6} />
-            </span>
-            <p className="mt-[22px] text-[24px] font-semibold">Payment successful</p>
-            <p className="mt-[6px] text-[16px]" style={{ color: C.muted }}>
-              $540,00 paid with Visa •••• 4242
-            </p>
-            <p className="mt-[22px] rounded-full px-[14px] py-[6px] text-[14px]" style={{ background: C.soft, color: C.text }}>
-              Receipt sent to deanna.curtis@example.com
-            </p>
-          </B>
-
-          {/* Notification the agency receives */}
-          <div
-            className="absolute flex items-center gap-[12px] rounded-[10px] border bg-white py-[12px] pr-[22px] pl-[14px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] transition-all duration-500"
-            style={{ right: 40, top: 86, borderColor: C.line, opacity: s.toast ? 1 : 0, transform: s.toast ? 'none' : 'translateY(-10px)' }}
-          >
-            <CircleCheck className="size-[26px]" style={{ color: C.green }} strokeWidth={1.8} />
-            <span className="flex flex-col">
-              <span className="text-[15px] font-semibold">Invoice paid $540,00</span>
-              <span className="text-[13px]" style={{ color: C.muted }}>
-                The Walt Disney Company via Stripe
-              </span>
+        {/* Client paying, as seen on the client's payment page */}
+        <div
+          className="absolute bottom-[34px] left-[110px] w-[330px] rounded-[12px] border bg-white p-[16px]"
+          style={{ borderColor: T.line, boxShadow: '0 20px 50px rgba(30,27,22,.22)', ...rise(s.card, 18, 400) }}
+        >
+          <p className="flex items-center gap-[8px] text-[12px] font-semibold tracking-[.04em]" style={{ color: T.muted }}>
+            <Lock className="size-[12px]" strokeWidth={2} /> CLIENT PAYMENT PAGE
+          </p>
+          <p className="mt-[8px] text-[14px] font-semibold">Meadowlane Wellness</p>
+          <p className="text-[12.5px]" style={{ color: T.muted }}>
+            INV-1048 · Brightline Studio
+          </p>
+          <div className="mt-[10px] flex items-center gap-[8px] rounded-[8px] border px-[10px] py-[9px] text-[13px]" style={{ borderColor: T.line, background: T.bg }}>
+            <CreditCard className="size-[15px]" style={{ color: T.blue }} strokeWidth={1.8} />
+            Visa •••• 4242
+            <span className="ml-auto text-[12px]" style={{ color: T.muted }}>
+              12 / 28
             </span>
           </div>
-
-          <Cursor state={cursor} size={28} />
+          <div className="mt-[10px] flex h-[38px] items-center justify-center gap-[8px] rounded-[8px] text-[13.5px] font-semibold text-white" style={{ background: '#635BFF' }}>
+            {s.paying ? <Spinner size={14} /> : null}
+            {s.paying ? 'Processing…' : 'Pay $9,750.00'}
+          </div>
         </div>
+
+        <Confetti on={s.party} x="42%" y="46%" />
+        <Toast on={toast} style={{ right: 28, bottom: 28 }}>
+          <CheckCircle2 className="size-[18px]" style={{ color: T.green }} strokeWidth={2} />
+          Payment received · $9,750.00 from Olivia Brooks
+        </Toast>
       </ScaleFrame>
     </div>
   );

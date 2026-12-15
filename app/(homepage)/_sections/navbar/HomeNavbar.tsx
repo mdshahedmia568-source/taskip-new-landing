@@ -129,12 +129,12 @@ export default function HomeNavbar() {
 
   return (
     <header ref={navRef} className="sticky z-50 border-b border-home-line bg-white" style={{ top: 'var(--topbar-h)' }}>
-      <Container className="flex h-16 items-center justify-between lg:h-[72px]">
+      <Container className="flex h-16 items-center justify-between xl:h-[72px]">
         <Link href="/" aria-label="Taskip home" className="shrink-0">
-          <Image src="/logo.svg" alt="Taskip" width={131} height={40} preload className="h-8 w-auto lg:h-10" />
+          <Image src="/logo.svg" alt="Taskip" width={131} height={40} preload className="h-8 w-auto xl:h-10" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
           {NAV.map((item) =>
             item.groups ? (
               <DesktopDropdown
@@ -152,7 +152,7 @@ export default function HomeNavbar() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <PillButton href={LINKS.login} variant="outline" size="sm" external>
             Login
           </PillButton>
@@ -167,7 +167,7 @@ export default function HomeNavbar() {
           aria-expanded={mobileOpen}
           aria-controls="home-mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex size-10 items-center justify-center rounded-full border border-home-line lg:hidden"
+          className="flex size-10 items-center justify-center rounded-full border border-home-line xl:hidden"
         >
           {mobileOpen ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
         </button>
@@ -176,7 +176,7 @@ export default function HomeNavbar() {
       {mobileOpen && (
         <div
           id="home-mobile-menu"
-          className="fixed inset-x-0 bottom-0 overflow-y-auto border-t border-home-line bg-white lg:hidden"
+          className="fixed inset-x-0 bottom-0 overflow-y-auto border-t border-home-line bg-white xl:hidden"
           style={{ top: 'calc(var(--topbar-h) + 64px)' }}
         >
           <Container className="py-4">

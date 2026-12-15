@@ -9,7 +9,7 @@
 <feGaussianBlur stdDeviation="17" result="effect1_foregroundBlur_0_413"/>
 </filter>
 <linearGradient id="paint0_linear_0_413" x1="149.172" y1="21.4863" x2="365.618" y2="293.884" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FFAA62"/>
+<stop stop-color="#00A97F"/>
 <stop offset="1" stop-opacity="0"/>
 </linearGradient>
 </defs>

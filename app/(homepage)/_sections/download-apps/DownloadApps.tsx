@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Abs, Container, Stage, u } from '../../_ui/layout';
 import Reveal from '../../_ui/Reveal';
+import { DashboardStill, MobileStill } from '../../_mockups/app/Stills';
 import { ASSETS } from '../../_content/assets';
 import { DOWNLOAD } from '../../_content/home';
 import { APP_STORE_URL, MAC_DOWNLOAD_URL, PLAY_STORE_URL, WINDOWS_DOWNLOAD_URL } from '@/lib/site';
@@ -28,7 +29,7 @@ function AppCard({ title, text, art, buttons }: { title: string; text: string; a
     <div className="relative flex w-full flex-col-reverse overflow-hidden rounded-xl bg-black sm:block">
       <Stage w={648} h={653} className="max-sm:-mt-20">
         <Abs x={-195} y={-23} w={1107} h={699}>
-          <Image src={D.background} alt="" fill sizes="(min-width: 1024px) 1107px, 170vw" className="object-cover" />
+          <Image src={D.background} alt="" fill sizes="(min-width: 1280px) 1107px, 170vw" className="object-cover" />
         </Abs>
         <Abs x={-58} y={0} w={754} h={789}>
           <Image src={D.topo} alt="" fill className="object-fill" />
@@ -50,9 +51,9 @@ function AppCard({ title, text, art, buttons }: { title: string; text: string; a
 export default function DownloadApps() {
   const apple = <Image src={D.apple} alt="" width={18} height={18} className="size-[18px]" />;
   return (
-    <section className="pt-16 lg:pt-[140px]">
-      <Container className="flex flex-col gap-6 lg:flex-row">
-        <Reveal className="w-full lg:w-1/2">
+    <section className="pt-16 xl:pt-[140px]">
+      <Container className="flex flex-col gap-6 xl:flex-row">
+        <Reveal className="w-full xl:w-1/2">
           <AppCard
             title={DOWNLOAD.desktop.title}
             text={DOWNLOAD.desktop.text}
@@ -63,10 +64,15 @@ export default function DownloadApps() {
                   alt="Taskip desktop app on a laptop"
                   width={1728}
                   height={1764}
-                  sizes="(min-width: 1024px) 880px, 135vw"
+                  sizes="(min-width: 1280px) 880px, 135vw"
                   className="absolute max-w-none"
                   style={{ left: '-2.08%', top: '-31.59%', width: '102.08%', height: '160.04%' }}
                 />
+                {/* Screen: the redesigned app, laid over the laptop's display */}
+                <Abs x={94.11} y={53.32} w={657.3} h={427.2} className="overflow-hidden bg-[#F9F8F6]">
+                  <DashboardStill h={936} nav="rail" />
+                  <Abs x={287.3} y={0} w={82.7} h={14.5} className="bg-black" style={{ borderRadius: `0 0 ${u(5)} ${u(5)}` }} />
+                </Abs>
               </Abs>
             }
             buttons={
@@ -79,7 +85,7 @@ export default function DownloadApps() {
             }
           />
         </Reveal>
-        <Reveal delay={120} className="w-full lg:w-1/2">
+        <Reveal delay={120} className="w-full xl:w-1/2">
           <AppCard
             title={DOWNLOAD.mobile.title}
             text={DOWNLOAD.mobile.text}
@@ -99,10 +105,14 @@ export default function DownloadApps() {
                     alt="Taskip mobile app"
                     width={1400}
                     height={1402}
-                    sizes="(min-width: 1024px) 700px, 110vw"
+                    sizes="(min-width: 1280px) 700px, 110vw"
                     className="absolute max-w-none"
                     style={{ left: '-73.43%', top: '-11.25%', width: '246.47%', height: '123.38%' }}
                   />
+                  {/* Screen: the redesigned app on a phone */}
+                  <Abs x={20.41} y={23.96} w={242.06} h={524.2} className="overflow-hidden" style={{ borderRadius: u(34) }}>
+                    <MobileStill />
+                  </Abs>
                 </Abs>
               </>
             }

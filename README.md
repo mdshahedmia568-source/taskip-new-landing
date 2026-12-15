@@ -34,12 +34,13 @@ app/
     _ui/                     Shared pieces: buttons, tabs, headings, layout helpers
     _content/home.ts         All the text and data shown on the page
     _content/assets.ts       Paths of every image and icon
-    _components/             Promo bar and the live site's dashboard / workflow mockups
-    _mockups/                Shared pieces for the animated product screens
+    _components/             Promo bar
+    _mockups/                Shared pieces for the product screens (see below)
   _components/               Promo bar countdown parts
 data/, lib/                  Menu data and site constants used by the navbar/footer
 public/images/home/          Original images and icons exported from Figma
-public/fonts/                Inter Tight and JetBrains Mono
+public/fonts/                Inter Tight and JetBrains Mono (the app screens use Inter,
+                             from the @fontsource-variable/inter package)
 ```
 
 ### Animations
@@ -49,14 +50,23 @@ public/fonts/                Inter Tight and JetBrains Mono
   Speeds and timings are the constants at the top of the file.
 - **Globe**: `_sections/languages/` (`dot-globe/` holds the DotGlobe library). Hover raises
   the land, click sends a ripple, drag spins it.
-- **Product screens**: each one is the Figma screen rebuilt in code and played by a short
-  script (the `useScript(...)` call in each file):
-  - Hero Taspi tab: `_sections/hero/taspi/`
-  - Manage Business: `_sections/manage-business/screens/CreateServiceScreen.tsx` and
-    `ProjectMockup.tsx` (Shared / Close Projects)
-  - Leads: `_sections/leads-pipeline/screens/`
+- **Product screens**: every app picture on the page is the redesigned Taskip app
+  (app.taskip.net, December 2026) rebuilt in code, so it stays sharp and matches the real
+  product. The animated ones are played by a short script (the `useScript(...)` call in
+  each file):
+  - Hero tabs: `_sections/hero/taspi/` (Taspi), `PlatformTour.tsx` (All in one Platform),
+    `WorkflowScreen.tsx` (Workflow Automation)
+  - Manage Business: `_sections/manage-business/screens/` (Create Service, project Inbox,
+    and the Projects page for Close Projects)
+  - Leads: `_sections/leads-pipeline/screens/` (Contacts, Deals board, contact page)
   - Doc & Sign (one screen per tab): `_sections/doc-sign-payment/screens/`
-- Shared pieces for the screens (scaling, cursor, typing, app menu): `_mockups/`.
+- **App pieces**: `_mockups/app/` holds the app itself: `ui.tsx` (colors, the icon rail and
+  full menu, top bar, buttons, inputs), and one file per page (Dashboard, Deals, Project,
+  Contacts, Service, Invoice, DocumentPage, WorkflowPage, Integrations, Mobile, Taspi).
+  `Stills.tsx` gives the still pictures used in Built for Everyone (one screen per industry
+  tab), Integrations, the download cards and the footer. Change a page there and every screen that uses it follows.
+- `_mockups/kit.tsx`: scaling (`ScaleFrame`), the cursor, typing, and `clickOn(...)`, which
+  aims the cursor at any element marked `data-t="..."`.
 
 Animations only run while they are on screen, pause in background tabs, and visitors who
 turn on "reduce motion" see the finished screens without movement.
@@ -64,6 +74,14 @@ turn on "reduce motion" see the finished screens without movement.
 To change wording, edit `app/(homepage)/_content/home.ts`.
 To swap an image, replace the file in `public/images/home/` (or change its path in
 `app/(homepage)/_content/assets.ts`).
+
+### Page grid
+
+The two vertical guide lines sit exactly 80px outside the content column on screens 1280px
+and wider (32px on tablets and small laptops, 16px on phones). The values are `--gutter`
+and `--edge` at the bottom of `app/globals.css`. Sections with wide two-column layouts
+(navbar, Leads, Integrations, case study, languages, download cards, footer) switch to
+their desktop layout at 1280px so nothing overlaps on 1024px screens.
 
 ## Differences from the main Taskip site
 

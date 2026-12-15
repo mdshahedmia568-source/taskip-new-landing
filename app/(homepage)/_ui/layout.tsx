@@ -1,7 +1,11 @@
 import clsx from 'clsx';
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 
-/** 1320px content column from the Figma page, with side padding below desktop. */
+/**
+ * Content column, at most 1320px as in Figma. The two guide lines sit a gutter outside it
+ * (80px desktop, 32px tablet, 16px phone), and the lines keep a small margin (--edge) from
+ * the viewport edges. See --edge and --gutter in globals.css.
+ */
 export function Container({
   as: Tag = 'div',
   className,
@@ -12,7 +16,7 @@ export function Container({
   children: ReactNode;
 }) {
   return (
-    <Tag className={clsx('mx-auto w-full max-w-[1320px] px-5 sm:px-8 wide:px-0', className)}>
+    <Tag className={clsx('mx-auto w-[calc(100%-2*(var(--edge)+var(--gutter)))] max-w-[1320px]', className)}>
       {children}
     </Tag>
   );
@@ -32,15 +36,15 @@ export function HRule({ className }: { className?: string }) {
 }
 
 /**
- * Page wrapper: Figma background colour plus the two vertical guide lines that sit on the
- * edges of the 1320px column. The lines only show where the column has room on both sides.
+ * Page wrapper: Figma background colour plus the two vertical guide lines, exactly one
+ * gutter outside the content column on each side (80px on desktop).
  */
 export function PageFrame({ children }: { children: ReactNode }) {
   return (
     <div className="relative overflow-x-clip bg-home-bg text-home-900">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-1/2 z-30 hidden w-[1323px] -translate-x-1/2 border-x border-home-line wide:block"
+        className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-[calc(100%-2*var(--edge)+2px)] max-w-[calc(1322px+2*var(--gutter))] -translate-x-1/2 border-x border-home-line"
       />
       {children}
     </div>

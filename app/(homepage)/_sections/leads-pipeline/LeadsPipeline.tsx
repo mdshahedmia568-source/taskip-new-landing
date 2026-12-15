@@ -23,7 +23,7 @@ function CardText({ title, children }: { title: string; children: React.ReactNod
 /** "Bring your Leads into Taskip…" with Capture / Pipeline / Close cards, each an animated product screen. */
 export default function LeadsPipeline() {
   return (
-    <section className="pt-16 lg:pt-[140px]">
+    <section className="pt-16 xl:pt-[140px]">
       <Container>
         <Reveal className="flex max-w-[865px] flex-col items-start gap-6">
           <SectionHeading title={LEADS.title} titleClassName="max-w-[771px]" />
@@ -32,10 +32,10 @@ export default function LeadsPipeline() {
           </PillButton>
         </Reveal>
 
-        <div className="mt-12 flex flex-col gap-6 lg:mt-[72px] lg:gap-8">
-          <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="mt-12 flex flex-col gap-6 xl:mt-[72px] xl:gap-8">
+          <div className="flex flex-col gap-6 xl:flex-row">
             {/* Capture Your Leads */}
-            <Reveal className="flex flex-col gap-3 rounded-xl bg-[linear-gradient(179.28deg,rgba(241,241,241,0.58)_0.84%,rgba(0,178,137,0.58)_112.04%)] p-5 sm:p-8 lg:h-[562px] lg:basis-[57.6%] lg:pb-[35px] wide:pr-[104px]">
+            <Reveal className="flex flex-col gap-3 rounded-xl bg-[linear-gradient(179.28deg,rgba(241,241,241,0.58)_0.84%,rgba(0,178,137,0.58)_112.04%)] p-5 sm:p-8 xl:h-[562px] xl:basis-[57.6%] xl:pb-[35px] wide:pr-[104px]">
               <CardText title={LEADS.capture.title}>
                 <p>{LEADS.capture.text}</p>
               </CardText>
@@ -45,7 +45,7 @@ export default function LeadsPipeline() {
             </Reveal>
 
             {/* Manage Your Pipeline */}
-            <Reveal delay={100} className="relative flex min-h-[420px] flex-col overflow-hidden rounded-xl bg-linear-to-b from-[rgba(241,241,241,0.58)] to-[rgba(240,201,168,0.58)] p-5 sm:p-8 lg:h-[562px] lg:basis-[40.6%]">
+            <Reveal delay={100} className="relative flex min-h-[420px] flex-col overflow-hidden rounded-xl bg-linear-to-b from-[rgba(241,241,241,0.58)] to-[rgba(240,201,168,0.58)] p-5 sm:p-8 xl:h-[562px] xl:basis-[40.6%]">
               <Image src={A.pipelineRays} alt="" aria-hidden width={560} height={370} className="pointer-events-none absolute top-[203px] left-1/2 h-[370px] w-[560px] max-w-none -translate-x-1/2" />
               <div className="relative">
                 <CardText title={LEADS.pipeline.title}>
@@ -54,7 +54,7 @@ export default function LeadsPipeline() {
                   ))}
                 </CardText>
               </div>
-              <div className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-white shadow-[0_4px_22px_rgba(0,0,0,0.1)] lg:absolute lg:top-[154px] lg:left-8 lg:mt-0 lg:w-[calc(100%-64px)] lg:max-w-[472px] wide:h-[373px]">
+              <div className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-white shadow-[0_4px_22px_rgba(0,0,0,0.1)] xl:absolute xl:top-[154px] xl:left-8 xl:mt-0 xl:w-[calc(100%-64px)] xl:max-w-[472px] wide:h-[373px]">
                 <div className="w-[102.12%] max-w-none">
                   <PipelineScreen />
                 </div>
@@ -63,14 +63,15 @@ export default function LeadsPipeline() {
           </div>
 
           {/* Close More Clients */}
-          <Reveal className="rounded-xl bg-home-shade p-5 sm:p-8 lg:h-[742px]">
+          <Reveal className="rounded-xl bg-home-shade p-5 sm:p-8 xl:h-[742px]">
             <CardText title={LEADS.close.title}>
               <p>{LEADS.close.text}</p>
             </CardText>
             <div className="relative mt-6 max-w-[1215px]">
-              <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-                <Image src={A.glowLeft} alt="" width={686} height={547} className="absolute max-w-none" style={{ left: '-5.5%', top: '-7.1%', width: 'calc(618px * 1.11)', height: 'calc(479px * 1.142)' }} />
-                <Image src={A.glowRight} alt="" width={686} height={547} className="absolute max-w-none -scale-y-100 rotate-180" style={{ left: 'calc(597px - 618px * 0.055)', top: '-7.1%', width: 'calc(618px * 1.11)', height: 'calc(479px * 1.142)' }} />
+              <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+                {/* Teal glow on both sides of the screen, sized relative to it so it scales with the card */}
+                <Image src={A.glowLeft} alt="" width={686} height={547} className="absolute max-w-none" style={{ left: '-5.5%', top: '-7.1%', width: '56.5%', height: '97.2%' }} />
+                <Image src={A.glowRight} alt="" width={686} height={547} className="absolute max-w-none -scale-y-100 rotate-180" style={{ left: '46.3%', top: '-7.1%', width: '56.5%', height: '97.2%' }} />
               </div>
               <div className="relative overflow-hidden rounded-xl shadow-[0_4px_22px_rgba(0,0,0,0.1)]">
                 <LeadTimelineScreen />

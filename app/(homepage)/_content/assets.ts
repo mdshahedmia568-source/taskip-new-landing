@@ -38,9 +38,6 @@ export const ASSETS = {
     morance: '/images/home/logos/morance.svg',
     supabase: '/images/home/logos/supabase.png',
   },
-  manage: {
-    background: '/images/home/manage/background.png',
-  },
   leads: {
     pipelineRays: '/images/home/leads/pipeline-rays.svg',
     glowLeft: '/images/home/leads/glow-left.svg',
@@ -89,13 +86,13 @@ export const ASSETS = {
   },
   builtFor: {
     screenBg: '/images/home/built-for/screen-bg.png',
-    kanban: '/images/home/built-for/kanban.png',
     photo: '/images/home/built-for/photo.png',
     storyLogo: '/images/home/built-for/invarion.svg',
     check: '/images/home/built-for/check.svg',
+    panze: '/images/home/built-for/panze-mahmudul.jpg',
+    codermoon: '/images/home/built-for/codermoon-eyasin.jpg',
   },
   integrations: {
-    screen: '/images/home/integrations/settings.png',
     paypal: '/images/home/integrations/app-1.png',
     whatsapp: '/images/home/integrations/app-2.png',
     app3: '/images/home/integrations/app-3.png',
@@ -150,7 +147,6 @@ export const ASSETS = {
   },
   footer: {
     ctaBackground: '/images/home/footer/cta-background.png',
-    ctaDashboard: '/images/home/footer/cta-dashboard.png',
     ctaGlowA: '/images/home/footer/cta-glow-a.svg',
     ctaGlowB: '/images/home/footer/cta-glow-b.svg',
     gdpr: '/images/home/footer/gdpr.png',
@@ -162,17 +158,5 @@ export const ASSETS = {
       github: '/images/home/footer/github.svg',
     },
     arrow: '/images/home/footer/arrow.svg',
-  },
-  mockups: {
-    avatar: '/images/home/mockups/avatar-man.png',
-    xgenious: '/images/home/mockups/xgenious-mark.png',
-    flagUs: '/images/home/mockups/flag-us.png',
-    stripe: '/images/home/mockups/pay-stripe.png',
-    paypal: '/images/home/mockups/pay-paypal.png',
-    bank: '/images/home/mockups/pay-bank.png',
-    signature: '/images/home/mockups/signature.png',
-    leadPhoto: '/images/home/mockups/lead-mosharaf.png',
-    ownerPhoto: '/images/home/mockups/owner-sheikh.png',
-    modifiedBy: '/images/home/mockups/modified-avatar.png',
   },
 } as const;
