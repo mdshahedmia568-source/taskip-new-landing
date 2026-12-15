@@ -5,7 +5,7 @@ export const ASSETS = {
     g2: '/images/home/icons/g2.svg',
   },
   hero: {
-    glow: '/images/home/hero/glow.png',
+    glow: '/images/home/hero/glow.webp',
     orbitBand: '/images/home/hero/orbit-band.svg',
     orbitFadeLeft: '/images/home/hero/orbit-fade-left.svg',
     orbitFadeRight: '/images/home/hero/orbit-fade-right.svg',

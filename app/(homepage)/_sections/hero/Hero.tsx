@@ -22,7 +22,7 @@ export default function Hero() {
   const [line1, line2] = HERO.titleLines;
   return (
     <section className="relative pb-16 lg:pb-[100px]">
-      {/* Soft colour circle (Figma "Ellipse 2192", node 2380:2089). The PNG already carries its
+      {/* Soft colour circle (Figma "Ellipse 2192", node 2380:2089). The image already carries its
           blur, so it is drawn at its exported size around the 936x1096 ellipse box, rotated
           -147.6deg, centred 22.5px left of the page centre and 534px below the navbar. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -37,7 +37,9 @@ export default function Hero() {
           }}
         >
           <span className="absolute" style={{ left: '-53.41%', top: '-45.64%', width: '206.82%', height: '191.28%' }}>
-            <Image src={ASSETS.hero.glow} alt="" fill sizes="1936px" className="max-w-none" />
+            {/* A small (~50 KB) WebP: the glow is a soft blur, so it scales up without visible loss.
+                Served as-is (no on-the-fly resizing) and fetched eagerly so it shows with the page. */}
+            <Image src={ASSETS.hero.glow} alt="" fill unoptimized loading="eager" fetchPriority="high" className="max-w-none" />
           </span>
         </div>
       </div>

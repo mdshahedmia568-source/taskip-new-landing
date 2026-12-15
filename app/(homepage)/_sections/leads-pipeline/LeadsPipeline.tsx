@@ -69,7 +69,7 @@ export default function LeadsPipeline() {
             </CardText>
             <div className="relative mt-6 max-w-[1215px]">
               <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
-                {/* Teal glow on both sides of the screen, sized relative to it so it scales with the card */}
+                {/* Orange glow on the left (matches the next section), teal on the right; sized relative to the screen so it scales with the card */}
                 <Image src={A.glowLeft} alt="" width={686} height={547} className="absolute max-w-none" style={{ left: '-5.5%', top: '-7.1%', width: '56.5%', height: '97.2%' }} />
                 <Image src={A.glowRight} alt="" width={686} height={547} className="absolute max-w-none -scale-y-100 rotate-180" style={{ left: '46.3%', top: '-7.1%', width: '56.5%', height: '97.2%' }} />
               </div>
