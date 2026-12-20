@@ -831,7 +831,8 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
       <ProofSlot audience={feature.slug} />
 
       {/* ── FAQ ── */}
-      <section className="pt-16 pb-16 lg:pt-[140px] lg:pb-[120px]">
+      {/* FAQ to footer CTA is 140px: the footer opens with 64px (162px from xl), the rest is here. */}
+      <section className="pt-16 pb-[76px] lg:pt-[140px] xl:-mb-[22px] xl:pb-0">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 className={H2_CLASS}>FAQs: Taskip {feature.name}</h2>
