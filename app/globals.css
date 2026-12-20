@@ -230,3 +230,15 @@
 :root { --gutter: 16px; --edge: 8px; }
 @media (min-width: 640px) { :root { --gutter: 32px; --edge: 16px; } }
 @media (min-width: 1280px) { :root { --gutter: 80px; --edge: 24px; } }
+
+/* Product screens on the feature pages use the live app's green primary (measured on
+   app.taskip.net: #00B389). The homepage screens set no theme and keep their blue fallbacks. */
+.crm-theme {
+  --app-pri: #00B389;
+  --app-pri-hi: #00B389;
+  --app-pri-btn: #00B389;
+  --app-pri-soft: #E3F6F0;
+  --app-pri-wash: #E6F7F2;
+  --app-pri-text: #00785C;
+  --app-pri-ring: rgba(0, 179, 137, 0.16);
+}

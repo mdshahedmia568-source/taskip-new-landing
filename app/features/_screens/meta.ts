@@ -1,0 +1,53 @@
+import type { ListKey } from './lists';
+import type { InboxVariant } from './InboxScreen';
+import type { REPORTS } from './ReportsScreen';
+
+/* Screen ids and sizes, shared by server and client code (no React here). */
+
+export type ReportKey = keyof typeof REPORTS;
+
+export type ScreenId =
+  | 'tour'
+  | 'pipeline'
+  | 'leadCreate'
+  | 'leadTimeline'
+  | 'agreement'
+  | 'invoiceEdit'
+  | 'invoicePaid'
+  | 'service'
+  | 'projectShared'
+  | 'projectClose'
+  | 'workflow'
+  | 'taspi'
+  | 'integrations'
+  | 'time'
+  | 'booking'
+  | `list:${ListKey}`
+  | `inbox:${InboxVariant}`
+  | `report:${ReportKey}`;
+
+/** The Taspi scene is a floating composition drawn straight on the backdrop, not an app window. */
+export const isBare = (id: ScreenId) => id === 'taspi';
+
+/** Design size of each screen (width / height), so frames can reserve space before load. */
+export function screenRatio(id: ScreenId): number {
+  const [kind] = id.split(':');
+  const R: Record<string, number> = {
+    tour: 1440 / 860,
+    pipeline: 740 / 550,
+    leadCreate: 960 / 566,
+    leadTimeline: 1440 / 667,
+    agreement: 1440 / 804,
+    invoiceEdit: 1440 / 804,
+    invoicePaid: 1440 / 804,
+    service: 960 / 742,
+    projectShared: 960 / 742,
+    projectClose: 960 / 742,
+    workflow: 1440 / 860,
+    taspi: 1320 / 800,
+    integrations: 1440 / 642,
+  };
+  if (kind === 'time') return 1200 / 800;
+  if (kind === 'report') return 1200 / 770;
+  return R[kind] ?? 1200 / 720;
+}

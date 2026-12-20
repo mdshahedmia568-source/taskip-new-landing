@@ -96,7 +96,7 @@ export function Board({ place, hide, highlight, cols = 6, from = 0, height }: { 
             key={s.name}
             data-t={`col-${i}`}
             className="relative flex shrink-0 flex-col rounded-[8px] px-[8px] pt-[12px] transition-[background,box-shadow] duration-300"
-            style={{ width: COL_W, height, background: on ? '#E9EEFB' : T.soft, boxShadow: on ? `inset 0 0 0 1.5px ${T.blueHi}` : undefined }}
+            style={{ width: COL_W, height, background: on ? 'var(--app-pri-wash, #E9EEFB)' : T.soft, boxShadow: on ? `inset 0 0 0 1.5px ${T.blueHi}` : undefined }}
           >
             <div className="px-[4px]">
               <p className="flex items-center gap-[7px] text-[13.5px] font-semibold">

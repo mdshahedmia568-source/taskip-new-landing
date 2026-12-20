@@ -7,13 +7,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  /* This project only contains the homepage. Every other page the navbar and footer
-     link to (features, pricing, case studies...) opens on the live taskip.net site.
+  /* This project contains the homepage and the feature pages (/features/<slug>/). Every
+     other page the navbar and footer link to (pricing, case studies...) opens on the live
+     taskip.net site.
      Static files (/_next, /images, /fonts and the root icons) are left alone. */
   async redirects() {
     return [
       {
-        source: '/:path((?!_next/|images/|fonts/|icon\\.png|logo\\.svg|avatar\\.png).+)',
+        source: '/:path((?!_next/|images/|fonts/|features/|icon\\.png|logo\\.svg|avatar\\.png).+)',
         destination: 'https://taskip.net/:path',
         permanent: false,
       },

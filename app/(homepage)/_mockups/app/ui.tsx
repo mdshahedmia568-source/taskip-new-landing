@@ -68,10 +68,12 @@ export const T = {
   soft: '#F2F1ED', // inputs, columns, chips
   side: '#E9E8E3', // rail and menu
   active: '#FBFAF8',
-  blue: '#1D4ED8',
-  blueHi: '#2563EB',
-  blueSoft: '#EAF1FE',
-  blueText: '#1E40AF',
+  /* Primary accent, themeable through CSS variables: feature pages set the live app's green,
+     the homepage sets none and keeps these blue fallbacks. */
+  blue: 'var(--app-pri, #1D4ED8)',
+  blueHi: 'var(--app-pri-hi, #2563EB)',
+  blueSoft: 'var(--app-pri-soft, #EAF1FE)',
+  blueText: 'var(--app-pri-text, #1E40AF)',
   green: '#16A34A',
   greenSoft: '#E6F6EC',
   amber: '#D97706',
@@ -400,14 +402,14 @@ export function AppTopbar({ crumbs, left, taspiOn }: { crumbs?: string[]; left: 
         )}
       </div>
       <div className="ml-auto flex items-center gap-[8px]">
-        <span className="flex size-[36px] items-center justify-center rounded-full text-white" style={{ background: '#2956F7' }}>
+        <span className="flex size-[36px] items-center justify-center rounded-full text-white" style={{ background: 'var(--app-pri-btn, #2956F7)' }}>
           <Plus className="size-[18px]" strokeWidth={2} />
         </span>
         <span className="flex h-[36px] items-center gap-[7px] rounded-full px-[14px] text-[13.5px] font-medium" style={{ background: T.soft }}>
           <Play className="size-[13px]" style={{ color: T.blue }} strokeWidth={2} />
           Track time
         </span>
-        <RoundIcon bg={taspiOn ? '#DCE7FD' : T.blueSoft} color={T.blue}>
+        <RoundIcon bg={taspiOn ? 'var(--app-pri-wash, #DCE7FD)' : T.blueSoft} color={T.blue}>
           <Brain className="size-[17px]" strokeWidth={1.7} />
         </RoundIcon>
         <RoundIcon dot>
@@ -556,7 +558,7 @@ export function Input({
       style={{
         background: T.bg,
         borderColor: focus ? T.blueHi : T.line,
-        boxShadow: focus ? `0 0 0 3px rgba(37,99,235,.14)` : '0 1px 2px rgba(0,0,0,.04)',
+        boxShadow: focus ? '0 0 0 3px var(--app-pri-ring, rgba(37,99,235,.14))' : '0 1px 2px rgba(0,0,0,.04)',
         ...style,
       }}
     >

@@ -1,0 +1,67 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import type { ComponentType } from 'react';
+import { LISTS, type ListKey } from './lists';
+import type { InboxVariant } from './InboxScreen';
+import type { ReportKey } from './meta';
+
+/*
+ * Every product visual on the feature pages, by id. Homepage screens are reused as they are
+ * (themed green through .crm-theme); the rest are new screens of the live app. Each one is
+ * code-split so a page only loads the screens it shows.
+ */
+
+const PipelineScreen = dynamic(() => import('../../(homepage)/_sections/leads-pipeline/screens/PipelineScreen'));
+const CreateLeadScreen = dynamic(() => import('../../(homepage)/_sections/leads-pipeline/screens/CreateLeadScreen'));
+const LeadTimelineScreen = dynamic(() => import('../../(homepage)/_sections/leads-pipeline/screens/LeadTimelineScreen'));
+const AgreementScreen = dynamic(() => import('../../(homepage)/_sections/doc-sign-payment/screens/AgreementScreen'));
+const InvoiceScreen = dynamic(() => import('../../(homepage)/_sections/doc-sign-payment/screens/InvoiceScreen'));
+const PaymentScreen = dynamic(() => import('../../(homepage)/_sections/doc-sign-payment/screens/PaymentScreen'));
+const CreateServiceScreen = dynamic(() => import('../../(homepage)/_sections/manage-business/screens/CreateServiceScreen'));
+const ProjectScreen = dynamic(() => import('../../(homepage)/_sections/manage-business/screens/ProjectScreen'));
+// The homepage also renders these two client-only.
+const PlatformTour = dynamic(() => import('../../(homepage)/_sections/hero/PlatformTour'), { ssr: false });
+const WorkflowScreen = dynamic(() => import('../../(homepage)/_sections/hero/WorkflowScreen'), { ssr: false });
+const TaspiComposition = dynamic(() => import('../../(homepage)/_sections/hero/taspi/TaspiComposition'));
+const IntegrationsStill = dynamic(() => import('../../(homepage)/_mockups/app/Stills').then((m) => m.IntegrationsStill));
+const ListScreen = dynamic(() => import('./ListScreen'));
+const InboxScreen = dynamic(() => import('./InboxScreen'));
+const TimeScreen = dynamic(() => import('./TimeScreen'));
+const ReportsScreen = dynamic(() => import('./ReportsScreen'));
+const BookingScreen = dynamic(() => import('./BookingScreen'));
+
+import type { ScreenId } from './meta';
+export type { ScreenId } from './meta';
+
+const FIXED: Record<string, ComponentType> = {
+  tour: PlatformTour,
+  pipeline: PipelineScreen,
+  leadCreate: CreateLeadScreen,
+  leadTimeline: LeadTimelineScreen,
+  agreement: AgreementScreen,
+  invoiceEdit: InvoiceScreen,
+  invoicePaid: PaymentScreen,
+  service: CreateServiceScreen,
+  projectShared: () => <ProjectScreen mode="shared" />,
+  projectClose: () => <ProjectScreen mode="close" />,
+  workflow: WorkflowScreen,
+  taspi: TaspiComposition,
+  integrations: IntegrationsStill,
+  time: () => <TimeScreen />,
+  booking: () => <BookingScreen />,
+};
+
+/** Renders one product screen. The wrapper sets the live app's green on the shared app kit. */
+export default function Screen({ id }: { id: ScreenId }) {
+  const [kind, arg] = id.split(':') as [string, string | undefined];
+  let body;
+  if (kind === 'list') body = <ListScreen cfg={LISTS[arg as ListKey]} />;
+  else if (kind === 'inbox') body = <InboxScreen variant={arg as InboxVariant} />;
+  else if (kind === 'report') body = <ReportsScreen report={arg as ReportKey} />;
+  else {
+    const C = FIXED[kind];
+    body = <C />;
+  }
+  return <div className="crm-theme">{body}</div>;
+}

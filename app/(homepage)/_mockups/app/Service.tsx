@@ -155,7 +155,7 @@ export default function ServicePage({ s }: { s: ServiceState }) {
                 </Field>
               </div>
               <Field label="Service Description">
-                <div data-t="desc" className="overflow-hidden rounded-[6px] border" style={{ borderColor: s.focus === 'desc' ? T.blueHi : T.line, boxShadow: s.focus === 'desc' ? '0 0 0 3px rgba(37,99,235,.14)' : undefined }}>
+                <div data-t="desc" className="overflow-hidden rounded-[6px] border" style={{ borderColor: s.focus === 'desc' ? T.blueHi : T.line, boxShadow: s.focus === 'desc' ? '0 0 0 3px var(--app-pri-ring, rgba(37,99,235,.14))' : undefined }}>
                   <div className="flex items-center gap-[10px] border-b px-[10px] py-[7px]" style={{ background: T.soft, borderColor: T.line, color: T.muted }}>
                     {[Bold, Italic, Underline, Strikethrough, List, ListOrdered, Code, AlignLeft, AlignCenter, Link2, Smile].map((I, i) => (
                       <I key={i} className="size-[12px]" strokeWidth={1.8} />

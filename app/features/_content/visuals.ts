@@ -1,0 +1,60 @@
+import type { ScreenId } from '../_screens/meta';
+
+/*
+ * Which screens of the new app each feature page shows: `hero` under the headline, then one
+ * per feature section, in order, picked to match each section's title. Every screen is a page
+ * of the live app (app.taskip.net); none is the old UI.
+ */
+export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> = {
+  // Create pipelines · Kanban & list views · Capture every detail · Timeline & activities
+  'sales-pipeline': { hero: 'tour', sections: ['pipeline', 'tour', 'leadCreate', 'leadTimeline'] },
+  // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
+  'invoicing-software': { hero: 'invoicePaid', sections: ['list:invoices', 'invoiceEdit', 'report:revenue', 'invoicePaid', 'invoiceEdit'] },
+  // Capture · Timeline · Schedule meetings · Convert
+  'lead-management': { hero: 'leadTimeline', sections: ['leadCreate', 'leadTimeline', 'booking', 'pipeline'] },
+  // All quotations · Build quotes · Your brand · Convert to invoices
+  'quotation-software': { hero: 'list:quotations', sections: ['list:quotations', 'invoiceEdit', 'invoicePaid', 'list:invoices'] },
+  // Tiered packages · Intake · Showcase · Paid on order · Automated onboarding
+  'service-catalog': { hero: 'service', sections: ['service', 'list:forms', 'service', 'invoicePaid', 'workflow'] },
+  // Progress · Communication · Invoices · Branding
+  'client-portal': { hero: 'projectShared', sections: ['projectClose', 'projectShared', 'invoicePaid', 'projectShared'] },
+  // Teams · Members & permissions · Activity · Details · Invoice member time
+  'team-management': { hero: 'list:team', sections: ['list:teams', 'list:team', 'report:workload', 'time', 'list:ledger'] },
+  // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance
+  'project-management': {
+    hero: 'tour',
+    sections: ['projectClose', 'tour', 'projectShared', 'report:projects', 'list:documents', 'time', 'inbox:discussion', 'report:workload'],
+  },
+  // Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
+  'e-signatures': { hero: 'agreement', sections: ['list:documents', 'agreement', 'list:documents', 'agreement', 'list:documents'] },
+  // Builder · Field types · Dashboard · Submissions · Share & brand
+  'form-builder': { hero: 'list:forms', sections: ['service', 'leadCreate', 'list:forms', 'leadCreate', 'list:forms'] },
+  // One dashboard · Assign, tag, notes · AI replies & summaries · Chat to lead
+  whatsapp: { hero: 'inbox:whatsapp', sections: ['inbox:whatsapp', 'list:team', 'taspi', 'leadCreate'] },
+  // Full context · AI summary & reply · Connect any inbox · Never lose an interaction
+  'email-management': { hero: 'inbox:email', sections: ['leadTimeline', 'inbox:email', 'integrations', 'list:tickets'] },
+  // Rich discussions · Organized · AI · Channel control
+  'team-chat': { hero: 'inbox:discussion', sections: ['inbox:discussion', 'projectShared', 'taspi', 'list:team'] },
+  // Booking · Time zones · No-shows · Intake · Branded pages
+  'meeting-scheduler': { hero: 'booking', sections: ['booking', 'leadTimeline', 'workflow', 'list:forms', 'booking'] },
+  // Full context · Email replies · Private notes · To resolution · Email to ticket
+  'support-tickets': { hero: 'list:tickets', sections: ['list:tickets', 'inbox:email', 'inbox:discussion', 'list:tickets', 'inbox:email'] },
+  // Build · Conditions & delays · Timeline · External services
+  'workflow-automation': { hero: 'workflow', sections: ['workflow', 'pipeline', 'leadTimeline', 'integrations'] },
+  // Every module · Moves work forward · Drafts & summaries · Cross-module answers
+  'taspi-ai-agent': { hero: 'taspi', sections: ['tour', 'pipeline', 'inbox:email', 'report:revenue'] },
+  // AI reads your workspace · Takes action · Secure connection · For agencies using AI
+  'mcp-server': { hero: 'taspi', sections: ['integrations', 'tour', 'integrations', 'workflow'] },
+  // My week · Approve · Approved hours to invoices
+  'time-tracking': { hero: 'time', sections: ['time', 'list:approvals', 'list:ledger'] },
+  // Figma · Google Doc · Notion & Loom · Share without access
+  'embed-widgets': { hero: 'projectShared', sections: ['projectShared', 'list:documents', 'inbox:discussion', 'list:team'] },
+  // Revenue · Project health · Services · Workload
+  'reporting-analytics': { hero: 'report:revenue', sections: ['report:revenue', 'report:projects', 'report:services', 'report:workload'] },
+  // Revenue/cost/profit · Billing types · Expenses · Profit tracker · Gaps shown · Client view
+  'project-profitability': { hero: 'list:profit', sections: ['report:revenue', 'list:invoices', 'list:expenses', 'list:profit', 'report:projects', 'projectShared'] },
+  // At the budget · Alerts · Refused time · Client approves · Bill later · Policy
+  'project-budget-approval': { hero: 'list:profit', sections: ['report:projects', 'list:invoices', 'list:approvals', 'projectShared', 'list:invoices', 'time'] },
+};
+
+export const DEFAULT_VISUALS = { hero: 'tour' as ScreenId, sections: ['projectClose', 'pipeline', 'invoicePaid', 'inbox:discussion'] as ScreenId[] };
