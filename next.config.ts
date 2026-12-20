@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/:path((?!_next/|images/|fonts/|features/|icon\\.png|logo\\.svg|avatar\\.png).+)',
+        source: '/:path((?!_next/|images/|icons/|logos/|badges/|fonts/|features/|icon\\.png|logo\\.svg|avatar\\.png).+)',
         destination: 'https://taskip.net/:path',
         permanent: false,
       },
