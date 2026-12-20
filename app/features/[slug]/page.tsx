@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ArrowUpRight, Star, Quote, Layers, TrendingUp, Briefcase, MessageCircle, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Check, ArrowUpRight, Star, Quote, Layers, TrendingUp, Briefcase, MessageCircle, Sparkles } from 'lucide-react';
 import { FEATURES, FEATURE_CATEGORIES, type FeatureCategory } from '@/data/features';
 import { COMPARISONS } from '@/data/comparisons';
 import { CLIENT_PORTAL_NICHES } from '@/data/client-portal';
 import { FEATURE_ICONS, FEATURE_HOOKS } from '@/app/features/_components/feature-meta';
-import type { MockupKey } from '@/data/use-cases';
 import { REGISTER_URL, G2_REVIEWS_URL, G2_RATING_TEXT } from '@/lib/site';
 import ProofSlot from '@/components/ui/ProofSlot';
 import { withInlineLinks, stripInlineLinks } from '@/lib/inlineLinks';
@@ -15,132 +15,36 @@ import { ClientPortalPricing, ClientPortalComparison, ClientPortalGuides } from 
 import LogosStrip from '@/app/(homepage)/_components/LogosStrip';
 import { REVIEWS } from '@/app/(homepage)/_components/reviews-data';
 import UserAvatar from '@/components/UserAvatar';
-import PipelineHeroMockup from '@/app/features/sales-pipeline/_components/PipelineHeroMockup';
-import InvoiceHeroMockup from '@/app/features/invoicing-software/_components/InvoiceHeroMockup';
-import LeadHeroMockup from '@/app/features/lead-management/_components/LeadHeroMockup';
-import QuoteHeroMockup from '@/app/features/quotation-software/_components/QuoteHeroMockup';
-import ServiceCatalogHeroMockup from '@/app/features/service-catalog/_components/ServiceCatalogHeroMockup';
-import ClientPortalHeroMockup from '@/app/features/client-portal/_components/ClientPortalHeroMockup';
-import TeamHeroMockup from '@/app/features/team-management/_components/TeamHeroMockup';
-import ProjectManagementHeroMockup from '@/app/features/project-management/_components/ProjectManagementHeroMockup';
-import DocumentsHeroMockup from '@/app/features/e-signatures/_components/DocumentsHeroMockup';
 import EidasComplianceSection from '@/app/features/e-signatures/_components/EidasComplianceSection';
-import FormBuilderHeroMockup from '@/app/features/form-builder/_components/FormBuilderHeroMockup';
-import WhatsAppHeroMockup from '@/app/features/whatsapp/_components/WhatsAppHeroMockup';
-import EmailHeroMockup from '@/app/features/email-management/_components/EmailHeroMockup';
-import TeamChatHeroMockup from '@/app/features/team-chat/_components/TeamChatHeroMockup';
-import MeetingSchedulerHeroMockup from '@/app/features/meeting-scheduler/_components/MeetingSchedulerHeroMockup';
-import SupportTicketsHeroMockup from '@/app/features/support-tickets/_components/SupportTicketsHeroMockup';
-import WorkflowAutomationHeroMockup from '@/app/features/workflow-automation/_components/WorkflowAutomationHeroMockup';
-import ReportingHeroMockup from '@/app/features/reporting-analytics/_components/ReportingHeroMockup';
-import EmbedWidgetsHeroMockup from '@/app/features/embed-widgets/_components/EmbedWidgetsHeroMockup';
-import TimeTrackingHeroMockup from '@/app/features/time-tracking/_components/TimeTrackingHeroMockup';
-import ProjectProfitabilityHeroMockup from '@/app/features/project-profitability/_components/ProjectProfitabilityHeroMockup';
-import BudgetApprovalHeroMockup from '@/app/features/project-budget-approval/_components/BudgetApprovalHeroMockup';
-import McpHeroMockup from '@/app/features/mcp-server/_components/McpHeroMockup';
 import McpSectionMockup from '@/app/features/mcp-server/_components/McpSectionMockup';
-import TaspiMockup from '@/app/(homepage)/_components/TaspiMockup';
-import SectionScreen, { sectionScreen } from '@/app/features/_screens/SectionScreen';
-
-/* Section mockups that were drawn without a window title bar. */
-const UNFRAMED_KEYS = new Set<string>(['taspiModules', 'taspiAction', 'taspiChannels', 'taspiAsk', 'clientPortal']);
 import FeatureStickyCTA from '@/app/features/_components/FeatureStickyCTA';
-import {
-  MockupPipeline,
-  MockupInbox,
-  MockupDiscussion,
-  MockupDiscussionThreads,
-  MockupDiscussionAI,
-  MockupChannelSettings,
-  MockupInvoice,
-  MockupProjectBoard,
-  MockupProjects,
-  MockupBilling,
-  MockupWorkflow,
-  MockupBookingCalendar,
-  MockupDashboard,
-  MockupClientPortal,
-  MockupClientList,
-  MockupDealDetail,
-  MockupInvoicePublish,
-  MockupInvoiceEmail,
-  MockupInvoicePayments,
-  MockupInvoiceGateways,
-  MockupInvoiceTemplates,
-  MockupLeadCapture,
-  MockupLeadTimeline,
-  MockupLeadSchedule,
-  MockupLeadConvert,
-  MockupQuoteList,
-  MockupQuoteEditor,
-  MockupQuoteTemplates,
-  MockupQuoteConvert,
-  MockupServicePackages,
-  MockupServiceIntake,
-  MockupServiceShowcase,
-  MockupServiceCheckout,
-  MockupClientPortalInvoicePaid,
-  MockupClientPortalBranding,
-  MockupTeamCreate,
-  MockupTeamInvite,
-  MockupTeamActivity,
-  MockupTeamDetail,
-  MockupTeamBilling,
-  MockupProjectDashboard,
-  MockupTaskManage,
-  MockupProjectInboxThread,
-  MockupProjectViews,
-  MockupProjectFiles,
-  MockupProjectTimesheet,
-  MockupProjectActivity,
-  MockupProjectOverview,
-  MockupDocFields,
-  MockupDocCompliance,
-  MockupDocTemplates,
-  MockupDocSign,
-  MockupDocTracking,
-  MockupFormBuilderCanvas,
-  MockupFormFieldTypes,
-  MockupFormsDashboard,
-  MockupFormResponses,
-  MockupFormShare,
-  MockupWaTeamInbox,
-  MockupWaAssignTag,
-  MockupWaAiSummary,
-  MockupWaConvert,
-  MockupWaTeamAccess,
-  MockupEmailContext,
-  MockupEmailAiSummary,
-  MockupEmailDomains,
-  MockupEmailTimeline,
-  MockupBookingTimezones,
-  MockupBookingReminders,
-  MockupBookingIntake,
-  MockupBookingBranding,
-  MockupTicketDashboard,
-  MockupTicketEmailReply,
-  MockupTicketThreadNotes,
-  MockupTicketHistory,
-  MockupTicketEmailIntake,
-  MockupWorkflowBuilder,
-  MockupWorkflowNodeTypes,
-  MockupWorkflowTimeline,
-  MockupWorkflowIntegrations,
-  MockupReportingRevenue,
-  MockupReportingProjectHealth,
-  MockupReportingServices,
-  MockupReportingWorkload,
-  MockupEmbedFigma,
-  MockupEmbedGoogleDoc,
-  MockupEmbedNotion,
-  MockupEmbedAccess,
-  MockupTaspiModules,
-  MockupTaspiAction,
-  MockupTaspiChannels,
-  MockupTaspiAsk,
-} from '@/app/use-cases/_components/FeatureMockups';
+import { Container, HRule } from '@/app/(homepage)/_ui/layout';
+import Reveal from '@/app/(homepage)/_ui/Reveal';
+import G2Rating from '@/app/(homepage)/_ui/G2Rating';
+import PillButton from '@/app/(homepage)/_ui/PillButton';
+import { DEFAULT_VISUALS, VISUALS } from '@/app/features/_content/visuals';
+import { HeroVisual, SectionVisual } from '@/app/features/_sections/ScreenCard';
+import FeatureFaq from '@/app/features/_sections/FeatureFaq';
 
-const BASE_MOCKUP_KEYS = ['pipeline', 'inbox', 'workflow', 'billing', 'projects'] as const;
+/* Homepage-style building blocks for the feature pages. */
+function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-home-line bg-white px-3 py-1 text-[13px] leading-[1.4] font-medium text-home-600">
+      <span className="size-1.5 rounded-full bg-home-primary" />
+      {children}
+    </span>
+  );
+}
+
+const H2_CLASS = 'text-[30px] leading-[1.15] font-medium tracking-[-0.01em] text-home-800 sm:text-[38px] lg:text-[44px]';
+const H2_SMALL = 'text-[24px] leading-[1.2] font-medium tracking-[-0.01em] text-home-800 sm:text-[30px]';
+const STAT_BG = ['#D0FBE8', '#F1F1F1', '#E0F2FE', '#F4E1D0'];
+
+/* Captions that sat under these heroes on taskip.net. */
+const HERO_CAPTIONS: Record<string, string> = {
+  'project-profitability': 'Illustrative mockup with sample figures. Your own projects, rates and currencies will differ.',
+  'project-budget-approval': 'Illustrative mockup with sample data. Which options appear depends on the policy your workspace owner sets.',
+};
 
 const COMING_SOON_HIDDEN_SLUGS: string[] = [];
 
@@ -327,145 +231,116 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
     },
   ];
 
+  const vis = VISUALS[feature.slug] ?? DEFAULT_VISUALS;
+
+  const faqItems = feature.faqs.map(({ q, a }) => ({
+    q,
+    a:
+      feature.slug === 'embed-widgets' && q === 'Is this the same as embedding my service catalog on my own website?'
+        ? linkTerms(a, [
+            { term: 'service catalog', href: '/features/service-catalog/' },
+            { term: 'booking calendar', href: '/features/meeting-scheduler/' },
+            { term: 'form widget', href: '/features/form-builder/' },
+          ])
+        : feature.slug === 'taspi-ai-agent' && q === 'What is Taspi?'
+        ? linkTerms(a, [
+            { term: 'create invoices', href: '/features/invoicing-software/' },
+            { term: 'add leads', href: '/features/lead-management/' },
+            { term: 'move pipeline deals', href: '/features/sales-pipeline/' },
+            { term: 'assign project tasks', href: '/features/project-management/' },
+            { term: 'close support tickets', href: '/features/support-tickets/' },
+          ])
+        : feature.slug === 'taspi-ai-agent' && q === 'Can Taspi work across WhatsApp and email?'
+        ? linkTerms(a, [
+            { term: 'WhatsApp', href: '/features/whatsapp/' },
+            { term: 'email', href: '/features/email-management/' },
+            { term: 'support tickets', href: '/features/support-tickets/' },
+          ])
+        : feature.slug === 'taspi-ai-agent' && q === 'What’s the difference between Taspi and the MCP Server?'
+        ? linkTerms(a, [{ term: 'MCP Server', href: '/features/mcp-server/' }])
+        : withInlineLinks(a),
+  }));
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
 
-      {/* Hero */}
-      <section className="bg-white text-center">
-        <div className="container px-6 py-20" style={{ animation: 'fadeSlideUp 0.5s ease both' }}>
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold" style={{ backgroundColor: '#E8FBF6', color: '#1DB894' }}>
-              {feature.eyebrow ?? feature.category}
-            </span>
-            {feature.slug === 'whatsapp' && (
-              <span className="inline-flex items-center rounded-full bg-amber-50 px-5 py-2.5 text-sm font-semibold text-amber-700">
-                Paid Add-on · $5 intro, $10/mo or $19/qtr
-              </span>
-            )}
-          </div>
-          <h1 className="w-heading mx-auto text-[44px] font-medium leading-[1.08] tracking-[-1.5px] text-gray-950 whitespace-pre-line">
-            {feature.hero.headline}
-          </h1>
-          <p className="mx-auto mt-6 max-w-[640px] text-[16.5px] leading-relaxed text-gray-500">{feature.hero.sub}</p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={REGISTER_URL}
-              className="inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: '#1DB894' }}
-            >
-              Start with {feature.name} <ArrowUpRight size={16} />
-            </a>
-            <Link
-              href="/book-a-demo/"
-              className="inline-flex items-center rounded-full border border-gray-300 px-7 py-3.5 text-[15px] font-semibold text-gray-900 transition-colors hover:border-gray-400"
-            >
-              Book a Demo
-            </Link>
-          </div>
-          <p className="mt-4 text-[12.5px] text-gray-400">
-            {feature.slug === 'whatsapp'
-              ? '+$5 first payment, then $10/mo or $19 every 3 months · Added anytime from Settings · No per-message fees · Cancel anytime'
-              : 'No credit card required · Cancel anytime · Free migration help'}
-          </p>
-          <a
-            href={G2_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-gray-700"
-          >
-            <span className="font-medium text-gray-700">{G2_RATING_TEXT}</span>
-          </a>
-        </div>
-
-        {/* Hero product showcase — animated mockup for sales-pipeline, placeholder for the rest */}
-        <div className="container pb-20">
-          {feature.slug === 'sales-pipeline' ? (
-            <>
-              <div className="mx-auto mb-8 max-w-[720px] text-center">
-                <h2 className="text-[26px] font-bold leading-tight text-gray-900 sm:text-[30px]">
-                  Visualize Your Pipeline, Your Way: <span style={{ color: '#1DB894' }}>Kanban or List</span>
-                </h2>
-                <p className="mt-3 text-[14px] leading-relaxed text-gray-500">
-                  Track prospects from first touch to closed-won on a visual board. Drag deals across stages, then open any card for the full deal record.
-                </p>
-              </div>
-              <PipelineHeroMockup />
-            </>
-          ) : feature.slug === 'invoicing-software' ? (
-            <InvoiceHeroMockup />
-          ) : feature.slug === 'lead-management' ? (
-            <LeadHeroMockup />
-          ) : feature.slug === 'quotation-software' ? (
-            <QuoteHeroMockup />
-          ) : feature.slug === 'service-catalog' ? (
-            <ServiceCatalogHeroMockup />
-          ) : feature.slug === 'client-portal' ? (
-            <ClientPortalHeroMockup />
-          ) : feature.slug === 'team-management' ? (
-            <TeamHeroMockup />
-          ) : feature.slug === 'project-management' ? (
-            <ProjectManagementHeroMockup />
-          ) : feature.slug === 'e-signatures' ? (
-            <DocumentsHeroMockup />
-          ) : feature.slug === 'form-builder' ? (
-            <FormBuilderHeroMockup />
-          ) : feature.slug === 'whatsapp' ? (
-            <WhatsAppHeroMockup />
-          ) : feature.slug === 'email-management' ? (
-            <EmailHeroMockup />
-          ) : feature.slug === 'team-chat' ? (
-            <TeamChatHeroMockup />
-          ) : feature.slug === 'meeting-scheduler' ? (
-            <MeetingSchedulerHeroMockup />
-          ) : feature.slug === 'support-tickets' ? (
-            <SupportTicketsHeroMockup />
-          ) : feature.slug === 'workflow-automation' ? (
-            <WorkflowAutomationHeroMockup />
-          ) : feature.slug === 'reporting-analytics' ? (
-            <ReportingHeroMockup />
-          ) : feature.slug === 'embed-widgets' ? (
-            <EmbedWidgetsHeroMockup />
-          ) : feature.slug === 'time-tracking' ? (
-            <TimeTrackingHeroMockup />
-          ) : feature.slug === 'project-profitability' ? (
-            <ProjectProfitabilityHeroMockup />
-          ) : feature.slug === 'project-budget-approval' ? (
-            <BudgetApprovalHeroMockup />
-          ) : feature.slug === 'mcp-server' ? (
-            <McpHeroMockup />
-          ) : feature.slug === 'taspi-ai-agent' ? (
-            <div className="mx-auto max-w-[1100px] overflow-hidden rounded-2xl border border-gray-200">
-              <TaspiMockup />
+      {/* ── Hero ── */}
+      <section className="relative">
+        <Container className="relative pt-10 pb-12 lg:pt-[64px] lg:pb-[72px]">
+          <Reveal className="mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Eyebrow>{feature.eyebrow ?? feature.category}</Eyebrow>
+              {feature.slug === 'whatsapp' && (
+                <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[13px] leading-[1.4] font-medium text-amber-700">
+                  Paid Add-on · $5 intro, $10/mo or $19/qtr
+                </span>
+              )}
             </div>
-          ) : (
-            <div
-              className="mx-auto flex max-w-[980px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-center"
-              style={{ aspectRatio: '16 / 9' }}
-            >
-              <ImageIcon size={32} className="text-gray-300" strokeWidth={1.5} />
-              <p className="text-[13px] font-medium text-gray-400">{feature.name} screenshot coming soon</p>
+            <h1 className="text-[36px] leading-[1.1] font-semibold tracking-[-0.02em] whitespace-pre-line text-home-900 sm:text-[48px] lg:text-[58px]">
+              {feature.hero.headline}
+            </h1>
+            <p className="max-w-[680px] text-[15px] leading-[1.7] text-home-600 sm:text-[17px]">{feature.hero.sub}</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <PillButton href={REGISTER_URL} arrow>
+                Start with {feature.name}
+              </PillButton>
+              <PillButton href="/book-a-demo/" variant="outline">
+                Book a Demo
+              </PillButton>
             </div>
-          )}
-        </div>
+            <p className="text-[13px] leading-[1.5] text-home-muted">
+              {feature.slug === 'whatsapp'
+                ? '+$5 first payment, then $10/mo or $19 every 3 months · Added anytime from Settings · No per-message fees · Cancel anytime'
+                : 'No credit card required · Cancel anytime · Free migration help'}
+            </p>
+            <G2Rating label={G2_RATING_TEXT} />
+          </Reveal>
+        </Container>
+        <HRule />
+        {feature.slug === 'sales-pipeline' && (
+          <Container>
+            <Reveal className="mx-auto max-w-[760px] py-10 text-center lg:py-14">
+              <h2 className={H2_SMALL}>
+                Visualize Your Pipeline, Your Way: <span className="text-home-primary">Kanban or List</span>
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.7] text-home-600 sm:text-[16px]">
+                Track prospects from first touch to closed-won on a visual board. Drag deals across stages, then open any card for the full deal record.
+              </p>
+            </Reveal>
+          </Container>
+        )}
+        <Container>
+          <Reveal delay={120}>
+            <HeroVisual id={vis.hero} />
+          </Reveal>
+        </Container>
+        <HRule />
+        {HERO_CAPTIONS[feature.slug] && (
+          <Container>
+            <p className="py-4 text-center text-[13px] text-home-muted">{HERO_CAPTIONS[feature.slug]}</p>
+          </Container>
+        )}
       </section>
 
       <LogosStrip />
 
       {feature.slug === 'e-signatures' && <EidasComplianceSection />}
 
-      {/* Real product screenshots (opt-in per feature) */}
+      {/* ── Real product screenshots (opt-in per feature) ── */}
       {feature.screenshots && feature.screenshots.length > 0 && (
-        <section className="bg-white pb-16">
-          <div className="container">
-            <div className="mx-auto max-w-[1080px]">
-              <h2 className="mb-2 text-center text-[26px] font-semibold tracking-[-0.5px] text-gray-900">See the {feature.name} in action</h2>
-              <p className="mx-auto mb-8 max-w-[640px] text-center text-[14.5px] leading-relaxed text-gray-500">
+        <section className="pt-16 lg:pt-[100px]">
+          <Container>
+            <Reveal className="mx-auto max-w-[760px] text-center">
+              <h2 className={H2_CLASS}>See the {feature.name} in action</h2>
+              <p className="mt-4 text-[15px] leading-[1.7] text-home-600 sm:text-[16px]">
                 Real screens from the Taskip app, shown here with sample data from a demo workspace.
               </p>
-              <div className="grid gap-6 md:grid-cols-2">
-                {feature.screenshots.map(({ src, alt, width, height, caption }, i) => (
-                  <figure key={src} className={i === 0 ? 'md:col-span-2' : ''}>
+            </Reveal>
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              {feature.screenshots.map(({ src, alt, width, height, caption }, i) => (
+                <Reveal key={src} delay={(i % 2) * 100} className={i === 0 ? 'lg:col-span-2' : undefined}>
+                  <figure className="overflow-hidden rounded-xl border border-home-line bg-white shadow-[0_4px_22px_rgba(0,0,0,0.06)]">
                     <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${alt}`}>
                       <Image
                         src={src}
@@ -473,256 +348,146 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                         width={width}
                         height={height}
                         priority={i === 0}
-                        sizes={i === 0 ? '(min-width: 1080px) 1080px, 100vw' : '(min-width: 1080px) 528px, 100vw'}
-                        className="h-auto w-full rounded-xl border border-gray-200 shadow-sm"
+                        sizes={i === 0 ? '(min-width: 1320px) 1320px, 100vw' : '(min-width: 1024px) 650px, 100vw'}
+                        className="h-auto w-full"
                       />
                     </a>
-                    <figcaption className="mt-3 text-[13.5px] leading-snug text-gray-500">
+                    <figcaption className="border-t border-home-line px-5 py-3 text-[14px] leading-snug text-home-600">
                       {caption} <span className="md:hidden">Tap the image to enlarge.</span>
                     </figcaption>
                   </figure>
-                ))}
-              </div>
+                </Reveal>
+              ))}
             </div>
-          </div>
+          </Container>
         </section>
       )}
 
-      {/* Intro + Definition + Comparison — unified problem/solution section */}
-      <section className="py-20" style={{ backgroundColor: '#F4F4F4' }}>
-        <div className="container text-center">
-          <div
-            className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
-            style={{ backgroundColor: '#E8FBF6' }}
-          >
-            <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: '#1DB894' }}>
-              {feature.name}
-            </span>
-          </div>
-          <h2 className="mx-auto max-w-[640px] text-[32px] font-semibold leading-tight tracking-[-0.5px] text-gray-900">
-            {feature.intro.heading}
-          </h2>
-          <p className="mx-auto mt-4 max-w-[620px] text-[15px] leading-relaxed text-gray-600">
-            {feature.contextualLinks
-              ? linkTerms(
-                  feature.intro.text,
-                  feature.contextualLinks.map((l) => ({ term: l.term, href: `/features/${l.slug}/` }))
-                )
-              : feature.intro.text}
-          </p>
-
-          {feature.definition && (
-            <div
-              className="mx-auto mt-10 max-w-[680px] rounded-2xl bg-white p-7 text-left shadow-sm"
-              style={{ border: '1px solid rgba(29,184,148,0.15)' }}
-            >
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: '#1DB894' }}>
-                What is Taskip {feature.name}?
+      {/* ── Intro + definition ── */}
+      <section className="pt-16 lg:pt-[120px]">
+        <Container>
+          <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div className="flex flex-col items-start gap-5">
+              <Eyebrow>{feature.name}</Eyebrow>
+              <h2 className={H2_CLASS}>{feature.intro.heading}</h2>
+            </div>
+            <div className="flex flex-col gap-6">
+              <p className="text-[16px] leading-[1.75] text-home-600 sm:text-[17px]">
+                {feature.contextualLinks
+                  ? linkTerms(
+                      feature.intro.text,
+                      feature.contextualLinks.map((l) => ({ term: l.term, href: `/features/${l.slug}/` }))
+                    )
+                  : feature.intro.text}
               </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-gray-700">{boldFirstMention(feature.definition, feature.name)}</p>
-              {feature.authorityLink && (
-                <a
-                  href={feature.authorityLink.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-medium text-gray-400 underline-offset-2 hover:text-brand hover:underline"
-                >
-                  {feature.authorityLink.label}
-                  <ArrowUpRight size={11} />
-                </a>
+              {feature.definition && (
+                <div className="rounded-xl border border-home-line bg-white p-5 sm:p-6">
+                  <p className="text-[12px] font-semibold tracking-[0.06em] text-home-primary uppercase">What is Taskip {feature.name}?</p>
+                  <p className="mt-2 text-[15px] leading-[1.7] text-home-600">{boldFirstMention(feature.definition, feature.name)}</p>
+                  {feature.authorityLink && (
+                    <a
+                      href={feature.authorityLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 text-[14px] font-medium text-home-900 hover:text-home-primary"
+                    >
+                      {feature.authorityLink.label}
+                      <ArrowUpRight className="size-4" strokeWidth={1.75} />
+                    </a>
+                  )}
+                </div>
               )}
             </div>
-          )}
-
-          {/* Comparison table — same section, framed as continuation of the problem/solution story */}
-          <div className="mx-auto mt-16 h-px max-w-[240px]" style={{ backgroundColor: 'rgba(29,184,148,0.2)' }} />
-          <h3 className="mx-auto mt-16 max-w-[560px] text-[22px] font-semibold tracking-[-0.3px] text-gray-900">
-            {feature.name}: The Old Way vs. Taskip
-          </h3>
-          <div className="mx-auto mt-8 max-w-[820px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-gray-200" style={{ backgroundColor: '#F4F4F4' }}>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-widest text-gray-400">&nbsp;</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-widest text-gray-400">Without Taskip</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-widest text-brand">With Taskip {feature.name}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {feature.comparisonRows.map(({ aspect, without, with: withTaskip }, i) => (
-                  <tr key={aspect} className={i !== feature.comparisonRows.length - 1 ? 'border-b border-gray-100' : ''}>
-                    <td className="px-5 py-4 text-[13.5px] font-semibold text-gray-900">{aspect}</td>
-                    <td className="px-5 py-4 text-[13.5px] leading-relaxed text-gray-500">{without}</td>
-                    <td className="px-5 py-4 text-[13.5px] leading-relaxed text-gray-800">
-                      <span className="inline-flex items-start gap-1.5">
-                        <Check size={14} className="mt-0.5 shrink-0 text-brand" strokeWidth={2.5} />
-                        {withTaskip}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            </div>
-          </div>
-          {feature.slug === 'client-portal' && (
-            <p className="mx-auto mt-4 max-w-[820px] text-[13.5px] text-gray-500">
-              Wondering how a portal differs from shared folders? See <Link href="/client-portal-vs-google-drive/" className="font-medium text-brand hover:underline">client portal vs Google Drive</Link>.
-            </p>
-          )}
-        </div>
+          </Reveal>
+        </Container>
       </section>
 
-      {/* Feature sections */}
-      <section className="bg-white py-20">
-        <div className="container">
-          <h2 className="mb-16 text-center text-[28px] font-semibold tracking-[-0.5px] text-gray-900">
-            How {feature.name} Works in Taskip
-          </h2>
-          <div className="mx-auto max-w-[980px] space-y-20">
+      {/* ── The old way vs. Taskip ── */}
+      <section className="pt-16 lg:pt-[120px]">
+        <Container>
+          <Reveal>
+            <h3 className={`${H2_CLASS} max-w-[760px]`}>{feature.name}: The Old Way vs. Taskip</h3>
+          </Reveal>
+          <Reveal delay={100} className="mt-10 overflow-hidden rounded-2xl border border-home-line bg-white">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-home-line bg-home-shade/60">
+                    <th className="px-6 py-4 text-[13px] font-semibold tracking-[0.04em] text-home-muted uppercase">&nbsp;</th>
+                    <th className="px-6 py-4 text-[13px] font-semibold tracking-[0.04em] text-home-muted uppercase">Without Taskip</th>
+                    <th className="px-6 py-4 text-[13px] font-semibold tracking-[0.04em] text-home-primary uppercase">With Taskip {feature.name}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {feature.comparisonRows.map(({ aspect, without, with: withTaskip }) => (
+                    <tr key={aspect} className="border-b border-home-line last:border-b-0">
+                      <td className="px-6 py-5 align-top text-[15px] font-medium text-home-900">{aspect}</td>
+                      <td className="px-6 py-5 align-top text-[15px] leading-[1.6] text-home-600">{without}</td>
+                      <td className="bg-home-primary/[0.04] px-6 py-5 align-top text-[15px] leading-[1.6] text-home-900">
+                        <span className="inline-flex items-start gap-2.5">
+                          <Check className="mt-1 size-4 shrink-0 text-home-primary" strokeWidth={2.5} />
+                          {withTaskip}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+          {feature.slug === 'client-portal' && (
+            <p className="mt-4 text-[14px] text-home-600">
+              Wondering how a portal differs from shared folders? See <Link href="/client-portal-vs-google-drive/" className="font-medium text-home-primary hover:underline">client portal vs Google Drive</Link>.
+            </p>
+          )}
+        </Container>
+      </section>
+
+      {/* ── Feature sections, each with a screen of the new app ── */}
+      <section className="pt-16 lg:pt-[140px]">
+        <Container>
+          <Reveal>
+            <h2 className={`${H2_CLASS} text-center`}>How {feature.name} Works in Taskip</h2>
+          </Reveal>
+          <div className="mt-14 flex flex-col gap-16 lg:mt-20 lg:gap-[110px]">
             {feature.featureSections.map(({ title, desc, bullets }, i) => {
-              const md = feature.mockupData;
-              const baseKey = BASE_MOCKUP_KEYS[i % BASE_MOCKUP_KEYS.length];
-              const key: MockupKey =
-                feature.mockupKeys?.[i] ??
-                (baseKey === 'inbox'     && md?.discussion        ? 'discussion'    :
-                 baseKey === 'billing'   && md?.invoiceMockup     ? 'invoice'       :
-                 baseKey === 'projects'  && md?.projectBoardMockup ? 'projectBoard' :
-                 baseKey);
-              const sectionMockup = (() => {
-                switch (key) {
-                  case 'pipeline':        return <MockupPipeline data={md?.pipeline} />;
-                  case 'inbox':           return <MockupInbox data={md?.inbox} />;
-                  case 'discussion':      return <MockupDiscussion data={md?.discussion} />;
-                  case 'discussionThreads': return <MockupDiscussionThreads />;
-                  case 'discussionAI':    return <MockupDiscussionAI />;
-                  case 'channelSettings': return <MockupChannelSettings />;
-                  case 'workflow':        return <MockupWorkflow data={md?.workflow} />;
-                  case 'invoice':         return <MockupInvoice />;
-                  case 'billing':         return <MockupBilling data={md?.billing} />;
-                  case 'projects':        return <MockupProjects data={md?.projects} />;
-                  case 'projectBoard':    return <MockupProjectBoard />;
-                  case 'bookingCalendar': return <MockupBookingCalendar data={md?.bookingCalendar} />;
-                  case 'bookingTimezones': return <MockupBookingTimezones />;
-                  case 'bookingReminders': return <MockupBookingReminders />;
-                  case 'bookingIntake':   return <MockupBookingIntake />;
-                  case 'bookingBranding': return <MockupBookingBranding />;
-                  case 'ticketDashboard':     return <MockupTicketDashboard />;
-                  case 'ticketEmailReply':    return <MockupTicketEmailReply />;
-                  case 'ticketThreadNotes':   return <MockupTicketThreadNotes />;
-                  case 'ticketHistory':       return <MockupTicketHistory />;
-                  case 'ticketEmailIntake':   return <MockupTicketEmailIntake />;
-                  case 'workflowBuilder':     return <MockupWorkflowBuilder />;
-                  case 'workflowNodeTypes':   return <MockupWorkflowNodeTypes />;
-                  case 'workflowTimeline':    return <MockupWorkflowTimeline />;
-                  case 'workflowIntegrations': return <MockupWorkflowIntegrations />;
-                  case 'reportingRevenue':       return <MockupReportingRevenue />;
-                  case 'reportingProjectHealth': return <MockupReportingProjectHealth />;
-                  case 'reportingServices':      return <MockupReportingServices />;
-                  case 'reportingWorkload':      return <MockupReportingWorkload />;
-                  case 'embedFigma':      return <MockupEmbedFigma />;
-                  case 'embedGoogleDoc':  return <MockupEmbedGoogleDoc />;
-                  case 'embedNotion':     return <MockupEmbedNotion />;
-                  case 'embedAccess':     return <MockupEmbedAccess />;
-                  case 'taspiModules':    return <MockupTaspiModules />;
-                  case 'taspiAction':     return <MockupTaspiAction />;
-                  case 'taspiChannels':   return <MockupTaspiChannels />;
-                  case 'taspiAsk':        return <MockupTaspiAsk />;
-                  case 'dashboard':       return <MockupDashboard />;
-                  case 'clientPortal':    return <MockupClientPortal />;
-                  case 'clientList':      return <MockupClientList />;
-                  case 'dealDetail':      return <MockupDealDetail tab="overview" />;
-                  case 'dealActivity':    return <MockupDealDetail tab="activity" />;
-                  case 'dealFiles':       return <MockupDealDetail tab="files" />;
-                  case 'invoicePublish':  return <MockupInvoicePublish />;
-                  case 'invoiceEmail':    return <MockupInvoiceEmail />;
-                  case 'invoicePayments': return <MockupInvoicePayments />;
-                  case 'invoiceGateways': return <MockupInvoiceGateways />;
-                  case 'invoiceTemplates':return <MockupInvoiceTemplates />;
-                  case 'leadCapture':     return <MockupLeadCapture />;
-                  case 'leadTimeline':    return <MockupLeadTimeline />;
-                  case 'leadSchedule':    return <MockupLeadSchedule />;
-                  case 'leadConvert':     return <MockupLeadConvert />;
-                  case 'quoteList':       return <MockupQuoteList />;
-                  case 'quoteEditor':     return <MockupQuoteEditor />;
-                  case 'quoteTemplates':  return <MockupQuoteTemplates />;
-                  case 'quoteConvert':    return <MockupQuoteConvert />;
-                  case 'servicePackages': return <MockupServicePackages />;
-                  case 'serviceIntake':   return <MockupServiceIntake />;
-                  case 'serviceShowcase': return <MockupServiceShowcase />;
-                  case 'serviceCheckout': return <MockupServiceCheckout />;
-                  case 'clientPortalInvoicePaid': return <MockupClientPortalInvoicePaid />;
-                  case 'clientPortalBranding': return <MockupClientPortalBranding />;
-                  case 'teamCreate':   return <MockupTeamCreate />;
-                  case 'teamInvite':   return <MockupTeamInvite />;
-                  case 'teamActivity': return <MockupTeamActivity />;
-                  case 'teamDetail':   return <MockupTeamDetail />;
-                  case 'teamBilling':  return <MockupTeamBilling />;
-                  case 'projectDashboard':   return <MockupProjectDashboard />;
-                  case 'taskManage':         return <MockupTaskManage />;
-                  case 'projectInboxThread': return <MockupProjectInboxThread />;
-                  case 'projectViews':       return <MockupProjectViews />;
-                  case 'projectFiles':       return <MockupProjectFiles />;
-                  case 'projectTimesheet':   return <MockupProjectTimesheet />;
-                  case 'projectActivity':    return <MockupProjectActivity />;
-                  case 'projectOverview':    return <MockupProjectOverview />;
-                  case 'docFields':          return <MockupDocFields />;
-                  case 'docCompliance':      return <MockupDocCompliance />;
-                  case 'docTemplates':       return <MockupDocTemplates />;
-                  case 'docSign':            return <MockupDocSign />;
-                  case 'docTracking':        return <MockupDocTracking />;
-                  case 'formBuilderCanvas':  return <MockupFormBuilderCanvas />;
-                  case 'formFieldTypes':     return <MockupFormFieldTypes />;
-                  case 'formDashboard':      return <MockupFormsDashboard />;
-                  case 'formResponses':      return <MockupFormResponses />;
-                  case 'formShare':          return <MockupFormShare />;
-                  case 'waTeamInbox':        return <MockupWaTeamInbox />;
-                  case 'waAssignTag':        return <MockupWaAssignTag />;
-                  case 'waAiSummary':        return <MockupWaAiSummary />;
-                  case 'waConvert':          return <MockupWaConvert />;
-                  case 'waTeamAccess':       return <MockupWaTeamAccess />;
-                  case 'emailContext':       return <MockupEmailContext />;
-                  case 'emailAiSummary':     return <MockupEmailAiSummary />;
-                  case 'emailDomains':       return <MockupEmailDomains />;
-                  case 'emailTimeline':      return <MockupEmailTimeline />;
-                }
-              })();
-              // The mini mockups above show the old app; every section now shows the new app's
-              // screen instead (MCP keeps its AI-client chats, which are not app screens).
-              void sectionMockup;
-              const finalSectionMockup = feature.slug === 'mcp-server' ? <McpSectionMockup index={i} /> : <SectionScreen id={sectionScreen(feature.slug, i)} framed={!UNFRAMED_KEYS.has(key)} />;
+              const flip = i % 2 === 1;
+              const visual =
+                feature.slug === 'mcp-server' ? (
+                  <div className="overflow-hidden rounded-xl bg-home-shade p-4 sm:p-6 lg:p-8">
+                    <McpSectionMockup index={i} />
+                  </div>
+                ) : (
+                  <SectionVisual id={vis.sections[i % vis.sections.length]} index={i} />
+                );
               return (
-                <div key={title} className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-                  {/* Text content */}
-                  <div className={i % 2 === 1 ? 'md:order-2' : ''}>
-                    <span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[13px] font-bold text-brand"
-                      style={{ backgroundColor: '#E8FBF6' }}
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="mt-4 text-[24px] font-semibold leading-snug tracking-[-0.5px] text-gray-900">{title}</h3>
-                    {desc && <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{desc}</p>}
-                    <ul className="mt-5 space-y-3">
+                <div
+                  key={title}
+                  className={`grid items-center gap-8 xl:gap-14 ${flip ? 'xl:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]' : 'xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]'}`}
+                >
+                  <Reveal className={flip ? 'xl:order-2' : undefined}>
+                    <span className="font-home-mono text-[13px] font-bold text-home-primary">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-3 text-[26px] leading-[1.2] font-medium tracking-[-0.01em] text-home-900 sm:text-[30px]">{title}</h3>
+                    {desc && <p className="mt-4 text-[16px] leading-[1.7] text-home-600">{desc}</p>}
+                    <ul className="mt-6 flex flex-col gap-3">
                       {bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 text-[14.5px] text-gray-700">
-                          <Check size={15} className="mt-1 shrink-0 text-brand" strokeWidth={2.5} />
+                        <li key={b} className="flex gap-3 text-[15px] leading-[1.6] text-home-600">
+                          <span className="mt-[3px] flex size-5 shrink-0 items-center justify-center rounded-full bg-home-primary/12 text-home-primary">
+                            <Check className="size-3" strokeWidth={2.5} />
+                          </span>
                           {b}
                         </li>
                       ))}
                     </ul>
                     {i === 0 && embedReview && (
-                      <div className="mt-7 flex items-start justify-between gap-3 rounded-2xl border border-gray-200 p-5">
+                      <div className="mt-8 flex items-start justify-between gap-3 rounded-2xl border border-home-line bg-white p-5">
                         <div className="flex items-start gap-3">
                           <UserAvatar photo={embedReview.photo} name={embedReview.name} initials={embedReview.initials} color={embedReview.color} size="sm" />
                           <div>
-                            <p className="text-[13.5px] italic leading-relaxed text-gray-700">
-                              &ldquo;{embedReview.quote}&rdquo;
-                            </p>
-                            <p className="mt-2 text-[12.5px] font-semibold text-gray-900">
+                            <p className="text-[14px] leading-[1.6] text-home-600 italic">&ldquo;{embedReview.quote}&rdquo;</p>
+                            <p className="mt-2 text-[13px] font-semibold text-home-900">
                               {embedReview.name}
-                              <span className="ml-1.5 font-normal text-gray-400">, {embedReview.role}</span>
+                              <span className="ml-1.5 font-normal text-home-muted">, {embedReview.role}</span>
                             </p>
                           </div>
                         </div>
@@ -735,394 +500,346 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                         )}
                       </div>
                     )}
-                  </div>
-                  {/* Mini app screen */}
-                  <div className={i % 2 === 1 ? 'md:order-1' : ''}>
-                    {finalSectionMockup}
-                  </div>
+                  </Reveal>
+                  <Reveal delay={120} className={flip ? 'xl:order-1' : undefined}>
+                    {visual}
+                  </Reveal>
                 </div>
               );
             })}
           </div>
 
           {/* Repeating CTA band */}
-          <div className="mx-auto mt-20 flex max-w-[980px] flex-col items-center gap-4 rounded-3xl px-8 py-12 text-center sm:flex-row sm:justify-between sm:text-left" style={{ backgroundColor: '#0A0A0A' }}>
+          <Reveal className="mt-16 flex flex-col items-center gap-6 rounded-3xl bg-black px-8 py-12 text-center lg:mt-[110px] lg:flex-row lg:justify-between lg:px-12 lg:text-left">
             <div>
-              <p className="text-[20px] font-semibold text-white">Ready to bring {feature.name} into your workflow?</p>
-              <p className="mt-1.5 text-[13.5px] text-gray-400">No credit card required · Free migration help</p>
+              <p className="text-[22px] leading-[1.3] font-medium text-white sm:text-[26px]">Ready to bring {feature.name} into your workflow?</p>
+              <p className="mt-2 text-[14px] text-white/60">No credit card required · Free migration help</p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
-              <a
-                href={REGISTER_URL}
-                className="inline-flex items-center gap-1.5 rounded-full px-6 py-3 text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ backgroundColor: '#1DB894' }}
-              >
-                Start with {feature.name} <ArrowUpRight size={15} />
-              </a>
-              <Link
-                href="/book-a-demo/"
-                className="inline-flex items-center rounded-full border border-gray-700 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:border-gray-500"
-              >
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
+              <PillButton href={REGISTER_URL} arrow>
+                Start with {feature.name}
+              </PillButton>
+              <PillButton href="/book-a-demo/" variant="light">
                 Book a Demo
-              </Link>
+              </PillButton>
             </div>
-          </div>
-        </div>
+          </Reveal>
+        </Container>
       </section>
 
-      {/* Stats */}
+      {/* ── Stats ── */}
       {feature.stats.length > 0 && (
-      <section className="py-16" style={{ backgroundColor: '#F4F4F4' }}>
-        <div className="container">
-          <div className="mx-auto grid max-w-[980px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {feature.stats.map(({ value, label }) => (
-              <div key={label} className="rounded-2xl bg-white p-7">
-                <p className="text-[40px] font-bold leading-none text-gray-900">{value}</p>
-                <p className="mt-3 text-[13.5px] leading-snug text-gray-600">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <section className="pt-16 lg:pt-[120px]">
+          <Container>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {feature.stats.map(({ value, label }, i) => (
+                <Reveal key={label} delay={i * 80} className="flex min-h-[190px] flex-col justify-between rounded-3xl p-7" style={{ background: STAT_BG[i % STAT_BG.length] }}>
+                  <p className="text-[44px] leading-[1.1] font-medium tracking-[-0.02em] text-black lg:text-[52px]">{value}</p>
+                  <p className="text-[15px] leading-[1.6] text-black">{label}</p>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
 
-      {/* Extra features */}
-      <section className="bg-white pt-20 pb-20">
-        <div className="container">
-          <h2 className="mb-10 text-center text-[28px] font-semibold tracking-[-0.5px] text-gray-900">
-            Everything You Need Around {feature.name}
-          </h2>
-          <div className="mx-auto grid max-w-[980px] gap-5 sm:grid-cols-2">
-            {feature.extraFeatures.map(({ title, bullets }) => (
-              <div key={title} className="rounded-2xl border border-gray-200 p-7">
-                <h3 className="text-[18px] font-semibold text-gray-900">{title}</h3>
-                <ul className="mt-3 space-y-2">
+      {/* ── Extra features ── */}
+      <section className="pt-16 lg:pt-[120px]">
+        <Container>
+          <Reveal>
+            <h2 className={H2_CLASS}>Everything You Need Around {feature.name}</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {feature.extraFeatures.map(({ title, bullets }, i) => (
+              <Reveal key={title} delay={(i % 2) * 80} className="rounded-2xl bg-home-shade p-6 sm:p-7">
+                <h3 className="text-[18px] leading-[1.35] font-medium text-home-900">{title}</h3>
+                <ul className="mt-4 flex flex-col gap-2.5">
                   {bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-gray-600">
-                      <Check size={14} className="mt-1 shrink-0 text-brand" strokeWidth={2.5} />
+                    <li key={b} className="flex gap-2.5 text-[15px] leading-[1.6] text-home-600">
+                      <Check className="mt-1 size-4 shrink-0 text-home-primary" strokeWidth={2.5} />
                       {b}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Pricing objection strip + integrations link */}
-      <section className="bg-white pb-20">
-        <div className="container space-y-4">
+      {/* ── Pricing objection strip + integrations link ── */}
+      <section className="pt-10 lg:pt-14">
+        <Container className="grid gap-4 md:grid-cols-2">
           <Link
             href="/price-plan/"
-            className="group mx-auto flex max-w-[980px] flex-col items-start gap-3 rounded-2xl border border-gray-200 p-7 transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+            className="group flex flex-col items-start gap-4 rounded-2xl border border-home-line bg-white p-6 transition-colors hover:border-home-primary/40 sm:p-7"
           >
             <div>
-              <p className="text-[17px] font-semibold text-gray-900">Replace 8+ tools with one platform</p>
-              <p className="mt-1 text-[13.5px] text-gray-500">
-                Taskip starts at <strong className="text-gray-900">$12/month</strong>; the equivalent tool stack costs $200+/month
+              <p className="text-[18px] font-medium text-home-900">Replace 8+ tools with one platform</p>
+              <p className="mt-1 text-[14px] leading-[1.6] text-home-600">
+                Taskip starts at <strong className="text-home-900">$12/month</strong>; the equivalent tool stack costs $200+/month
               </p>
             </div>
-            <span className="flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand">
+            <span className="flex items-center gap-1 text-[14px] font-medium text-home-primary">
               See pricing
               <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </Link>
           <Link
             href="/integrations/"
-            className="group mx-auto flex max-w-[980px] flex-col items-start gap-3 rounded-2xl border border-gray-200 p-7 transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+            className="group flex flex-col items-start gap-4 rounded-2xl border border-home-line bg-white p-6 transition-colors hover:border-home-primary/40 sm:p-7"
           >
             <div>
-              <p className="text-[17px] font-semibold text-gray-900">Works with 20+ tools you already use</p>
-              <p className="mt-1 text-[13.5px] text-gray-500">
+              <p className="text-[18px] font-medium text-home-900">Works with 20+ tools you already use</p>
+              <p className="mt-1 text-[14px] leading-[1.6] text-home-600">
                 Stripe, PayPal, Slack, Zapier, and more, no workflow disruption
               </p>
             </div>
-            <span className="flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand">
+            <span className="flex items-center gap-1 text-[14px] font-medium text-home-primary">
               See all integrations
               <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </Link>
-        </div>
+        </Container>
       </section>
 
-      {/* Testimonials */}
-      <section className="pt-20 pb-12" style={{ backgroundColor: '#F4F4F4' }}>
-        <div className="container">
-          <h2 className="text-center text-[30px] font-semibold tracking-[-0.5px] text-gray-900">
-            What Agencies Say About Taskip
-          </h2>
-          <p className="mt-3 text-center text-[13px] text-gray-500">
-            <a
-              href={G2_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-gray-600 underline-offset-2 hover:text-brand hover:underline"
-            >
-              Read verified Taskip reviews on G2
-              <ArrowUpRight size={12} />
-            </a>
-          </p>
-          <div className="mx-auto mt-10 grid max-w-[980px] gap-5 md:grid-cols-3">
-            {gridReviews.map(({ name, role, quote, photo, rating, initials, color, ...rest }) => {
+      {/* ── Testimonials ── */}
+      <section className="pt-16 lg:pt-[140px]">
+        <Container>
+          <Reveal className="flex flex-col items-center gap-4 text-center">
+            <h2 className={H2_CLASS}>What Agencies Say About Taskip</h2>
+            <p className="text-[14px]">
+              <a
+                href={G2_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-home-600 underline-offset-2 hover:text-home-primary hover:underline"
+              >
+                Read verified Taskip reviews on G2
+                <ArrowUpRight size={12} />
+              </a>
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {gridReviews.map(({ name, role, quote, photo, rating, initials, color, ...rest }, idx) => {
               const fromSite = 'site' in rest && rest.site;
               return (
-              <div
-                key={name}
-                className="group relative flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_1px_3px_rgba(16,24,40,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-[0_8px_24px_rgba(16,24,40,0.08)]"
-              >
-                <Quote size={28} className="absolute right-5 top-5 text-gray-100" fill="currentColor" strokeWidth={0} />
-                <div className="flex gap-0.5">
-                  {[...Array(rating)].map((_, i) => (
-                    <Star key={i} size={13} fill="#F97316" className="text-transparent" />
-                  ))}
-                </div>
-                <p className="mt-4 flex-1 text-[14px] leading-relaxed text-gray-700">&ldquo;{quote}&rdquo;</p>
-                <div className="mt-5 flex items-center justify-between gap-2.5 border-t border-gray-100 pt-4">
-                  <div className="flex items-center gap-2.5">
-                    <UserAvatar photo={photo} name={name} initials={initials} color={color} size="md" />
-                    <div>
-                      <p className="text-[14px] font-semibold text-gray-900">{name}</p>
-                      <p className="text-[12.5px] text-gray-400">{role}</p>
-                    </div>
+                <Reveal
+                  key={name}
+                  delay={idx * 80}
+                  className="relative flex h-full flex-col rounded-2xl bg-home-shade p-6 transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <Quote size={28} className="absolute top-5 right-5 text-black/[0.06]" fill="currentColor" strokeWidth={0} />
+                  <div className="flex gap-0.5">
+                    {[...Array(rating)].map((_, i) => (
+                      <Star key={i} size={13} className="fill-home-g2 text-home-g2" strokeWidth={0} />
+                    ))}
                   </div>
-                  {fromSite ? (
-                    <span title="Review received by email" className="flex h-6 w-6 shrink-0 items-center justify-center">
-                      <img src="/icons/gmail.svg" alt="Email review" width={18} height={14} className="h-3.5 w-auto" />
-                    </span>
-                  ) : (
-                    <img src="/icons/g2.svg" alt="G2" width={24} height={24} className="h-6 w-6 shrink-0" />
-                  )}
-                </div>
-              </div>
+                  <p className="mt-4 flex-1 text-[15px] leading-[1.7] text-home-800">&ldquo;{quote}&rdquo;</p>
+                  <div className="mt-5 flex items-center justify-between gap-2.5 border-t border-black/10 pt-4">
+                    <div className="flex items-center gap-2.5">
+                      <UserAvatar photo={photo} name={name} initials={initials} color={color} size="md" />
+                      <div>
+                        <p className="text-[14px] font-semibold text-home-900">{name}</p>
+                        <p className="text-[13px] text-home-muted">{role}</p>
+                      </div>
+                    </div>
+                    {fromSite ? (
+                      <span title="Review received by email" className="flex h-6 w-6 shrink-0 items-center justify-center">
+                        <img src="/icons/gmail.svg" alt="Email review" width={18} height={14} className="h-3.5 w-auto" />
+                      </span>
+                    ) : (
+                      <img src="/icons/g2.svg" alt="G2" width={24} height={24} className="h-6 w-6 shrink-0" />
+                    )}
+                  </div>
+                </Reveal>
               );
             })}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Extra long-tail sections (comparisons, recipes, templates) */}
+      {/* ── Extra long-tail sections (comparisons, recipes, templates) ── */}
       {feature.extraSections?.map(({ heading, intro, items }) => (
-        <section key={heading} className="bg-white py-16">
-          <div className="container">
-            <div className="mx-auto max-w-[980px]">
-              <h2 className="text-[26px] font-semibold tracking-[-0.5px] text-gray-900">{heading}</h2>
-              {intro && <p className="mt-2 max-w-[720px] text-[15px] leading-relaxed text-gray-500">{withInlineLinks(intro)}</p>}
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {items.map(({ title, text }) => (
-                  <div key={title} className="rounded-2xl border border-gray-200 p-5">
-                    <h3 className="text-[16px] font-semibold text-gray-900">{title}</h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-gray-600">{withInlineLinks(text)}</p>
-                  </div>
-                ))}
-              </div>
+        <section key={heading} className="pt-16 lg:pt-[120px]">
+          <Container>
+            <Reveal className="max-w-[760px]">
+              <h2 className={H2_CLASS}>{heading}</h2>
+              {intro && <p className="mt-4 text-[16px] leading-[1.7] text-home-600">{withInlineLinks(intro)}</p>}
+            </Reveal>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {items.map(({ title, text }, i) => (
+                <Reveal key={title} delay={(i % 2) * 80} className="rounded-2xl border border-home-line bg-white p-6">
+                  <h3 className="text-[18px] leading-[1.35] font-medium text-home-900">{title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.7] text-home-600">{withInlineLinks(text)}</p>
+                </Reveal>
+              ))}
             </div>
-          </div>
+          </Container>
         </section>
       ))}
 
-      {/* Client portal by industry (pillar -> cluster links) */}
+      {/* ── Client portal by industry (pillar -> cluster links) ── */}
       {feature.slug === 'client-portal' && (
-        <section className="bg-white py-16">
-          <div className="container">
-            <div className="mx-auto max-w-[980px]">
-              <h2 className="mb-2 text-[22px] font-semibold tracking-[-0.5px] text-gray-900">Client Portal Software for Agencies, Freelancers and Firms</h2>
-              <p className="mb-6 max-w-[720px] text-[14.5px] leading-relaxed text-gray-500">
+        <section className="pt-16 lg:pt-[120px]">
+          <Container>
+            <Reveal className="max-w-[760px]">
+              <h2 className={H2_SMALL}>Client Portal Software for Agencies, Freelancers and Firms</h2>
+              <p className="mt-4 text-[16px] leading-[1.7] text-home-600">
                 Agencies, creative studios, professional services firms and independent freelancers all run the same white-label client portal, set up for how each kind of client work actually runs.
               </p>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { href: '/client-portal/agencies/', label: 'Client portal for agencies' },
-                  { href: '/client-portal/independent-professionals/freelancers/', label: 'Client portal for freelancers' },
-                  { href: '/client-portal/creative/design-agencies/', label: 'Client portal for design agencies' },
-                  ...CLIENT_PORTAL_NICHES.filter((n) => !['freelancers', 'design-agencies'].includes(n.slug)).map((n) => ({
-                    href: `/client-portal/${n.group}/${n.slug}/`,
-                    label: `Client portal for ${n.industry}`,
-                  })),
-                ].map((n) => (
-                  <Link
-                    key={n.href}
-                    href={n.href}
-                    className="group flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-[14px] font-medium text-gray-800 transition-colors hover:border-brand/40 hover:text-brand"
-                  >
-                    {n.label}
-                    <ArrowUpRight size={13} className="shrink-0 opacity-50 group-hover:opacity-100" />
-                  </Link>
-                ))}
-              </div>
+            </Reveal>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { href: '/client-portal/agencies/', label: 'Client portal for agencies' },
+                { href: '/client-portal/independent-professionals/freelancers/', label: 'Client portal for freelancers' },
+                { href: '/client-portal/creative/design-agencies/', label: 'Client portal for design agencies' },
+                ...CLIENT_PORTAL_NICHES.filter((n) => !['freelancers', 'design-agencies'].includes(n.slug)).map((n) => ({
+                  href: `/client-portal/${n.group}/${n.slug}/`,
+                  label: `Client portal for ${n.industry}`,
+                })),
+              ].map((n) => (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  className="group flex items-center justify-between rounded-xl border border-home-line bg-white px-4 py-3 text-[14px] font-medium text-home-800 transition-colors hover:border-home-primary/40 hover:text-home-primary"
+                >
+                  {n.label}
+                  <ArrowUpRight size={13} className="shrink-0 opacity-50 group-hover:opacity-100" />
+                </Link>
+              ))}
             </div>
-          </div>
+          </Container>
         </section>
       )}
 
       {feature.slug === 'client-portal' && <ClientPortalPricing />}
       {feature.slug === 'client-portal' && <ClientPortalComparison />}
 
-      {/* Compare Taskip */}
+      {/* ── Compare Taskip ── */}
       {feature.slug !== 'client-portal' && feature.relatedComparisons && feature.relatedComparisons.length > 0 && (
-        <section className="bg-white pb-16">
-          <div className="container">
-            <div className="mx-auto max-w-[980px]">
-              <h2 className="mb-6 text-[22px] font-semibold tracking-[-0.5px] text-gray-900">How Taskip Compares</h2>
-              <div className="flex flex-wrap gap-3">
-                {feature.relatedComparisons
-                  .map((slug) => COMPARISONS.find((c) => c.slug === slug))
-                  .filter((c): c is (typeof COMPARISONS)[number] => Boolean(c))
-                  .map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/comparison/${c.slug}/`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-[14px] font-medium text-gray-700 transition-colors hover:border-brand/40 hover:text-brand"
-                    >
-                      Taskip vs {c.competitorName} <ArrowUpRight size={13} />
-                    </Link>
-                  ))}
-              </div>
+        <section className="pt-16 lg:pt-[120px]">
+          <Container>
+            <Reveal>
+              <h2 className={H2_SMALL}>How Taskip Compares</h2>
+            </Reveal>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {feature.relatedComparisons
+                .map((slug) => COMPARISONS.find((c) => c.slug === slug))
+                .filter((c): c is (typeof COMPARISONS)[number] => Boolean(c))
+                .map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/comparison/${c.slug}/`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-home-line bg-white px-4 py-2 text-[14px] font-medium text-home-800 transition-colors hover:border-home-primary/40 hover:text-home-primary"
+                  >
+                    Taskip vs {c.competitorName} <ArrowUpRight size={13} />
+                  </Link>
+                ))}
             </div>
-          </div>
+          </Container>
         </section>
       )}
 
       {feature.slug === 'client-portal' && <ClientPortalGuides />}
 
-      {/* Curated related features */}
+      {/* ── Curated related features ── */}
       {feature.related && feature.related.length > 0 && (
-        <section className="pt-12 pb-12" style={{ backgroundColor: '#F4F4F4' }}>
-          <div className="container">
-            <div className="mx-auto max-w-[980px]">
-              <h2 className="mb-6 text-[22px] font-semibold tracking-[-0.5px] text-gray-900">
-                Pairs Well With {feature.name}
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {feature.related
-                  .map((slug) => FEATURES.find((f) => f.slug === slug))
-                  .filter((f): f is (typeof FEATURES)[number] => Boolean(f))
-                  .map((f) => {
-                    const Icon = FEATURE_ICONS[f.slug] ?? Layers;
-                    const style = CATEGORY_STYLE[f.category] ?? CATEGORY_STYLE['Sales & CRM'];
-                    return (
+        <section className="pt-16 lg:pt-[120px]">
+          <Container>
+            <Reveal>
+              <h2 className={H2_CLASS}>Pairs Well With {feature.name}</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {feature.related
+                .map((slug) => FEATURES.find((f) => f.slug === slug))
+                .filter((f): f is (typeof FEATURES)[number] => Boolean(f))
+                .map((f, i) => {
+                  const Icon = FEATURE_ICONS[f.slug] ?? Layers;
+                  const style = CATEGORY_STYLE[f.category] ?? CATEGORY_STYLE['Sales & CRM'];
+                  return (
+                    <Reveal key={f.slug} delay={i * 60}>
                       <Link
-                        key={f.slug}
                         href={`/features/${f.slug}/`}
-                        className="group flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_8px_20px_rgba(16,24,40,0.08)]"
+                        className="group flex h-full flex-col gap-6 rounded-2xl border border-home-line bg-white p-6 transition-colors hover:border-home-primary/40"
                       >
                         <div className="flex items-center justify-between">
                           <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${style.icon}`}>
                             <Icon size={17} />
                           </span>
-                          <span className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${style.badge}`}>
-                            {f.category}
-                          </span>
+                          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${style.badge}`}>{f.category}</span>
                         </div>
                         <div>
-                          <p className="flex items-center gap-1 text-[15px] font-semibold text-gray-900 group-hover:text-brand">
+                          <p className="flex items-center gap-1 text-[18px] leading-[1.3] font-medium text-home-900 group-hover:text-home-primary">
                             {f.name}
-                            <ArrowUpRight size={13} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                            <ArrowUpRight size={15} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                           </p>
-                          <p className="mt-1 text-[12.5px] leading-snug text-gray-500">
-                            {FEATURE_HOOKS[f.slug]}
-                          </p>
+                          <p className="mt-1.5 text-[14px] leading-[1.5] text-home-600">{FEATURE_HOOKS[f.slug]}</p>
                         </div>
                       </Link>
-                    );
-                  })}
-              </div>
+                    </Reveal>
+                  );
+                })}
             </div>
-          </div>
+          </Container>
         </section>
       )}
 
-      {/* All features */}
-      <section className="bg-white pb-4 pt-20">
-        <div className="container">
-          <div className="mx-auto max-w-[980px]">
-            <h2 className="mb-6 text-center text-[15px] font-bold uppercase tracking-wide text-gray-400">
-              Explore More Features
-            </h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURE_CATEGORIES.map((category) => {
-                const items = FEATURES.filter((f) => f.category === category && f.slug !== feature.slug);
-                if (items.length === 0) return null;
-                const style = CATEGORY_STYLE[category];
-                const CategoryIcon = CATEGORY_ICON[category];
-                return (
-                  <div key={category} className="rounded-2xl border border-gray-200 bg-white p-5">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${style.icon}`}>
-                        <CategoryIcon size={15} />
-                      </span>
-                      <h3 className="text-[13.5px] font-semibold text-gray-900">{category}</h3>
-                    </div>
-                    <div className="mt-3 flex flex-col divide-y divide-gray-100">
-                      {items.map((f) => {
-                        const Icon = FEATURE_ICONS[f.slug] ?? Layers;
-                        return (
-                          <Link
-                            key={f.slug}
-                            href={`/features/${f.slug}/`}
-                            className="group flex items-center gap-2 py-2.5 text-[13.5px] font-medium text-gray-600 transition-colors hover:text-brand"
-                          >
-                            <Icon size={13} className="shrink-0 text-gray-400 transition-colors group-hover:text-brand" />
-                            <span className="flex-1">{f.name}</span>
-                            <ArrowUpRight
-                              size={12}
-                              className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
-                            />
-                          </Link>
-                        );
-                      })}
-                    </div>
+      {/* ── All features ── */}
+      <section className="pt-16 lg:pt-[120px]">
+        <Container>
+          <Reveal>
+            <h2 className="text-center text-[13px] font-semibold tracking-[0.08em] text-home-muted uppercase">Explore More Features</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURE_CATEGORIES.map((category) => {
+              const items = FEATURES.filter((f) => f.category === category && f.slug !== feature.slug);
+              if (items.length === 0) return null;
+              const style = CATEGORY_STYLE[category];
+              const CategoryIcon = CATEGORY_ICON[category];
+              return (
+                <div key={category} className="rounded-2xl bg-home-shade p-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${style.icon}`}>
+                      <CategoryIcon size={15} />
+                    </span>
+                    <h3 className="text-[15px] font-medium text-home-900">{category}</h3>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="mt-3 flex flex-col divide-y divide-black/[0.06]">
+                    {items.map((f) => {
+                      const Icon = FEATURE_ICONS[f.slug] ?? Layers;
+                      return (
+                        <Link
+                          key={f.slug}
+                          href={`/features/${f.slug}/`}
+                          className="group flex items-center gap-2 py-2.5 text-[14px] text-home-600 transition-colors hover:text-home-primary"
+                        >
+                          <Icon size={13} className="shrink-0 text-home-muted transition-colors group-hover:text-home-primary" />
+                          <span className="flex-1">{f.name}</span>
+                          <ArrowUpRight size={12} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </Container>
       </section>
 
       <ProofSlot audience={feature.slug} />
 
-      {/* FAQ */}
-      <section className="bg-white py-20">
-        <div className="container">
-          <div className="mx-auto max-w-[760px]">
-            <h2 className="text-center text-[30px] font-semibold tracking-[-0.5px] text-gray-900">
-              FAQs: Taskip {feature.name}
-            </h2>
-            <div className="mt-10 space-y-7">
-              {feature.faqs.map(({ q, a }) => (
-                <div key={q}>
-                  <h3 className="text-[17px] font-semibold text-gray-900">{q}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-gray-600">
-                    {feature.slug === 'embed-widgets' && q === 'Is this the same as embedding my service catalog on my own website?'
-                      ? linkTerms(a, [
-                          { term: 'service catalog', href: '/features/service-catalog/' },
-                          { term: 'booking calendar', href: '/features/meeting-scheduler/' },
-                          { term: 'form widget', href: '/features/form-builder/' },
-                        ])
-                      : feature.slug === 'taspi-ai-agent' && q === 'What is Taspi?'
-                      ? linkTerms(a, [
-                          { term: 'create invoices', href: '/features/invoicing-software/' },
-                          { term: 'add leads', href: '/features/lead-management/' },
-                          { term: 'move pipeline deals', href: '/features/sales-pipeline/' },
-                          { term: 'assign project tasks', href: '/features/project-management/' },
-                          { term: 'close support tickets', href: '/features/support-tickets/' },
-                        ])
-                      : feature.slug === 'taspi-ai-agent' && q === 'Can Taspi work across WhatsApp and email?'
-                      ? linkTerms(a, [
-                          { term: 'WhatsApp', href: '/features/whatsapp/' },
-                          { term: 'email', href: '/features/email-management/' },
-                          { term: 'support tickets', href: '/features/support-tickets/' },
-                        ])
-                      : feature.slug === 'taspi-ai-agent' && q === 'What’s the difference between Taspi and the MCP Server?'
-                      ? linkTerms(a, [{ term: 'MCP Server', href: '/features/mcp-server/' }])
-                      : withInlineLinks(a)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+      {/* ── FAQ ── */}
+      <section className="pt-16 pb-16 lg:pt-[140px] lg:pb-[120px]">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <Reveal>
+            <h2 className={H2_CLASS}>FAQs: Taskip {feature.name}</h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <FeatureFaq faqs={faqItems} />
+          </Reveal>
+        </Container>
       </section>
 
       <FeatureStickyCTA name={feature.name} />
