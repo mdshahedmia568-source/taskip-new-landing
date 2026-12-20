@@ -10,6 +10,10 @@ export type ScreenId =
   | 'tour'
   | 'pipeline'
   | 'deals'
+  | 'portalDashboard'
+  | 'portalBoard'
+  | 'portalDomain'
+  | 'portalMenu'
   | 'leadCreate'
   | 'leadTimeline'
   | 'agreement'
@@ -37,6 +41,10 @@ export function screenRatio(id: ScreenId): number {
     tour: 1440 / 860,
     pipeline: 740 / 550,
     deals: 1440 / 860,
+    portalDashboard: 1440 / 860,
+    portalBoard: 1440 / 860,
+    portalDomain: 1440 / 860,
+    portalMenu: 1440 / 860,
     leadCreate: 960 / 566,
     leadTimeline: 1440 / 667,
     agreement: 1440 / 804,

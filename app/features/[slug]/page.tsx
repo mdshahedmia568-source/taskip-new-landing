@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Check, ArrowUpRight, Star, Quote, Layers, TrendingUp, Briefcase, MessageCircle, Sparkles } from 'lucide-react';
 import { FEATURES, FEATURE_CATEGORIES, type FeatureCategory } from '@/data/features';
 import { COMPARISONS } from '@/data/comparisons';
@@ -25,6 +24,8 @@ import PillButton from '@/app/(homepage)/_ui/PillButton';
 import { DEFAULT_VISUALS, VISUALS } from '@/app/features/_content/visuals';
 import { HeroVisual, SectionVisual } from '@/app/features/_sections/ScreenCard';
 import FeatureFaq from '@/app/features/_sections/FeatureFaq';
+import ScreenShowcase from '@/app/features/_sections/ScreenShowcase';
+import type { ScreenId } from '@/app/features/_screens/meta';
 
 /* Homepage-style building blocks for the feature pages. */
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -39,6 +40,15 @@ function Eyebrow({ children }: { children: ReactNode }) {
 const H2_CLASS = 'text-[30px] leading-[1.15] font-medium tracking-[-0.01em] text-home-800 sm:text-[38px] lg:text-[44px]';
 const H2_SMALL = 'text-[24px] leading-[1.2] font-medium tracking-[-0.01em] text-home-800 sm:text-[30px]';
 const STAT_BG = ['#D0FBE8', '#F1F1F1', '#E0F2FE', '#F4E1D0'];
+
+/* The new-app screen shown for each screenshot of the "in action" section, by its old image. */
+const SCREENSHOT_SCREENS: Record<string, ScreenId> = {
+  '/images/client-portal/client-portal-dashboard.webp': 'portalDashboard',
+  '/images/client-portal/client-portal-project-board.webp': 'portalBoard',
+  '/images/client-portal/client-portal-invoice-payment.webp': 'invoicePaid',
+  '/images/client-portal/client-portal-custom-domain.webp': 'portalDomain',
+  '/images/client-portal/client-portal-menu-visibility.webp': 'portalMenu',
+};
 
 /* Captions that sat under these heroes on taskip.net. */
 const HERO_CAPTIONS: Record<string, string> = {
@@ -337,28 +347,11 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                 Real screens from the Taskip app, shown here with sample data from a demo workspace.
               </p>
             </Reveal>
-            <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              {feature.screenshots.map(({ src, alt, width, height, caption }, i) => (
-                <Reveal key={src} delay={(i % 2) * 100} className={i === 0 ? 'lg:col-span-2' : undefined}>
-                  <figure className="overflow-hidden rounded-xl border border-home-line bg-white shadow-[0_4px_22px_rgba(0,0,0,0.06)]">
-                    <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${alt}`}>
-                      <Image
-                        src={src}
-                        alt={alt}
-                        width={width}
-                        height={height}
-                        priority={i === 0}
-                        sizes={i === 0 ? '(min-width: 1320px) 1320px, 100vw' : '(min-width: 1024px) 650px, 100vw'}
-                        className="h-auto w-full"
-                      />
-                    </a>
-                    <figcaption className="border-t border-home-line px-5 py-3 text-[14px] leading-snug text-home-600">
-                      {caption} <span className="md:hidden">Tap the image to enlarge.</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={100} className="mt-10 lg:mt-14">
+              <ScreenShowcase
+                items={feature.screenshots.map(({ src, alt, caption }) => ({ id: SCREENSHOT_SCREENS[src] ?? vis.hero, alt, caption }))}
+              />
+            </Reveal>
           </Container>
         </section>
       )}
