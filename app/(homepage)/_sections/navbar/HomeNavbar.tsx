@@ -3,59 +3,137 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Container } from '../../_ui/layout';
 import PillButton from '../../_ui/PillButton';
-import { LINKS, NAV, type NavItem } from '../../_content/home';
+import { LINKS, NAV, type NavGroup, type NavItem, type NavLink } from '../../_content/home';
 
-function MenuLink({ href, external, children, onNavigate }: { href: string; external?: boolean; children: React.ReactNode; onNavigate?: () => void }) {
-  const cls = 'block rounded-md px-2 py-1.5 text-[14px] leading-[1.4] text-home-600 hover:bg-home-shade hover:text-home-900';
+function SmartLink({ href, external, className, onNavigate, children }: { href: string; external?: boolean; className?: string; onNavigate?: () => void; children: React.ReactNode }) {
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onNavigate}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={onNavigate}>
       {children}
     </a>
   ) : (
-    <Link href={href} className={cls} onClick={onNavigate}>
+    <Link href={href} className={className} onClick={onNavigate}>
       {children}
     </Link>
   );
 }
 
-function DesktopDropdown({ item, open, onOpen, onClose }: { item: NavItem; open: boolean; onOpen: () => void; onClose: () => void }) {
-  const groups = item.groups ?? [];
+/** One mega-menu entry: icon tile, title and a one-line description. */
+function MenuItem({ link, onNavigate, compact }: { link: NavLink; onNavigate?: () => void; compact?: boolean }) {
+  const Icon = link.icon;
   return (
-    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
+    <SmartLink
+      href={link.href}
+      external={link.external}
+      onNavigate={onNavigate}
+      className={clsx(
+        'group/item flex gap-3 rounded-xl px-2.5 outline-none transition-colors hover:bg-home-bg focus-visible:bg-home-bg focus-visible:ring-2 focus-visible:ring-home-primary/40',
+        link.desc && !compact ? 'items-start py-2.5' : 'items-center py-2',
+      )}
+    >
+      {Icon && (
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-home-line bg-white text-home-400 transition-colors group-hover/item:border-home-primary/25 group-hover/item:bg-home-primary/10 group-hover/item:text-home-primary">
+          <Icon aria-hidden className="size-[18px]" strokeWidth={1.6} />
+        </span>
+      )}
+      <span className="min-w-0">
+        <span className="flex items-center gap-1 text-[14px] leading-[1.35] font-medium text-home-900 group-hover/item:text-home-primary">
+          {link.label}
+          {link.external && <ArrowUpRight aria-hidden className="size-3.5 text-home-muted opacity-0 transition-opacity group-hover/item:opacity-100" strokeWidth={1.75} />}
+        </span>
+        {link.desc && !compact && <span className="mt-0.5 block text-[13px] leading-[1.4] text-home-muted">{link.desc}</span>}
+      </span>
+    </SmartLink>
+  );
+}
+
+function GroupHeading({ children }: { children: React.ReactNode }) {
+  return <p className="mb-1.5 px-2.5 text-[12px] leading-[1.4] font-semibold tracking-[0.04em] text-home-muted uppercase">{children}</p>;
+}
+
+/** Arrange groups into columns: explicit `columns` (headings stacked per column) or one group per column. */
+function toColumns(item: NavItem): NavGroup[][] {
+  const groups = item.groups ?? [];
+  if (!item.columns) return groups.map((g) => [g]);
+  const used = new Set<string>();
+  const cols = item.columns
+    .map((headings) =>
+      headings
+        .map((h) => groups.find((g) => g.heading === h))
+        .filter((g): g is NavGroup => {
+          if (g) used.add(g.heading);
+          return Boolean(g);
+        }),
+    )
+    .filter((c) => c.length > 0);
+  const rest = groups.filter((g) => !used.has(g.heading));
+  if (rest.length) cols[cols.length - 1]?.push(...rest);
+  return cols;
+}
+
+function DesktopDropdown({ item, open, onOpen, onClose }: { item: NavItem; open: boolean; onOpen: () => void; onClose: () => void }) {
+  const columns = toColumns(item);
+  const panelId = `mega-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
+  return (
+    <div className="flex h-full items-center" onMouseEnter={onOpen} onMouseLeave={onClose}>
       <button
         type="button"
         aria-expanded={open}
+        aria-controls={panelId}
         onClick={() => (open ? onClose() : onOpen())}
-        className="flex items-center text-[14px] leading-[1.4] text-black hover:text-home-primary"
+        className={clsx('flex items-center gap-0.5 text-[14px] leading-[1.4] hover:text-home-primary', open ? 'text-home-primary' : 'text-black')}
       >
         {item.label}
         <ChevronDown aria-hidden className={clsx('size-4 transition-transform', open && 'rotate-180')} strokeWidth={1.5} />
       </button>
+
+      {/* Panel spans the header (the sticky header is the containing block). */}
       <div
+        id={panelId}
         className={clsx(
-          'absolute top-full left-1/2 z-50 -translate-x-1/2 pt-4 transition-all duration-150',
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0',
+          'absolute inset-x-0 top-full z-50 transition-all duration-150',
+          open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-1 opacity-0',
         )}
       >
-        <div
-          className="grid gap-x-6 gap-y-4 rounded-2xl border border-home-line bg-white p-5 shadow-[0_20px_50px_rgba(25,30,37,0.12)]"
-          style={{ gridTemplateColumns: `repeat(${Math.min(groups.length, 4)}, minmax(170px, 1fr))` }}
-        >
-          {groups.map((g) => (
-            <div key={g.heading}>
-              <p className="mb-1.5 px-2 text-[12px] leading-[1.4] font-medium tracking-wide text-home-muted uppercase">{g.heading}</p>
-              {g.links.map((l) => (
-                <MenuLink key={l.href} href={l.href} external={l.external} onNavigate={onClose}>
-                  {l.label}
-                </MenuLink>
+        <Container className="pt-2">
+          <div className="overflow-hidden rounded-2xl border border-home-line bg-white shadow-[0_24px_60px_-12px_rgba(25,30,37,0.18)]">
+            <div
+              className="grid gap-x-6 gap-y-6 p-6 xl:gap-x-8"
+              style={{ gridTemplateColumns: `repeat(${Math.max(columns.length, 1)}, minmax(0, 1fr))` }}
+            >
+              {columns.map((col, i) => (
+                <div key={i} className="flex flex-col gap-5">
+                  {col.map((g) => (
+                    <div key={g.heading}>
+                      <GroupHeading>{g.heading}</GroupHeading>
+                      <div className="flex flex-col gap-0.5">
+                        {g.links.map((l) => (
+                          <MenuItem key={l.href} link={l} onNavigate={onClose} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               ))}
             </div>
-          ))}
-        </div>
+            {item.footer && (
+              <div className="flex items-center justify-between gap-4 border-t border-home-line bg-home-bg px-8 py-4">
+                <p className="text-[14px] leading-[1.4] text-home-600">{item.footer.text}</p>
+                <Link
+                  href={item.footer.cta.href}
+                  onClick={onClose}
+                  className="group/cta flex shrink-0 items-center gap-1.5 text-[14px] leading-[1.4] font-medium text-home-primary"
+                >
+                  {item.footer.cta.label}
+                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover/cta:translate-x-0.5" strokeWidth={1.75} />
+                </Link>
+              </div>
+            )}
+          </div>
+        </Container>
       </div>
     </div>
   );
@@ -65,7 +143,7 @@ function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
   const [open, setOpen] = useState(false);
   if (!item.groups) {
     return (
-      <Link href={item.href!} onClick={onNavigate} className="block py-3 text-[16px] text-home-900">
+      <Link href={item.href!} onClick={onNavigate} className="block border-b border-home-line py-3 text-[16px] text-home-900">
         {item.label}
       </Link>
     );
@@ -77,17 +155,23 @@ function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
         <ChevronDown aria-hidden className={clsx('size-5 transition-transform', open && 'rotate-180')} strokeWidth={1.5} />
       </button>
       {open && (
-        <div className="grid gap-3 pb-4 sm:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-5 pb-5 sm:grid-cols-2">
           {item.groups.map((g) => (
             <div key={g.heading}>
-              <p className="mb-1 px-2 text-[12px] font-medium tracking-wide text-home-muted uppercase">{g.heading}</p>
-              {g.links.map((l) => (
-                <MenuLink key={l.href} href={l.href} external={l.external} onNavigate={onNavigate}>
-                  {l.label}
-                </MenuLink>
-              ))}
+              <GroupHeading>{g.heading}</GroupHeading>
+              <div className="flex flex-col gap-0.5">
+                {g.links.map((l) => (
+                  <MenuItem key={l.href} link={l} onNavigate={onNavigate} />
+                ))}
+              </div>
             </div>
           ))}
+          {item.footer && (
+            <Link href={item.footer.cta.href} onClick={onNavigate} className="flex items-center gap-1.5 px-2.5 text-[14px] font-medium text-home-primary sm:col-span-2">
+              {item.footer.cta.label}
+              <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
+            </Link>
+          )}
         </div>
       )}
     </div>
@@ -134,7 +218,7 @@ export default function HomeNavbar() {
           <Image src="/logo.svg" alt="Taskip" width={131} height={40} preload className="h-8 w-auto xl:h-10" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
+        <nav aria-label="Main" className="hidden h-full items-center gap-8 xl:flex">
           {NAV.map((item) =>
             item.groups ? (
               <DesktopDropdown

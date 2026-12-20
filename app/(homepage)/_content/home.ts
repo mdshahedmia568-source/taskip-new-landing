@@ -1,5 +1,13 @@
 /* All homepage copy and data, exactly as in the Figma "Taskip Redesign" file.
  * Sections read from here so text changes never touch layout code. */
+import {
+  BadgeCheck, BookOpen, BookOpenCheck, Braces, Briefcase, Building2, Calculator, CalendarDays, ChartColumn,
+  ClipboardList, Code, CodeXml, Download, FileText, FolderKanban, Handshake, History, LayoutDashboard,
+  LayoutTemplate, LifeBuoy, Lightbulb, Magnet, Mail, Map as MapIcon, Megaphone, MessageCircle, MessagesSquare,
+  MousePointerClick, Newspaper, Package, Palette, PenLine, PenTool, PiggyBank, Plug, Presentation, Puzzle,
+  ReceiptText, Scale, Search, Share2, Smartphone, Sparkles, Timer, TrendingUp, Trophy, UserRound, Users,
+  Workflow, Wrench, type LucideIcon,
+} from 'lucide-react';
 import { FEATURES, FEATURE_CATEGORIES } from '@/data/features';
 import { CLIENT_PORTAL_NICHES, NICHE_GROUP_LABELS } from '@/data/client-portal';
 import { REGISTER_URL, LOGIN_URL } from '@/lib/site';
@@ -13,8 +21,63 @@ export const LINKS = {
 };
 
 /* ── Navigation ── */
-export type NavGroup = { heading: string; links: { label: string; href: string; external?: boolean }[] };
-export type NavItem = { label: string; href?: string; groups?: NavGroup[] };
+export type NavLink = { label: string; href: string; external?: boolean; desc?: string; icon?: LucideIcon };
+export type NavGroup = { heading: string; links: NavLink[] };
+export type NavItem = {
+  label: string;
+  href?: string;
+  groups?: NavGroup[];
+  /** Desktop mega-menu columns: group headings stacked in each column. Defaults to one group per column. */
+  columns?: string[][];
+  /** Footer strip of the mega menu. */
+  footer?: { text: string; cta: { label: string; href: string } };
+};
+
+/* One-line descriptions and icons shown in the mega menu, keyed by feature slug. */
+const FEATURE_MENU: Record<string, { desc: string; icon: LucideIcon }> = {
+  'sales-pipeline': { desc: 'Track every deal from lead to close', icon: TrendingUp },
+  'invoicing-software': { desc: 'Get paid faster, branded and automatic', icon: ReceiptText },
+  'lead-management': { desc: 'Capture, nurture and convert prospects', icon: Magnet },
+  'quotation-software': { desc: 'Branded quotes that convert to invoices', icon: FileText },
+  'time-tracking': { desc: 'Timers, timesheets and billing sync', icon: Timer },
+  'service-catalog': { desc: 'Package and sell your services', icon: Package },
+  'client-portal': { desc: 'A white-label home for your clients', icon: LayoutDashboard },
+  'team-management': { desc: 'Roles, access and team workload', icon: Users },
+  'project-management': { desc: 'Tasks, boards and milestones', icon: FolderKanban },
+  'e-signatures': { desc: 'Contracts with built-in e-signatures', icon: PenLine },
+  'form-builder': { desc: 'Intake and onboarding forms', icon: ClipboardList },
+  'project-profitability': { desc: 'See the margin on every project', icon: PiggyBank },
+  'project-budget-approval': { desc: 'Get client sign-off on budgets', icon: BadgeCheck },
+  whatsapp: { desc: 'A shared WhatsApp inbox for your team', icon: MessageCircle },
+  'email-management': { desc: 'Client emails in one shared inbox', icon: Mail },
+  'team-chat': { desc: 'Channels and threads for every project', icon: MessagesSquare },
+  'meeting-scheduler': { desc: 'Booking pages with reminders', icon: CalendarDays },
+  'support-tickets': { desc: 'A help desk tied to every client', icon: LifeBuoy },
+  'workflow-automation': { desc: 'Automate the busywork, no code', icon: Workflow },
+  'taspi-ai-agent': { desc: 'Your AI agent that gets work done', icon: Sparkles },
+  'mcp-server': { desc: 'Connect Taskip to your AI tools', icon: Plug },
+  'embed-widgets': { desc: 'Embed Figma, Google Docs and Notion', icon: CodeXml },
+  'reporting-analytics': { desc: 'Revenue, workload and project health', icon: ChartColumn },
+};
+
+const NICHE_ICONS: Record<string, LucideIcon> = {
+  'web-development-agencies': Code,
+  'digital-marketing-agencies': Megaphone,
+  'advertising-agencies': Presentation,
+  'seo-agencies': Search,
+  'ppc-agencies': MousePointerClick,
+  'social-media-agencies': Share2,
+  'content-marketing-agencies': PenTool,
+  'app-development-agencies': Smartphone,
+  'design-agencies': Palette,
+  'creative-agencies': Lightbulb,
+  'professional-services-firms': Briefcase,
+  'consulting-firms': Handshake,
+  'law-firms': Scale,
+  'accounting-firms': Calculator,
+  'bookkeeping-firms': BookOpenCheck,
+  freelancers: UserRound,
+};
 
 export const NAV: NavItem[] = [
   {
@@ -24,8 +87,14 @@ export const NAV: NavItem[] = [
       links: FEATURES.filter((f) => f.category === category).map((f) => ({
         label: f.name,
         href: `/features/${f.slug}/`,
+        desc: FEATURE_MENU[f.slug]?.desc,
+        icon: FEATURE_MENU[f.slug]?.icon,
       })),
     })),
+    footer: {
+      text: 'One workspace for clients, projects, billing and support.',
+      cta: { label: 'Book a demo', href: LINKS.demo },
+    },
   },
   {
     label: 'Use Cases',
@@ -35,9 +104,19 @@ export const NAV: NavItem[] = [
         links: CLIENT_PORTAL_NICHES.filter((n) => n.group === group).map((n) => ({
           label: n.industry,
           href: `/client-portal/${n.group}/${n.slug}/`,
+          icon: NICHE_ICONS[n.slug],
         })),
       }))
       .filter((g) => g.links.length > 0),
+    columns: [
+      ['Agencies'],
+      ['Professional Services'],
+      ['Creative', 'Independent Professionals', 'Construction & Trades', 'Real Estate'],
+    ],
+    footer: {
+      text: 'Not sure how Taskip fits the way you work?',
+      cta: { label: 'Talk to us', href: LINKS.support },
+    },
   },
   { label: 'Pricing', href: LINKS.pricing },
   {
@@ -46,30 +125,34 @@ export const NAV: NavItem[] = [
       {
         heading: 'Learn',
         links: [
-          { label: 'Blog', href: 'https://taskip.net/blog/', external: true },
-          { label: 'Case Studies', href: '/case-studies/' },
-          { label: 'Documentation', href: 'https://docs.taskip.net/', external: true },
-          { label: 'Public API Docs', href: 'https://public-api-doc.taskip.net/', external: true },
+          { label: 'Blog', href: 'https://taskip.net/blog/', external: true, desc: 'Guides for running a service business', icon: Newspaper },
+          { label: 'Case Studies', href: '/case-studies/', desc: 'How agencies grow with Taskip', icon: Trophy },
+          { label: 'Documentation', href: 'https://docs.taskip.net/', external: true, desc: 'Set up and use every feature', icon: BookOpen },
+          { label: 'Public API Docs', href: 'https://public-api-doc.taskip.net/', external: true, desc: 'Build on top of Taskip', icon: Braces },
         ],
       },
       {
         heading: 'Explore',
         links: [
-          { label: 'Integrations', href: '/integrations/' },
-          { label: 'Templates', href: '/templates/' },
-          { label: 'Free Tools', href: '/tools/' },
-          { label: 'Download Apps', href: '/download/' },
+          { label: 'Integrations', href: '/integrations/', desc: 'Connect the tools you already use', icon: Puzzle },
+          { label: 'Templates', href: '/templates/', desc: 'Ready-made workflows and documents', icon: LayoutTemplate },
+          { label: 'Free Tools', href: '/tools/', desc: 'Free generators and calculators', icon: Wrench },
+          { label: 'Download Apps', href: '/download/', desc: 'Desktop and mobile apps', icon: Download },
         ],
       },
       {
         heading: 'Company',
         links: [
-          { label: 'About Us', href: '/about-us/' },
-          { label: 'Roadmap', href: 'https://roadmap.taskip.net/', external: true },
-          { label: 'Changelog', href: 'https://roadmap.taskip.net/t/changelog', external: true },
+          { label: 'About Us', href: '/about-us/', desc: 'The team behind Taskip', icon: Building2 },
+          { label: 'Roadmap', href: 'https://roadmap.taskip.net/', external: true, desc: 'What we are building next', icon: MapIcon },
+          { label: 'Changelog', href: 'https://roadmap.taskip.net/t/changelog', external: true, desc: 'Latest releases and fixes', icon: History },
         ],
       },
     ],
+    footer: {
+      text: 'Need a hand getting set up?',
+      cta: { label: 'Get support', href: LINKS.support },
+    },
   },
   { label: 'Get Support', href: LINKS.support },
 ];
