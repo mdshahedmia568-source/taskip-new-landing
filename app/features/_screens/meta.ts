@@ -9,6 +9,7 @@ export type ReportKey = keyof typeof REPORTS;
 export type ScreenId =
   | 'tour'
   | 'pipeline'
+  | 'deals'
   | 'leadCreate'
   | 'leadTimeline'
   | 'agreement'
@@ -35,6 +36,7 @@ export function screenRatio(id: ScreenId): number {
   const R: Record<string, number> = {
     tour: 1440 / 860,
     pipeline: 740 / 550,
+    deals: 1440 / 860,
     leadCreate: 960 / 566,
     leadTimeline: 1440 / 667,
     agreement: 1440 / 804,

@@ -25,6 +25,7 @@ const PlatformTour = dynamic(() => import('../../(homepage)/_sections/hero/Platf
 const WorkflowScreen = dynamic(() => import('../../(homepage)/_sections/hero/WorkflowScreen'), { ssr: false });
 const TaspiComposition = dynamic(() => import('../../(homepage)/_sections/hero/taspi/TaspiComposition'));
 const IntegrationsStill = dynamic(() => import('../../(homepage)/_mockups/app/Stills').then((m) => m.IntegrationsStill));
+const DealsScreen = dynamic(() => import('./DealsScreen'), { ssr: false });
 const ListScreen = dynamic(() => import('./ListScreen'));
 const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
@@ -37,6 +38,7 @@ export type { ScreenId } from './meta';
 const FIXED: Record<string, ComponentType> = {
   tour: PlatformTour,
   pipeline: PipelineScreen,
+  deals: DealsScreen,
   leadCreate: CreateLeadScreen,
   leadTimeline: LeadTimelineScreen,
   agreement: AgreementScreen,

@@ -7,7 +7,7 @@ import type { ScreenId } from '../_screens/meta';
  */
 export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> = {
   // Create pipelines · Kanban & list views · Capture every detail · Timeline & activities
-  'sales-pipeline': { hero: 'tour', sections: ['pipeline', 'tour', 'leadCreate', 'leadTimeline'] },
+  'sales-pipeline': { hero: 'deals', sections: ['pipeline', 'tour', 'leadCreate', 'leadTimeline'] },
   // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
   'invoicing-software': { hero: 'invoicePaid', sections: ['list:invoices', 'invoiceEdit', 'report:revenue', 'invoicePaid', 'invoiceEdit'] },
   // Capture · Timeline · Schedule meetings · Convert
