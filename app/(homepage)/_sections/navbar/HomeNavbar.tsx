@@ -30,8 +30,8 @@ function MenuItem({ link, onNavigate, compact }: { link: NavLink; onNavigate?: (
       external={link.external}
       onNavigate={onNavigate}
       className={clsx(
-        'group/item flex gap-3 rounded-xl px-2.5 outline-none transition-colors hover:bg-home-bg focus-visible:bg-home-bg focus-visible:ring-2 focus-visible:ring-home-primary/40',
-        link.desc && !compact ? 'items-start py-2.5' : 'items-center py-2',
+        'group/item flex gap-3 rounded-xl px-2 outline-none transition-colors hover:bg-home-bg focus-visible:bg-home-bg focus-visible:ring-2 focus-visible:ring-home-primary/40',
+        link.desc && !compact ? 'items-start py-2' : 'items-center py-1.5',
       )}
     >
       {Icon && (
@@ -44,14 +44,14 @@ function MenuItem({ link, onNavigate, compact }: { link: NavLink; onNavigate?: (
           {link.label}
           {link.external && <ArrowUpRight aria-hidden className="size-3.5 text-home-muted opacity-0 transition-opacity group-hover/item:opacity-100" strokeWidth={1.75} />}
         </span>
-        {link.desc && !compact && <span className="mt-0.5 block text-[13px] leading-[1.4] text-home-muted">{link.desc}</span>}
+        {link.desc && !compact && <span className="mt-0.5 block max-w-[32ch] text-[13px] leading-[1.4] text-home-muted">{link.desc}</span>}
       </span>
     </SmartLink>
   );
 }
 
 function GroupHeading({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1.5 px-2.5 text-[12px] leading-[1.4] font-semibold tracking-[0.04em] text-home-muted uppercase">{children}</p>;
+  return <p className="mb-1 px-2 text-[12px] leading-[1.4] font-semibold tracking-[0.04em] text-home-muted uppercase">{children}</p>;
 }
 
 /** Arrange groups into columns: explicit `columns` (headings stacked per column) or one group per column. */
@@ -90,48 +90,51 @@ function DesktopDropdown({ item, open, onOpen, onClose }: { item: NavItem; open:
         <ChevronDown aria-hidden className={clsx('size-4 transition-transform', open && 'rotate-180')} strokeWidth={1.5} />
       </button>
 
-      {/* Panel spans the header (the sticky header is the containing block). */}
+      {/* Positioned against the sticky header; the card itself sizes to its columns and is centred.
+          The transparent layer ignores the pointer so only the card (and its top gap) keeps the menu open. */}
       <div
         id={panelId}
         className={clsx(
-          'absolute inset-x-0 top-full z-50 transition-all duration-150',
-          open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-1 opacity-0',
+          'pointer-events-none absolute inset-x-0 top-full z-50 transition-all duration-150',
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0',
         )}
       >
-        <Container className="pt-2">
-          <div className="overflow-hidden rounded-2xl border border-home-line bg-white shadow-[0_24px_60px_-12px_rgba(25,30,37,0.18)]">
-            <div
-              className="grid gap-x-6 gap-y-6 p-6 xl:gap-x-8"
-              style={{ gridTemplateColumns: `repeat(${Math.max(columns.length, 1)}, minmax(0, 1fr))` }}
-            >
-              {columns.map((col, i) => (
-                <div key={i} className="flex flex-col gap-5">
-                  {col.map((g) => (
-                    <div key={g.heading}>
-                      <GroupHeading>{g.heading}</GroupHeading>
-                      <div className="flex flex-col gap-0.5">
-                        {g.links.map((l) => (
-                          <MenuItem key={l.href} link={l} onNavigate={onClose} />
-                        ))}
+        <Container className="flex justify-center">
+          <div className="pointer-events-auto w-max max-w-full pt-2">
+            <div className="overflow-hidden rounded-2xl border border-home-line bg-white shadow-[0_24px_60px_-12px_rgba(25,30,37,0.18)]">
+              <div
+                className="grid gap-x-4 gap-y-5 p-4"
+                style={{ gridTemplateColumns: `repeat(${Math.max(columns.length, 1)}, auto)` }}
+              >
+                {columns.map((col, i) => (
+                  <div key={i} className="flex flex-col gap-4">
+                    {col.map((g) => (
+                      <div key={g.heading}>
+                        <GroupHeading>{g.heading}</GroupHeading>
+                        <div className="flex flex-col gap-0.5">
+                          {g.links.map((l) => (
+                            <MenuItem key={l.href} link={l} onNavigate={onClose} />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {item.footer && (
-              <div className="flex items-center justify-between gap-4 border-t border-home-line bg-home-bg px-8 py-4">
-                <p className="text-[14px] leading-[1.4] text-home-600">{item.footer.text}</p>
-                <Link
-                  href={item.footer.cta.href}
-                  onClick={onClose}
-                  className="group/cta flex shrink-0 items-center gap-1.5 text-[14px] leading-[1.4] font-medium text-home-primary"
-                >
-                  {item.footer.cta.label}
-                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover/cta:translate-x-0.5" strokeWidth={1.75} />
-                </Link>
+                    ))}
+                  </div>
+                ))}
               </div>
-            )}
+              {item.footer && (
+                <div className="flex items-center justify-between gap-4 border-t border-home-line bg-home-bg px-6 py-3">
+                  <p className="text-[14px] leading-[1.4] text-home-600">{item.footer.text}</p>
+                  <Link
+                    href={item.footer.cta.href}
+                    onClick={onClose}
+                    className="group/cta flex shrink-0 items-center gap-1.5 text-[14px] leading-[1.4] font-medium text-home-primary"
+                  >
+                    {item.footer.cta.label}
+                    <ArrowRight aria-hidden className="size-4 transition-transform group-hover/cta:translate-x-0.5" strokeWidth={1.75} />
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </Container>
       </div>
