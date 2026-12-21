@@ -9,7 +9,7 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   // Add a deal · Deal panel with temperature · Full deal record (priority, custom fields, AI description) · Timeline & activities
   'sales-pipeline': { hero: 'deals', sections: ['dealAdd', 'dealDetail', 'dealRecord', 'leadTimeline'] },
   // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
-  'invoicing-software': { hero: 'invoicePaid', sections: ['list:invoices', 'invoiceEdit', 'report:revenue', 'invoicePaid', 'invoiceEdit'] },
+  'invoicing-software': { hero: 'invoicePaid', sections: ['invoicePublish', 'invoiceEmail', 'invoicePayments', 'invoiceGateways', 'invoiceTemplates'] },
   // Capture · Timeline · Schedule meetings · Convert
   'lead-management': { hero: 'leadTimeline', sections: ['leadCreate', 'leadTimeline', 'booking', 'pipeline'] },
   // All quotations · Build quotes · Your brand · Convert to invoices

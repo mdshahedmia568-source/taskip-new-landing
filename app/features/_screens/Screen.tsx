@@ -29,6 +29,11 @@ const DealsScreen = dynamic(() => import('./DealsScreen'), { ssr: false });
 const DealAddScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealAddScreen), { ssr: false });
 const DealDetailScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealDetailScreen), { ssr: false });
 const DealRecordScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealRecordScreen), { ssr: false });
+const InvoicePublishScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoicePublishScreen), { ssr: false });
+const InvoiceEmailScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoiceEmailScreen), { ssr: false });
+const InvoicePaymentsScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoicePaymentsScreen), { ssr: false });
+const InvoiceGatewaysScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoiceGatewaysScreen), { ssr: false });
+const InvoiceTemplatesScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoiceTemplatesScreen), { ssr: false });
 const PortalDashboardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDashboardScreen));
 const PortalBoardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalBoardScreen));
 const PortalDomainScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDomainScreen));
@@ -58,6 +63,11 @@ const FIXED: Record<string, ComponentType> = {
   agreement: AgreementScreen,
   invoiceEdit: InvoiceScreen,
   invoicePaid: PaymentScreen,
+  invoicePublish: InvoicePublishScreen,
+  invoiceEmail: InvoiceEmailScreen,
+  invoicePayments: InvoicePaymentsScreen,
+  invoiceGateways: InvoiceGatewaysScreen,
+  invoiceTemplates: InvoiceTemplatesScreen,
   service: CreateServiceScreen,
   projectShared: () => <ProjectScreen mode="shared" />,
   projectClose: () => <ProjectScreen mode="close" />,
