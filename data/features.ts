@@ -45,13 +45,13 @@ export const FEATURE_CATEGORIES: FeatureCategory[] = ['Sales & CRM', 'Client Del
 export const FEATURES: Feature[] = [
   {
     slug: 'sales-pipeline',
-    name: 'Pipeline',
+    name: 'Deals',
     category: 'Sales & CRM',
     related: ['lead-management', 'quotation-software', 'invoicing-software', 'reporting-analytics'],
     updatedAt: '2026-10-15',
     extraSections: [
       {
-        heading: 'Pipeline Stages for Agencies: A Starter Template',
+        heading: 'Deal Stages for Agencies: A Starter Template',
         intro: 'Most agencies start with these six stages and rename them to match their own sales process.',
         items: [
           { title: '1. New lead', text: 'An enquiry from a form, referral or email. Qualify it quickly or move it to Lost.' },
@@ -65,7 +65,7 @@ export const FEATURES: Feature[] = [
     ],
     seoTitle: 'Sales Pipeline Software for Agencies & Freelancers | Taskip',
     metaDescription: 'Track every deal from lead to won in a visual pipeline built for service businesses: proposals, AI deal summaries and one-click quote to invoice.',
-    definition: 'Taskip’s Sales Pipeline is a visual deal-tracking system built for agencies and freelancers. It replaces scattered spreadsheets and inboxes with drag-and-drop Kanban stages, deal timelines, AI-generated descriptions, and team-wide visibility into every opportunity, from first contact to closed won.',
+    definition: 'Taskip Deals is a visual deal-tracking system built for agencies and freelancers. It replaces scattered spreadsheets and inboxes with drag-and-drop Kanban stages, deal timelines, AI-generated descriptions, and team-wide visibility into every opportunity, from first contact to closed won.',
     authorityLink: { label: 'Learn about the sales process on Wikipedia', url: 'https://en.wikipedia.org/wiki/Sales_process' },
     hero: {
       headline: 'Close More Deals with a Visual Sales Pipeline',
@@ -73,7 +73,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'Never Let a Deal Slip Through the Cracks Again',
-      text: 'Without a proper pipeline, valuable opportunities disappear into inboxes and spreadsheets. Taskip gives you one source of truth for every deal, from the lead that starts it to the quote that closes it and the invoice that gets you paid.',
+      text: 'Without a proper deals board, valuable opportunities disappear into inboxes and spreadsheets. Taskip gives you one source of truth for every deal, from the lead that starts it to the quote that closes it and the invoice that gets you paid.',
     },
     contextualLinks: [
       { term: 'lead', slug: 'lead-management' },
@@ -81,18 +81,18 @@ export const FEATURES: Feature[] = [
       { term: 'invoice', slug: 'invoicing-software' },
     ],
     comparisonRows: [
-      { aspect: 'Tracking deals', without: 'Deal info scattered across spreadsheets and email threads', with: 'Visual Kanban pipeline with every deal in one place' },
+      { aspect: 'Tracking deals', without: 'Deal info scattered across spreadsheets and email threads', with: 'Visual Kanban deals board with every deal in one place' },
       { aspect: 'Follow-ups', without: 'Manual reminders, easy to forget a lead', with: 'AI-generated summaries and an activity timeline keep every deal on track' },
-      { aspect: 'Reporting', without: 'No visibility into total pipeline value', with: 'Real-time deal value and stage totals at a glance' },
+      { aspect: 'Reporting', without: 'No visibility into total deal value', with: 'Real-time deal value and stage totals at a glance' },
     ],
     featureSections: [
       {
-        title: 'Create Pipelines That Match Your Exact Sales Process',
-        desc: 'Build from scratch or use prebuilt templates. Define your own stages, such as Qualification, Proposal, Negotiation, and Closed Won, whatever fits your workflow. Most agencies run two: one pipeline for new-business deals, another for active-client upsells and renewals.',
+        title: 'Create Deals That Match Your Exact Sales Process',
+        desc: 'Build from scratch or use prebuilt templates. Define your own stages, such as Qualification, Proposal, Negotiation, and Closed Won, whatever fits your workflow. Most agencies run two: one deals board for new-business deals, another for active-client upsells and renewals.',
         bullets: [
           'Start from scratch or use ready-made templates',
           'Custom open and closed stages to match your process',
-          'Manage multiple pipelines for different workflows and teams',
+          'Manage multiple deal boards for different workflows and teams',
           'Drag and reorder stages anytime',
         ],
       },
@@ -128,7 +128,7 @@ export const FEATURES: Feature[] = [
       },
     ],
     howToSteps: [
-      { name: 'Create your pipeline', text: 'Start from scratch or choose a prebuilt template, then define your stages, such as Qualification, Proposal, Negotiation, and Closed Won.' },
+      { name: 'Set up your deal stages', text: 'Start from scratch or choose a prebuilt template, then define your stages, such as Qualification, Proposal, Negotiation, and Closed Won.' },
       { name: 'Add your first deal', text: 'Create a deal record with company, contact, value, and priority. Use AI to generate a description in seconds.' },
       { name: 'Move deals through stages', text: 'Drag deals across your Kanban board, or update the stage from the list view as opportunities progress.' },
       { name: 'Track activity and follow up', text: 'Log calls and meetings, add notes, and let AI summarize deal history so nothing falls through the cracks.' },
@@ -166,14 +166,14 @@ export const FEATURES: Feature[] = [
       },
     },
     stats: [
-      { value: '3x', label: 'faster deal closing with a visual pipeline' },
-      { value: '100%', label: 'pipeline visibility across the whole team' },
+      { value: '3x', label: 'faster deal closing with a visual deals board' },
+      { value: '100%', label: 'deal visibility across the whole team' },
       { value: '60%', label: 'more deals closed with timely follow-ups' },
       { value: '100%', label: 'team alignment on who owns what deal' },
     ],
     extraFeatures: [
       {
-        title: 'Pipeline & Deal Management',
+        title: 'Deals Management',
         bullets: [
           'Kanban board and list view for flexible deal management',
           'Complete history of all deal activities and details',
@@ -192,9 +192,9 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'What is the Sales Pipeline feature?', a: 'The Sales Pipeline is a visual deal-tracking system that helps you manage opportunities from first contact to closed won. You can create custom stages, track deal values, assign team members, and manage all activities in one place.' },
-      { q: 'Can I create multiple pipelines for different workflows?', a: 'Yes. You can create unlimited pipelines for different sales processes, project types, or teams. Each pipeline can have its own custom stages and settings.' },
-      { q: 'What AI features are included in the pipeline?', a: 'Taskip’s AI helps you write deal descriptions, generate task lists from deal context, and provides smart summaries of deal activity, saving hours of manual work while keeping your deals well-documented.' },
+      { q: 'What is the Deals feature?', a: 'Deals is a visual deal-tracking system that helps you manage opportunities from first contact to closed won. You can create custom stages, track deal values, assign team members, and manage all activities in one place.' },
+      { q: 'Can I create multiple deal boards for different workflows?', a: 'Yes. You can create unlimited deal boards for different sales processes, project types, or teams. Each deal board can have its own custom stages and settings.' },
+      { q: 'What AI features are included in Deals?', a: 'Taskip’s AI helps you write deal descriptions, generate task lists from deal context, and provides smart summaries of deal activity, saving hours of manual work while keeping your deals well-documented.' },
       { q: 'How does team collaboration work on deals?', a: 'You can assign multiple team members to any deal, track who did what in the timeline, share notes and files, and coordinate activities. Everyone stays aligned with complete visibility into deal progress.' },
       { q: 'Can I attach files from Google Drive to a deal?', a: 'Yes. You can upload files directly, connect your Google Drive to attach files, or add external links. All files are organized per deal for easy access.' },
     ],
