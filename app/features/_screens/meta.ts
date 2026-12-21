@@ -26,6 +26,10 @@ export type ScreenId =
   | 'agreement'
   | 'invoiceEdit'
   | 'invoicePaid'
+  | 'quoteManage'
+  | 'quoteBuild'
+  | 'quoteBrand'
+  | 'quoteConvert'
   | 'invoicePublish'
   | 'invoiceEmail'
   | 'invoicePayments'
@@ -69,6 +73,10 @@ export function screenRatio(id: ScreenId): number {
     agreement: 1440 / 804,
     invoiceEdit: 1440 / 804,
     invoicePaid: 1440 / 804,
+    quoteManage: 1440 / 804,
+    quoteBuild: 1440 / 804,
+    quoteBrand: 1440 / 804,
+    quoteConvert: 1440 / 804,
     invoicePublish: 1440 / 804,
     invoiceEmail: 1440 / 804,
     invoicePayments: 1440 / 804,

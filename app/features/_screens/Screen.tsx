@@ -38,6 +38,10 @@ const LeadCaptureScreen = dynamic(() => import('./LeadFlowScreens').then((m) => 
 const LeadActivityScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadActivityScreen), { ssr: false });
 const LeadScheduleScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadScheduleScreen), { ssr: false });
 const LeadConvertScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadConvertScreen), { ssr: false });
+const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
+const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
+const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
+const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
 const PortalDashboardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDashboardScreen));
 const PortalBoardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalBoardScreen));
 const PortalDomainScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDomainScreen));
@@ -71,6 +75,10 @@ const FIXED: Record<string, ComponentType> = {
   agreement: AgreementScreen,
   invoiceEdit: InvoiceScreen,
   invoicePaid: PaymentScreen,
+  quoteManage: QuoteManageScreen,
+  quoteBuild: QuoteBuildScreen,
+  quoteBrand: QuoteBrandScreen,
+  quoteConvert: QuoteConvertScreen,
   invoicePublish: InvoicePublishScreen,
   invoiceEmail: InvoiceEmailScreen,
   invoicePayments: InvoicePaymentsScreen,
