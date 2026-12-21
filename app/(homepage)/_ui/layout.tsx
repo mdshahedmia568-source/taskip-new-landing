@@ -3,7 +3,7 @@ import type { CSSProperties, ElementType, ReactNode } from 'react';
 
 /**
  * Content column, at most 1320px as in Figma. The two guide lines sit a gutter outside it
- * (80px desktop, 32px tablet, 16px phone), and the lines keep a small margin (--edge) from
+ * (30px desktop, 32px tablet, 16px phone), and the lines keep a small margin (--edge) from
  * the viewport edges. See --edge and --gutter in globals.css.
  */
 export function Container({
@@ -37,7 +37,7 @@ export function HRule({ className }: { className?: string }) {
 
 /**
  * Page wrapper: Figma background colour plus the two vertical guide lines, exactly one
- * gutter outside the content column on each side (80px on desktop).
+ * gutter outside the content column on each side (30px on desktop).
  */
 export function PageFrame({ children }: { children: ReactNode }) {
   return (

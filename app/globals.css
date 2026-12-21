@@ -78,7 +78,7 @@
   --color-home-g2:      #FF492C;
   --font-home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* 1400px: the 1320px column plus room for the guide lines. */
-  --breakpoint-wide: 95.5rem; /* 1528px: the full 1320px column fits (2 x 80px gutter + 2 x 24px edge) */
+  --breakpoint-wide: 89.25rem; /* 1428px: the full 1320px column fits (2 x 30px gutter + 2 x 24px edge) */
 }
 
 /* JetBrains Mono Bold: only used by the homepage "do it" badge. */
@@ -225,11 +225,11 @@
 }
 
 /* Homepage grid. --gutter: space between the content column (max 1320px) and each vertical
-   guide line: 16px phone, 32px tablet and small laptops, 80px desktop (1280px and up).
+   guide line: 16px phone, 32px tablet and small laptops, 30px desktop (1280px and up).
    --edge: space between each guide line and the viewport edge. */
 :root { --gutter: 16px; --edge: 8px; }
 @media (min-width: 640px) { :root { --gutter: 32px; --edge: 16px; } }
-@media (min-width: 1280px) { :root { --gutter: 80px; --edge: 24px; } }
+@media (min-width: 1280px) { :root { --gutter: 30px; --edge: 24px; } }
 
 /* Product screens on the feature pages use the live app's green primary (measured on
    app.taskip.net: #00B389). The homepage screens set no theme and keep their blue fallbacks. */
