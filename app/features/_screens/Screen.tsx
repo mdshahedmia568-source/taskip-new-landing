@@ -26,6 +26,9 @@ const WorkflowScreen = dynamic(() => import('../../(homepage)/_sections/hero/Wor
 const TaspiComposition = dynamic(() => import('../../(homepage)/_sections/hero/taspi/TaspiComposition'));
 const IntegrationsStill = dynamic(() => import('../../(homepage)/_mockups/app/Stills').then((m) => m.IntegrationsStill));
 const DealsScreen = dynamic(() => import('./DealsScreen'), { ssr: false });
+const DealAddScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealAddScreen), { ssr: false });
+const DealDetailScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealDetailScreen), { ssr: false });
+const DealRecordScreen = dynamic(() => import('./DealFlowScreens').then((m) => m.DealRecordScreen), { ssr: false });
 const PortalDashboardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDashboardScreen));
 const PortalBoardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalBoardScreen));
 const PortalDomainScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDomainScreen));
@@ -43,6 +46,9 @@ const FIXED: Record<string, ComponentType> = {
   tour: PlatformTour,
   pipeline: PipelineScreen,
   deals: DealsScreen,
+  dealAdd: DealAddScreen,
+  dealDetail: DealDetailScreen,
+  dealRecord: DealRecordScreen,
   portalDashboard: PortalDashboardScreen,
   portalBoard: PortalBoardScreen,
   portalDomain: PortalDomainScreen,

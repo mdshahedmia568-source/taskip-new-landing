@@ -6,8 +6,8 @@ import type { ScreenId } from '../_screens/meta';
  * of the live app (app.taskip.net); none is the old UI.
  */
 export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> = {
-  // Create pipelines · Kanban & list views · Capture every detail · Timeline & activities
-  'sales-pipeline': { hero: 'deals', sections: ['pipeline', 'tour', 'leadCreate', 'leadTimeline'] },
+  // Add a deal · Deal panel with temperature · Full deal record (priority, custom fields, AI description) · Timeline & activities
+  'sales-pipeline': { hero: 'deals', sections: ['dealAdd', 'dealDetail', 'dealRecord', 'leadTimeline'] },
   // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
   'invoicing-software': { hero: 'invoicePaid', sections: ['list:invoices', 'invoiceEdit', 'report:revenue', 'invoicePaid', 'invoiceEdit'] },
   // Capture · Timeline · Schedule meetings · Convert

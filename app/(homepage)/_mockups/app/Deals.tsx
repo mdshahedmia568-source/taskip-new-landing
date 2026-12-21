@@ -83,12 +83,12 @@ export function DealCard({ d, style, lifted }: { d: Deal; style?: CSSProperties;
  * The board columns. `place` maps deal id to stage; `hide` leaves a dashed slot where the
  * dragged card was; `highlight` tints the column the card is being dropped on.
  */
-export function Board({ place, hide, highlight, cols = 6, from = 0, height }: { place: Record<string, number>; hide?: string; highlight?: number; cols?: number; from?: number; height: number }) {
+export function Board({ place, hide, highlight, cols = 6, from = 0, height, deals = DEALS }: { place: Record<string, number>; hide?: string; highlight?: number; cols?: number; from?: number; height: number; deals?: Deal[] }) {
   return (
     <div className="flex" style={{ gap: COL_GAP }}>
       {STAGES.map((s, i) => {
         if (i < from || i >= from + cols) return null;
-        const list = DEALS.filter((d) => place[d.id] === i);
+        const list = deals.filter((d) => place[d.id] === i);
         const total = list.reduce((a, d) => a + d.amount, 0);
         const on = highlight === i;
         return (
@@ -142,7 +142,7 @@ export function Board({ place, hide, highlight, cols = 6, from = 0, height }: { 
 }
 
 /** Page header, tabs and toolbar above the board. */
-export function DealsHeader({ toolbar = true, open = '$58,900' }: { toolbar?: boolean; open?: string }) {
+export function DealsHeader({ toolbar = true, open = '$58,900', addPressed }: { toolbar?: boolean; open?: string; addPressed?: boolean }) {
   return (
     <div>
       <div className="flex items-start justify-between">
@@ -154,7 +154,7 @@ export function DealsHeader({ toolbar = true, open = '$58,900' }: { toolbar?: bo
             <b style={{ color: T.ink, fontWeight: 600 }}>{open}</b> open · <b style={{ color: T.ink, fontWeight: 600 }}>$29,450</b> weighted · <b style={{ color: T.ink, fontWeight: 600 }}>$2,400</b> won this month
           </p>
         </div>
-        <Btn kind="primary">
+        <Btn kind="primary" t="deals-add" pressed={addPressed}>
           <Plus className="size-[15px]" strokeWidth={2} /> Add deal
         </Btn>
       </div>

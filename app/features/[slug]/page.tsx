@@ -179,6 +179,8 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
   const featureIndex = FEATURES.findIndex((f) => f.slug === slug);
   const allPageReviews = [0, 1, 2, 3].map((i) => REVIEWS[(featureIndex + i) % REVIEWS.length]);
   const embedReview = allPageReviews[0];
+  // The sales pipeline page walks through a deal, so its section is named for the deal.
+  const howHeading = feature.slug === 'sales-pipeline' ? 'How Deal Works in Taskip' : `How ${feature.name} Works in Taskip`;
   const gridReviews = allPageReviews.slice(1, 4);
 
   const schemas = [
@@ -212,7 +214,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           {
             '@context': 'https://schema.org',
             '@type': 'HowTo',
-            name: `How ${feature.name} Works in Taskip`,
+            name: howHeading,
             step: (feature.howToSteps ?? feature.featureSections.slice(0, 5).map((s) => ({ name: s.title, text: s.desc }))).map((s, i) => ({
               '@type': 'HowToStep',
               position: i + 1,
@@ -312,7 +314,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           <Container>
             <Reveal className="mx-auto max-w-[760px] py-10 text-center lg:py-14">
               <h2 className={H2_SMALL}>
-                Visualize Your Pipeline, Your Way: <span className="text-home-primary">Kanban or List</span>
+                Visualize Your Deal, Your Way: <span className="text-home-primary">Kanban or List</span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-home-600 sm:text-[16px]">
                 Track prospects from first touch to closed-won on a visual board. Drag deals across stages, then open any card for the full deal record.
@@ -440,7 +442,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
       <section className="pt-16 lg:pt-[140px]">
         <Container>
           <Reveal>
-            <h2 className={`${H2_CLASS} text-center`}>How {feature.name} Works in Taskip</h2>
+            <h2 className={`${H2_CLASS} text-center`}>{howHeading}</h2>
           </Reveal>
           <div className="mt-14 flex flex-col gap-16 lg:mt-20 lg:gap-[110px]">
             {feature.featureSections.map(({ title, desc, bullets }, i) => {
