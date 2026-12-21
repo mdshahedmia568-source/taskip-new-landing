@@ -95,6 +95,21 @@ export const LISTS = {
     ],
     added: [{ strong: 'QT-0019' }, 'Acme Corp', 'Jan 12, 2027', '$8,400.00', S.draft],
     flow: { col: 4, steps: [S.draft, S.sent, S.accepted], toast: ['Quotation QT-0019 created', 'Quotation sent to Maya Collins', 'Accepted · ready to convert to invoice'] },
+    form: {
+      title: 'Create quotation',
+      fields: [
+        { label: 'Bill to', value: 'Acme Corp · Maya Collins', type: 'select' },
+        { label: 'Subject', value: 'Website redesign, phase 2' },
+        { label: 'Quotation date', value: 'Jan 05, 2027', type: 'date', half: true },
+        { label: 'Valid until', value: 'Jan 12, 2027', type: 'date', half: true },
+      ],
+      items: [
+        { name: 'Website redesign: design & build', qty: 1, price: '$7,200.00', amount: '$7,200.00' },
+        { name: 'CMS training session', qty: 2, price: '$600.00', amount: '$1,200.00' },
+      ],
+      total: '$8,400.00',
+      submit: 'Create quotation',
+    },
   },
   tickets: {
     crumbs: ['Tickets'],
