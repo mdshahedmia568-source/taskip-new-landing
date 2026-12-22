@@ -45,6 +45,7 @@ const QuoteAppBuildScreen = dynamic(() => import('./QuoteAppScreens').then((m) =
 const QuoteAppBrandScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppBrandScreen), { ssr: false });
 const QuoteAppConvertScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppConvertScreen), { ssr: false });
 const TimeAppHeroScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppHeroScreen), { ssr: false });
+const TimeAppTaskScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppTaskScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -89,6 +90,7 @@ const FIXED: Record<string, ComponentType> = {
   quoteAppBrand: QuoteAppBrandScreen,
   quoteAppConvert: QuoteAppConvertScreen,
   timeAppHero: TimeAppHeroScreen,
+  timeAppTask: TimeAppTaskScreen,
   quoteManage: QuoteManageScreen,
   quoteBuild: QuoteBuildScreen,
   quoteBrand: QuoteBrandScreen,

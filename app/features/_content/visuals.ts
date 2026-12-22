@@ -46,7 +46,7 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   // AI reads your workspace · Takes action · Secure connection · For agencies using AI
   'mcp-server': { hero: 'taspi', sections: ['integrations', 'tour', 'integrations', 'workflow'] },
   // My week · Approve · Approved hours to invoices
-  'time-tracking': { hero: 'timeAppHero', sections: ['time', 'list:approvals', 'list:ledger'] },
+  'time-tracking': { hero: 'timeAppHero', sections: ['timeAppTask', 'list:approvals', 'list:ledger'] },
   // Figma · Google Doc · Notion & Loom · Share without access
   'embed-widgets': { hero: 'projectShared', sections: ['projectShared', 'list:documents', 'inbox:discussion', 'list:team'] },
   // Revenue · Project health · Services · Workload

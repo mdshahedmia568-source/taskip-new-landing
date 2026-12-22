@@ -2,34 +2,66 @@
 
 import { useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import {
+  ArrowRight,
+  ArrowUpDown,
   Bell,
+  Bold,
+  Bookmark,
   Brain,
+  Calendar,
+  CalendarDays,
+  ChartGantt,
   Check,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   ChevronsUpDown,
+  Circle,
+  CircleCheck,
   CircleQuestionMark,
+  Code,
+  Columns3,
   Copy,
   DollarSign,
   Download,
+  Ellipsis,
+  Expand,
+  Eye,
   FileText,
   Filter,
+  Flag,
+  Folder,
+  House,
   Inbox,
+  Italic,
   KeyRound,
   Languages,
   Layers,
   LayoutGrid,
+  Link,
+  List,
   ListChecks,
   Mail,
+  Maximize2,
   MessageCircle,
+  Paperclip,
   Pause,
+  Pencil,
   PenLine,
   Play,
   Plus,
+  RefreshCw,
   Search,
+  Send,
   Settings,
+  SlidersHorizontal,
+  Smile,
+  Sparkles,
   Square,
   SquareArrowOutUpRight,
+  SquareCheck,
+  SquarePen,
+  Strikethrough,
   UsersRound,
   X,
 } from 'lucide-react';
@@ -107,7 +139,7 @@ const SECTIONS: { I: IconT; l: string }[] = [
   { I: Settings, l: 'Administrative' },
 ];
 
-function Sidebar() {
+function Sidebar({ active }: { active?: string }) {
   return (
     <div className="absolute top-0 bottom-0 left-0" style={{ width: SIDE, background: K.side }}>
       <div className="absolute flex items-center gap-2 rounded-lg bg-white px-2.5" style={{ left: 28, top: 14, width: 220, height: 44, boxShadow: '0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04)' }}>
@@ -128,7 +160,7 @@ function Sidebar() {
         Quick access
       </div>
       {QUICK.map(({ I, l }, i) => (
-        <div key={l} className="absolute flex items-center gap-[10px] rounded-md px-4 text-[14px]" style={{ left: 8, top: 161 + i * 36, width: 272, height: 36, color: K.sideText }}>
+        <div key={l} className="absolute flex items-center gap-[10px] rounded-md px-4 text-[14px]" style={{ left: 8, top: 161 + i * 36, width: 272, height: 36, color: l === active ? K.pri : K.sideText, background: l === active ? "rgba(255,255,255,.75)" : undefined, fontWeight: l === active ? 500 : 400 }}>
           <I size={16} strokeWidth={1.75} />
           {l}
         </div>
@@ -166,7 +198,7 @@ function Sidebar() {
 
 const clock = (sec: number) => [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map((n) => String(n).padStart(2, '0')).join(':');
 
-function Topbar({ running, sec, project }: { running: boolean; sec: number; project: string }) {
+function Topbar({ running, sec, project, crumb }: { running: boolean; sec: number; project: string; crumb?: string }) {
   const circle = (right: number, node: ReactNode, bg: string = K.soft, color: string = K.fg) => (
     <span className="absolute flex items-center justify-center rounded-full" style={{ right, top: 20, width: 32, height: 32, background: bg, color }}>
       {node}
@@ -174,6 +206,15 @@ function Topbar({ running, sec, project }: { running: boolean; sec: number; proj
   );
   return (
     <div className="absolute top-0 right-0 bg-white" style={{ left: SIDE, height: TOP, borderBottom: `1px solid ${K.line}` }}>
+      {crumb && (
+        <div className="absolute flex items-center gap-2" style={{ left: 26, top: 22, height: 28 }}>
+          <House size={16} strokeWidth={1.75} style={{ color: K.muted }} />
+          <ChevronRight size={13} strokeWidth={1.75} style={{ color: "#A8A29E" }} />
+          <span className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
+            {crumb}
+          </span>
+        </div>
+      )}
       <span
         className="absolute flex items-center justify-center rounded-full text-white transition-[right] duration-300"
         style={{ right: running ? 466 : 368, top: 18, width: 36, height: 36, background: K.pri }}
@@ -1286,3 +1327,501 @@ export function TimeAppHeroScreen() {
   );
 }
 
+
+/* ── Step 1: a task's own timer (Tasks → task details → ▶) ── */
+
+type TaskRow = { id: string; key: string; title: string; project: string; client: string; pri: 'High' | 'Medium' | 'Low'; due: string };
+const TASK_GROUPS: [string, TaskRow[]][] = [
+  ['Tomorrow', [{ id: 'wr14', key: 'WR-14', title: 'Build pricing section', project: 'Website redesign', client: 'Fabrikam GmbH', pri: 'High', due: 'Tomorrow' }]],
+  [
+    'This week',
+    [
+      { id: 'br7', key: 'BR-7', title: 'Logo concepts round 2', project: 'Brand refresh', client: 'Northwind Co.', pri: 'Medium', due: '25 Dec 2026' },
+      { id: 'ma3', key: 'MA-3', title: 'Onboarding screens', project: 'Mobile app MVP', client: 'Liam Garcia', pri: 'Low', due: '28 Dec 2026' },
+    ],
+  ],
+];
+const PRI: Record<TaskRow['pri'], [string, string, string]> = {
+  High: ['#B45309', 'rgba(245,158,11,.12)', 'rgba(245,158,11,.35)'],
+  Medium: ['#1D4ED8', 'rgba(59,130,246,.08)', 'rgba(59,130,246,.3)'],
+  Low: ['#15803D', 'rgba(34,197,94,.08)', 'rgba(34,197,94,.3)'],
+};
+const TC = { circle: 44, cb: 68, key: 94, title: 140, project: 438, client: 557, status: 678, pri: 783, due: 879, who: 963, time: 1060, labels: 1140, more: 1226 };
+
+function PriChip({ p, h = 22 }: { p: TaskRow['pri']; h?: number }) {
+  const [c, bg, bd] = PRI[p];
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border px-2 text-[11.5px] font-medium" style={{ height: h, color: c, background: bg, borderColor: bd }}>
+      <Flag size={11} strokeWidth={2} />
+      {p}
+      <ChevronDown size={11} strokeWidth={2} />
+    </span>
+  );
+}
+
+function TasksPage({ hot, running, sec }: { hot: string | null; running: boolean; sec: number }) {
+  return (
+    <div className="absolute inset-0" style={{ background: K.bg }}>
+      <div className="absolute flex items-center gap-3" style={{ left: 24, top: 18 }}>
+        <span className="text-[22px] font-semibold">Tasks</span>
+        <Seg items={['Mine', 'Team']} on="Mine" />
+        <Seg items={['Project', 'CRM']} on="Project" />
+      </div>
+      <div className="absolute text-[12px]" style={{ left: 24, top: 60, color: K.muted }}>
+        <b style={{ color: K.fg }}>3</b> open · <b style={{ color: K.fg }}>0</b> overdue · <b style={{ color: K.fg }}>0</b> due today · across <b style={{ color: K.fg }}>3</b> projects ·{' '}
+        <b style={{ color: K.fg }}>6h 40m</b> logged this week
+      </div>
+      <span className="absolute flex h-[32px] items-center gap-1.5 rounded-md px-3 text-[13px] font-medium text-white" style={{ right: 24, top: 38, background: K.pri }}>
+        <Plus size={14} strokeWidth={2} /> New task
+      </span>
+      <div className="absolute flex border-b" style={{ left: 24, right: 24, top: 86, height: 36, borderColor: K.line }}>
+        {(
+          [
+            ['All open', 3],
+            ['Today', 0],
+            ['Next 7 days', 3],
+            ['Overdue', 0],
+            ['No due date', 0],
+            ['Completed', 0],
+          ] as const
+        ).map(([l, n], i) => (
+          <span key={l} className="relative mr-3 flex items-center gap-1.5 text-[12.5px]" style={{ color: i ? K.muted : K.fg, fontWeight: i ? 400 : 500 }}>
+            {l}
+            <span className="rounded px-1 text-[10px]" style={{ background: i ? K.soft : K.pri10, color: i ? K.muted : K.pri }}>
+              {n}
+            </span>
+            {!i && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
+          </span>
+        ))}
+      </div>
+      <div className="absolute rounded-lg border bg-white" style={{ left: 24, right: 24, top: 138, bottom: 14, borderColor: K.line }}>
+        <div className="flex items-center gap-2 px-2.5" style={{ height: 50 }}>
+          <span className="flex h-[32px] items-center rounded-md border p-[3px] text-[12px]" style={{ borderColor: K.line, background: K.soft }}>
+            {(
+              [
+                [List, 'List'],
+                [Columns3, 'Board'],
+                [CalendarDays, 'Calendar'],
+                [ChartGantt, 'Timeline'],
+              ] as [IconT, string][]
+            ).map(([I, l], i) => (
+              <span key={l} className="flex h-full items-center gap-1 rounded-[5px] px-2" style={{ background: i ? 'transparent' : K.white, color: i ? K.muted : K.fg }}>
+                <I size={12} strokeWidth={1.9} />
+                {l}
+              </span>
+            ))}
+          </span>
+          <span className="flex h-[32px] w-[170px] items-center gap-2 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line, color: '#A8A29E' }}>
+            <Search size={12} strokeWidth={1.9} /> Search tasks, keys, projects...
+          </span>
+          {(
+            [
+              [Filter, 'Filter'],
+              [Bookmark, 'Views'],
+              [Layers, 'Group: Due date'],
+              [ArrowUpDown, 'Soonest first'],
+            ] as [IconT, string][]
+          ).map(([I, l]) => (
+            <span key={l} className="flex h-[32px] items-center gap-1.5 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+              <I size={12} strokeWidth={1.9} />
+              {l}
+            </span>
+          ))}
+          <span className="ml-auto text-[11.5px]" style={{ color: K.muted }}>
+            Select all · 3 tasks
+          </span>
+          <span className="flex h-[32px] items-center gap-1.5 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+            <SlidersHorizontal size={12} strokeWidth={1.9} /> Customize
+          </span>
+        </div>
+        <div className="relative border-b text-[10px] font-medium tracking-[.05em] uppercase" style={{ height: 32, borderColor: K.line, color: K.muted }}>
+          {(
+            [
+              ['Task', TC.title - 46],
+              ['Project', TC.project],
+              ['Client', TC.client],
+              ['Status', TC.status],
+              ['Priority', TC.pri],
+              ['Due date', TC.due],
+              ['Assignees', TC.who],
+              ['Time', TC.time],
+              ['Labels', TC.labels],
+            ] as const
+          ).map(([l, x]) => (
+            <span key={l} className="absolute top-[10px]" style={{ left: x }}>
+              {l}
+            </span>
+          ))}
+        </div>
+        {TASK_GROUPS.map(([g, rows]) => (
+          <div key={g}>
+            <div className="relative flex items-center gap-2 px-2.5" style={{ height: 42 }}>
+              <ChevronDown size={13} strokeWidth={1.9} style={{ color: K.muted }} />
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#A8A29E' }} />
+              <span className="text-[13px] font-semibold">{g}</span>
+              <span className="text-[11.5px]" style={{ color: K.muted }}>
+                {rows.length}
+              </span>
+              <span className="ml-auto pr-2 text-[11.5px]" style={{ color: K.muted }}>
+                Select all
+              </span>
+            </div>
+            {rows.map((t) => {
+              const live = running && t.id === 'wr14';
+              return (
+                <div key={t.id} className="relative border-t transition-colors duration-200" style={{ height: 42, borderColor: K.line, background: hot === t.id ? K.soft : undefined }}>
+                  <Circle size={15} strokeWidth={1.6} className="absolute top-1/2 -translate-y-1/2" style={{ left: TC.circle, color: '#A8A29E' }} />
+                  <SquareCheck size={13} strokeWidth={1.75} className="absolute top-1/2 -translate-y-1/2" style={{ left: TC.cb, color: K.muted }} />
+                  <span className="absolute top-1/2 -translate-y-1/2 rounded px-1 font-mono text-[10px]" style={{ left: TC.key, background: K.soft, color: K.muted }}>
+                    {t.key}
+                  </span>
+                  <span data-t={`task-${t.id}`} className="absolute top-1/2 -translate-y-1/2 text-[13.5px] font-medium" style={{ left: TC.title }}>
+                    {t.title}
+                  </span>
+                  <span className="absolute top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-[12.5px]" style={{ left: TC.project - 10, color: K.muted }}>
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: K.pri }} />
+                    {t.project}
+                  </span>
+                  <span className="absolute top-1/2 -translate-y-1/2 text-[12.5px]" style={{ left: TC.client, color: K.muted }}>
+                    {t.client}
+                  </span>
+                  <span className="absolute top-1/2 flex h-[22px] -translate-y-1/2 items-center gap-1 rounded-full border px-2 text-[11.5px]" style={{ left: TC.status - 4, borderColor: K.line }}>
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: K.muted }} /> To Do <ChevronDown size={11} strokeWidth={2} style={{ color: K.muted }} />
+                  </span>
+                  <span className="absolute top-1/2 -translate-y-1/2" style={{ left: TC.pri - 4 }}>
+                    <PriChip p={t.pri} />
+                  </span>
+                  <span className="absolute top-1/2 -translate-y-1/2 text-[12.5px]" style={{ left: TC.due, fontWeight: t.due === 'Tomorrow' ? 500 : 400, color: t.due === 'Tomorrow' ? K.fg : K.muted }}>
+                    {t.due}
+                  </span>
+                  <span className="absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-semibold" style={{ left: TC.who + 6, background: '#DCFCE7', color: '#15803D' }}>
+                    E
+                  </span>
+                  {live ? (
+                    <span className="absolute top-1/2 flex h-[22px] -translate-y-1/2 items-center gap-1 rounded-full px-1.5 text-[11px] font-semibold tabular-nums" style={{ left: TC.time - 8, background: K.pri10, color: K.pri }}>
+                      <Square size={8} strokeWidth={0} fill={K.pri} />
+                      {clock(sec)}
+                    </span>
+                  ) : (
+                    <Play size={12} strokeWidth={1.9} className="absolute top-1/2 -translate-y-1/2" style={{ left: TC.time, color: K.muted }} />
+                  )}
+                  <Ellipsis size={15} strokeWidth={1.9} className="absolute top-1/2 -translate-y-1/2" style={{ left: TC.more, color: K.muted }} />
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type TaskSt = { open: boolean; menu: boolean; running: boolean; hot: string | null };
+const TASK_START: TaskSt = { open: false, menu: false, running: false, hot: null };
+
+function TaskModal({ st, sec }: { st: TaskSt; sec: number }) {
+  const MW = 1180;
+  const MAIN = 740;
+  const sq = (t: string | undefined, node: ReactNode) => (
+    <span data-t={t} className="flex h-[30px] w-[30px] items-center justify-center rounded-md border bg-white" style={{ borderColor: K.line, color: K.muted }}>
+      {node}
+    </span>
+  );
+  return (
+    <>
+      <div className="absolute inset-0 z-10 transition-opacity duration-300" style={{ background: 'rgba(28,25,23,.35)', opacity: st.open ? 1 : 0, pointerEvents: 'none' }} />
+      <div
+        className="absolute z-10 overflow-visible rounded-lg"
+        style={{
+          left: (W - MW) / 2,
+          top: 64,
+          width: MW,
+          height: 828,
+          background: K.bg,
+          boxShadow: '0 24px 60px rgba(0,0,0,.22)',
+          opacity: st.open ? 1 : 0,
+          transform: st.open ? 'scale(1)' : 'scale(.97)',
+          transition: 'opacity 260ms ease, transform 260ms ease',
+          pointerEvents: 'none',
+        }}
+      >
+        {/* Header */}
+        <div className="absolute flex items-center gap-2 text-[12.5px]" style={{ left: 18, top: 16, height: 30, color: K.muted }}>
+          <Folder size={13} strokeWidth={1.75} />
+          <span style={{ color: K.fg }}>Website redesign</span>/
+          <span className="rounded px-1 font-mono text-[10.5px]" style={{ background: K.soft }}>
+            WR-14
+          </span>
+          <span className="ml-1 flex h-[28px] items-center gap-1.5 rounded-md border bg-white px-2 font-medium" style={{ borderColor: K.line, color: K.fg }}>
+            <SquareCheck size={12} strokeWidth={1.9} /> Task <ChevronDown size={11} strokeWidth={2} style={{ color: K.muted }} />
+          </span>
+        </div>
+        <div className="absolute flex items-center gap-2" style={{ right: 16, top: 16, height: 30 }}>
+          <span className="flex h-[30px] overflow-hidden rounded-md border bg-white transition-colors duration-300" style={{ borderColor: st.running ? K.pri30 : K.line }}>
+            <span
+              data-t="tplay"
+              className="flex items-center gap-1.5 px-2.5 font-mono text-[11.5px] tabular-nums transition-colors duration-300"
+              style={{ background: st.running ? K.pri10 : undefined, color: st.running ? K.pri : K.fg, fontWeight: st.running ? 600 : 400 }}
+            >
+              {st.running ? <Square size={9} strokeWidth={0} fill={K.pri} /> : <Play size={11} strokeWidth={2} />}
+              {st.running ? clock(sec) : '0m'}
+            </span>
+            <span data-t="tmenu" className="flex w-[26px] items-center justify-center border-l" style={{ borderColor: K.line, color: K.muted, background: st.menu ? K.soft : undefined }}>
+              <ChevronDown size={12} strokeWidth={2} />
+            </span>
+          </span>
+          <span className="flex h-[30px] overflow-hidden rounded-md text-[12px] font-medium" style={{ background: K.pri10, color: K.pri }}>
+            <span className="flex items-center gap-1.5 px-2.5">
+              <Eye size={12} strokeWidth={2} /> Watching
+            </span>
+            <span className="flex items-center gap-0.5 border-l px-2" style={{ borderColor: K.pri30, color: K.fg }}>
+              1 <ChevronDown size={11} strokeWidth={2} />
+            </span>
+          </span>
+          {sq(undefined, <Maximize2 size={13} strokeWidth={1.9} />)}
+          {sq(undefined, <Ellipsis size={14} strokeWidth={1.9} />)}
+          {sq('tclose', <X size={14} strokeWidth={1.9} />)}
+        </div>
+
+        {/* Timer menu */}
+        <div
+          className="absolute z-20 overflow-hidden rounded-md border bg-white"
+          style={{
+            right: 140,
+            top: 52,
+            width: 330,
+            borderColor: K.line,
+            boxShadow: '0 12px 32px rgba(0,0,0,.12)',
+            opacity: st.menu ? 1 : 0,
+            transform: st.menu ? 'translateY(0)' : 'translateY(-6px)',
+            transition: 'opacity 180ms ease, transform 180ms ease',
+          }}
+        >
+          <div className="flex items-center justify-between border-b px-3.5" style={{ height: 48, borderColor: K.line }}>
+            <span className="text-[12.5px]" style={{ color: K.muted }}>
+              Total tracked
+            </span>
+            <span className="font-mono text-[13px] font-semibold">{st.running ? clock(sec) : '0m'}</span>
+          </div>
+          <div className="flex items-center gap-2 border-b px-3.5 text-[12.5px]" style={{ height: 40, borderColor: K.line }}>
+            <Plus size={13} strokeWidth={2} /> Set estimate
+          </div>
+          <div className="border-b px-3 pt-2.5 pb-3" style={{ borderColor: K.line }}>
+            <div className="mb-2 text-[9.5px] font-medium tracking-[.06em] uppercase" style={{ color: K.muted }}>
+              Log time entry
+            </div>
+            <div className="flex gap-1.5">
+              <span className="flex h-[32px] w-[80px] items-center rounded-md border px-2 font-mono text-[11px]" style={{ borderColor: K.line, color: '#A8A29E', background: K.bg }}>
+                1h 30m
+              </span>
+              <span className="flex h-[32px] flex-1 items-center rounded-md border px-2 text-[11.5px]" style={{ borderColor: K.line, color: '#A8A29E' }}>
+                What did you work on?
+              </span>
+              <span className="flex h-[32px] items-center rounded-md px-3 text-[12px] font-medium text-white" style={{ background: K.pri }}>
+                Add
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-center text-[12px]" style={{ height: 44, color: K.muted }}>
+            No time logged yet
+          </div>
+        </div>
+
+        {/* Title */}
+        <div className="absolute flex items-center gap-2" style={{ left: 18, top: 62 }}>
+          <span className="text-[21px] font-semibold">Build pricing section</span>
+          <Pencil size={13} strokeWidth={1.9} style={{ color: K.muted }} />
+        </div>
+        <div className="absolute text-[11.5px]" style={{ left: 18, top: 96, color: K.muted }}>
+          Created by Emma Davis · Created via Internal · WR-14
+        </div>
+        {/* Field chips */}
+        <div className="absolute flex flex-wrap content-start gap-1.5 rounded-lg border bg-white p-2" style={{ left: 18, top: 124, width: MAIN - 18, height: 84, borderColor: K.line }}>
+          <span className="flex h-[30px] items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium" style={{ background: 'rgba(112,107,102,.15)', color: K.muted }}>
+            <span className="h-1.5 w-1.5 rounded-full bg-current" /> To Do <ChevronDown size={11} strokeWidth={2} />
+          </span>
+          <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+            <CircleCheck size={12} strokeWidth={1.9} /> Mark complete
+          </span>
+          <PriChip p="High" h={30} />
+          <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+            <Calendar size={12} strokeWidth={1.9} style={{ color: K.muted }} /> 22 Dec 2026 <ArrowRight size={11} strokeWidth={1.9} style={{ color: K.muted }} /> 23 Dec 2026
+            <span className="rounded-full px-1.5 text-[9.5px] font-medium" style={{ background: K.pri10, color: K.pri }}>
+              1d left
+            </span>
+          </span>
+          <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2 text-[12px]" style={{ borderColor: K.line, color: K.muted }}>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full text-[9.5px] font-semibold" style={{ background: '#DCFCE7', color: '#15803D' }}>
+              E
+            </span>
+            Assignees
+          </span>
+          <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+            <Eye size={12} strokeWidth={1.9} /> Visible to client
+          </span>
+          <span className="flex h-[30px] items-center gap-1 rounded-md border border-dashed px-2.5 text-[12px]" style={{ borderColor: K.line, color: K.muted }}>
+            <Plus size={12} strokeWidth={1.9} /> Add field
+          </span>
+        </div>
+        {/* Tabs */}
+        <div className="absolute flex border-b" style={{ left: 18, top: 220, width: MAIN - 18, height: 36, borderColor: K.line }}>
+          {['Description', 'Subtasks', 'Dependencies', 'Emails', 'Custom fields', 'Attachments', 'History'].map((l, i) => (
+            <span key={l} className="relative flex items-center px-2.5 text-[13px]" style={{ color: i ? K.fg : K.pri, fontWeight: i ? 400 : 500 }}>
+              {l}
+              {!i && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
+            </span>
+          ))}
+        </div>
+        <div className="absolute flex items-center justify-between" style={{ left: 18, top: 272, width: MAIN - 18 }}>
+          <span className="text-[13.5px] font-medium">Description</span>
+          <span className="flex gap-3">
+            <Sparkles size={14} strokeWidth={1.9} style={{ color: '#3B82F6' }} />
+            <SquarePen size={14} strokeWidth={1.9} style={{ color: K.muted }} />
+          </span>
+        </div>
+        <div className="absolute flex flex-col items-center text-center" style={{ left: 18, top: 330, width: MAIN - 18 }}>
+          <span className="flex h-[48px] w-[48px] items-center justify-center rounded-full" style={{ background: K.pri10, color: K.pri }}>
+            <FileText size={20} strokeWidth={1.75} />
+          </span>
+          <span className="mt-3 text-[14px] font-semibold">No description yet.</span>
+          <span className="mt-1 w-[200px] text-[12px] leading-[1.45]" style={{ color: K.muted }}>
+            Add details to help the team understand this task.
+          </span>
+          <span className="mt-3 flex h-[34px] items-center rounded-md border bg-white px-3 text-[13px]" style={{ borderColor: K.line }}>
+            Add description
+          </span>
+        </div>
+        {/* Comments */}
+        <div className="absolute overflow-hidden rounded-lg border bg-white" style={{ left: MAIN + 18, right: 16, top: 62, bottom: 16, borderColor: K.line }}>
+          <div className="flex items-center justify-between border-b px-4" style={{ height: 50, borderColor: K.line }}>
+            <span className="flex items-center gap-2 text-[13.5px] font-medium">
+              <MessageCircle size={14} strokeWidth={1.9} /> Comments
+            </span>
+            <RefreshCw size={13} strokeWidth={1.9} style={{ color: K.muted }} />
+          </div>
+          <div className="absolute flex flex-col items-center text-center" style={{ left: 0, right: 0, top: 200 }}>
+            <span className="flex h-[48px] w-[48px] items-center justify-center rounded-full" style={{ background: K.pri10, color: K.pri }}>
+              <MessageCircle size={20} strokeWidth={1.75} />
+            </span>
+            <span className="mt-3 text-[14px] font-semibold">No comments yet</span>
+            <span className="mt-1 w-[200px] text-[12px] leading-[1.45]" style={{ color: K.muted }}>
+              Be the first to add a comment on this task.
+            </span>
+          </div>
+          <div className="absolute right-0 bottom-0 left-0 border-t" style={{ height: 150, borderColor: K.line }}>
+            <div className="flex items-center gap-3.5 border-b px-4" style={{ height: 40, borderColor: K.line, color: K.muted, background: K.bg }}>
+              {[Bold, Italic, Strikethrough, Code, Link, Smile, Paperclip, Expand].map((I, i) => (
+                <I key={i} size={13} strokeWidth={1.9} />
+              ))}
+            </div>
+            <div className="px-4 pt-3 text-[13px]" style={{ color: '#A8A29E' }}>
+              Write a comment...
+            </div>
+            <div className="absolute right-3 bottom-3 left-4 flex items-center justify-between">
+              <span className="text-[10.5px]" style={{ color: K.muted }}>
+                Enter to send · Shift+Enter for new line
+              </span>
+              <span className="flex h-[30px] items-center gap-1.5 rounded-md px-3 text-[12px] font-medium text-white" style={{ background: K.pri, opacity: 0.8 }}>
+                <Send size={12} strokeWidth={2} /> Send
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function TimeAppTaskScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [st, setSt] = useState<TaskSt>(TASK_START);
+  const [sec, setSec] = useState(0);
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const set = (o: Partial<TaskSt>) => setSt((v) => ({ ...v, ...o }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // Open the task from My Tasks
+      await clickOn(s, R(), setCur, 'task-wr14', { travel: 800, hold: 0 });
+      set({ hot: 'wr14' });
+      await s.wait(300);
+      await clickOn(s, R(), setCur, 'task-wr14', { travel: 100 });
+      set({ open: true });
+      await s.wait(1500);
+      // The task's time menu
+      await clickOn(s, R(), setCur, 'tmenu', { travel: 800 });
+      set({ menu: true });
+      await s.wait(2200);
+      await clickOn(s, R(), setCur, 'tmenu', { travel: 200 });
+      set({ menu: false });
+      await s.wait(500);
+      // ▶ starts the timer on this task
+      await clickOn(s, R(), setCur, 'tplay', { travel: 500 });
+      set({ running: true });
+      setSec(0);
+      for (let i = 1; i <= 3; i++) {
+        await s.wait(1000);
+        setSec(i);
+      }
+      let t = 3;
+      for (let i = 0; i < 24; i++) {
+        await s.wait(50);
+        t = Math.round(t + (1520 - 3) / 24);
+        setSec(t);
+      }
+      // The menu now counts the running time
+      await clickOn(s, R(), setCur, 'tmenu', { travel: 500 });
+      set({ menu: true });
+      for (let i = 0; i < 3; i++) {
+        await s.wait(1000);
+        setSec((x) => x + 1);
+      }
+      await clickOn(s, R(), setCur, 'tmenu', { travel: 200 });
+      set({ menu: false });
+      await s.wait(400);
+      // Close: the timer keeps running in the list and the top bar
+      await clickOn(s, R(), setCur, 'tclose', { travel: 600 });
+      set({ open: false, hot: null });
+      for (let i = 0; i < 4; i++) {
+        await s.wait(1000);
+        setSec((x) => x + 1);
+      }
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setSt(TASK_START);
+        setSec(0);
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSt({ ...TASK_START, open: true, running: true });
+        setSec(1523);
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1200,
+    },
+  );
+
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
+          <Sidebar active="Tasks" />
+          <Topbar running={st.running} sec={sec} project="Build pricing section" crumb="Tasks" />
+          <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: SIDE - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
+            <ChevronLeft size={12} strokeWidth={2} />
+          </span>
+          <div className="absolute" style={{ left: SIDE, top: TOP, right: 0, bottom: 0 }}>
+            <TasksPage hot={st.hot} running={st.running} sec={sec} />
+          </div>
+          <TaskModal st={st} sec={sec} />
+        </div>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
