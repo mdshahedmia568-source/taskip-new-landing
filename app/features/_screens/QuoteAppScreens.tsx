@@ -3,6 +3,18 @@
 import { useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import {
   ArrowLeft,
+  Building2,
+  ClipboardList,
+  Database,
+  Folder,
+  Globe,
+  Headset,
+  Receipt,
+  Shield,
+  SlidersHorizontal,
+  Store,
+  Target,
+  User,
   BellRing,
   Briefcase,
   Brain,
@@ -21,6 +33,7 @@ import {
   Earth,
   Ellipsis,
   ExternalLink,
+  Eye,
   FileText,
   Funnel,
   History,
@@ -31,6 +44,7 @@ import {
   LayoutGrid,
   ListChecks,
   Mail,
+  PenLine,
   MessageCircle,
   Play,
   Plus,
@@ -40,6 +54,7 @@ import {
   Settings,
   SquarePen,
   Sparkles,
+  Trash2,
   Columns3,
   UsersRound,
   X,
@@ -166,7 +181,7 @@ function Rail() {
   );
 }
 
-function Topbar({ t, edit }: { t?: string; edit?: boolean }) {
+function Topbar({ t, edit, crumbs }: { t?: string; edit?: boolean; crumbs?: string[] }) {
   const circle = (right: number, node: ReactNode, bg: string = K.soft, color: string = K.fg) => (
     <span className="absolute flex items-center justify-center rounded-full" style={{ right, top: 20, width: 32, height: 32, background: bg, color }}>
       {node}
@@ -177,19 +192,35 @@ function Topbar({ t, edit }: { t?: string; edit?: boolean }) {
       <div className="absolute flex items-center gap-2" style={{ left: 34, top: 22, height: 28 }}>
         <House size={16} strokeWidth={1.75} style={{ color: K.muted }} />
         <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
-        <span
-          data-t={t}
-          className="flex h-7 items-center rounded-md px-2 text-[13px]"
-          style={{ background: edit ? 'transparent' : K.soft, fontWeight: edit ? 400 : 600, color: edit ? K.muted : K.fg }}
-        >
-          Quotations
-        </span>
-        {edit && (
-          <>
-            <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
-            <span className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
-              Edit
+        {crumbs ? (
+          crumbs.map((c, i) => (
+            <span key={c} className="flex items-center gap-2">
+              {i > 0 && <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />}
+              <span
+                className="flex h-7 items-center rounded-md px-2 text-[13px]"
+                style={{ background: i === crumbs.length - 1 ? K.soft : 'transparent', fontWeight: i === crumbs.length - 1 ? 600 : 400, color: i === crumbs.length - 1 ? K.fg : K.muted }}
+              >
+                {c}
+              </span>
             </span>
+          ))
+        ) : (
+          <>
+            <span
+              data-t={t}
+              className="flex h-7 items-center rounded-md px-2 text-[13px]"
+              style={{ background: edit ? 'transparent' : K.soft, fontWeight: edit ? 400 : 600, color: edit ? K.muted : K.fg }}
+            >
+              Quotations
+            </span>
+            {edit && (
+              <>
+                <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
+                <span className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
+                  Edit
+                </span>
+              </>
+            )}
           </>
         )}
       </div>
@@ -282,7 +313,7 @@ function QuoteRow({ q, fresh, hot }: { q: Quote; fresh?: boolean; hot?: boolean 
         </span>
       </span>
       <span className="flex justify-end" style={{ width: COLS[6], paddingRight: 110 }}>
-        <span className="flex h-[22px] w-[26px] items-center justify-center rounded border bg-white" style={{ borderColor: K.line, color: K.muted }}>
+        <span data-t={`more-${q.id}`} className="flex h-[22px] w-[26px] items-center justify-center rounded border bg-white" style={{ borderColor: K.line, color: K.muted }}>
           <Ellipsis size={13} strokeWidth={2} />
         </span>
       </span>
@@ -399,6 +430,7 @@ function QuotationsPage({ st, ui }: { st: ListState; ui?: ManageUI }) {
           </div>
         ))}
         {ui?.status && rowIdx >= 0 && <StatusMenu st={ui.status} top={36 + rowIdx * 53 + 42} />}
+        {ui?.row && st.rows.some((q) => q.id === ui.row!.id) && <RowMenu hot={ui.row.hot} top={36 + st.rows.findIndex((q) => q.id === ui.row!.id) * 53 + 44} />}
         <div className="flex items-center text-[12.5px]" style={{ height: 48, color: K.muted, background: K.bg }}>
           <span style={{ paddingLeft: 16 }}>
             1–{st.rows.length} of {st.rows.length}
@@ -610,15 +642,15 @@ const ITEMS: [string, string, string, string][] = [
   ['Front-end build', '1', '$2400', '$2400.00'],
 ];
 
-function DocLogo({ size = 1 }: { size?: number }) {
+function DocLogo({ size = 1, light }: { size?: number; light?: boolean }) {
   return (
     <span className="flex items-center gap-2" style={{ transform: `scale(${size})`, transformOrigin: 'left center' }}>
       <Mark size={34} />
       <span className="leading-none">
-        <span className="block text-[19px] font-extrabold tracking-[-.01em]" style={{ color: '#1F1D1A' }}>
+        <span className="block text-[19px] font-extrabold tracking-[-.01em]" style={{ color: light ? '#fff' : '#1F1D1A' }}>
           Brightline
         </span>
-        <span className="block text-[9px] font-semibold tracking-[.18em] uppercase" style={{ color: K.pri }}>
+        <span className="block text-[9px] font-semibold tracking-[.18em] uppercase" style={{ color: light ? 'rgba(255,255,255,.8)' : K.pri }}>
           Studio
         </span>
       </span>
@@ -1000,7 +1032,15 @@ export function QuoteAppScreen() {
 /* ── List controls: the Filter menu, the Sort By Date popover and a row's status menu ── */
 
 type StatusMenuSt = { id: string; tab: 'ACTIVE' | 'OUTCOME' | 'CLOSED'; hot: string | null };
-type ManageUI = { filterOpen: boolean; filterHot: string | null; filter: string | null; sortOpen: boolean; preset: string | null; status: StatusMenuSt | null };
+type ManageUI = {
+  filterOpen: boolean;
+  filterHot: string | null;
+  filter: string | null;
+  sortOpen: boolean;
+  preset: string | null;
+  status: StatusMenuSt | null;
+  row?: { id: string; hot: string | null } | null;
+};
 const UI_START: ManageUI = { filterOpen: false, filterHot: null, filter: null, sortOpen: false, preset: null, status: null };
 
 const pop = (open: boolean): CSSProperties => ({
@@ -1017,7 +1057,12 @@ function FilterMenu({ open, hot, value }: { open: boolean; hot: string | null; v
   return (
     <div className="absolute rounded-md border bg-white p-1 transition-all duration-200" style={{ left: 0, top: 46, width: 185, ...pop(open) }}>
       {FILTERS.map((f) => (
-        <div key={f} data-t={`f-${f}`} className="flex h-8 items-center rounded px-3 text-[14px] whitespace-nowrap" style={{ background: (hot ?? value ?? 'No Filter') === f ? K.soft : 'transparent' }}>
+        <div
+          key={f}
+          data-t={`f-${f}`}
+          className="flex h-8 items-center rounded px-3 text-[14px] whitespace-nowrap"
+          style={{ background: (hot ?? value ?? 'No Filter') === f ? K.soft : 'transparent' }}
+        >
           {f}
         </div>
       ))}
@@ -1104,7 +1149,11 @@ function DatePopover({ open, preset }: { open: boolean; preset: string | null })
       <span className="absolute flex items-center justify-center rounded-md border bg-white text-[14px] font-medium" style={{ left: 442, top: 388, width: 112, height: 38, borderColor: K.line }}>
         Cancel
       </span>
-      <span data-t="apply" className="absolute flex items-center justify-center rounded-md text-[14px] font-medium text-white" style={{ left: 563, top: 388, width: 106, height: 38, background: K.pri }}>
+      <span
+        data-t="apply"
+        className="absolute flex items-center justify-center rounded-md text-[14px] font-medium text-white"
+        style={{ left: 563, top: 388, width: 106, height: 38, background: K.pri }}
+      >
         Apply Filter
       </span>
     </div>
@@ -1141,7 +1190,12 @@ function StatusMenu({ st, top }: { st: StatusMenuSt; top: number }) {
       </div>
       <div className="mt-1.5 flex flex-col gap-1">
         {ST_TABS[st.tab].map(([l, bg, fg]) => (
-          <span key={l} data-t={`o-${l}`} className="flex h-[30px] items-center rounded-md px-2.5 text-[13px]" style={{ background: bg, color: fg, boxShadow: st.hot === l ? `inset 0 0 0 1.5px ${fg}` : 'none' }}>
+          <span
+            key={l}
+            data-t={`o-${l}`}
+            className="flex h-[30px] items-center rounded-md px-2.5 text-[13px]"
+            style={{ background: bg, color: fg, boxShadow: st.hot === l ? `inset 0 0 0 1.5px ${fg}` : 'none' }}
+          >
             {l}
           </span>
         ))}
@@ -1152,12 +1206,12 @@ function StatusMenu({ st, top }: { st: StatusMenuSt; top: number }) {
 
 /* ── Shared frame for the step screens ── */
 
-function Shell({ children, edit, after }: { children: ReactNode; edit?: boolean; after?: ReactNode }) {
+function Shell({ children, edit, after, crumbs }: { children: ReactNode; edit?: boolean; after?: ReactNode; crumbs?: string[] }) {
   return (
     <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
       <style>{'@keyframes qa-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'}</style>
       <Rail />
-      <Topbar edit={edit} />
+      <Topbar edit={edit} crumbs={crumbs} />
       <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: RAIL - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
         <ChevronRight size={12} strokeWidth={2} />
       </span>
@@ -1366,7 +1420,10 @@ function EditDoc({ st }: { st: EdState }) {
   const bottom = 112 + tTop + rows.length * 41 + 30;
   const scroll = Math.max(0, bottom - (H - TOP));
   return (
-    <div className="absolute overflow-hidden bg-white transition-transform duration-500" style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222', transform: `translateY(-${scroll}px)` }}>
+    <div
+      className="absolute overflow-hidden bg-white transition-transform duration-500"
+      style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222', transform: `translateY(-${scroll}px)` }}
+    >
       <DocHead
         billTo="Ava Thompson"
         email="ava.thompson@example.com"
@@ -1416,7 +1473,10 @@ function EditDoc({ st }: { st: EdState }) {
             <span className="flex h-[33px] items-center justify-center text-[12.5px] font-semibold tracking-[.02em] text-white" style={{ width: 186, background: K.doc }}>
               {l}
             </span>
-            <span className="flex h-[33px] items-center justify-center text-[13px] font-semibold" style={{ width: 104, border: `1.5px solid ${K.doc}`, background: k === 'total' ? '#EEF0FD' : '#fff' }}>
+            <span
+              className="flex h-[33px] items-center justify-center text-[13px] font-semibold"
+              style={{ width: 104, border: `1.5px solid ${K.doc}`, background: k === 'total' ? '#EEF0FD' : '#fff' }}
+            >
               {v}
             </span>
           </div>
@@ -1443,7 +1503,15 @@ function EditPanel({ st }: { st: EdState }) {
     <div
       data-t={o.t}
       className="absolute flex items-center gap-2 rounded-md border px-3 text-[14px]"
-      style={{ left: o.left ?? 16, right: o.right ?? 16, top, height: h, background: o.bg ?? '#fff', borderColor: o.focus ? K.pri : K.line, boxShadow: o.focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none' }}
+      style={{
+        left: o.left ?? 16,
+        right: o.right ?? 16,
+        top,
+        height: h,
+        background: o.bg ?? '#fff',
+        borderColor: o.focus ? K.pri : K.line,
+        boxShadow: o.focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none',
+      }}
     >
       {children}
     </div>
@@ -1691,6 +1759,807 @@ export function QuoteAppBuildScreen() {
           </div>
           <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: edit ? 1 : 0, background: K.bg, pointerEvents: 'none' }}>
             <EditPage st={ed} />
+          </div>
+        </Shell>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── Documents: the colour-band layout (Minimal 1, also the invoice page) and the side-bar layout (Minimal 11) ── */
+
+type DocData = { title: string; from: string[]; to: string[]; subject: string; meta: [string, string][]; items: [string, string, string, string][]; totals: [string, string][] };
+
+const SAMPLE: DocData = {
+  title: 'Quotation',
+  from: ['Your Company', 'hello@yourcompany.com', '89 Banani, Qamarul Zaman Avenue'],
+  to: ['Sample Client', 'House #11, Main Road, Block C', 'client@example.com'],
+  subject: 'Website Redesign Proposal',
+  meta: [
+    ['Quotation', 'INV-0001'],
+    ['Created At', '08 Dec 2026'],
+    ['Expired At', '18 Dec 2026'],
+  ],
+  items: [
+    ['1', 'Design & Development', '1', '$2199'],
+    ['2', 'App Installation', '1', '$300'],
+  ],
+  totals: [
+    ['Subtotal', '$2499.00'],
+    ['Total Tax', '$249.90'],
+    ['Discount', '$40.00'],
+    ['Total', '$2708.90'],
+  ],
+};
+
+const DOC_H = 1014;
+
+function BandDoc({ c, d, logo }: { c: string; d: DocData; logo?: boolean }) {
+  const cols = [70, 250, 90, 110, 184];
+  return (
+    <div className="absolute inset-0 overflow-hidden border" style={{ background: '#FCFBFA', borderColor: K.line, color: K.fg }}>
+      <div className="absolute inset-x-0 top-0 transition-colors duration-500" style={{ height: 373, background: c }}>
+        <div className="absolute text-[32px] leading-none font-semibold text-white" style={{ left: 32, top: 56 }}>
+          {d.title}
+        </div>
+        {logo && (
+          <span className="absolute" style={{ right: 40, top: 52 }}>
+            <DocLogo light />
+          </span>
+        )}
+        <span className="absolute h-px" style={{ left: 32, right: 32, top: 132, background: 'rgba(255,255,255,.22)' }} />
+        {[
+          ['Bill From', d.from, 32],
+          ['Bill To', d.to, 593],
+        ].map(([l, v, x]) => (
+          <div key={l as string} className="absolute text-[16px] leading-6 font-medium" style={{ left: x as number, top: 161 }}>
+            <div style={{ color: 'rgba(225,232,255,.85)' }}>{l as string}</div>
+            {(v as string[]).map((t, i) => (
+              <div key={t} className="text-white" style={{ fontSize: i ? 15 : 16, fontWeight: i ? 400 : 500, marginTop: i === 1 ? 4 : 0 }}>
+                {t}
+              </div>
+            ))}
+          </div>
+        ))}
+        <div className="absolute text-[16px] leading-6 font-medium" style={{ left: 32, top: 285 }}>
+          <div style={{ color: 'rgba(225,232,255,.85)' }}>Subject</div>
+          <div className="mt-1 text-white">{d.subject}</div>
+        </div>
+      </div>
+      <div className="absolute" style={{ left: 32, top: 409 }}>
+        {d.meta.map(([l, v]) => (
+          <div key={l} className="flex text-[16px] leading-[26px]">
+            <span className="font-medium" style={{ width: 110 }}>
+              {l}
+            </span>
+            <span style={{ color: K.muted }}>{v}</span>
+          </div>
+        ))}
+      </div>
+      <span className="absolute h-px" style={{ left: 32, right: 32, top: 500, background: K.line }} />
+      <div className="absolute" style={{ left: 32, right: 32, top: 535 }}>
+        <div className="flex border text-[14px] font-medium" style={{ height: 53, background: '#F2F1ED', borderColor: K.line }}>
+          {['Id', 'Item(s)', 'Qty.', 'Price', 'Amount'].map((h, i) => (
+            <span key={h} className="flex items-center px-3.5" style={{ width: cols[i], borderLeft: i ? `1px solid ${K.line}` : 'none', justifyContent: i === 4 ? 'flex-end' : 'flex-start' }}>
+              {h}
+            </span>
+          ))}
+        </div>
+        {d.items.map((r) => (
+          <div key={r[0]} className="flex border-x border-b text-[14px]" style={{ height: 53, borderColor: K.line }}>
+            {[r[0], r[1], r[2], r[3], r[3].replace(/[^\d.]/g, '') ? `${r[3][0]}${(Number(r[3].replace(/[^\d.]/g, '')) * Number(r[2])).toFixed(2)}` : r[3]].map((v, i) => (
+              <span key={i} className="flex items-center px-3.5" style={{ width: cols[i], justifyContent: i === 4 ? 'flex-end' : 'flex-start' }}>
+                {v}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="absolute flex flex-col" style={{ left: 416, width: 310, top: 535 + 53 * (d.items.length + 1) + 32 }}>
+        {d.totals.map(([l, v], i) => {
+          const last = i === d.totals.length - 1;
+          return (
+            <div
+              key={l}
+              className="flex items-center justify-between rounded-md px-4 text-[16px]"
+              style={{ height: last ? 54 : 48, marginTop: last ? 2 : 0, background: last ? '#F2F1ED' : 'transparent' }}
+            >
+              <span className="font-medium" style={{ color: last ? K.fg : K.muted }}>
+                {l}
+              </span>
+              <span className="font-semibold">{v}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="absolute flex flex-col items-center" style={{ left: 560, width: 180, top: 535 + 53 * (d.items.length + 1) + 32 + 48 * (d.totals.length - 1) + 56 + 100 }}>
+        <span className="text-[16px] font-medium">Signature</span>
+        {logo && (
+          <span className="mt-3">
+            <DocLogo size={0.85} />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SideDoc({ c }: { c: string }) {
+  const meta: [string, string][] = [
+    ['QUOTATION', 'INV-0001'],
+    ['CREATED AT', '08 Dec 2026'],
+    ['EXPIRED AT', '18 Dec 2026'],
+    ['SUBJECT', 'Website Redesign Proposal'],
+  ];
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-white" style={{ color: '#222' }}>
+      <div className="absolute top-0 bottom-0 left-0 transition-colors duration-500" style={{ width: 26, background: c }} />
+      <div className="absolute" style={{ left: 64, top: 50, width: 330 }}>
+        <div className="text-[16px] font-extrabold tracking-[.03em]">BILL TO:</div>
+        <div className="mt-1.5 text-[12.5px] leading-[21px] font-bold">{SAMPLE.to[0]}</div>
+        {[SAMPLE.to[1], 'Dhaka, Dhaka, Bangladesh', SAMPLE.to[2]].map((t) => (
+          <div key={t} className="text-[12.5px] leading-[21px]" style={{ color: '#333' }}>
+            {t}
+          </div>
+        ))}
+        <div className="mt-6 text-[16px] font-extrabold tracking-[.03em]">QUOTATION</div>
+        <div className="mt-1.5">
+          {meta.map(([l, v]) => (
+            <div key={l} className="flex text-[12.5px] leading-[21px]">
+              <span style={{ width: 98, color: '#6B6B6B' }}>{l}</span>
+              <span style={{ color: '#333' }}>{v}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="absolute flex flex-col gap-1.5" style={{ left: 416, top: 46 }}>
+        {[SAMPLE.from[1], '89 Banani, Qamarul Zaman Avenue, Dhaka', 'Tax/VAT ID: 104-216-196'].map((t) => (
+          <div key={t} className="flex items-center gap-2.5 text-[12px]" style={{ color: '#444' }}>
+            <span className="h-[22px] w-[22px] transition-colors duration-500" style={{ background: c }} />
+            {t}
+          </div>
+        ))}
+      </div>
+      <div className="absolute text-center text-[46px] leading-none font-extrabold tracking-[.04em] transition-colors duration-500" style={{ left: 416, right: 0, top: 150, color: c }}>
+        QUOTATION
+      </div>
+      <div className="absolute transition-colors duration-500" style={{ left: 416, right: 0, top: 203, height: 4, background: c }} />
+      <div className="absolute" style={{ left: 34, right: 0, top: 330 }}>
+        <div className="flex h-10 items-center text-[12.5px] font-semibold tracking-[.03em] text-white transition-colors duration-500" style={{ background: c }}>
+          <span style={{ width: 448, paddingLeft: 30 }}>ITEM(S)</span>
+          <span className="text-center" style={{ width: 70 }}>
+            QTY.
+          </span>
+          <span className="text-right" style={{ width: 76 }}>
+            PRICE
+          </span>
+          <span className="text-right" style={{ width: 90 }}>
+            AMOUNT
+          </span>
+        </div>
+        {SAMPLE.items.map(([, n, q, p]) => (
+          <div key={n} className="flex h-10 items-center border-b text-[12.5px]" style={{ borderColor: '#E5E5E5', color: '#333' }}>
+            <span style={{ width: 448, paddingLeft: 30 }}>{n}</span>
+            <span className="text-center" style={{ width: 70 }}>
+              {q}
+            </span>
+            <span className="text-right" style={{ width: 76 }}>
+              {p}
+            </span>
+            <span className="text-right" style={{ width: 90 }}>
+              {p}.00
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="absolute" style={{ left: 64, top: 470 }}>
+        <div className="text-[15px] font-extrabold tracking-[.03em]">TERMS</div>
+        <div className="text-[12.5px]" style={{ color: '#555' }}>
+          Payment due within 14 days.
+        </div>
+      </div>
+      <div className="absolute flex flex-col gap-2" style={{ left: 416, top: 470, width: 300 }}>
+        {SAMPLE.totals.map(([l, v]) => (
+          <div key={l} className="flex gap-2.5">
+            <span className="flex h-[33px] items-center justify-center text-[12.5px] font-semibold text-white uppercase transition-colors duration-500" style={{ width: 186, background: c }}>
+              {l}
+            </span>
+            <span className="flex h-[33px] items-center justify-center text-[13px] font-semibold" style={{ width: 104, border: `1.5px solid ${c}` }}>
+              {v}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="absolute flex flex-col items-center" style={{ left: 416, top: 700, width: 300 }}>
+        <div className="h-px w-full" style={{ background: '#C9CCF5' }} />
+        <div className="mt-1 text-[12px] tracking-[.08em]" style={{ color: '#6B6B6B' }}>
+          SIGNATURE
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Thumbnails of the other layouts: at this size the text is only lines, so they are drawn as bars. */
+type Variant = 'band' | 'side' | 'plain' | 'dark' | 'top' | 'grid';
+
+function Bars({ x, y, w, n, gap = 26, c = '#D9D6D0', h = 10 }: { x: number; y: number; w: number[]; n?: number; gap?: number; c?: string; h?: number }) {
+  return (
+    <>
+      {Array.from({ length: n ?? w.length }, (_, i) => (
+        <span key={i} className="absolute rounded-sm" style={{ left: x, top: y + i * gap, width: w[i % w.length], height: h, background: c }} />
+      ))}
+    </>
+  );
+}
+
+function SketchDoc({ v, c }: { v: Variant; c: string }) {
+  const head = v === 'dark' ? '#1E293B' : c;
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: v === 'plain' || v === 'grid' ? '#FCFBFA' : '#fff' }}>
+      {(v === 'top' || v === 'dark') && <div className="absolute inset-x-0 top-0 transition-colors duration-500" style={{ height: v === 'dark' ? 120 : 220, background: head }} />}
+      {v === 'grid' && (
+        <span className="absolute text-[64px] font-bold" style={{ left: 40, top: 30, fontFamily: 'Georgia, serif', color: '#222' }}>
+          Quotation
+        </span>
+      )}
+      {v === 'plain' && <div className="absolute rounded" style={{ left: 40, right: 40, top: 150, height: 230, background: '#EFEDE8' }} />}
+      <Bars x={40} y={v === 'top' ? 260 : 170} w={[150, 210, 180, 120]} n={4} c={v === 'plain' ? '#C9C5BE' : '#D9D6D0'} />
+      <Bars x={430} y={v === 'top' ? 40 : 170} w={[200, 160, 230, 120]} n={4} c={v === 'top' ? 'rgba(255,255,255,.75)' : v === 'plain' ? '#C9C5BE' : '#D9D6D0'} />
+      {v === 'dark' && <span className="absolute rounded-sm" style={{ left: 40, top: 44, width: 200, height: 26, background: 'rgba(255,255,255,.85)' }} />}
+      <div className="absolute transition-colors duration-500" style={{ left: 40, right: 40, top: 470, height: 44, background: v === 'plain' || v === 'grid' ? '#E7E4DE' : c }} />
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="absolute border-b"
+          style={{
+            left: 40,
+            right: 40,
+            top: 514 + i * 50,
+            height: 50,
+            borderColor: '#E5E2DC',
+            borderLeft: v === 'grid' ? '1px solid #E5E2DC' : 'none',
+            borderRight: v === 'grid' ? '1px solid #E5E2DC' : 'none',
+          }}
+        >
+          <span className="absolute rounded-sm" style={{ left: 16, top: 20, width: 200, height: 10, background: '#D9D6D0' }} />
+          <span className="absolute rounded-sm" style={{ right: 16, top: 20, width: 80, height: 10, background: '#D9D6D0' }} />
+        </div>
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="absolute flex justify-between"
+          style={{ left: 440, right: 40, top: 700 + i * 40, height: 30, background: i === 3 ? (v === 'plain' || v === 'grid' ? '#E7E4DE' : c) : 'transparent' }}
+        >
+          <span className="mt-2.5 ml-3 rounded-sm" style={{ width: 90, height: 10, background: i === 3 && v !== 'plain' && v !== 'grid' ? 'rgba(255,255,255,.8)' : '#D9D6D0' }} />
+          <span className="mt-2.5 mr-3 rounded-sm" style={{ width: 70, height: 10, background: i === 3 && v !== 'plain' && v !== 'grid' ? 'rgba(255,255,255,.8)' : '#C9C5BE' }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TplDoc({ v, c }: { v: Variant; c: string }) {
+  if (v === 'band') return <BandDoc c={c} d={SAMPLE} />;
+  if (v === 'side') return <SideDoc c={c} />;
+  return <SketchDoc v={v} c={c} />;
+}
+
+function Scaled({ w, children }: { w: number; children: ReactNode }) {
+  const s = w / 768;
+  return (
+    <div className="relative overflow-hidden" style={{ width: w, height: DOC_H * s }}>
+      <div className="absolute top-0 left-0" style={{ width: 768, height: DOC_H, transform: `scale(${s})`, transformOrigin: 'top left' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ── Step 3: Settings › Quotations › Template ── */
+
+const SWATCHES = ['#525CEB', '#00379D', '#00672F', '#6D1786', '#000000', '#F2A024', '#1C5CA8', '#3B3B3B', '#E8A39B', '#FFC40C', '#0B2E91'];
+const TPLS: [string, Variant][] = [
+  ['Minimal 1', 'band'],
+  ['Modern 2', 'plain'],
+  ['Modern 3', 'plain'],
+  ['Classic 4', 'plain'],
+  ['Classic 5', 'plain'],
+  ['Minimal 6', 'plain'],
+  ['Colorful 7', 'band'],
+  ['Colorful 8', 'top'],
+  ['Colorful 9', 'top'],
+  ['Colorful 10', 'dark'],
+  ['Minimal 11', 'side'],
+  ['Modern 12', 'plain'],
+  ['Classic 13', 'plain'],
+  ['Minimal 14', 'grid'],
+  ['Modern 15', 'plain'],
+  ['Colorful 16', 'top'],
+  ['Modern 17', 'top'],
+  ['Classic 18', 'plain'],
+];
+const CATS = ['All', 'Minimal', 'Modern', 'Classic', 'Colorful'];
+
+const SET_NAV: [string | null, string[]][] = [
+  [null, ['Overview']],
+  ['Account', ['My Account']],
+  ['Workspace', ['General', 'Domain & Security', 'People & Access', 'Customization', 'Data & Files']],
+  ['Modules', ['Projects & Tasks', 'Contacts & CRM', 'Inbox', 'Email & WhatsApp', 'Support', 'Meetings', 'Forms', 'Service Catalog', 'Invoices', 'Quotations', 'Client Portal']],
+  ['Billing & Payments', []],
+];
+
+const NAV_ICON: Record<string, IconT> = {
+  Overview: LayoutGrid,
+  'My Account': User,
+  General: Building2,
+  'Domain & Security': Shield,
+  'People & Access': UsersRound,
+  Customization: SlidersHorizontal,
+  'Data & Files': Database,
+  'Projects & Tasks': Folder,
+  'Contacts & CRM': Target,
+  Inbox: Inbox,
+  'Email & WhatsApp': Mail,
+  Support: Headset,
+  Meetings: CalendarDays,
+  Forms: ClipboardList,
+  'Service Catalog': Store,
+  Invoices: Receipt,
+  Quotations: FileText,
+  'Client Portal': Globe,
+};
+
+function SettingsNav() {
+  let y = 88;
+  const rows: ReactNode[] = [];
+  SET_NAV.forEach(([h, items]) => {
+    if (h) {
+      rows.push(
+        <div key={h} className="absolute text-[11.5px] font-semibold tracking-[.05em] uppercase" style={{ left: 20, top: y + 8, color: K.muted }}>
+          {h}
+        </div>,
+      );
+      y += 33;
+    }
+    items.forEach((it) => {
+      const on = it === 'Quotations';
+      rows.push(
+        <div
+          key={it}
+          className="absolute flex h-8 items-center rounded-md px-2 text-[14px]"
+          style={{ left: 12, right: 12, top: y, background: on ? K.soft : 'transparent', fontWeight: on ? 500 : 400 }}
+        >
+          {(() => {
+            const I = NAV_ICON[it] ?? FileText;
+            return <I size={15} strokeWidth={1.75} className="mr-2.5" style={{ color: '#57534E' }} />;
+          })()}
+          {it}
+        </div>,
+      );
+      y += 33;
+    });
+  });
+  return (
+    <div className="absolute top-0 bottom-0 left-0 border-r" style={{ width: 256, borderColor: K.line, background: K.bg }}>
+      <div className="absolute text-[16px] font-semibold" style={{ left: 20, top: 14 }}>
+        Settings
+      </div>
+      <div className="absolute flex items-center gap-2 rounded-md border bg-white px-3 text-[14px]" style={{ left: 12, right: 12, top: 50, height: 32, borderColor: K.line, color: K.muted }}>
+        <Search size={14} strokeWidth={1.75} />
+        Search settings
+      </div>
+      {rows}
+    </div>
+  );
+}
+
+type TplState = { color: string; hotColor: string | null; cat: string; tpl: string; scroll: number };
+const TPL_START: TplState = { color: '#525CEB', hotColor: null, cat: 'All', tpl: 'Minimal 11', scroll: 0 };
+
+function TemplatePage({ st }: { st: TplState }) {
+  const L = 412;
+  const CARD = 232;
+  const list = st.cat === 'All' ? TPLS : TPLS.filter(([n]) => n.startsWith(st.cat));
+  const variant = TPLS.find(([n]) => n === st.tpl)![1];
+  const divider = (top: number) => <span className="absolute h-px" style={{ left: 25, width: 538, top, background: K.line }} />;
+  return (
+    <div className="absolute inset-0">
+      <SettingsNav />
+      <div className="absolute inset-0 transition-transform duration-700 ease-in-out" style={{ transform: `translateY(-${st.scroll}px)` }}>
+        <div className="absolute" style={{ left: L, top: 21 }}>
+          <div className="text-[24px] leading-8 font-semibold">Quotations</div>
+          <div className="text-[14px]" style={{ color: K.muted }}>
+            The design and theme color used for generated documents.
+          </div>
+        </div>
+        <div className="absolute flex border-b" style={{ left: L, width: 960, top: 89, height: 40, borderColor: K.line }}>
+          {['General', 'Reminder', 'Template', 'Note', 'Labels', 'Default Items'].map((t) => (
+            <span
+              key={t}
+              className="flex items-center px-3 text-[14px]"
+              style={{
+                fontWeight: t === 'Template' ? 600 : 400,
+                color: t === 'Template' ? K.fg : K.muted,
+                borderBottom: t === 'Template' ? `2px solid ${K.pri}` : '2px solid transparent',
+                marginBottom: -1,
+              }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div
+          className="absolute flex items-center rounded-lg border px-4 text-[14px]"
+          style={{ left: L, width: 960, top: 150, height: 61, background: 'rgba(0,179,137,.1)', borderColor: 'rgba(0,179,137,.25)' }}
+        >
+          <span className="mr-3 h-2 w-2 rounded-full" style={{ background: K.pri }} />
+          <span className="font-semibold">Quotations is on for everyone.</span>
+          <span className="ml-1.5" style={{ color: K.muted }}>
+            Turn modules on or off in one place.
+          </span>
+          <span className="ml-auto flex h-9 items-center rounded-md border bg-white px-3 font-medium" style={{ borderColor: K.line }}>
+            Open Modules & Menu
+          </span>
+        </div>
+
+        <div className="absolute rounded-lg border bg-white" style={{ left: L, width: 960, top: CARD, height: 1620, borderColor: K.line }}>
+          <div className="absolute" style={{ left: 25, top: 20 }}>
+            <div className="text-[16px] font-semibold">Theme Color</div>
+            <div className="text-[14px]" style={{ color: K.muted }}>
+              Used for headers, table heads and accents.
+            </div>
+          </div>
+          {SWATCHES.map((c, i) => (
+            <span
+              key={c}
+              data-t={`sw-${c}`}
+              className="absolute flex items-center justify-center rounded-full text-white transition-shadow"
+              style={{
+                left: 25 + i * 44,
+                top: 82,
+                width: 32,
+                height: 32,
+                background: c,
+                boxShadow: st.color === c ? `0 0 0 2px #fff, 0 0 0 4px ${c}` : st.hotColor === c ? `0 0 0 2px #fff, 0 0 0 3px ${K.line}` : 'none',
+              }}
+            >
+              {st.color === c && <Check size={15} strokeWidth={2.5} />}
+            </span>
+          ))}
+          <span className="absolute flex items-center gap-2 rounded-md border px-3 text-[14px]" style={{ left: 25, top: 126, height: 36, borderColor: K.line }}>
+            <span className="h-3.5 w-3.5 rounded-[3px] transition-colors" style={{ background: st.color }} />
+            <span className="text-[11px] font-medium">{st.color.toUpperCase()}</span>
+            Custom Color
+          </span>
+          {divider(182)}
+          <div className="absolute" style={{ left: 25, top: 203, width: 538 }}>
+            <div className="text-[16px] font-semibold">Highlight Text Color</div>
+            <div className="text-[14px]" style={{ color: K.muted }}>
+              Colour of the names and item titles in templates that highlight them (Eighteenth). Leave it unset to use the theme color.
+            </div>
+          </div>
+          <span className="absolute flex items-center gap-2 rounded-md border px-3 text-[13px]" style={{ left: 25, top: 285, height: 36, borderColor: K.line }}>
+            <span className="h-3.5 w-3.5 rounded-[3px] transition-colors" style={{ background: st.color }} />
+            Using the theme color
+          </span>
+          {divider(341)}
+          <div className="absolute" style={{ left: 25, top: 373 }}>
+            <div className="text-[16px] font-semibold">Template</div>
+            <div className="text-[14px]" style={{ color: K.muted }}>
+              Pick a layout. The preview updates as you choose.
+            </div>
+          </div>
+          <div className="absolute flex rounded-md p-1" style={{ left: 25, top: 424, height: 36, background: K.soft }}>
+            {CATS.map((c) => (
+              <span
+                key={c}
+                data-t={`cat-${c}`}
+                className="flex items-center rounded px-3 text-[14px]"
+                style={{ background: st.cat === c ? '#fff' : 'transparent', color: st.cat === c ? K.fg : K.muted, boxShadow: st.cat === c ? '0 1px 2px rgba(0,0,0,.08)' : 'none' }}
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+          {list.map(([n, v], i) => {
+            const on = st.tpl === n;
+            return (
+              <div
+                key={n}
+                data-t={`tpl-${n}`}
+                className="absolute rounded-lg border bg-white"
+                style={{
+                  left: 25 + (i % 3) * 185,
+                  top: 476 + Math.floor(i / 3) * 262,
+                  width: 169,
+                  height: 246,
+                  borderColor: on ? K.pri : K.line,
+                  boxShadow: on ? `0 0 0 1px ${K.pri}` : 'none',
+                  animation: 'qa-in .3s ease',
+                }}
+              >
+                <span className="absolute overflow-hidden rounded border" style={{ left: 9, top: 9, borderColor: K.lineSoft }}>
+                  <Scaled w={150}>
+                    <TplDoc v={v} c={st.color} />
+                  </Scaled>
+                </span>
+                {on && (
+                  <span className="absolute flex h-5 w-5 items-center justify-center rounded-full text-white" style={{ right: 16, top: 16, background: K.pri }}>
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                )}
+                <span className="absolute text-[14px]" style={{ left: 9, top: 215 }}>
+                  {n}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live preview: sticks to the top as the page scrolls */}
+      <div
+        className="absolute rounded-lg border transition-[top] duration-700 ease-in-out"
+        style={{ left: L + 595, top: Math.max(37, CARD + 20 - st.scroll), width: 340, height: 473, background: K.bg, borderColor: K.line }}
+      >
+        <div className="absolute text-[14px] font-semibold" style={{ left: 17, top: 14 }}>
+          Live preview
+        </div>
+        <div className="absolute text-[13px]" style={{ right: 17, top: 15, color: K.muted }}>
+          {st.tpl}
+        </div>
+        <span key={st.tpl} className="absolute overflow-hidden" style={{ left: 18, top: 49, boxShadow: '0 1px 3px rgba(0,0,0,.12)', animation: 'qa-in .35s ease' }}>
+          <Scaled w={304}>
+            <TplDoc v={variant} c={st.color} />
+          </Scaled>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function QuoteAppBrandScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [st, setSt] = useState<TplState>(TPL_START);
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const set = (p: Partial<TplState>) => setSt((o) => ({ ...o, ...p }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(1000);
+      // Theme colour
+      await clickOn(s, R(), setCur, 'sw-#00379D');
+      set({ hotColor: '#00379D' });
+      await s.wait(250);
+      await clickOn(s, R(), setCur, 'sw-#00672F', { travel: 350 });
+      set({ color: '#00672F', hotColor: null });
+      await s.wait(1500);
+
+      // Scroll to the templates and narrow them to Minimal
+      setCur(CURSOR_HIDDEN);
+      set({ scroll: 360 });
+      await s.wait(1000);
+      await clickOn(s, R(), setCur, 'cat-Minimal', { travel: 700 });
+      set({ cat: 'Minimal' });
+      await s.wait(1100);
+
+      // Pick another layout
+      await clickOn(s, R(), setCur, 'tpl-Minimal 1', { travel: 550, dy: -30 });
+      set({ tpl: 'Minimal 1' });
+      await s.wait(2600);
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setSt(TPL_START);
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSt({ color: '#00672F', hotColor: null, cat: 'Minimal', tpl: 'Minimal 1', scroll: 360 });
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1400,
+    },
+  );
+
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell crumbs={['Settings']}>
+          <TemplatePage st={st} />
+        </Shell>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── Step 4: convert the accepted quote to an invoice, then print or download it ── */
+
+const ROW_MENU: [IconT, string][] = [
+  [Eye, 'View'],
+  [SquarePen, 'Edit'],
+  [PenLine, 'Rename'],
+  [Earth, 'Publish'],
+  [Copy, 'Duplicate'],
+  [Send, 'Send to Client'],
+  [FileText, 'Convert to Invoice'],
+];
+
+function RowMenu({ hot, top }: { hot: string | null; top: number }) {
+  const item = (I: IconT, l: string, red?: boolean) => (
+    <div key={l} data-t={`rm-${l}`} className="flex h-8 items-center gap-2.5 rounded px-2.5 text-[14px] whitespace-nowrap" style={{ background: hot === l ? K.soft : 'transparent', color: red ? '#DC2626' : K.fg }}>
+      <I size={15} strokeWidth={1.75} />
+      {l}
+    </div>
+  );
+  return (
+    <div className="absolute z-20 rounded-lg border bg-white p-1.5" style={{ left: 1192, top, width: 186, borderColor: K.line, boxShadow: '0 8px 24px rgba(0,0,0,.1)', animation: 'qa-in .2s ease' }}>
+      {ROW_MENU.map(([I, l]) => item(I, l))}
+      <div className="my-1.5 h-px" style={{ background: K.line }} />
+      {item(Trash2, 'Delete', true)}
+      {item(Download, 'Download')}
+    </div>
+  );
+}
+
+const INVOICE: DocData = {
+  title: 'Invoice',
+  from: ['Brightline Studio', 'hello@brightline.studio'],
+  to: ['Noah Müller', 'Fabrikam GmbH'],
+  subject: 'Website redesign',
+  meta: [
+    ['Invoice', 'Inv-Dec-2026-1007'],
+    ['Issue Date', '22 Dec 2026'],
+    ['Due Date', '15 Jan 2027'],
+  ],
+  items: ITEMS.map(([n, q, p], i) => [String(i + 1), n, q, p]),
+  totals: [
+    ['Subtotal', '$6400.00'],
+    ['Total Tax', '$0.00'],
+    ['Total', '$6400.00'],
+  ],
+};
+
+type InvState = { scroll: number; press: 'print' | 'download' | null; busy: boolean };
+const INV_START: InvState = { scroll: 0, press: null, busy: false };
+
+function InvoicePage({ st }: { st: InvState }) {
+  const soft = (on: boolean) => (on ? '#E6E4DE' : K.soft);
+  return (
+    <div className="absolute inset-0">
+      <div className="absolute text-[24px] leading-8 font-semibold" style={{ left: 20, top: 26 }}>
+        Invoice
+      </div>
+      <div className="absolute flex items-center gap-2" style={{ right: 24, top: 21 }}>
+        <span className="flex h-8 w-8 items-center justify-center rounded-md" style={{ background: K.brainBg, color: K.infoEm }}>
+          <Brain size={15} strokeWidth={1.75} />
+        </span>
+        <span className="mr-6 flex h-[42px] items-center gap-1.5 rounded-lg px-4 text-[14px] font-medium" style={{ background: K.soft, color: K.muted }}>
+          Draft
+          <ChevronDown size={14} strokeWidth={2} />
+        </span>
+        <span
+          data-t="print"
+          className="flex h-[42px] w-[42px] items-center justify-center rounded-lg transition-colors"
+          style={{ background: soft(st.press === 'print'), transform: st.press === 'print' ? 'scale(.96)' : 'none' }}
+        >
+          <Printer size={16} strokeWidth={1.75} />
+        </span>
+        <span data-t="download" className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium transition-colors" style={{ background: soft(st.press === 'download') }}>
+          {st.busy ? <Spinner size={14} /> : <Download size={15} strokeWidth={1.75} />}
+          Download
+        </span>
+        <span className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium text-white" style={{ background: K.pri }}>
+          <SquarePen size={15} strokeWidth={1.75} />
+          Edit Invoice
+        </span>
+        <span className="flex h-[42px] w-[42px] items-center justify-center rounded-lg border bg-white" style={{ borderColor: K.line }}>
+          <Ellipsis size={17} strokeWidth={2} />
+        </span>
+      </div>
+      <div className="absolute h-px" style={{ left: 20, right: 24, top: 79, background: K.line }} />
+      <div className="absolute transition-transform duration-700 ease-in-out" style={{ left: 191, top: 100, width: 768, height: DOC_H, transform: `translateY(-${st.scroll}px)` }}>
+        <BandDoc c={K.doc} d={INVOICE} logo />
+      </div>
+      <div className="absolute rounded-lg border" style={{ right: 24, top: 100, width: 350, height: 118, background: K.soft, borderColor: K.line }}>
+        <div className="mx-4 border-b pt-3 pb-2.5 text-[14px] font-semibold" style={{ borderColor: K.line }}>
+          Activity
+        </div>
+        <div className="mx-4 mt-2.5 flex text-[14px] font-medium">
+          <span className="border-b-2 px-2.5 pb-1.5" style={{ borderColor: K.pri, color: K.pri }}>
+            Activity
+          </span>
+        </div>
+        <div className="mx-4 mt-4 text-[14px]" style={{ color: K.muted }}>
+          No activity yet.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const CONVERT_LIST: ListState = { rows: acceptQ(RECENT), fresh: null, hot: null, accepted: true };
+
+export function QuoteAppConvertScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [ui, setUi] = useState<ManageUI>(UI_START);
+  const [inv, setInv] = useState<InvState>(INV_START);
+  const [page, setPage] = useState<'list' | 'invoice'>('list');
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const iset = (p: Partial<InvState>) => setInv((o) => ({ ...o, ...p }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // The accepted quote's actions menu
+      await clickOn(s, R(), setCur, 'more-q1003');
+      setUi({ ...UI_START, row: { id: 'q1003', hot: null } });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'rm-Convert to Invoice', { travel: 550 });
+      setUi({ ...UI_START, row: { id: 'q1003', hot: 'Convert to Invoice' } });
+      await s.wait(250);
+      setUi(UI_START);
+      await s.wait(350);
+      setPage('invoice');
+      await s.wait(1600);
+
+      // Read down to the totals
+      setCur(CURSOR_HIDDEN);
+      iset({ scroll: 250 });
+      await s.wait(1700);
+      iset({ scroll: 0 });
+      await s.wait(900);
+
+      // Print it
+      await clickOn(s, R(), setCur, 'print', { travel: 800 });
+      iset({ press: 'print' });
+      await s.wait(350);
+      iset({ press: null });
+      await s.wait(900);
+
+      // Or download the PDF
+      await clickOn(s, R(), setCur, 'download', { travel: 450 });
+      iset({ press: 'download', busy: true });
+      await s.wait(1200);
+      iset({ press: null, busy: false });
+      await s.wait(1800);
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setUi(UI_START);
+        setInv(INV_START);
+        setPage('list');
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setUi(UI_START);
+        setInv(INV_START);
+        setPage('invoice');
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1400,
+    },
+  );
+
+  const on = page === 'invoice';
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell crumbs={on ? ['Invoices', 'Inv-Dec-2026-1007'] : ['Quotations']}>
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: on ? 0 : 1 }}>
+            <QuotationsPage st={CONVERT_LIST} ui={ui} />
+          </div>
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: on ? 1 : 0, background: K.bg, pointerEvents: 'none' }}>
+            <InvoicePage st={inv} />
           </div>
         </Shell>
         <Cursor state={cur} />

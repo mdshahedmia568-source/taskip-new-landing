@@ -30,6 +30,8 @@ export type ScreenId =
   | 'quoteApp'
   | 'quoteAppManage'
   | 'quoteAppBuild'
+  | 'quoteAppBrand'
+  | 'quoteAppConvert'
   | 'quoteManage'
   | 'quoteBuild'
   | 'quoteBrand'
@@ -81,6 +83,8 @@ export function screenRatio(id: ScreenId): number {
     quoteApp: 1600 / 956,
     quoteAppManage: 1600 / 956,
     quoteAppBuild: 1600 / 956,
+    quoteAppBrand: 1600 / 956,
+    quoteAppConvert: 1600 / 956,
     quoteManage: 1440 / 804,
     quoteBuild: 1440 / 804,
     quoteBrand: 1440 / 804,

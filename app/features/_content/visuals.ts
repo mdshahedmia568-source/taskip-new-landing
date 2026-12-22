@@ -12,8 +12,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'invoicing-software': { hero: 'invoicePaid', sections: ['invoicePublish', 'invoiceEmail', 'invoicePayments', 'invoiceGateways', 'invoiceTemplates'] },
   // Contacts → Leads view · Import + New contact · Activities timeline · New event · Lead → Client (live app UI)
   'lead-management': { hero: 'leadContacts', sections: ['leadCapture', 'leadActivity', 'leadSchedule', 'leadConvert'] },
-  // Hero: Quotations list → Create sheet → quotation page (live app UI) · Manage (live UI) · Build (live UI) quotes · Your brand · Convert to invoices
-  'quotation-software': { hero: 'quoteApp', sections: ['quoteAppManage', 'quoteAppBuild', 'quoteBrand', 'quoteConvert'] },
+  // Hero: Quotations list → Create sheet → quotation page (live app UI) · Manage · Build · Brand · Convert (all live app UI)
+  'quotation-software': { hero: 'quoteApp', sections: ['quoteAppManage', 'quoteAppBuild', 'quoteAppBrand', 'quoteAppConvert'] },
   // Tiered packages · Intake · Showcase · Paid on order · Automated onboarding
   'service-catalog': { hero: 'service', sections: ['service', 'list:forms', 'service', 'invoicePaid', 'workflow'] },
   // Progress · Communication · Invoices · Branding
