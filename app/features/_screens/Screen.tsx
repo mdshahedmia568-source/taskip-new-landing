@@ -40,6 +40,8 @@ const LeadActivityScreen = dynamic(() => import('./LeadAppScreens').then((m) => 
 const LeadScheduleScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadScheduleScreen), { ssr: false });
 const LeadConvertScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadConvertScreen), { ssr: false });
 const QuoteAppScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppScreen), { ssr: false });
+const QuoteAppManageScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppManageScreen), { ssr: false });
+const QuoteAppBuildScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppBuildScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -79,6 +81,8 @@ const FIXED: Record<string, ComponentType> = {
   invoiceEdit: InvoiceScreen,
   invoicePaid: PaymentScreen,
   quoteApp: QuoteAppScreen,
+  quoteAppManage: QuoteAppManageScreen,
+  quoteAppBuild: QuoteAppBuildScreen,
   quoteManage: QuoteManageScreen,
   quoteBuild: QuoteBuildScreen,
   quoteBrand: QuoteBrandScreen,

@@ -2,8 +2,11 @@
 
 import { useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import {
+  ArrowLeft,
   BellRing,
+  Briefcase,
   Brain,
+  Check,
   CalendarDays,
   ChevronDown,
   ChevronRight,
@@ -20,6 +23,7 @@ import {
   ExternalLink,
   FileText,
   Funnel,
+  History,
   House,
   Inbox,
   KeyRound,
@@ -48,6 +52,9 @@ import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, Spinner, clickOn, useScript, 
  * sheet with the client picker, and the quotation page (document preview, status, actions menu and
  * the Activity panel). Colours are the app's own CSS variables and every size was measured on the
  * live page, then laid out at a 1600px wide viewport. Names, numbers and the brand are fictional.
+ *
+ * Steps 1 and 2 (QuoteAppManageScreen, QuoteAppBuildScreen) reuse the same shell: Sort By Date, Filter and
+ * the row status menu; then Create New Quotation and the quotation editor (items, discount, tax, currency).
  *
  * Hero: create a quotation, open one that was sent, the client views and accepts it, convert it to
  * an invoice, back to the list.
@@ -159,7 +166,7 @@ function Rail() {
   );
 }
 
-function Topbar({ t }: { t?: string }) {
+function Topbar({ t, edit }: { t?: string; edit?: boolean }) {
   const circle = (right: number, node: ReactNode, bg: string = K.soft, color: string = K.fg) => (
     <span className="absolute flex items-center justify-center rounded-full" style={{ right, top: 20, width: 32, height: 32, background: bg, color }}>
       {node}
@@ -170,9 +177,21 @@ function Topbar({ t }: { t?: string }) {
       <div className="absolute flex items-center gap-2" style={{ left: 34, top: 22, height: 28 }}>
         <House size={16} strokeWidth={1.75} style={{ color: K.muted }} />
         <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
-        <span data-t={t} className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
+        <span
+          data-t={t}
+          className="flex h-7 items-center rounded-md px-2 text-[13px]"
+          style={{ background: edit ? 'transparent' : K.soft, fontWeight: edit ? 400 : 600, color: edit ? K.muted : K.fg }}
+        >
           Quotations
         </span>
+        {edit && (
+          <>
+            <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
+            <span className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
+              Edit
+            </span>
+          </>
+        )}
       </div>
       <span className="absolute flex items-center justify-center rounded-full text-white" style={{ right: 368, top: 18, width: 36, height: 36, background: K.pri }}>
         <Plus size={18} strokeWidth={2} />
@@ -229,7 +248,10 @@ function Box16() {
 
 function QuoteRow({ q, fresh, hot }: { q: Quote; fresh?: boolean; hot?: boolean }) {
   return (
-    <div className="flex items-center transition-colors duration-500" style={{ height: 53, borderBottom: `1px solid ${K.lineSoft}`, background: fresh ? 'rgba(0,179,137,.07)' : hot ? '#F4F3EF' : 'transparent' }}>
+    <div
+      className="flex items-center transition-colors duration-500"
+      style={{ height: 53, borderBottom: `1px solid ${K.lineSoft}`, background: fresh ? 'rgba(0,179,137,.07)' : hot ? '#F4F3EF' : 'transparent' }}
+    >
       <span className="flex justify-center" style={{ width: COLS[0] }}>
         <Box16 />
       </span>
@@ -255,7 +277,9 @@ function QuoteRow({ q, fresh, hot }: { q: Quote; fresh?: boolean; hot?: boolean 
         {q.amount}
       </span>
       <span style={{ width: COLS[5], paddingLeft: 12 }}>
-        <StatusBadge s={q.status} />
+        <span data-t={`st-${q.id}`} className="inline-flex">
+          <StatusBadge s={q.status} />
+        </span>
       </span>
       <span className="flex justify-end" style={{ width: COLS[6], paddingRight: 110 }}>
         <span className="flex h-[22px] w-[26px] items-center justify-center rounded border bg-white" style={{ borderColor: K.line, color: K.muted }}>
@@ -285,7 +309,19 @@ function SumCard({ title, sub, edge, w, icons }: { title: string; sub: string; e
 
 type ListState = { rows: Quote[]; fresh: string | null; hot: string | null; accepted: boolean };
 
-function QuotationsPage({ st }: { st: ListState }) {
+function QuotationsPage({ st, ui }: { st: ListState; ui?: ManageUI }) {
+  const btn = (icon: ReactNode, l: string, h: number, t?: string, on?: boolean, caret?: boolean) => (
+    <span
+      data-t={t}
+      className="inline-flex items-center gap-2 rounded-md border bg-white px-3.5 text-[14px] whitespace-nowrap"
+      style={{ height: h, borderColor: on ? K.fg : K.line, fontWeight: h === 36 ? 500 : 400, boxShadow: on ? `0 0 0 1px ${K.fg}` : 'none' }}
+    >
+      {icon}
+      {l}
+      {caret && <ChevronDown size={14} strokeWidth={1.75} style={{ color: K.muted, transform: on ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />}
+    </span>
+  );
+  const rowIdx = ui?.status ? st.rows.findIndex((q) => q.id === ui.status!.id) : -1;
   return (
     <div className="absolute inset-0">
       <div className="absolute text-[24px] leading-8 font-semibold" style={{ left: 20, top: 21 }}>
@@ -293,7 +329,10 @@ function QuotationsPage({ st }: { st: ListState }) {
       </div>
 
       {/* Quick summary */}
-      <div className="absolute rounded-xl border" style={{ left: 20, right: 20, top: 65, height: 246, borderColor: '#E3E4F4', backgroundImage: 'linear-gradient(to right, rgb(245,243,255), rgb(238,242,255))' }}>
+      <div
+        className="absolute rounded-xl border"
+        style={{ left: 20, right: 20, top: 65, height: 246, borderColor: '#E3E4F4', backgroundImage: 'linear-gradient(to right, rgb(245,243,255), rgb(238,242,255))' }}
+      >
         <div className="absolute flex items-center gap-2 text-[14px] font-semibold" style={{ left: 25, top: 17 }}>
           <Sparkles size={14} strokeWidth={1.75} style={{ color: K.pri }} />
           Quick summary
@@ -326,18 +365,16 @@ function QuotationsPage({ st }: { st: ListState }) {
         </span>
       </div>
       <div className="absolute flex items-center gap-2" style={{ right: 20, top: 335, height: 42 }}>
-        {[
-          [<Funnel key="f" size={15} strokeWidth={1.75} />, 'Filter', 40],
-          [null, 'Sort By Date', 40],
-          [<Columns3 key="c" size={15} strokeWidth={1.75} />, 'Fields', 36],
-          [<Settings key="s" size={15} strokeWidth={1.75} />, 'Quotation settings', 36],
-        ].map(([icon, l, h]) => (
-          <span key={l as string} className="inline-flex items-center gap-2 rounded-md border bg-white px-3.5 text-[14px] whitespace-nowrap" style={{ height: h as number, borderColor: K.line, fontWeight: (h as number) === 36 ? 500 : 400 }}>
-            {icon as ReactNode}
-            {l as string}
-            {(l === 'Filter' || l === 'Sort By Date') && <ChevronDown size={14} strokeWidth={1.75} style={{ color: K.muted }} />}
-          </span>
-        ))}
+        <span className="relative z-20">
+          {btn(<Funnel size={15} strokeWidth={1.75} />, 'Filter', 40, 'filter', !!ui?.filterOpen || !!ui?.filter, true)}
+          {ui && <FilterMenu open={ui.filterOpen} hot={ui.filterHot} value={ui.filter} />}
+        </span>
+        <span className="relative z-20">
+          {btn(null, 'Sort By Date', 40, 'sort', !!ui?.sortOpen, true)}
+          {ui && <DatePopover open={ui.sortOpen} preset={ui.preset} />}
+        </span>
+        {btn(<Columns3 size={15} strokeWidth={1.75} />, 'Fields', 36)}
+        {btn(<Settings size={15} strokeWidth={1.75} />, 'Quotation settings', 36)}
         <span data-t="create" className="inline-flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium whitespace-nowrap text-white" style={{ background: K.pri }}>
           <Plus size={15} strokeWidth={2} />
           Create quotation
@@ -361,6 +398,7 @@ function QuotationsPage({ st }: { st: ListState }) {
             <QuoteRow q={q} fresh={q.id === st.fresh} hot={q.id === st.hot} />
           </div>
         ))}
+        {ui?.status && rowIdx >= 0 && <StatusMenu st={ui.status} top={36 + rowIdx * 53 + 42} />}
         <div className="flex items-center text-[12.5px]" style={{ height: 48, color: K.muted, background: K.bg }}>
           <span style={{ paddingLeft: 16 }}>
             1–{st.rows.length} of {st.rows.length}
@@ -404,14 +442,21 @@ function SheetField({ label, top, children }: { label: string; top: number; chil
 
 function CreateSheet({ st }: { st: SheetState }) {
   const box = (top: number, h: number, t: string, children: ReactNode, focus?: boolean) => (
-    <div data-t={t} className="absolute flex items-center gap-2.5 rounded-md border bg-white px-4 text-[14px]" style={{ left: 25, right: 28, top, height: h, borderColor: focus ? K.pri : K.line, boxShadow: focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none' }}>
+    <div
+      data-t={t}
+      className="absolute flex items-center gap-2.5 rounded-md border bg-white px-4 text-[14px]"
+      style={{ left: 25, right: 28, top, height: h, borderColor: focus ? K.pri : K.line, boxShadow: focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none' }}
+    >
       {children}
     </div>
   );
   return (
     <>
       <div className="absolute inset-0 z-30 transition-opacity duration-300" style={{ background: 'rgba(0,0,0,.4)', opacity: st.on ? 1 : 0, pointerEvents: 'none' }} />
-      <div className="absolute top-0 bottom-0 z-40 transition-transform duration-500 ease-out" style={{ right: 0, width: 500, background: K.bg, transform: st.on ? 'translateX(0)' : 'translateX(105%)', boxShadow: '-8px 0 24px rgba(0,0,0,.08)' }}>
+      <div
+        className="absolute top-0 bottom-0 z-40 transition-transform duration-500 ease-out"
+        style={{ right: 0, width: 500, background: K.bg, transform: st.on ? 'translateX(0)' : 'translateX(105%)', boxShadow: '-8px 0 24px rgba(0,0,0,.08)' }}
+      >
         <div className="absolute text-[20px] leading-7 font-semibold" style={{ left: 25, top: 24 }}>
           Create New Quotation
         </div>
@@ -493,7 +538,15 @@ function CreateSheet({ st }: { st: SheetState }) {
         {/* Client picker */}
         <div
           className="absolute z-10 overflow-hidden rounded-md border bg-white transition-all duration-200"
-          style={{ left: 25, top: 257, width: 298, borderColor: K.line, boxShadow: '0 8px 24px rgba(0,0,0,.1)', opacity: st.picker ? 1 : 0, transform: st.picker ? 'translateY(0)' : 'translateY(-4px)' }}
+          style={{
+            left: 25,
+            top: 257,
+            width: 298,
+            borderColor: K.line,
+            boxShadow: '0 8px 24px rgba(0,0,0,.1)',
+            opacity: st.picker ? 1 : 0,
+            transform: st.picker ? 'translateY(0)' : 'translateY(-4px)',
+          }}
         >
           <div className="flex h-9 items-center gap-2 border-b px-3 text-[13.5px]" style={{ borderColor: K.line, color: K.muted }}>
             <Search size={14} strokeWidth={1.75} />
@@ -505,7 +558,11 @@ function CreateSheet({ st }: { st: SheetState }) {
             </div>
             {['Ava Thompson', ...PICK].map((n, i) => (
               <div key={n + i}>
-                <div data-t={i === 0 ? 'pick-recent' : `pick-${n}`} className="flex h-[30px] items-center gap-2 rounded px-1.5 text-[13.5px]" style={{ background: (i === 0 && !st.pickHot) || st.pickHot === n ? K.soft : 'transparent' }}>
+                <div
+                  data-t={i === 0 ? 'pick-recent' : `pick-${n}`}
+                  className="flex h-[30px] items-center gap-2 rounded px-1.5 text-[13.5px]"
+                  style={{ background: (i === 0 && !st.pickHot) || st.pickHot === n ? K.soft : 'transparent' }}
+                >
                   <Ava name={n} size={18} />
                   {n}
                 </div>
@@ -569,15 +626,9 @@ function DocLogo({ size = 1 }: { size?: number }) {
   );
 }
 
-function QuoteDoc({ accepted }: { accepted: boolean }) {
-  const meta: [string, string][] = [
-    ['Quotation', 'Quo-Dec-2026-1003'],
-    ['Created at', '12 Dec 2026'],
-    ['Expired at', '15 Jan 2027'],
-    ['Subject', 'Website redesign'],
-  ];
+function DocHead({ billTo, email, meta }: { billTo: string; email: string; meta: [string, string][] }) {
   return (
-    <div className="absolute overflow-hidden bg-white" style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222' }}>
+    <>
       <div className="absolute top-0 bottom-0 left-0" style={{ width: 26, background: K.doc }} />
       <div className="absolute" style={{ left: 64, top: 46 }}>
         <DocLogo />
@@ -596,10 +647,10 @@ function QuoteDoc({ accepted }: { accepted: boolean }) {
       <div className="absolute" style={{ left: 64, top: 110, width: 324 }}>
         <div className="text-[16px] font-extrabold tracking-[.03em]">BILL TO:</div>
         <div className="mt-1.5 text-[12.5px] leading-[21px] font-bold" style={{ color: '#333' }}>
-          Noah Müller · Fabrikam GmbH
+          {billTo}
         </div>
         <div className="text-[12.5px] leading-[21px]" style={{ color: '#333' }}>
-          noah.mueller@example.com
+          {email}
         </div>
         <div className="mt-6 text-[16px] font-extrabold tracking-[.03em]">QUOTATION</div>
         <div className="mt-1.5">
@@ -613,6 +664,23 @@ function QuoteDoc({ accepted }: { accepted: boolean }) {
           ))}
         </div>
       </div>
+    </>
+  );
+}
+
+function QuoteDoc({ accepted }: { accepted: boolean }) {
+  return (
+    <div className="absolute overflow-hidden bg-white" style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222' }}>
+      <DocHead
+        billTo="Noah Müller · Fabrikam GmbH"
+        email="noah.mueller@example.com"
+        meta={[
+          ['Quotation', 'Quo-Dec-2026-1003'],
+          ['Created at', '12 Dec 2026'],
+          ['Expired at', '15 Jan 2027'],
+          ['Subject', 'Website redesign'],
+        ]}
+      />
 
       {/* Items */}
       <div className="absolute" style={{ left: 34, right: 0, top: 349 }}>
@@ -662,7 +730,10 @@ function QuoteDoc({ accepted }: { accepted: boolean }) {
             <span className="flex h-[33px] items-center justify-center text-[12.5px] font-semibold tracking-[.02em] text-white" style={{ width: 186, background: K.doc }}>
               {l}
             </span>
-            <span className="flex h-[33px] items-center justify-center text-[13px] font-semibold" style={{ width: 104, border: `1.5px solid ${K.doc}`, background: l === 'TOTAL' ? '#EEF0FD' : '#fff' }}>
+            <span
+              className="flex h-[33px] items-center justify-center text-[13px] font-semibold"
+              style={{ width: 104, border: `1.5px solid ${K.doc}`, background: l === 'TOTAL' ? '#EEF0FD' : '#fff' }}
+            >
               {v}
             </span>
           </div>
@@ -738,7 +809,10 @@ function QuotePage({ st }: { st: DetailState }) {
         <span className="mr-1 flex h-8 w-8 items-center justify-center rounded-full" style={{ background: K.brainBg, color: K.infoEm }}>
           <Brain size={15} strokeWidth={1.75} />
         </span>
-        <span className="flex h-[42px] items-center gap-1.5 rounded-lg px-4 text-[14px] font-medium transition-colors duration-500" style={{ background: acc ? K.okBg : K.infoBg, color: acc ? K.okEm : K.infoEm }}>
+        <span
+          className="flex h-[42px] items-center gap-1.5 rounded-lg px-4 text-[14px] font-medium transition-colors duration-500"
+          style={{ background: acc ? K.okBg : K.infoBg, color: acc ? K.okEm : K.infoEm }}
+        >
           {st.status}
           {!acc && <ChevronDown size={14} strokeWidth={2} />}
         </span>
@@ -901,7 +975,10 @@ export function QuoteAppScreen() {
           <style>{'@keyframes qa-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'}</style>
           <Rail />
           <Topbar t="crumb" />
-          <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: RAIL - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
+          <span
+            className="absolute z-10 flex items-center justify-center rounded-full border bg-white"
+            style={{ left: RAIL - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}
+          >
             <ChevronRight size={12} strokeWidth={2} />
           </span>
           <div className="absolute overflow-hidden" style={{ left: RAIL, top: TOP, right: 0, bottom: 0 }}>
@@ -914,6 +991,708 @@ export function QuoteAppScreen() {
           </div>
           <CreateSheet st={sh} />
         </div>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── List controls: the Filter menu, the Sort By Date popover and a row's status menu ── */
+
+type StatusMenuSt = { id: string; tab: 'ACTIVE' | 'OUTCOME' | 'CLOSED'; hot: string | null };
+type ManageUI = { filterOpen: boolean; filterHot: string | null; filter: string | null; sortOpen: boolean; preset: string | null; status: StatusMenuSt | null };
+const UI_START: ManageUI = { filterOpen: false, filterHot: null, filter: null, sortOpen: false, preset: null, status: null };
+
+const pop = (open: boolean): CSSProperties => ({
+  opacity: open ? 1 : 0,
+  transform: open ? 'translateY(0)' : 'translateY(-4px)',
+  pointerEvents: 'none',
+  borderColor: K.line,
+  boxShadow: '0 8px 24px rgba(0,0,0,.1)',
+});
+
+const FILTERS = ['No Filter', 'Draft', 'Sent', 'Accepted', 'Rejected', 'Expired', 'Closed', 'Converted to Invoice', 'Viewed'];
+
+function FilterMenu({ open, hot, value }: { open: boolean; hot: string | null; value: string | null }) {
+  return (
+    <div className="absolute rounded-md border bg-white p-1 transition-all duration-200" style={{ left: 0, top: 46, width: 185, ...pop(open) }}>
+      {FILTERS.map((f) => (
+        <div key={f} data-t={`f-${f}`} className="flex h-8 items-center rounded px-3 text-[14px] whitespace-nowrap" style={{ background: (hot ?? value ?? 'No Filter') === f ? K.soft : 'transparent' }}>
+          {f}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const PRESETS = ['Yesterday', 'Last 7 days', 'Last 14 days', 'Last 30 days', 'This Week', 'Last Week', 'Last Month'];
+type Day = { d: number; m: number };
+const days = (m: number, a: number, b: number): Day[] => Array.from({ length: b - a + 1 }, (_, i) => ({ d: a + i, m }));
+const NOV: Day[] = [...days(11, 1, 30), ...days(12, 1, 5)];
+const DEC: Day[] = [...days(11, 29, 30), ...days(12, 1, 31), ...days(1, 1, 2)];
+
+function Month({ x, title, cells, month, on, side }: { x: number; title: string; cells: Day[]; month: number; on: boolean; side: 'l' | 'r' }) {
+  const inRange = (c: Day) => on && ((c.m === 11 && c.d >= 23) || (c.m === 12 && c.d <= 22));
+  const end = (c: Day) => (c.m === 12 && c.d === 22) || (on && c.m === 11 && c.d === 23);
+  const Chev = side === 'l' ? ChevronLeft : ChevronRight;
+  return (
+    <>
+      <span className="absolute flex items-center justify-center" style={{ left: side === 'l' ? x - 16 : x + 198 - 16, top: 39, width: 32, height: 24 }}>
+        <Chev size={15} strokeWidth={1.75} />
+      </span>
+      <span className="absolute text-center text-[13.5px] font-medium" style={{ left: x, width: 198, top: 41 }}>
+        {title}
+      </span>
+      {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w, i) => (
+        <span key={w} className="absolute text-center text-[12.5px]" style={{ left: x + i * 33 - 16, width: 32, top: 82, color: K.muted }}>
+          {w}
+        </span>
+      ))}
+      {cells.map((c, i) => {
+        const own = c.m === month;
+        const e = own && end(c);
+        const r = own && inRange(c);
+        return (
+          <span
+            key={i}
+            className="absolute flex items-center justify-center rounded-md text-[13px] transition-colors duration-300"
+            style={{
+              left: x + (i % 7) * 33 - 16,
+              top: 113 + Math.floor(i / 7) * 40,
+              width: 32,
+              height: 32,
+              color: e ? '#fff' : own ? K.fg : '#A8A29E',
+              background: e ? K.pri : r ? 'rgba(0,179,137,.12)' : 'transparent',
+              fontWeight: e ? 600 : 400,
+            }}
+          >
+            {c.d}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+function DatePopover({ open, preset }: { open: boolean; preset: string | null }) {
+  const on = preset === 'Last 30 days';
+  const box = (left: number, v: string) => (
+    <span className="absolute flex items-center justify-center rounded-md border bg-white text-[13px] tracking-[.02em]" style={{ left, top: 388, width: 124, height: 38, borderColor: K.line }}>
+      {v}
+    </span>
+  );
+  return (
+    <div className="absolute rounded-lg border bg-white transition-all duration-200" style={{ right: 0, top: 46, width: 687, height: 457, ...pop(open) }}>
+      {PRESETS.map((p, i) => (
+        <span
+          key={p}
+          data-t={`p-${p}`}
+          className="absolute flex h-8 items-center rounded-md px-3 text-[14px] whitespace-nowrap transition-colors"
+          style={{ left: 18, top: 28 + i * 44, background: preset === p ? K.soft : 'transparent', fontWeight: preset === p ? 500 : 400 }}
+        >
+          {p}
+        </span>
+      ))}
+      <Month x={210} title="November 2026" cells={NOV} month={11} on={on} side="l" />
+      <Month x={449} title="December 2026" cells={DEC} month={12} on={on} side="r" />
+      <span className="absolute h-px" style={{ left: 0, right: 0, top: 368, background: K.line }} />
+      {box(17, on ? '11 / 23 / 2026' : '12 / 22 / 2026')}
+      <span className="absolute text-[13px]" style={{ left: 147, top: 397, color: K.muted }}>
+        –
+      </span>
+      {box(162, '12 / 22 / 2026')}
+      <span className="absolute flex items-center justify-center rounded-md border bg-white text-[14px] font-medium" style={{ left: 442, top: 388, width: 112, height: 38, borderColor: K.line }}>
+        Cancel
+      </span>
+      <span data-t="apply" className="absolute flex items-center justify-center rounded-md text-[14px] font-medium text-white" style={{ left: 563, top: 388, width: 106, height: 38, background: K.pri }}>
+        Apply Filter
+      </span>
+    </div>
+  );
+}
+
+const ST_TABS: Record<StatusMenuSt['tab'], [string, string, string][]> = {
+  ACTIVE: [
+    ['Draft', K.soft, K.muted],
+    ['Sent', K.infoBg, K.infoEm],
+  ],
+  OUTCOME: [
+    ['Accepted', K.okBg, K.okEm],
+    ['Rejected', 'rgba(239,68,68,.16)', '#B42318'],
+    ['Expired', 'rgba(245,158,11,.18)', '#93370D'],
+  ],
+  CLOSED: [['Closed', K.soft, K.muted]],
+};
+
+function StatusMenu({ st, top }: { st: StatusMenuSt; top: number }) {
+  return (
+    <div className="absolute z-20 rounded-lg border bg-white p-1.5" style={{ left: 1106, top, width: 196, borderColor: K.line, boxShadow: '0 8px 24px rgba(0,0,0,.1)', animation: 'qa-in .2s ease' }}>
+      <div className="flex rounded-md p-0.5" style={{ background: K.soft }}>
+        {(['ACTIVE', 'OUTCOME', 'CLOSED'] as const).map((t) => (
+          <span
+            key={t}
+            data-t={`tab-${t}`}
+            className="flex h-6 flex-1 items-center justify-center rounded text-[10px] font-medium tracking-[.04em]"
+            style={{ background: st.tab === t ? '#fff' : 'transparent', color: st.tab === t ? K.fg : K.muted, boxShadow: st.tab === t ? '0 1px 2px rgba(0,0,0,.08)' : 'none' }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <div className="mt-1.5 flex flex-col gap-1">
+        {ST_TABS[st.tab].map(([l, bg, fg]) => (
+          <span key={l} data-t={`o-${l}`} className="flex h-[30px] items-center rounded-md px-2.5 text-[13px]" style={{ background: bg, color: fg, boxShadow: st.hot === l ? `inset 0 0 0 1.5px ${fg}` : 'none' }}>
+            {l}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Shared frame for the step screens ── */
+
+function Shell({ children, edit, after }: { children: ReactNode; edit?: boolean; after?: ReactNode }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
+      <style>{'@keyframes qa-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'}</style>
+      <Rail />
+      <Topbar edit={edit} />
+      <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: RAIL - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
+        <ChevronRight size={12} strokeWidth={2} />
+      </span>
+      <div className="absolute overflow-hidden" style={{ left: RAIL, top: TOP, right: 0, bottom: 0 }}>
+        {children}
+      </div>
+      {after}
+    </div>
+  );
+}
+
+/* ── Step 1: manage every quotation — sort by date, filter, set the status ── */
+
+const MANAGE_ROWS: Quote[] = [
+  { id: 'q1006', no: 'Quo-Dec-2026-1006', subject: 'Landing page', to: 'Ethan Brooks', due: '20 Jan 2027', amount: '$2100.00', status: 'Sent', link: true },
+  QUOTES[0],
+  QUOTES[1],
+  QUOTES[2],
+  { ...QUOTES[3], due: '14 Nov 2026' },
+  { id: 'q0999', no: 'Quo-Nov-2026-0999', subject: 'Logo design', to: 'Henry Clark', due: '09 Nov 2026', amount: '$800.00', status: 'Sent', link: true },
+];
+const RECENT = MANAGE_ROWS.slice(0, 4);
+const MANAGE_START: ListState = { rows: MANAGE_ROWS, fresh: null, hot: null, accepted: false };
+const acceptQ = (rows: Quote[]) => rows.map((q) => (q.id === 'q1003' ? { ...q, status: 'Accepted' as const } : q));
+
+export function QuoteAppManageScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [list, setList] = useState<ListState>(MANAGE_START);
+  const [ui, setUi] = useState<ManageUI>(UI_START);
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const uset = (p: Partial<ManageUI>) => setUi((o) => ({ ...o, ...p }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // Sort by date: the last 30 days
+      await clickOn(s, R(), setCur, 'sort');
+      uset({ sortOpen: true });
+      await s.wait(800);
+      await clickOn(s, R(), setCur, 'p-Last 30 days', { travel: 600 });
+      uset({ preset: 'Last 30 days' });
+      await s.wait(1000);
+      await clickOn(s, R(), setCur, 'apply', { travel: 650 });
+      uset({ sortOpen: false });
+      setList((o) => ({ ...o, rows: RECENT }));
+      await s.wait(1300);
+
+      // Filter: only the quotes the client has opened
+      await clickOn(s, R(), setCur, 'filter', { travel: 600 });
+      uset({ filterOpen: true });
+      await s.wait(650);
+      await clickOn(s, R(), setCur, 'f-Viewed', { travel: 550 });
+      uset({ filterHot: 'Viewed' });
+      await s.wait(200);
+      uset({ filterOpen: false, filterHot: null, filter: 'Viewed' });
+      setList((o) => ({ ...o, rows: o.rows.filter((q) => q.id === 'q1003') }));
+      await s.wait(1400);
+
+      // The client said yes: set the status
+      await clickOn(s, R(), setCur, 'st-q1003', { travel: 700 });
+      uset({ status: { id: 'q1003', tab: 'ACTIVE', hot: null } });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'tab-OUTCOME', { travel: 400 });
+      uset({ status: { id: 'q1003', tab: 'OUTCOME', hot: null } });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'o-Accepted', { travel: 400 });
+      uset({ status: { id: 'q1003', tab: 'OUTCOME', hot: 'Accepted' } });
+      await s.wait(220);
+      uset({ status: null });
+      setList((o) => ({ ...o, accepted: true, rows: acceptQ(o.rows) }));
+      await s.wait(1800);
+
+      // Clear the filter
+      await clickOn(s, R(), setCur, 'filter', { travel: 650 });
+      uset({ filterOpen: true });
+      await s.wait(550);
+      await clickOn(s, R(), setCur, 'f-No Filter', { travel: 450 });
+      uset({ filterHot: 'No Filter' });
+      await s.wait(200);
+      uset({ filterOpen: false, filterHot: null, filter: null });
+      setList((o) => ({ ...o, rows: acceptQ(RECENT) }));
+      await s.wait(1700);
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setList(MANAGE_START);
+        setUi(UI_START);
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setList({ rows: acceptQ(RECENT), fresh: null, hot: null, accepted: true });
+        setUi({ ...UI_START, preset: 'Last 30 days' });
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1400,
+    },
+  );
+
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell>
+          <QuotationsPage st={list} ui={ui} />
+        </Shell>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── Step 2: create a quotation and build it — items, quantities, discount, tax, currency ── */
+
+type Line = { name: string; qty: string; price: string };
+type EdState = { lines: Line[]; focus: string | null; disc: string; tax: string; cur: 'USD' | 'EUR'; curOpen: boolean; curQ: string; saving: boolean; saved: boolean };
+const ED_START: EdState = { lines: [], focus: null, disc: '', tax: '', cur: 'USD', curOpen: false, curQ: '', saving: false, saved: false };
+const LINES: Line[] = [
+  { name: 'UX & UI design', qty: '1', price: '2400' },
+  { name: 'iOS & Android app', qty: '2', price: '3000' },
+  { name: 'QA & launch', qty: '1', price: '1200' },
+];
+
+const num = (v: string) => parseFloat(v) || 0;
+const sums = (st: EdState) => {
+  const sub = st.lines.reduce((a, l) => a + num(l.qty) * num(l.price), 0);
+  const disc = (sub * num(st.disc)) / 100;
+  const tax = ((sub - disc) * num(st.tax)) / 100;
+  return { sub, disc, tax, total: sub - disc + tax };
+};
+
+const CURS: [string, string][] = [
+  ['sh', 'Saint Helena pound (SHP)'],
+  ['kr', 'Won (KRW)'],
+  ['ag', 'Eastern Caribbean dollar (XCD)'],
+  ['cd', 'Congolese Franc (CDF)'],
+  ['et', 'Ethiopian birr (ETB)'],
+  ['eu', 'Euro (EUR)'],
+  ['pl', 'Polish zloty (PLN)'],
+];
+
+function LineRow({ l, i, focus, sym }: { l: Line; i: number; focus: string | null; sym: string }) {
+  const on = !!focus && focus.endsWith(`-${i}`);
+  const f = (k: string) => focus === `${k}-${i}`;
+  const cell = (k: string, v: string, w: number) =>
+    on ? (
+      <span
+        data-t={`${k}-${i}`}
+        className="flex items-center rounded border bg-white px-2 text-[12.5px]"
+        style={{ width: w, height: 30, borderColor: f(k) ? K.doc : '#D4D4D4', boxShadow: f(k) ? '0 0 0 2px rgba(82,92,235,.15)' : 'none', justifyContent: k === 'q' ? 'center' : 'flex-start' }}
+      >
+        {v}
+        {f(k) && <Caret />}
+      </span>
+    ) : (
+      <span data-t={`${k}-${i}`}>{v}</span>
+    );
+  const amt = num(l.qty) * num(l.price);
+  return (
+    <div className="relative flex border-b text-[12.5px]" style={{ height: 65, borderColor: '#E5E5E5', color: '#333', animation: 'qa-in .3s ease' }}>
+      <div style={{ width: 448, paddingLeft: 30, paddingTop: 12 }}>
+        <div data-t={`n-${i}`} className="flex items-center text-[14px]" style={{ height: 20, color: l.name ? '#222' : '#9A9A9A', fontWeight: l.name ? 500 : 400 }}>
+          {l.name || (f('n') ? '' : 'Enter item name')}
+          {f('n') && <Caret />}
+        </div>
+        <div className="mt-1 text-[12px]" style={{ color: '#A3A3A3' }}>
+          Enter description...
+        </div>
+      </div>
+      {on && (
+        <span className="absolute flex gap-1" style={{ left: 339, top: 12, color: '#737373' }}>
+          {[Plus, Copy, X].map((I, k) => (
+            <span key={k} className="flex h-[18px] w-[18px] items-center justify-center rounded-sm border bg-white" style={{ borderColor: '#D4D4D4' }}>
+              <I size={10} strokeWidth={2} />
+            </span>
+          ))}
+        </span>
+      )}
+      <span className="flex items-center justify-center" style={{ width: 70 }}>
+        {cell('q', l.qty, 52)}
+      </span>
+      <span className="flex items-center justify-end gap-1.5" style={{ width: 76 }}>
+        {sym}
+        {cell('p', l.price, 58)}
+      </span>
+      <span className="flex items-center justify-end" style={{ width: 90 }}>
+        {sym}
+        {amt.toFixed(2)}
+      </span>
+    </div>
+  );
+}
+
+function EditDoc({ st }: { st: EdState }) {
+  const sym = st.cur === 'EUR' ? '€' : '$';
+  const t = sums(st);
+  const money = (n: number) => `${sym}${n.toFixed(2)}`;
+  const rows: [string, string, string][] = [
+    ['sub', 'SUBTOTAL', money(t.sub)],
+    ['tax', num(st.tax) ? `TAX (${num(st.tax)}%)` : 'TOTAL TAX', money(t.tax)],
+    ...(num(st.disc) ? [['disc', `DISCOUNT (${num(st.disc)}%)`, money(t.disc)] as [string, string, string]] : []),
+    ['total', 'TOTAL', money(t.total)],
+  ];
+  const tTop = 389 + st.lines.length * 65 + 56 + 28;
+  const bottom = 112 + tTop + rows.length * 41 + 30;
+  const scroll = Math.max(0, bottom - (H - TOP));
+  return (
+    <div className="absolute overflow-hidden bg-white transition-transform duration-500" style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222', transform: `translateY(-${scroll}px)` }}>
+      <DocHead
+        billTo="Ava Thompson"
+        email="ava.thompson@example.com"
+        meta={[
+          ['Quotation', 'Quo-Dec-2026-1004'],
+          ['Created at', '22 Dec 2026'],
+          ['Expired at', '31 Jan 2027'],
+          ['Subject', 'Mobile app MVP'],
+        ]}
+      />
+      <div className="absolute" style={{ left: 34, right: 0, top: 349 }}>
+        <div className="flex h-10 items-center text-[12.5px] font-semibold tracking-[.03em] text-white" style={{ background: K.doc }}>
+          <span style={{ width: 448, paddingLeft: 30 }}>ITEM(S)</span>
+          <span className="text-center" style={{ width: 70 }}>
+            QTY.
+          </span>
+          <span className="text-right" style={{ width: 76 }}>
+            PRICE
+          </span>
+          <span className="text-right" style={{ width: 90 }}>
+            AMOUNT
+          </span>
+        </div>
+        {st.lines.map((l, i) => (
+          <LineRow key={i} l={l} i={i} focus={st.focus} sym={sym} />
+        ))}
+        <div className="flex items-center gap-5 text-[14px] font-medium" style={{ height: 56, paddingLeft: 18, color: K.pri }}>
+          <span data-t="add-item" className="flex items-center gap-1.5">
+            <Plus size={15} strokeWidth={2} />
+            Add Item
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Briefcase size={14} strokeWidth={1.75} />
+            From Services
+          </span>
+        </div>
+      </div>
+      <div className="absolute" style={{ left: 64, top: tTop + 4 }}>
+        <div className="text-[15px] font-extrabold tracking-[.03em]">DEFAULT NOTE</div>
+        <div className="text-[12.5px]" style={{ color: '#555' }}>
+          Default description
+        </div>
+      </div>
+      <div className="absolute flex flex-col gap-2" style={{ left: 416, top: tTop, width: 300 }}>
+        {rows.map(([k, l, v]) => (
+          <div key={k} className="flex gap-2.5" style={{ animation: k === 'disc' ? 'qa-in .3s ease' : undefined }}>
+            <span className="flex h-[33px] items-center justify-center text-[12.5px] font-semibold tracking-[.02em] text-white" style={{ width: 186, background: K.doc }}>
+              {l}
+            </span>
+            <span className="flex h-[33px] items-center justify-center text-[13px] font-semibold" style={{ width: 104, border: `1.5px solid ${K.doc}`, background: k === 'total' ? '#EEF0FD' : '#fff' }}>
+              {v}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="absolute flex flex-col items-center" style={{ left: 416, top: tTop + rows.length * 41 + 40, width: 300 }}>
+        <DocLogo size={0.9} />
+        <div className="mt-3 h-px w-full" style={{ background: '#C9CCF5' }} />
+        <div className="mt-1 text-[12px] tracking-[.08em]" style={{ color: '#6B6B6B' }}>
+          SIGNATURE
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EditPanel({ st }: { st: EdState }) {
+  const label = (top: number, l: string) => (
+    <div className="absolute text-[14px] font-medium" style={{ left: 16, top }}>
+      {l}
+    </div>
+  );
+  const box = (top: number, h: number, children: ReactNode, o: { t?: string; focus?: boolean; left?: number; right?: number; bg?: string } = {}) => (
+    <div
+      data-t={o.t}
+      className="absolute flex items-center gap-2 rounded-md border px-3 text-[14px]"
+      style={{ left: o.left ?? 16, right: o.right ?? 16, top, height: h, background: o.bg ?? '#fff', borderColor: o.focus ? K.pri : K.line, boxShadow: o.focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none' }}
+    >
+      {children}
+    </div>
+  );
+  const eur = st.cur === 'EUR';
+  const list = st.curQ ? CURS.filter(([, l]) => l.toLowerCase().includes(st.curQ)) : CURS;
+  const val = (v: string, k: string) => (
+    <>
+      <span className="flex items-center" style={{ color: v ? K.fg : K.muted }}>
+        {v || (st.focus === k ? '' : '0')}
+        {st.focus === k && <Caret />}
+      </span>
+      <span className="ml-auto" style={{ color: K.muted }}>
+        %
+      </span>
+    </>
+  );
+  return (
+    <div className="absolute rounded-lg border" style={{ right: 24, top: 112, width: 350, height: 512, background: K.soft, borderColor: K.line }}>
+      <div className="absolute text-[14px] font-semibold" style={{ left: 16, top: 12 }}>
+        Quotation
+      </div>
+      <span className="absolute h-px" style={{ left: 16, right: 16, top: 44, background: K.line }} />
+      {label(62, 'Bill To')}
+      {box(
+        88,
+        38,
+        <>
+          Ava Thompson
+          <span className="ml-auto text-[13px] font-medium" style={{ color: K.pri }}>
+            Change
+          </span>
+        </>,
+      )}
+      {label(144, 'Currency')}
+      {box(
+        170,
+        40,
+        <>
+          <span className="text-[11px]" style={{ color: K.muted }}>
+            {eur ? 'eu' : 'us'}
+          </span>
+          <span>{eur ? 'Euro (EUR) (€)' : 'United States dollar (USD) ($)'}</span>
+          <ChevronsUpDown size={15} strokeWidth={1.75} className="ml-auto" style={{ color: K.muted }} />
+        </>,
+        { t: 'cur', focus: st.curOpen },
+      )}
+      {label(233, 'Discount Type')}
+      {box(
+        259,
+        38,
+        <>
+          Percentage
+          <ChevronDown size={15} strokeWidth={1.75} className="ml-auto" style={{ color: K.muted }} />
+        </>,
+        { bg: K.bg },
+      )}
+      {label(317, 'Discount')}
+      {box(343, 38, val(st.disc, 'disc'), { t: 'disc', focus: st.focus === 'disc', bg: K.bg })}
+      {label(401, 'Tax')}
+      {box(427, 38, <span style={{ color: K.muted }}>Select tax</span>, { right: 115, bg: K.bg })}
+      {box(427, 38, val(st.tax, 'tax'), { t: 'tax', focus: st.focus === 'tax', left: 243, bg: K.bg })}
+      <div className="absolute text-[12px] font-medium underline" style={{ left: 16, top: 482, color: K.pri }}>
+        Manage taxes
+      </div>
+
+      {/* Currency list */}
+      <div className="absolute z-10 overflow-hidden rounded-md border bg-white transition-all duration-200" style={{ left: 16, right: 16, top: 216, ...pop(st.curOpen) }}>
+        <div className="flex h-10 items-center gap-2 border-b px-3 text-[13.5px]" style={{ borderColor: K.line }}>
+          <Search size={14} strokeWidth={1.75} style={{ color: K.muted }} />
+          <span className="flex items-center" style={{ color: st.curQ ? K.fg : K.muted }}>
+            {st.curOpen && !st.curQ && <Caret />}
+            {st.curQ || 'Search Currency'}
+            {st.curOpen && st.curQ && <Caret />}
+          </span>
+        </div>
+        <div className="p-1">
+          {list.map(([c, l], i) => (
+            <div key={c} data-t={c === 'eu' ? 'cur-Euro' : undefined} className="flex h-8 items-center gap-2 rounded px-2 text-[13.5px]" style={{ background: i === 0 ? K.soft : 'transparent' }}>
+              <span className="text-[10px] uppercase" style={{ color: K.muted }}>
+                {c}
+              </span>
+              {l}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EditPage({ st }: { st: EdState }) {
+  const sq = (node: ReactNode, o: { bg?: string; border?: boolean } = {}) => (
+    <span className="flex h-[42px] w-[42px] items-center justify-center rounded-lg" style={{ background: o.bg ?? K.soft, border: o.border ? `1px solid ${K.line}` : 'none' }}>
+      {node}
+    </span>
+  );
+  return (
+    <div className="absolute inset-0">
+      <span className="absolute" style={{ left: 20, top: 21 }}>
+        {sq(<ArrowLeft size={16} strokeWidth={1.75} />, { bg: '#fff', border: true })}
+      </span>
+      <div className="absolute text-[20px] leading-7 font-semibold" style={{ left: 76, top: 28 }}>
+        Quotation
+      </div>
+      <div className="absolute flex items-center gap-2" style={{ right: 24, top: 21 }}>
+        <span className="mr-1 flex h-8 w-8 items-center justify-center rounded-md" style={{ background: K.brainBg, color: K.infoEm }}>
+          <Brain size={15} strokeWidth={1.75} />
+        </span>
+        {sq(<History size={16} strokeWidth={1.75} />)}
+        {sq(<Printer size={16} strokeWidth={1.75} />)}
+        <span className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium" style={{ background: K.soft }}>
+          <Download size={15} strokeWidth={1.75} />
+          Download
+        </span>
+        <span data-t="save" className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium text-white" style={{ background: K.pri }}>
+          {st.saving && <Spinner size={14} />}
+          Save Changes
+        </span>
+        {sq(<Ellipsis size={17} strokeWidth={2} />, { bg: '#fff', border: true })}
+      </div>
+      <div className="absolute h-px" style={{ left: 20, right: 24, top: 79, background: K.line }} />
+      <EditDoc st={st} />
+      <EditPanel st={st} />
+    </div>
+  );
+}
+
+const BUILD_DONE: EdState = { ...ED_START, lines: LINES, disc: '10', tax: '8', cur: 'EUR' };
+
+export function QuoteAppBuildScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [sh, setSh] = useState<SheetState>(SHEET_START);
+  const [ed, setEd] = useState<EdState>(ED_START);
+  const [page, setPage] = useState<'list' | 'edit'>('list');
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const sset = (p: Partial<SheetState>) => setSh((o) => ({ ...o, ...p }));
+  const eset = (p: Partial<EdState>) => setEd((o) => ({ ...o, ...p }));
+  const line = (i: number, p: Partial<Line>) => setEd((o) => ({ ...o, lines: o.lines.map((l, j) => (j === i ? { ...l, ...p } : l)) }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // Create New Quotation
+      await clickOn(s, R(), setCur, 'create');
+      sset({ on: true });
+      await s.wait(750);
+      await clickOn(s, R(), setCur, 'pick', { travel: 650 });
+      sset({ picker: true });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'pick-recent', { travel: 450 });
+      sset({ picker: false, client: 'Ava Thompson' });
+      await s.wait(400);
+      await clickOn(s, R(), setCur, 'subject', { travel: 450 });
+      sset({ focus: 'subject' });
+      await s.type((v) => sset({ subject: v }), 'Mobile app MVP', 55);
+      await s.wait(250);
+      await clickOn(s, R(), setCur, 'date', { travel: 500 });
+      sset({ focus: null, date: '31 Jan 2027' });
+      await s.wait(500);
+      await clickOn(s, R(), setCur, 'sheet-create', { travel: 600 });
+      sset({ busy: true });
+      await s.wait(900);
+      setSh(SHEET_START);
+      setPage('edit');
+      await s.wait(1300);
+
+      // Line items, quantities and rates
+      for (let i = 0; i < LINES.length; i++) {
+        const L = LINES[i];
+        await clickOn(s, R(), setCur, 'add-item', { travel: i ? 650 : 800 });
+        setEd((o) => ({ ...o, lines: [...o.lines, { name: '', qty: '1', price: '' }], focus: `n-${i}` }));
+        await s.wait(300);
+        await s.type((v) => line(i, { name: v }), L.name, 45);
+        await s.wait(200);
+        if (L.qty !== '1') {
+          await clickOn(s, R(), setCur, `q-${i}`, { travel: 450 });
+          eset({ focus: `q-${i}` });
+          line(i, { qty: '' });
+          await s.type((v) => line(i, { qty: v }), L.qty, 120);
+          await s.wait(150);
+        }
+        await clickOn(s, R(), setCur, `p-${i}`, { travel: 400 });
+        eset({ focus: `p-${i}` });
+        await s.type((v) => line(i, { price: v }), L.price, 90);
+        await s.wait(350);
+      }
+      eset({ focus: null });
+
+      // Discount and tax
+      await clickOn(s, R(), setCur, 'disc', { travel: 750 });
+      eset({ focus: 'disc' });
+      await s.type((v) => eset({ disc: v }), '10', 140);
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'tax', { travel: 450 });
+      eset({ focus: 'tax' });
+      await s.type((v) => eset({ tax: v }), '8', 140);
+      await s.wait(700);
+      eset({ focus: null });
+
+      // Switch the currency
+      await clickOn(s, R(), setCur, 'cur', { travel: 550 });
+      eset({ curOpen: true });
+      await s.wait(500);
+      await s.type((v) => eset({ curQ: v }), 'eur', 130);
+      await s.wait(400);
+      await clickOn(s, R(), setCur, 'cur-Euro', { travel: 400 });
+      eset({ cur: 'EUR', curOpen: false, curQ: '' });
+      await s.wait(1300);
+
+      // Save
+      await clickOn(s, R(), setCur, 'save', { travel: 700 });
+      eset({ saving: true });
+      await s.wait(1000);
+      eset({ saving: false });
+      await s.wait(1600);
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setSh(SHEET_START);
+        setEd(ED_START);
+        setPage('list');
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSh(SHEET_START);
+        setEd(BUILD_DONE);
+        setPage('edit');
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1400,
+    },
+  );
+
+  const edit = page === 'edit';
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell edit={edit} after={<CreateSheet st={sh} />}>
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: edit ? 0 : 1 }}>
+            <QuotationsPage st={LIST_START} />
+          </div>
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: edit ? 1 : 0, background: K.bg, pointerEvents: 'none' }}>
+            <EditPage st={ed} />
+          </div>
+        </Shell>
         <Cursor state={cur} />
       </ScaleFrame>
     </div>
