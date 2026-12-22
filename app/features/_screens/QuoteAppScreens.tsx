@@ -60,6 +60,7 @@ import {
   X,
 } from 'lucide-react';
 import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, Spinner, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
+import { WorkspaceMark } from '../../(homepage)/_mockups/app/ui';
 
 /*
  * The quotations page, drawn from the live Taskip app (app.taskip.net, Quotations): the collapsed
@@ -111,14 +112,7 @@ function Wa({ size = 16, strokeWidth = 1.75 }: { size?: number; strokeWidth?: nu
 }
 
 function Mark({ size = 28 }: { size?: number }) {
-  return (
-    <span className="flex shrink-0 items-center justify-center rounded-md" style={{ width: size, height: size, background: '#1F1D1A' }}>
-      <svg viewBox="0 0 24 24" width={size * 0.57} height={size * 0.57}>
-        <path d="M5 6h9a5 5 0 0 1 0 10H9v3H5z" fill="#fff" />
-        <path d="M9 10h5a1.5 1.5 0 0 1 0 3H9z" fill="#1F1D1A" />
-      </svg>
-    </span>
-  );
+  return <WorkspaceMark size={size} />;
 }
 
 const PAL: [string, string][] = [
