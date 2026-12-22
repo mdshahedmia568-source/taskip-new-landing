@@ -34,6 +34,8 @@ export type ScreenId =
   | 'quoteAppConvert'
   | 'timeAppHero'
   | 'timeAppTask'
+  | 'timeAppApprove'
+  | 'timeAppLedger'
   | 'quoteManage'
   | 'quoteBuild'
   | 'quoteBrand'
@@ -89,6 +91,8 @@ export function screenRatio(id: ScreenId): number {
     quoteAppConvert: 1600 / 956,
     timeAppHero: 1600 / 956,
     timeAppTask: 1600 / 956,
+    timeAppApprove: 1600 / 956,
+    timeAppLedger: 1600 / 956,
     quoteManage: 1440 / 804,
     quoteBuild: 1440 / 804,
     quoteBrand: 1440 / 804,

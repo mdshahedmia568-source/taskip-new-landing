@@ -65,7 +65,7 @@ import {
   UsersRound,
   X,
 } from 'lucide-react';
-import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
+import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, Spinner, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
 import { WorkspaceMark } from '../../(homepage)/_mockups/app/ui';
 
 /*
@@ -441,7 +441,7 @@ function Timesheet({ added }: { added: boolean }) {
   );
 }
 
-function TimePage({ added, v }: { added: boolean; v: View }) {
+function TimePage({ added, v, body }: { added: boolean; v: View; body?: ReactNode }) {
   const tab = v.tab;
   return (
     <div className="absolute inset-0" style={{ background: K.soft }}>
@@ -492,11 +492,12 @@ function TimePage({ added, v }: { added: boolean; v: View }) {
           </span>
         ))}
       </div>
-      {tab === "Team Timesheet" && <Timesheet added={added} />}
-      {tab === "My Time" && <MyTime />}
-      {tab === "Approvals" && <Approvals done={v.approved} hot={v.hot} />}
-      {tab === "Billable Ledger" && <Ledger hot={v.hot} />}
-      {tab === "Workload" && <Workload weeks={v.weeks} />}
+      {body}
+      {!body && tab === "Team Timesheet" && <Timesheet added={added} />}
+      {!body && tab === "My Time" && <MyTime />}
+      {!body && tab === "Approvals" && <Approvals done={v.approved} hot={v.hot} />}
+      {!body && tab === "Billable Ledger" && <Ledger hot={v.hot} />}
+      {!body && tab === "Workload" && <Workload weeks={v.weeks} />}
     </div>
   );
 }
@@ -1820,6 +1821,619 @@ export function TimeAppTaskScreen() {
           </div>
           <TaskModal st={st} sec={sec} />
         </div>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── Shared bits for steps 2 and 3 ── */
+
+function Box({ on, t }: { on: boolean; t?: string }) {
+  return (
+    <span
+      data-t={t}
+      className="flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-[4px] border transition-colors duration-150"
+      style={{ borderColor: on ? K.pri : '#C9C5BE', background: on ? K.pri : K.white }}
+    >
+      {on && <Check size={11} strokeWidth={3} color="#fff" />}
+    </span>
+  );
+}
+
+function SelBar({ on, label, children }: { on: boolean; label: ReactNode; children: ReactNode }) {
+  return (
+    <Collapse on={on} ms={300}>
+      <div className="mt-3 flex h-[48px] items-center gap-2 rounded-md border px-3" style={{ borderColor: K.pri30, background: K.pri10 }}>
+        <span className="mr-auto text-[12.5px] font-semibold">{label}</span>
+        {children}
+      </div>
+    </Collapse>
+  );
+}
+
+function BarBtn({ t, icon, l, green, red, hot }: { t?: string; icon: ReactNode; l: string; green?: boolean; red?: boolean; hot?: boolean }) {
+  return (
+    <span
+      data-t={t}
+      className="flex h-[32px] items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-opacity"
+      style={{
+        borderColor: green ? K.pri : red ? 'rgba(220,38,38,.3)' : K.line,
+        background: green ? K.pri : K.white,
+        color: green ? '#fff' : red ? '#B91C1C' : K.fg,
+        opacity: hot ? 0.8 : 1,
+      }}
+    >
+      {icon}
+      {l}
+    </span>
+  );
+}
+
+function Dialog({ on, title, sub, children }: { on: boolean; title: string; sub: string; children: ReactNode }) {
+  return (
+    <>
+      <div className="absolute inset-0 z-30 transition-opacity duration-200" style={{ background: 'rgba(28,25,23,.35)', opacity: on ? 1 : 0, pointerEvents: 'none' }} />
+      <div
+        className="absolute z-30 rounded-lg bg-white p-5"
+        style={{ left: SIDE + (W - SIDE) / 2 - 200, top: 330, width: 400, opacity: on ? 1 : 0, transform: on ? 'scale(1)' : 'scale(.97)', transition: 'opacity 200ms ease, transform 200ms ease', boxShadow: '0 24px 60px rgba(0,0,0,.2)' }}
+      >
+        <div className="flex items-start justify-between">
+          <span className="text-[17px] font-semibold">{title}</span>
+          <X size={15} strokeWidth={1.9} style={{ color: K.muted }} />
+        </div>
+        <div className="mt-2 text-[12px] leading-[1.45]" style={{ color: K.muted }}>
+          {sub}
+        </div>
+        {children}
+      </div>
+    </>
+  );
+}
+
+function Shell2({ tab, children, overlay }: { tab: Tab; children: ReactNode; overlay?: ReactNode }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
+      <Sidebar />
+      <Topbar running={false} sec={0} project="" />
+      <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: SIDE - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
+        <ChevronLeft size={12} strokeWidth={2} />
+      </span>
+      <div className="absolute" style={{ left: SIDE, top: TOP, right: 0, bottom: 0 }}>
+        <TimePage added v={{ ...VIEW_START, tab }} body={children} />
+      </div>
+      {overlay}
+    </div>
+  );
+}
+
+function Ava2({ who, size = 22 }: { who: string; size?: number }) {
+  const [bg, fg] = AVA[who[0]] ?? ['#DBEAFE', '#1D4ED8'];
+  return (
+    <span className="flex shrink-0 items-center justify-center rounded-full font-semibold" style={{ width: size, height: size, background: bg, color: fg, fontSize: size * 0.46 }}>
+      {who[0]}
+    </span>
+  );
+}
+
+/* ── Step 2: Approve as a manager ── */
+
+type Pend = { id: string; who: string; work: string; project: string; day: string; dur: number };
+const PEND: Pend[] = [
+  { id: 'p1', who: 'Emma Davis', work: 'Build pricing section', project: 'Website redesign', day: 'Dec 22', dur: 45 },
+  { id: 'p2', who: 'Emma Davis', work: 'Homepage wireframes', project: 'Website redesign', day: 'Dec 22', dur: 135 },
+  { id: 'p3', who: 'Noah Kim', work: 'Client feedback round', project: 'Website redesign', day: 'Dec 22', dur: 40 },
+  { id: 'p4', who: 'Noah Kim', work: 'Pricing copy review', project: 'Website redesign', day: 'Dec 21', dur: 70 },
+  { id: 'p5', who: 'Olivia Chen', work: 'Logo concepts round 2', project: 'Brand refresh', day: 'Dec 21', dur: 80 },
+];
+type ApSt = { by: 'Member' | 'Project'; menu: boolean; hotBy: string | null; sel: string[]; gone: string[]; hot: string | null; dlg: boolean; reason: string; focus: boolean };
+const AP_START: ApSt = { by: 'Member', menu: false, hotBy: null, sel: [], gone: [], hot: null, dlg: false, reason: '', focus: false };
+
+function ApprovePanel({ st }: { st: ApSt }) {
+  const left = PEND.filter((p) => !st.gone.includes(p.id));
+  const keyOf = (p: Pend) => (st.by === 'Member' ? p.who : p.project);
+  const groups = [...new Set(left.map(keyOf))].map((k) => [k, left.filter((p) => keyOf(p) === k)] as const);
+  const sel = left.filter((p) => st.sel.includes(p.id));
+  const all = left.length > 0 && sel.length === left.length;
+  const card = (l: string, v: string, info?: boolean) => (
+    <div className="flex h-[62px] flex-1 flex-col justify-center rounded-md border px-3" style={{ borderColor: info ? 'rgba(59,130,246,.15)' : K.line, background: info ? '#EEF2F6' : K.bg }}>
+      <span className="text-[11.5px]" style={{ color: K.muted }}>
+        {l}
+      </span>
+      <span className="text-[17px] font-semibold tabular-nums" style={{ color: info ? K.info : K.fg }}>
+        {v}
+      </span>
+    </div>
+  );
+  return (
+    <Panel
+      icon={<ListChecks size={15} strokeWidth={1.9} />}
+      title="Approvals"
+      sub="Submitted time entries waiting on your review, grouped for bulk approval."
+      right={
+        <span className="flex h-[34px] items-center gap-1.5 rounded-md border bg-white px-3 text-[12.5px] font-medium" style={{ borderColor: K.line }}>
+          <Download size={13} strokeWidth={1.9} /> Export
+        </span>
+      }
+    >
+      <div className="mt-3 flex gap-2.5">
+        {card('Pending entries', String(left.length))}
+        {card('Members', String(new Set(left.map((p) => p.who)).size))}
+        {card('Total hours pending', left.length ? dur(left.reduce((a, p) => a + p.dur, 0)) : '0m', true)}
+      </div>
+      <div className="relative mt-3 flex h-[44px] items-center gap-2 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+        <span style={{ color: K.muted }}>Group by</span>
+        <span data-t="groupby" className="flex h-[30px] w-[118px] items-center justify-between rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: st.menu ? K.pri : K.line }}>
+          {st.by} <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+        </span>
+        {left.length > 0 && (
+          <span className="ml-auto flex items-center gap-2 pr-1" style={{ color: K.muted }}>
+            <Box on={all} t="ap-all" /> Select all
+          </span>
+        )}
+        {st.menu && (
+          <div className="absolute z-20 rounded-md border bg-white p-1" style={{ left: 68, top: 40, width: 120, borderColor: K.line, boxShadow: '0 8px 20px rgba(0,0,0,.1)' }}>
+            {(['Member', 'Project'] as const).map((o) => (
+              <div key={o} data-t={`by-${o}`} className="flex h-[28px] items-center gap-1.5 rounded px-2 text-[12.5px]" style={{ background: st.hotBy === o ? K.soft : undefined }}>
+                <span className="w-3">{st.by === o && <Check size={12} strokeWidth={2.2} />}</span>
+                {o}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <SelBar on={sel.length > 0} label={`${sel.length} selected: ${dur(sel.reduce((a, p) => a + p.dur, 0) || 1)}`}>
+        <BarBtn icon={<X size={12} strokeWidth={2} />} l="Clear" />
+        <BarBtn t="ap-reject" icon={<X size={12} strokeWidth={2} />} l="Reject" red hot={st.hot === 'ap-reject'} />
+        <BarBtn t="ap-approve" icon={<Check size={12} strokeWidth={2.4} />} l={sel.length > 1 ? `Approve ${sel.length}` : 'Approve'} green hot={st.hot === 'ap-approve'} />
+      </SelBar>
+      {left.length === 0 ? (
+        <div className="mt-12 flex flex-col items-center text-center">
+          <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full" style={{ background: K.pri10, color: K.pri }}>
+            <ListChecks size={20} strokeWidth={1.75} />
+          </span>
+          <span className="mt-3 text-[13.5px] font-semibold">Nothing pending approval</span>
+          <span className="mt-1 w-[230px] text-[12px]" style={{ color: K.muted }}>
+            Submitted time entries waiting on your review will show up here.
+          </span>
+        </div>
+      ) : (
+        groups.map(([g, rows]) => (
+          <div key={g} className="mt-3 overflow-hidden rounded-md border" style={{ borderColor: K.line }}>
+            <div className="flex h-[38px] items-center gap-2 px-3" style={{ background: K.soft }}>
+              {st.by === 'Member' ? <Ava2 who={g} /> : <span className="h-2 w-2 rounded-full" style={{ background: g === 'Brand refresh' ? '#F59E0B' : K.pri }} />}
+              <span className="text-[13px] font-semibold">{g}</span>
+              <span className="text-[11.5px]" style={{ color: K.muted }}>
+                {rows.length} {rows.length > 1 ? 'entries' : 'entry'} · {dur(rows.reduce((a, p) => a + p.dur, 0))}
+              </span>
+            </div>
+            {rows.map((p) => (
+              <div key={p.id} className="flex items-center gap-3 border-t px-3 transition-colors duration-150" style={{ height: 40, borderColor: K.line, background: st.sel.includes(p.id) ? K.pri10 : undefined }}>
+                <Box on={st.sel.includes(p.id)} t={`ap-${p.id}`} />
+                <span className="w-[360px] truncate text-[13px] font-medium">{p.work}</span>
+                <span className="flex w-[200px] items-center gap-1.5 text-[12px]" style={{ color: K.muted }}>
+                  {st.by === 'Member' ? p.project : (
+                    <>
+                      <Ava2 who={p.who} size={18} /> {p.who}
+                    </>
+                  )}
+                </span>
+                <span className="w-[90px] text-[12px]" style={{ color: K.muted }}>
+                  {p.day}, 2026
+                </span>
+                <span className="w-[70px] text-[13px] font-semibold">{dur(p.dur)}</span>
+                <span className="text-[12px] font-medium" style={{ color: K.okEm }}>
+                  Billable
+                </span>
+                <span className="ml-auto inline-flex h-[20px] items-center gap-1.5 rounded-full px-2 text-[11px] font-medium" style={{ background: 'rgba(245,158,11,.12)', color: '#9B5208' }}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-current" /> Submitted
+                </span>
+              </div>
+            ))}
+          </div>
+        ))
+      )}
+    </Panel>
+  );
+}
+
+const REASON = 'Please split this between the two pricing tasks.';
+
+export function TimeAppApproveScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [st, setSt] = useState<ApSt>(AP_START);
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const set = (o: Partial<ApSt>) => setSt((v) => ({ ...v, ...o }));
+  const pick = (id: string) => setSt((v) => ({ ...v, sel: [...v.sel, id] }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // Group by Project, then back to Member
+      await clickOn(s, R(), setCur, 'groupby');
+      set({ menu: true });
+      await s.wait(500);
+      await clickOn(s, R(), setCur, 'by-Project', { travel: 400 });
+      set({ by: 'Project', menu: false });
+      await s.wait(1800);
+      await clickOn(s, R(), setCur, 'groupby', { travel: 400 });
+      set({ menu: true });
+      await s.wait(400);
+      await clickOn(s, R(), setCur, 'by-Member', { travel: 400 });
+      set({ by: 'Member', menu: false });
+      await s.wait(900);
+      // Pick entries one by one, approve them together
+      await clickOn(s, R(), setCur, 'ap-p1', { travel: 600 });
+      pick('p1');
+      await s.wait(400);
+      await clickOn(s, R(), setCur, 'ap-p2', { travel: 350 });
+      pick('p2');
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'ap-approve', { travel: 700 });
+      set({ hot: 'ap-approve' });
+      await s.wait(250);
+      setSt((v) => ({ ...v, hot: null, gone: [...v.gone, 'p1', 'p2'], sel: [] }));
+      await s.wait(1300);
+      // Reject one, with a reason
+      await clickOn(s, R(), setCur, 'ap-p4', { travel: 600 });
+      pick('p4');
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'ap-reject', { travel: 600 });
+      set({ dlg: true });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'reason', { travel: 500 });
+      set({ focus: true });
+      await s.type((v) => set({ reason: v }), REASON, 32);
+      await s.wait(500);
+      await clickOn(s, R(), setCur, 'dlg-reject', { travel: 500 });
+      set({ dlg: false, focus: false });
+      await s.wait(200);
+      setSt((v) => ({ ...v, gone: [...v.gone, 'p4'], sel: [], reason: '' }));
+      await s.wait(1300);
+      // Approve everything left in bulk
+      await clickOn(s, R(), setCur, 'ap-all', { travel: 700 });
+      set({ sel: ['p3', 'p5'] });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'ap-approve', { travel: 700 });
+      set({ hot: 'ap-approve' });
+      await s.wait(250);
+      setSt((v) => ({ ...v, hot: null, gone: PEND.map((p) => p.id), sel: [] }));
+      await s.wait(600);
+      setCur(CURSOR_HIDDEN);
+      await s.wait(2200);
+    },
+    {
+      reset: () => {
+        setSt(AP_START);
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSt({ ...AP_START, gone: ['p1', 'p2', 'p4'] });
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1200,
+    },
+  );
+
+  const ready = st.reason.length > 3;
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell2
+          tab="Approvals"
+          overlay={
+            <Dialog on={st.dlg} title="Reject time entry" sub="Noah Kim will see the reason and can fix the entry and submit it again.">
+              <div className="mt-3 mb-1 text-[12px] font-medium">
+                Reason <span style={{ color: '#B91C1C' }}>*</span>
+              </div>
+              <div
+                data-t="reason"
+                className="h-[72px] rounded-md border px-3 py-2 text-[13px]"
+                style={{ borderColor: st.focus ? K.pri : K.line, boxShadow: st.focus ? `0 0 0 3px ${K.pri10}` : undefined }}
+              >
+                {st.reason || (!st.focus && <span style={{ color: '#A8A29E' }}>Tell them what to change</span>)}
+                {st.focus && <Caret />}
+              </div>
+              <div className="mt-4 flex justify-end gap-2">
+                <span className="flex h-[34px] items-center rounded-md border px-3 text-[13px]" style={{ borderColor: K.line }}>
+                  Cancel
+                </span>
+                <span data-t="dlg-reject" className="flex h-[34px] items-center rounded-md px-3 text-[13px] font-medium text-white transition-opacity" style={{ background: '#DC2626', opacity: ready ? 1 : 0.45 }}>
+                  Reject
+                </span>
+              </div>
+            </Dialog>
+          }
+        >
+          <ApprovePanel st={st} />
+        </Shell2>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}
+
+/* ── Step 3: Billable Ledger → invoice ── */
+
+type LStatus = 'Not invoiced' | 'In draft invoice' | 'Invoiced' | "Won't bill";
+type LRow = { id: string; day: string; project: string; who: string; client: string; work: string; min: number; rate: number; st: LStatus };
+const LROWS: LRow[] = [
+  { id: 'l1', day: 'Dec 22, 2026', project: 'Website redesign', who: 'Emma Davis', client: 'Fabrikam GmbH', work: 'Homepage wireframes', min: 135, rate: 80, st: 'Not invoiced' },
+  { id: 'l2', day: 'Dec 22, 2026', project: 'Website redesign', who: 'Noah Kim', client: 'Fabrikam GmbH', work: 'Client feedback round', min: 40, rate: 80, st: 'Not invoiced' },
+  { id: 'l3', day: 'Dec 21, 2026', project: 'Brand refresh', who: 'Olivia Chen', client: 'Northwind Co.', work: 'Logo concepts', min: 80, rate: 72, st: 'Not invoiced' },
+  { id: 'l4', day: 'Dec 18, 2026', project: 'CRM · Sofia Bennett', who: 'Emma Davis', client: '', work: 'Discovery call with Lumen Studio', min: 30, rate: 80, st: 'Not invoiced' },
+  { id: 'l5', day: 'Dec 15, 2026', project: 'Website redesign', who: 'Emma Davis', client: 'Fabrikam GmbH', work: 'Sitemap and IA', min: 180, rate: 80, st: 'Invoiced' },
+  { id: 'l6', day: 'Dec 12, 2026', project: 'Social media kit', who: 'Liam Garcia', client: 'Liam Garcia', work: 'Template set', min: 90, rate: 60, st: 'In draft invoice' },
+  { id: 'l7', day: 'Dec 10, 2026', project: 'Brand refresh', who: 'Olivia Chen', client: 'Northwind Co.', work: 'Moodboard revisions', min: 45, rate: 72, st: "Won't bill" },
+];
+const ST_COL: Record<LStatus, [string, string]> = {
+  'Not invoiced': [K.infoBg, K.info],
+  'In draft invoice': ['rgba(245,158,11,.12)', '#9B5208'],
+  Invoiced: [K.okBg, K.okEm],
+  "Won't bill": [K.soft, K.muted],
+};
+const amt = (r: LRow) => (r.min / 60) * r.rate;
+const usd = (n: number) => `USD ${n.toFixed(2)}`;
+const CLIENT_OPTS = ['Lumen Studio', 'Fabrikam GmbH', 'Northwind Co.'];
+
+type LgSt = { filter: 'All' | LStatus; fMenu: boolean; fHot: string | null; sel: string[]; dlg: boolean; cMenu: boolean; cHot: string | null; client: string | null; assigned: boolean; busy: boolean; drafted: boolean };
+const LG_START: LgSt = { filter: 'All', fMenu: false, fHot: null, sel: [], dlg: false, cMenu: false, cHot: null, client: null, assigned: false, busy: false, drafted: false };
+
+function LedgerPanel({ st }: { st: LgSt }) {
+  const rows = LROWS.map((r) => ({
+    ...r,
+    client: r.id === 'l4' && st.assigned ? 'Lumen Studio' : r.client,
+    st: st.drafted && (r.id === 'l1' || r.id === 'l2') ? ('In draft invoice' as LStatus) : r.st,
+  }));
+  const shown = rows.filter((r) => st.filter === 'All' || r.st === st.filter);
+  const sum = (s: LStatus) => rows.filter((r) => r.st === s).reduce((a, r) => a + amt(r), 0);
+  const sel = rows.filter((r) => st.sel.includes(r.id));
+  const C = { box: 12, day: 40, project: 150, who: 310, client: 460, work: 610, hrs: 850, rate: 915, amt: 1010, st: 1100 };
+  return (
+    <Panel
+      icon={<DollarSign size={15} strokeWidth={1.9} />}
+      title="Billable Ledger"
+      sub="Billable hours across every project you have access to."
+      right={
+        <span className="flex items-center gap-2">
+          <Seg items={['By client', 'All entries']} on="All entries" />
+          <span className="flex h-[34px] items-center gap-1.5 rounded-md border bg-white px-3 text-[12.5px] font-medium" style={{ borderColor: K.line }}>
+            <Download size={13} strokeWidth={1.9} /> Export
+          </span>
+        </span>
+      }
+    >
+      <div className="mt-3 flex gap-2.5">
+        {(['Not invoiced', 'In draft invoice', 'Invoiced', "Won't bill"] as LStatus[]).map((s) => (
+          <div key={s} className="flex h-[58px] flex-1 flex-col justify-center rounded-md border px-3" style={{ borderColor: K.line }}>
+            <span className="text-[11.5px]" style={{ color: K.muted }}>
+              {s}
+            </span>
+            <span className="text-[17px] font-semibold tabular-nums transition-all duration-500">{s === 'Not invoiced' ? usd(sum(s)) : sum(s).toFixed(2)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="relative mt-3 flex h-[46px] items-center gap-2 rounded-md border px-2 text-[12.5px]" style={{ borderColor: K.line }}>
+        {['All projects', 'All clients', 'All team members'].map((l) => (
+          <span key={l} className="flex h-[32px] w-[150px] items-center justify-between rounded-md border bg-white px-2.5" style={{ borderColor: K.line, color: K.muted }}>
+            {l} <ChevronDown size={13} strokeWidth={1.75} />
+          </span>
+        ))}
+        <span data-t="lfilter" className="flex h-[32px] w-[130px] items-center justify-between rounded-md border bg-white px-2.5" style={{ borderColor: st.fMenu ? K.pri : K.line }}>
+          {st.filter} <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+        </span>
+        <span className="flex h-[32px] items-center gap-1.5 rounded-md border bg-white px-2.5" style={{ borderColor: K.line, color: K.muted }}>
+          <Calendar size={12} strokeWidth={1.9} /> Select a date
+        </span>
+        <span className="text-[11px]" style={{ color: K.muted }}>
+          to
+        </span>
+        <span className="flex h-[32px] items-center gap-1.5 rounded-md border bg-white px-2.5" style={{ borderColor: K.line, color: K.muted }}>
+          <Calendar size={12} strokeWidth={1.9} /> Select a date
+        </span>
+        {st.fMenu && (
+          <div className="absolute z-20 rounded-md border bg-white p-1" style={{ left: 474, top: 42, width: 150, borderColor: K.line, boxShadow: '0 8px 20px rgba(0,0,0,.1)' }}>
+            {(['All', 'Not invoiced', 'In draft invoice', 'Invoiced', "Won't bill"] as const).map((o) => (
+              <div key={o} data-t={`lf-${o}`} className="flex h-[27px] items-center gap-1.5 rounded px-2 text-[12.5px]" style={{ background: st.fHot === o ? K.soft : undefined }}>
+                <span className="w-3">{st.filter === o && <Check size={12} strokeWidth={2.2} />}</span>
+                {o}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <SelBar on={sel.length > 0} label={
+        <>
+          {sel.length} selected: <span style={{ color: K.pri }}>{usd(sel.reduce((a, r) => a + amt(r), 0))}</span>
+        </>
+      }>
+        <BarBtn icon={<X size={12} strokeWidth={2} />} l="Clear" />
+        <BarBtn icon={<Download size={12} strokeWidth={2} />} l="Export selected" />
+        <BarBtn t="lg-assign" icon={<UsersRound size={12} strokeWidth={2} />} l="Assign client" />
+        <BarBtn icon={<DollarSign size={12} strokeWidth={2} />} l="Set rate" />
+        <BarBtn icon={<X size={12} strokeWidth={2} />} l="Don't bill" />
+        <span data-t="lg-gen" className="flex h-[32px] items-center gap-1.5 rounded-md px-3 text-[12px] font-medium text-white" style={{ background: K.pri }}>
+          {st.busy ? <Spinner size={12} /> : <FileText size={12} strokeWidth={2} />} Generate Invoice
+        </span>
+      </SelBar>
+      <div className="relative mt-3 text-[10px] font-medium tracking-[.05em] uppercase" style={{ height: 30, color: K.muted }}>
+        {(
+          [
+            ['Worked on', C.day],
+            ['Project', C.project],
+            ['Member', C.who],
+            ['Client', C.client],
+            ['Work', C.work],
+            ['Hours', C.hrs],
+            ['Rate', C.rate],
+            ['Amount', C.amt],
+            ['Status', C.st],
+          ] as const
+        ).map(([l, x]) => (
+          <span key={l} className="absolute top-[8px]" style={{ left: x }}>
+            {l}
+          </span>
+        ))}
+      </div>
+      {shown.map((r) => {
+        const on = st.sel.includes(r.id);
+        const [bg, fg] = ST_COL[r.st];
+        return (
+          <div key={r.id} className="relative border-t text-[12.5px] transition-colors duration-200" style={{ height: 38, borderColor: K.line, background: on ? K.pri10 : undefined }}>
+            <span className="absolute top-1/2 -translate-y-1/2" style={{ left: C.box }}>
+              <Box on={on} t={`lg-${r.id}`} />
+            </span>
+            <span className="absolute top-1/2 -translate-y-1/2" style={{ left: C.day, color: K.muted }}>
+              {r.day}
+            </span>
+            <span className="absolute top-1/2 w-[150px] -translate-y-1/2 truncate" style={{ left: C.project, color: K.muted }}>
+              {r.project}
+            </span>
+            <span className="absolute top-1/2 flex -translate-y-1/2 items-center gap-1.5" style={{ left: C.who }}>
+              <Ava2 who={r.who} size={20} /> {r.who}
+            </span>
+            <span className="absolute top-1/2 flex -translate-y-1/2 items-center gap-1.5" style={{ left: C.client }}>
+              {r.client ? (
+                <>
+                  <Ava2 who={r.client} size={20} /> {r.client}
+                </>
+              ) : (
+                <span className="italic" style={{ color: '#B45309' }}>
+                  No client
+                </span>
+              )}
+            </span>
+            <span className="absolute top-1/2 w-[230px] -translate-y-1/2 truncate" style={{ left: C.work, color: K.pri }}>
+              {r.work}
+            </span>
+            <span className="absolute top-1/2 -translate-y-1/2" style={{ left: C.hrs }}>
+              {dur(r.min)}
+            </span>
+            <span className="absolute top-1/2 -translate-y-1/2" style={{ left: C.rate }}>
+              USD {r.rate.toFixed(2)}
+            </span>
+            <span className="absolute top-1/2 -translate-y-1/2 font-medium" style={{ left: C.amt }}>
+              {usd(amt(r))}
+            </span>
+            <span className="absolute top-1/2 inline-flex h-[20px] -translate-y-1/2 items-center rounded-full px-2 text-[11px] font-medium transition-colors duration-500" style={{ left: C.st, background: bg, color: fg }}>
+              {r.st}
+            </span>
+          </div>
+        );
+      })}
+    </Panel>
+  );
+}
+
+export function TimeAppLedgerScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [st, setSt] = useState<LgSt>(LG_START);
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const set = (o: Partial<LgSt>) => setSt((v) => ({ ...v, ...o }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // A row with no client: assign one
+      await clickOn(s, R(), setCur, 'lg-l4');
+      set({ sel: ['l4'] });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'lg-assign', { travel: 700 });
+      set({ dlg: true });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'lg-client', { travel: 500 });
+      set({ cMenu: true, cHot: CLIENT_OPTS[0] });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, `lc-${CLIENT_OPTS[0]}`, { travel: 350 });
+      set({ client: CLIENT_OPTS[0], cMenu: false, cHot: null });
+      await s.wait(500);
+      await clickOn(s, R(), setCur, 'lg-assign-ok', { travel: 500 });
+      set({ dlg: false, assigned: true, sel: [] });
+      await s.wait(1300);
+      // Only what is not invoiced yet
+      await clickOn(s, R(), setCur, 'lfilter', { travel: 700 });
+      set({ fMenu: true, fHot: 'Not invoiced' });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'lf-Not invoiced', { travel: 350 });
+      set({ filter: 'Not invoiced', fMenu: false, fHot: null });
+      await s.wait(1100);
+      // Pick Fabrikam's rows and generate the invoice
+      await clickOn(s, R(), setCur, 'lg-l1', { travel: 600 });
+      set({ sel: ['l1'] });
+      await s.wait(350);
+      await clickOn(s, R(), setCur, 'lg-l2', { travel: 350 });
+      set({ sel: ['l1', 'l2'] });
+      await s.wait(800);
+      await clickOn(s, R(), setCur, 'lg-gen', { travel: 700 });
+      set({ busy: true });
+      await s.wait(1100);
+      set({ busy: false, drafted: true, sel: [] });
+      await s.wait(1400);
+      // Back to all statuses: the rows now sit in a draft invoice
+      await clickOn(s, R(), setCur, 'lfilter', { travel: 700 });
+      set({ fMenu: true, fHot: 'All' });
+      await s.wait(500);
+      await clickOn(s, R(), setCur, 'lf-All', { travel: 350 });
+      set({ filter: 'All', fMenu: false, fHot: null });
+      await s.wait(600);
+      setCur(CURSOR_HIDDEN);
+      await s.wait(2400);
+    },
+    {
+      reset: () => {
+        setSt(LG_START);
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSt({ ...LG_START, assigned: true, drafted: true });
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1200,
+    },
+  );
+
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <Shell2
+          tab="Billable Ledger"
+          overlay={
+            <Dialog on={st.dlg} title="Assign a client to this row" sub="These hours are on CRM tasks, which have no project. Choose the client to bill.">
+              <div className="relative mt-3">
+                <div data-t="lg-client" className="flex h-[38px] items-center justify-between rounded-md border px-3 text-[13px]" style={{ borderColor: st.cMenu ? K.pri : K.line, color: st.client ? K.fg : K.muted }}>
+                  <span className="flex items-center gap-2">
+                    {st.client && <Ava2 who={st.client} size={20} />}
+                    {st.client ?? 'Select a client'}
+                  </span>
+                  <ChevronDown size={14} strokeWidth={1.75} style={{ color: K.muted }} />
+                </div>
+                {st.cMenu && (
+                  <div className="absolute z-10 mt-1 w-full rounded-md border bg-white p-1" style={{ borderColor: K.line, boxShadow: '0 8px 20px rgba(0,0,0,.1)' }}>
+                    {CLIENT_OPTS.map((c) => (
+                      <div key={c} data-t={`lc-${c}`} className="flex h-[30px] items-center gap-2 rounded px-2 text-[13px]" style={{ background: st.cHot === c ? K.soft : undefined }}>
+                        <Ava2 who={c} size={20} /> {c}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="mt-4 flex justify-end gap-2">
+                <span className="flex h-[34px] items-center rounded-md border px-3 text-[13px]" style={{ borderColor: K.line }}>
+                  Cancel
+                </span>
+                <span data-t="lg-assign-ok" className="flex h-[34px] items-center rounded-md border px-3 text-[13px] font-medium transition-colors" style={{ borderColor: st.client ? K.pri : K.line, background: st.client ? K.pri : K.soft, color: st.client ? '#fff' : K.fg }}>
+                  Assign
+                </span>
+              </div>
+            </Dialog>
+          }
+        >
+          <LedgerPanel st={st} />
+        </Shell2>
         <Cursor state={cur} />
       </ScaleFrame>
     </div>

@@ -46,6 +46,8 @@ const QuoteAppBrandScreen = dynamic(() => import('./QuoteAppScreens').then((m) =
 const QuoteAppConvertScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppConvertScreen), { ssr: false });
 const TimeAppHeroScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppHeroScreen), { ssr: false });
 const TimeAppTaskScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppTaskScreen), { ssr: false });
+const TimeAppApproveScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppApproveScreen), { ssr: false });
+const TimeAppLedgerScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppLedgerScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -91,6 +93,8 @@ const FIXED: Record<string, ComponentType> = {
   quoteAppConvert: QuoteAppConvertScreen,
   timeAppHero: TimeAppHeroScreen,
   timeAppTask: TimeAppTaskScreen,
+  timeAppApprove: TimeAppApproveScreen,
+  timeAppLedger: TimeAppLedgerScreen,
   quoteManage: QuoteManageScreen,
   quoteBuild: QuoteBuildScreen,
   quoteBrand: QuoteBrandScreen,
