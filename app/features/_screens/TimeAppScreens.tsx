@@ -400,7 +400,8 @@ function Timesheet({ added }: { added: boolean }) {
   );
 }
 
-function TimePage({ added, tab }: { added: boolean; tab: string }) {
+function TimePage({ added, v }: { added: boolean; v: View }) {
+  const tab = v.tab;
   return (
     <div className="absolute inset-0" style={{ background: K.soft }}>
       <div className="absolute" style={{ left: 24, top: 22 }}>
@@ -444,14 +445,396 @@ function TimePage({ added, tab }: { added: boolean; tab: string }) {
       {/* Tabs */}
       <div className="absolute flex border-b" style={{ left: 24, right: 24, top: 276, height: 40, borderColor: K.line }}>
         {['My Time', 'Team Timesheet', 'Approvals', 'Billable Ledger', 'Workload'].map((l) => (
-          <span key={l} className="relative flex items-center px-3 text-[13.5px] font-medium" style={{ color: l === tab ? K.pri : K.fg }}>
+          <span key={l} data-t={`tab-${l}`} className="relative flex items-center px-3 text-[13.5px] font-medium transition-colors duration-200" style={{ color: l === tab ? K.pri : K.fg }}>
             {l}
             {l === tab && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
           </span>
         ))}
       </div>
-      <Timesheet added={added} />
+      {tab === "Team Timesheet" && <Timesheet added={added} />}
+      {tab === "My Time" && <MyTime />}
+      {tab === "Approvals" && <Approvals done={v.approved} hot={v.hot} />}
+      {tab === "Billable Ledger" && <Ledger hot={v.hot} />}
+      {tab === "Workload" && <Workload weeks={v.weeks} />}
     </div>
+  );
+}
+
+/* ── The other tabs: My Time, Approvals, Billable Ledger, Workload ── */
+
+type Tab = 'My Time' | 'Team Timesheet' | 'Approvals' | 'Billable Ledger' | 'Workload';
+type View = { tab: Tab; approved: boolean; weeks: number; hot: string | null };
+const VIEW_START: View = { tab: 'Team Timesheet', approved: false, weeks: 8, hot: null };
+
+function Panel({ icon, title, sub, right, children }: { icon: ReactNode; title: string; sub: string; right?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="absolute overflow-hidden rounded-lg" style={{ left: 24, right: 24, top: 336, bottom: 0, background: K.bg, borderBottomLeftRadius: 0, borderBottomRightRadius: 0, padding: 16 }}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="flex items-center gap-2 text-[14px] font-semibold">
+            {icon}
+            {title}
+          </div>
+          <div className="mt-0.5 text-[12px]" style={{ color: K.muted }}>
+            {sub}
+          </div>
+        </div>
+        {right}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Seg({ items, on, t }: { items: string[]; on: string; t?: string }) {
+  return (
+    <span className="flex h-[34px] items-center rounded-md border p-[3px]" style={{ borderColor: K.line, background: K.soft }}>
+      {items.map((l) => (
+        <span
+          key={l}
+          data-t={t ? `${t}-${l}` : undefined}
+          className="flex h-full items-center rounded-[5px] px-2.5 text-[12.5px] transition-colors duration-200"
+          style={{ background: l === on ? K.bg : 'transparent', color: l === on ? K.fg : K.muted, fontWeight: l === on ? 500 : 400, boxShadow: l === on ? '0 1px 2px rgba(0,0,0,.06)' : undefined }}
+        >
+          {l}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const DAYS: [string, string, number, boolean?][] = [
+  ['Mon', 'Dec 21', 190],
+  ['Tue', 'Dec 22', 210],
+  ['Wed', 'Dec 23', 0],
+  ['Thu', 'Dec 24', 0],
+  ['Fri', 'Dec 25', 0],
+  ['Sat', 'Dec 26', 0, true],
+  ['Sun', 'Dec 27', 0, true],
+];
+const MY_TODAY: Entry[] = [NEW_ENTRY, GROUPS[0].entries[0], GROUPS[1].entries[0]].map((e) => ({ ...e, who: 'Emma Davis' }));
+
+function MyTime() {
+  const total = DAYS.reduce((a, d) => a + d[2], 0);
+  return (
+    <div className="absolute overflow-hidden rounded-lg" style={{ left: 24, right: 24, top: 336, bottom: 0, background: K.bg, padding: 16, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
+      <div className="flex items-center justify-between">
+        <Seg items={['Week', 'All entries']} on="Week" />
+        <span className="flex items-center gap-2">
+          <span className="flex h-[24px] items-center gap-1.5 rounded-full px-2 text-[11.5px]" style={{ background: K.soft, color: K.muted }}>
+            <span className="h-1.5 w-1.5 rounded-full bg-current" /> Draft
+          </span>
+          <span className="flex h-[34px] items-center gap-3 rounded-md border bg-white px-2.5 text-[13px] font-medium" style={{ borderColor: K.line }}>
+            <ChevronLeft size={14} strokeWidth={1.9} /> Dec 21 – Dec 27, 2026 <ChevronDown size={14} strokeWidth={1.9} className="-rotate-90" />
+          </span>
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-7 gap-2">
+        {DAYS.map(([d, dt, m, off]) => {
+          const today = d === 'Tue';
+          return (
+            <div
+              key={d}
+              className="flex h-[86px] flex-col items-center justify-center rounded-md border"
+              style={{ borderColor: today ? K.pri : K.line, background: off ? K.soft : K.bg, boxShadow: today ? `0 0 0 1px ${K.pri30}` : undefined }}
+            >
+              <span className="text-[11px] font-medium uppercase" style={{ color: today ? K.pri : K.muted }}>
+                {d}
+              </span>
+              <span className="text-[11px]" style={{ color: today ? K.pri : K.muted }}>
+                {dt}
+              </span>
+              <span className="mt-1 text-[16px] font-semibold" style={{ color: m ? K.fg : '#A8A29E' }}>
+                {m ? dur(m) : '0h'}
+              </span>
+              <span className="mt-1 h-[3px] w-[60px] overflow-hidden rounded-full" style={{ background: K.line }}>
+                <span className="block h-full rounded-full" style={{ width: `${Math.min(100, (m / 480) * 100)}%`, background: K.pri }} />
+              </span>
+              {off && (
+                <span className="mt-0.5 text-[10px]" style={{ color: K.muted }}>
+                  Off day
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-4 mb-1 text-[12px] font-semibold">
+        Tue, Dec 22{' '}
+        <span className="font-normal" style={{ color: K.muted }}>
+          · {dur(DAYS[1][2])}
+        </span>
+      </div>
+      <div className="overflow-hidden rounded-md border" style={{ borderColor: K.line, marginLeft: -0, marginRight: 0 }}>
+        {MY_TODAY.map((e, i) => (
+          <div key={e.id} style={{ marginTop: i ? 0 : -1 }}>
+            <EntryRow e={e} />
+          </div>
+        ))}
+      </div>
+      <div className="absolute flex items-center justify-between border-t pt-3" style={{ left: 16, right: 16, top: 470, borderColor: K.line }}>
+        <span className="text-[12px]" style={{ color: K.muted }}>
+          <b className="text-[15px] font-semibold" style={{ color: K.fg }}>
+            {dur(total)}
+          </b>{' '}
+          total · {dur(total - 30)} billable
+        </span>
+        <span className="flex h-[34px] items-center rounded-md border bg-white px-3 text-[12.5px] font-medium" style={{ borderColor: K.line }}>
+          Submit week for approval
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const PENDING: { who: string; entries: Entry[] }[] = [
+  { who: 'Emma Davis', entries: [NEW_ENTRY] },
+  { who: 'Noah Kim', entries: [GROUPS[0].entries[1]] },
+];
+
+function Approvals({ done, hot }: { done: boolean; hot: string | null }) {
+  const groups = PENDING.filter((g) => !(done && g.who === 'Emma Davis'));
+  const all = groups.flatMap((g) => g.entries);
+  const card = (l: string, v: string, info?: boolean) => (
+    <div className="flex h-[62px] flex-1 flex-col justify-center rounded-md border px-3" style={{ borderColor: info ? 'rgba(59,130,246,.15)' : K.line, background: info ? '#EEF2F6' : K.bg }}>
+      <span className="text-[11.5px]" style={{ color: K.muted }}>
+        {l}
+      </span>
+      <span className="text-[17px] font-semibold tabular-nums" style={{ color: info ? K.info : K.fg }}>
+        {v}
+      </span>
+    </div>
+  );
+  return (
+    <Panel
+      icon={<ListChecks size={15} strokeWidth={1.9} />}
+      title="Approvals"
+      sub="Submitted time entries waiting on your review, grouped for bulk approval."
+      right={
+        <span className="flex h-[34px] items-center gap-1.5 rounded-md border bg-white px-3 text-[12.5px] font-medium" style={{ borderColor: K.line }}>
+          <Download size={13} strokeWidth={1.9} /> Export
+        </span>
+      }
+    >
+      <div className="mt-3 flex gap-2.5">
+        {card('Pending entries', String(all.length))}
+        {card('Members', String(groups.length))}
+        {card('Total hours pending', dur(all.reduce((a, e) => a + e.dur, 0)), true)}
+      </div>
+      <div className="mt-3 flex h-[44px] items-center gap-2 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.line }}>
+        <span style={{ color: K.muted }}>Group by</span>
+        <span className="flex h-[30px] w-[118px] items-center justify-between rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: K.line }}>
+          Member <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+        </span>
+      </div>
+      {groups.map((g) => {
+        const [bg, fg] = AVA[g.who[0]];
+        const id = g.who.split(' ')[0].toLowerCase();
+        return (
+          <div key={g.who} className="mt-3 overflow-hidden rounded-md border" style={{ borderColor: K.line }}>
+            <div className="flex h-[44px] items-center gap-2 px-3" style={{ background: K.soft }}>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold" style={{ background: bg, color: fg }}>
+                {g.who[0]}
+              </span>
+              <span className="text-[13px] font-semibold">{g.who}</span>
+              <span className="text-[11.5px]" style={{ color: K.muted }}>
+                {g.entries.length} entry · {dur(g.entries.reduce((a, e) => a + e.dur, 0))}
+              </span>
+              <span className="ml-auto flex gap-1.5">
+                <span className="flex h-[28px] items-center rounded-md border bg-white px-2.5 text-[12px] font-medium" style={{ borderColor: K.line }}>
+                  Reject
+                </span>
+                <span
+                  data-t={`approve-${id}`}
+                  className="flex h-[28px] items-center gap-1 rounded-md px-2.5 text-[12px] font-medium text-white transition-opacity"
+                  style={{ background: K.pri, opacity: hot === `approve-${id}` ? 0.85 : 1 }}
+                >
+                  <Check size={12} strokeWidth={2.4} /> Approve
+                </span>
+              </span>
+            </div>
+            {g.entries.map((e) => (
+              <EntryRow key={e.id} e={{ ...e, st: 'Draft', note: 'Submitted' }} />
+            ))}
+          </div>
+        );
+      })}
+    </Panel>
+  );
+}
+
+const CLIENTS: [string, string, string, string][] = [
+  ['Fabrikam GmbH', 'USD 180.00', '2h 15m', 'Dec 22, 2026'],
+  ['Northwind Co.', 'USD 96.00', '1h 20m', 'Dec 21, 2026'],
+  ['Noah Müller', 'USD 60.00', '45m', 'Dec 22, 2026'],
+];
+
+function Ledger({ hot }: { hot: string | null }) {
+  return (
+    <Panel icon={<DollarSign size={15} strokeWidth={1.9} />} title="Billable Ledger" sub="Billable hours across every project you have access to." right={<Seg items={['By client', 'All entries']} on="By client" />}>
+      <div className="mt-3 rounded-md border px-3 py-2.5" style={{ borderColor: 'rgba(245,158,11,.35)', background: 'rgba(245,158,11,.07)' }}>
+        <div className="text-[12.5px] font-semibold" style={{ color: '#9B5208' }}>
+          ⚠ Needs attention (1)
+        </div>
+        <div className="mt-0.5 text-[11.5px]" style={{ color: K.muted }}>
+          These hours are approved but can&apos;t be invoiced until the missing detail is added.
+        </div>
+        <div className="mt-2 flex h-[44px] items-center justify-between rounded-md border bg-white px-3" style={{ borderColor: K.line }}>
+          <span className="leading-tight">
+            <span className="block text-[12.5px]">Social media kit</span>
+            <span className="block text-[11px]" style={{ color: K.muted }}>
+              Liam Garcia · Dec 18, 2026 · 50m
+            </span>
+          </span>
+          <span className="flex items-center gap-2.5 text-[11.5px]" style={{ color: '#B45309' }}>
+            No rate
+            <span className="flex h-[28px] items-center rounded-md border px-2.5 text-[12px] font-medium" style={{ borderColor: K.line, color: K.fg }}>
+              Set rate
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2.5">
+        {CLIENTS.map(([n, a, h, d], i) => (
+          <div key={n} className="rounded-md border p-3" style={{ borderColor: K.line }}>
+            <div className="flex items-center gap-1.5 text-[13.5px] font-semibold">
+              <UsersRound size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+              {n}
+            </div>
+            <div className="ml-5 text-[11px]" style={{ color: K.muted }}>
+              {i === 2 ? 'Client' : 'Company'}
+            </div>
+            <div className="mt-2.5 flex items-baseline justify-between">
+              <span className="text-[18px] font-semibold">{a}</span>
+              <span className="text-[12px]" style={{ color: K.muted }}>
+                {h}
+              </span>
+            </div>
+            <div className="text-[11px]" style={{ color: K.muted }}>
+              {d}
+            </div>
+            <span
+              data-t={`inv-${i}`}
+              className="mt-2.5 flex h-[32px] items-center justify-center gap-1.5 rounded-md text-[12.5px] font-medium text-white transition-opacity"
+              style={{ background: K.pri, opacity: hot === `inv-${i}` ? 0.85 : 1 }}
+            >
+              <FileText size={13} strokeWidth={1.9} /> Create invoice
+            </span>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+const WEEKS = ['Dec 21 - 27', 'Dec 28 - Jan 3', 'Jan 4 - 10', 'Jan 11 - 17', 'Jan 18 - 24', 'Jan 25 - 31', 'Feb 1 - 7', 'Feb 8 - 14'];
+const PEOPLE: [string, number][] = [
+  ['Emma Davis', 400],
+  ['Noah Kim', 40],
+  ['Olivia Chen', 80],
+  ['Liam Garcia', 50],
+];
+
+function Workload({ weeks }: { weeks: number }) {
+  const cols = WEEKS.slice(0, weeks);
+  const MEM = 190;
+  const cw = (1232 - MEM - 100) / cols.length;
+  return (
+    <Panel
+      icon={<UsersRound size={15} strokeWidth={1.9} />}
+      title="Workload"
+      sub="See how busy each person is, week by week. Click a week to see their tasks."
+      right={
+        <span className="flex items-center gap-1.5 text-[12px]" style={{ color: K.fg }}>
+          <CircleQuestionMark size={13} strokeWidth={1.9} /> How to read this
+        </span>
+      }
+    >
+      <div className="mt-3 flex items-center gap-2">
+        <span className="flex h-[34px] w-[170px] items-center gap-2 rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: K.line, color: '#A8A29E' }}>
+          <Search size={13} strokeWidth={1.9} /> Search members
+        </span>
+        <span className="relative">
+          <Seg items={['4 weeks', '8 weeks', '12 weeks', '26 weeks']} on={`${weeks} weeks`} t="w" />
+        </span>
+        <span className="flex h-[34px] items-center rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: K.line }}>
+          Dec 21, 2026
+        </span>
+        <span className="text-[11px]" style={{ color: K.muted }}>
+          to
+        </span>
+        <span className="flex h-[34px] items-center rounded-md border bg-white px-2.5 text-[12.5px] transition-all" style={{ borderColor: K.line }}>
+          {weeks === 4 ? 'Jan 17, 2027' : 'Feb 14, 2027'}
+        </span>
+        <span className="ml-auto flex h-[34px] w-[110px] items-center justify-between rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: K.line }}>
+          All time <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+        </span>
+        <span className="flex h-[34px] w-[150px] items-center justify-between rounded-md border bg-white px-2.5 text-[12.5px]" style={{ borderColor: K.line }}>
+          All projects <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
+        </span>
+      </div>
+      <div className="relative mt-3 overflow-hidden rounded-md border" style={{ borderColor: K.line }}>
+        <div className="relative flex border-b text-[11.5px] font-medium" style={{ height: 44, borderColor: K.line, background: K.soft }}>
+          <span className="flex items-center px-3" style={{ width: MEM }}>
+            Member
+          </span>
+          {cols.map((w, i) => (
+            <span key={w} className="flex items-center gap-1 px-2.5 transition-all duration-300" style={{ width: cw, background: i === 0 ? 'rgba(0,0,0,.025)' : undefined }}>
+              {w}
+              {i === 0 && (
+                <span className="rounded-full px-1.5 py-px text-[9.5px]" style={{ background: K.pri10, color: K.pri }}>
+                  This week
+                </span>
+              )}
+            </span>
+          ))}
+          <span className="flex items-center px-2.5" style={{ width: 100 }}>
+            Unscheduled
+          </span>
+        </div>
+        {PEOPLE.map(([n, m]) => {
+          const [bg, fg] = AVA[n[0]] ?? ['#DBEAFE', '#1D4ED8'];
+          return (
+            <div key={n} className="flex border-b last:border-b-0" style={{ height: 58, borderColor: K.line }}>
+              <span className="flex items-center gap-2 px-3 text-[13px]" style={{ width: MEM }}>
+                <span className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold" style={{ background: bg, color: fg }}>
+                  {n
+                    .split(' ')
+                    .map((x) => x[0])
+                    .join('')}
+                </span>
+                {n}
+              </span>
+              {cols.map((w, i) => (
+                <span key={w} className="flex flex-col justify-center px-2.5 text-[12px] transition-all duration-300" style={{ width: cw, background: i === 0 ? 'rgba(0,0,0,.025)' : undefined, color: '#A8A29E' }}>
+                  {i === 0 ? (
+                    <>
+                      <span style={{ color: K.muted }}>
+                        <b className="text-[13px] font-semibold" style={{ color: K.fg }}>
+                          {dur(m)}
+                        </b>{' '}
+                        tracked
+                      </span>
+                      <span className="text-[11px]" style={{ color: K.muted }}>
+                        of 40h available
+                      </span>
+                      <span className="mt-1 h-[3px] w-full overflow-hidden rounded-full" style={{ background: K.line }}>
+                        <span className="block h-full rounded-full" style={{ width: `${(m / 2400) * 100}%`, background: K.pri }} />
+                      </span>
+                    </>
+                  ) : (
+                    '–'
+                  )}
+                </span>
+              ))}
+              <span className="flex items-center px-2.5 text-[12px]" style={{ width: 100, color: '#A8A29E' }}>
+                –
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </Panel>
   );
 }
 
@@ -756,6 +1139,8 @@ export function TimeAppHeroScreen() {
   const [p, setP] = useState<Pop>(POP_START);
   const [sec, setSec] = useState(0);
   const [added, setAdded] = useState(false);
+  const [v, setV] = useState<View>(VIEW_START);
+  const vset = (o: Partial<View>) => setV((x) => ({ ...x, ...o }));
   const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
   const set = (o: Partial<Pop>) => setP((v) => ({ ...v, ...o }));
 
@@ -832,15 +1217,44 @@ export function TimeAppHeroScreen() {
       await s.wait(200);
       setP({ ...POP_START });
       setAdded(true);
-      await s.wait(600);
+      await s.wait(2200);
+      // Then every tab of the Time Tracking page
+      await clickOn(s, R(), setCur, "tab-My Time", { travel: 800 });
+      vset({ tab: "My Time" });
+      await s.wait(2600);
+      await clickOn(s, R(), setCur, "tab-Team Timesheet", { travel: 500 });
+      vset({ tab: "Team Timesheet" });
+      await s.wait(1500);
+      await clickOn(s, R(), setCur, "tab-Approvals", { travel: 500 });
+      vset({ tab: "Approvals" });
+      await s.wait(1400);
+      await clickOn(s, R(), setCur, "approve-emma", { travel: 800 });
+      vset({ hot: "approve-emma" });
+      await s.wait(250);
+      vset({ approved: true, hot: null });
+      await s.wait(1600);
+      await clickOn(s, R(), setCur, "tab-Billable Ledger", { travel: 800 });
+      vset({ tab: "Billable Ledger" });
+      await s.wait(1300);
+      await clickOn(s, R(), setCur, "inv-0", { travel: 700, hold: 0 });
+      vset({ hot: "inv-0" });
+      await s.wait(1500);
+      vset({ hot: null });
+      await clickOn(s, R(), setCur, "tab-Workload", { travel: 800 });
+      vset({ tab: "Workload" });
+      await s.wait(1500);
+      await clickOn(s, R(), setCur, "w-4 weeks", { travel: 600 });
+      vset({ weeks: 4 });
+      await s.wait(2600);
       setCur(CURSOR_HIDDEN);
-      await s.wait(2800);
+      await s.wait(600);
     },
     {
       reset: () => {
         setP(POP_START);
         setSec(0);
         setAdded(false);
+        setV(VIEW_START);
         setCur(CURSOR_HIDDEN);
       },
       finish: () => {
@@ -862,7 +1276,7 @@ export function TimeAppHeroScreen() {
             <ChevronLeft size={12} strokeWidth={2} />
           </span>
           <div className="absolute" style={{ left: SIDE, top: TOP, right: 0, bottom: 0 }}>
-            <TimePage added={added} tab="Team Timesheet" />
+            <TimePage added={added} v={v} />
           </div>
           <TrackPopover p={p} sec={sec} today={TODAY_MIN} />
         </div>
