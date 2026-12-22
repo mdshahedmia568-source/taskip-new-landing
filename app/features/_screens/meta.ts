@@ -19,6 +19,7 @@ export type ScreenId =
   | 'portalMenu'
   | 'leadCreate'
   | 'leadTimeline'
+  | 'leadContacts'
   | 'leadCapture'
   | 'leadActivity'
   | 'leadSchedule'
@@ -66,10 +67,11 @@ export function screenRatio(id: ScreenId): number {
     portalMenu: 1440 / 860,
     leadCreate: 960 / 566,
     leadTimeline: 1440 / 667,
-    leadCapture: 1440 / 860,
-    leadActivity: 1440 / 860,
-    leadSchedule: 1440 / 860,
-    leadConvert: 1440 / 860,
+    leadContacts: 1600 / 956,
+    leadCapture: 1600 / 956,
+    leadActivity: 1600 / 956,
+    leadSchedule: 1600 / 956,
+    leadConvert: 1600 / 956,
     agreement: 1440 / 804,
     invoiceEdit: 1440 / 804,
     invoicePaid: 1440 / 804,

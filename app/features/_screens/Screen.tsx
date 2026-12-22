@@ -34,10 +34,11 @@ const InvoiceEmailScreen = dynamic(() => import('./InvoiceFlowScreens').then((m)
 const InvoicePaymentsScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoicePaymentsScreen), { ssr: false });
 const InvoiceGatewaysScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoiceGatewaysScreen), { ssr: false });
 const InvoiceTemplatesScreen = dynamic(() => import('./InvoiceFlowScreens').then((m) => m.InvoiceTemplatesScreen), { ssr: false });
-const LeadCaptureScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadCaptureScreen), { ssr: false });
-const LeadActivityScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadActivityScreen), { ssr: false });
-const LeadScheduleScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadScheduleScreen), { ssr: false });
-const LeadConvertScreen = dynamic(() => import('./LeadFlowScreens').then((m) => m.LeadConvertScreen), { ssr: false });
+const LeadContactsScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadContactsScreen), { ssr: false });
+const LeadCaptureScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadCaptureScreen), { ssr: false });
+const LeadActivityScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadActivityScreen), { ssr: false });
+const LeadScheduleScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadScheduleScreen), { ssr: false });
+const LeadConvertScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadConvertScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -68,6 +69,7 @@ const FIXED: Record<string, ComponentType> = {
   portalMenu: PortalMenuScreen,
   leadCreate: CreateLeadScreen,
   leadTimeline: LeadTimelineScreen,
+  leadContacts: LeadContactsScreen,
   leadCapture: LeadCaptureScreen,
   leadActivity: LeadActivityScreen,
   leadSchedule: LeadScheduleScreen,

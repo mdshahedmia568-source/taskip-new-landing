@@ -10,8 +10,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'sales-pipeline': { hero: 'deals', sections: ['dealAdd', 'dealDetail', 'dealRecord', 'leadTimeline'] },
   // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
   'invoicing-software': { hero: 'invoicePaid', sections: ['invoicePublish', 'invoiceEmail', 'invoicePayments', 'invoiceGateways', 'invoiceTemplates'] },
-  // Capture (CSV import) · Timeline (auto-logged messages) · Schedule a meeting · Convert to client
-  'lead-management': { hero: 'leadTimeline', sections: ['leadCapture', 'leadActivity', 'leadSchedule', 'leadConvert'] },
+  // Contacts → Leads view · Import + New contact · Activities timeline · New event · Lead → Client (live app UI)
+  'lead-management': { hero: 'leadContacts', sections: ['leadCapture', 'leadActivity', 'leadSchedule', 'leadConvert'] },
   // All quotations (filters, view tracking) · Build quotes · Your brand · Convert to invoices
   'quotation-software': { hero: 'list:quotations', sections: ['quoteManage', 'quoteBuild', 'quoteBrand', 'quoteConvert'] },
   // Tiered packages · Intake · Showcase · Paid on order · Automated onboarding
