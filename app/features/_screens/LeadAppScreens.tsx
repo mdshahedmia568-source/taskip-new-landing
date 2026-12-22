@@ -404,15 +404,15 @@ function Check16() {
   return <span className="inline-block rounded border" style={{ width: 16, height: 16, borderColor: '#D6D3CE', background: '#fff' }} />;
 }
 
-function ContactRow({ r, fresh }: { r: Row; fresh?: boolean }) {
+function ContactRow({ r, fresh, hot }: { r: Row; fresh?: boolean; hot?: boolean }) {
   return (
-    <div className="relative flex items-center text-[14px] transition-colors duration-1000" style={{ height: 45, borderBottom: `1px solid ${K.line}`, background: fresh ? 'rgba(0,179,137,.06)' : '#fff' }}>
+    <div className="relative flex items-center text-[14px] transition-colors duration-1000" style={{ height: 45, borderBottom: `1px solid ${K.line}`, background: fresh ? 'rgba(0,179,137,.06)' : hot ? '#F7F6F3' : '#fff' }}>
       <div className="flex shrink-0 items-center justify-center" style={{ width: 44 }}>
         <Check16 />
       </div>
-      <div className="flex shrink-0 items-center gap-2.5 px-3" style={{ width: COLS[0].w, borderRight: `1px solid ${K.line}`, height: '100%' }}>
+      <div data-t={`row-${r.id}`} className="flex shrink-0 items-center gap-2.5 px-3" style={{ width: COLS[0].w, borderRight: `1px solid ${K.line}`, height: '100%' }}>
         <Ava name={r.name} size={24} fs={11} />
-        <span className="truncate font-medium">{r.name}</span>
+        <span className="truncate font-medium" style={hot ? { color: K.pri, textDecoration: 'underline' } : undefined}>{r.name}</span>
       </div>
       <div className="shrink-0 truncate px-3" style={{ width: COLS[1].w }}>
         {r.email}
@@ -459,6 +459,7 @@ type ListState = {
   viewHot: string | null;
   rows: Row[];
   fresh: string | null;
+  rowHot?: string | null;
 };
 
 function ContactsPage({ st }: { st: ListState }) {
@@ -562,7 +563,7 @@ function ContactsPage({ st }: { st: ListState }) {
           </div>
           {st.rows.map((r) => (
             <Collapse key={r.id} on={st.view === 'All contacts' || r.type === 'Lead'} ms={450}>
-              <ContactRow r={r} fresh={st.fresh === r.id} />
+              <ContactRow r={r} fresh={st.fresh === r.id} hot={st.rowHot === r.id} />
             </Collapse>
           ))}
         </div>
@@ -634,55 +635,99 @@ function ContactsPage({ st }: { st: ListState }) {
   );
 }
 
-/* ── Hero: Contacts list → Leads view ── */
+/* ── Hero: Contacts list → Leads view → a lead's page ── */
 
-const LIST_START: ListState = { view: 'All contacts', viewOpen: false, viewHot: null, rows: ROWS, fresh: null };
+const LIST_START: ListState = { view: 'All contacts', viewOpen: false, viewHot: null, rows: ROWS, fresh: null, rowHot: null };
+
+const NOAH_TODAY: Item[] = [
+  { id: 'n-wa', kind: 'whatsapp', title: 'WhatsApp received: Thanks! Inviting my team tomorrow', by: 'Noah Müller', time: '11:04 AM', ago: '58 min ago' },
+  { id: 'n-mail', kind: 'email', title: 'Email sent: Your trial onboarding checklist', by: 'Emma Davis', time: '10:20 AM', ago: '2 hours ago' },
+];
+const NOAH_EARLIER: Item[] = [
+  { id: 'n-tag', kind: 'system', title: 'Tag added: Trial', by: 'Emma Davis', time: '09:16 PM', ago: '13 days ago' },
+  { id: 'n-created', kind: 'system', title: 'Contact created via Import', by: 'Emma Davis', time: '09:16 PM', ago: '13 days ago' },
+];
+
+type HeroPage = { page: 'list' | 'detail'; tab: 'Catch-up' | 'Activities'; brief: Brief; shown: Set<string> };
+const HERO_PAGE: HeroPage = { page: 'list', tab: 'Catch-up', brief: 'idle', shown: new Set() };
 
 export function LeadContactsScreen() {
   const ref = useRef<HTMLDivElement>(null);
   const [st, setSt] = useState<ListState>(LIST_START);
+  const [hp, setHp] = useState<HeroPage>(HERO_PAGE);
   const [cur, setCur] = useCur();
   const set = (p: Partial<ListState>) => setSt((o) => ({ ...o, ...p }));
+  const hset = (p: Partial<HeroPage>) => setHp((o) => ({ ...o, ...p }));
 
   useScript(
     ref,
     async (s) => {
+      const R = () => ref.current;
       await s.wait(700);
-      await clickOn(s, ref.current, setCur, 'views');
+      // Contacts → the Leads view
+      await clickOn(s, R(), setCur, 'views');
       set({ viewOpen: true });
       await s.wait(700);
-
-      await clickOn(s, ref.current, setCur, 'view-Leads', { travel: 600 });
+      await clickOn(s, R(), setCur, 'view-Leads', { travel: 600 });
       set({ viewHot: 'Leads' });
       await s.wait(220);
       set({ view: 'Leads', viewOpen: false, viewHot: null });
+      await s.wait(1400);
+      // Open a lead
+      await clickOn(s, R(), setCur, 'row-noah', { travel: 700, dx: -40 });
+      set({ rowHot: 'noah' });
+      await s.wait(250);
+      hset({ page: 'detail' });
+      await s.wait(1800);
+      // Catch-up: ask Taspi for a brief
+      await clickOn(s, R(), setCur, 'brief', { travel: 800 });
+      hset({ brief: 'busy' });
+      await s.wait(1300);
+      hset({ brief: 'done' });
       await s.wait(2600);
-      await clickOn(s, ref.current, setCur, 'views');
-      set({ viewOpen: true });
-      await s.wait(700);
-      await clickOn(s, ref.current, setCur, 'view-All contacts', { travel: 600 });
-      set({ view: 'All contacts', viewOpen: false });
-      await s.wait(1200);
+      // Every interaction in Activities
+      await clickOn(s, R(), setCur, 'tab-Activities', { travel: 700 });
+      hset({ tab: 'Activities' });
+      await s.wait(500);
+      for (const it of [...NOAH_TODAY].reverse()) {
+        setHp((o) => ({ ...o, shown: new Set([...o.shown, it.id]) }));
+        await s.wait(800);
+      }
+      await s.wait(1800);
+      // Back to the list
+      await clickOn(s, R(), setCur, 'back', { travel: 800 });
+      hset({ page: 'list' });
+      set({ rowHot: null });
+      await s.wait(1000);
       setCur(CURSOR_HIDDEN);
     },
     {
       reset: () => {
         setSt(LIST_START);
+        setHp(HERO_PAGE);
         setCur(CURSOR_HIDDEN);
       },
       finish: () => {
         setSt({ ...LIST_START, view: 'Leads' });
+        setHp({ page: 'detail', tab: 'Catch-up', brief: 'done', shown: new Set() });
         setCur(CURSOR_HIDDEN);
       },
-      loopDelay: 1600,
+      loopDelay: 1400,
     },
   );
 
+  const detail = hp.page === 'detail';
+  const pageSt: PageState = { type: 'Lead', typeOpen: false, typeHot: null, filter: 'all', shown: hp.shown, panel: 'activity', booking: false };
   return (
     <div ref={ref}>
       <ScaleFrame w={W} h={H}>
         <Shell crumb="Contacts">
-          <ContactsPage st={st} />
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: detail ? 0 : 1 }}>
+            <ContactsPage st={st} />
+          </div>
+          <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: detail ? 1 : 0, background: K.bg, pointerEvents: 'none' }}>
+            <ContactPage st={pageSt} p={NOAH_P} tab={hp.tab} today={NOAH_TODAY} earlier={NOAH_EARLIER} brief={hp.brief} />
+          </div>
         </Shell>
         <Cursor state={cur} />
       </ScaleFrame>
@@ -1247,23 +1292,48 @@ function TimelineRow({ it }: { it: Item }) {
   );
 }
 
-const ASIDE_ROWS = (c: Row, t: CType) => [
+type Profile = { name: string; initials: string; title: string; company: string; email: string; phone: string; location: string; owner: string; pager: string };
+
+const SOFIA_P: Profile = {
+  name: 'Sofia Bennett',
+  initials: 'SB',
+  title: 'Marketing Director',
+  company: 'Lumen Studio',
+  email: 'sofia@lumenstudio.co',
+  phone: '+44 20 7946 0321',
+  location: 'United Kingdom',
+  owner: 'Emma Davis',
+  pager: '1 / 15',
+};
+const NOAH_P: Profile = {
+  name: 'Noah Müller',
+  initials: 'NM',
+  title: 'CTO',
+  company: 'Fabrikam GmbH',
+  email: 'noah.mueller@example.com',
+  phone: '+49 30 5550101',
+  location: 'Germany',
+  owner: 'Emma Davis',
+  pager: '1 / 5',
+};
+
+const ASIDE_ROWS = (c: Profile, t: CType) => [
   ['Contact type', t],
   ['Email', c.email],
-  ['Phone', '+44 20 7946 0321'],
-  ['Primary company', c.company ?? ''],
-  ['Location', 'United Kingdom'],
-  ['Assigned to', c.owner ?? ''],
+  ['Phone', c.phone],
+  ['Primary company', c.company],
+  ['Location', c.location],
+  ['Assigned to', c.owner],
 ];
 
-function Aside({ st }: { st: PageState }) {
-  const c = SOFIA;
+function Aside({ st, p }: { st: PageState; p: Profile }) {
+  const c = p;
   const rows = ASIDE_ROWS(c, st.type);
   return (
     <div className="absolute top-0 bottom-0 left-0 overflow-hidden bg-white" style={{ width: 316, borderRight: `1px solid ${K.line}` }}>
       {/* Back + pager */}
       <div className="absolute flex items-center justify-between" style={{ left: 18, right: 18, top: 17, height: 28 }}>
-        <span className="flex items-center gap-1 text-[12px]" style={{ color: K.muted }}>
+        <span data-t="back" className="flex items-center gap-1 text-[12px]" style={{ color: K.muted }}>
           <ArrowLeft size={14} strokeWidth={1.75} />
           Contacts
         </span>
@@ -1272,7 +1342,7 @@ function Aside({ st }: { st: PageState }) {
             <span className="flex h-[26px] w-[26px] items-center justify-center">
               <ChevronLeft size={15} strokeWidth={1.75} />
             </span>
-            <span className="min-w-[44px] px-1 text-center text-[11.5px]">1 / 15</span>
+            <span className="min-w-[44px] px-1 text-center text-[11.5px]">{c.pager}</span>
             <span className="flex h-[26px] w-[26px] items-center justify-center">
               <ChevronRight size={15} strokeWidth={1.75} />
             </span>
@@ -1289,7 +1359,7 @@ function Aside({ st }: { st: PageState }) {
       {/* Identity */}
       <div className="absolute flex gap-3.5" style={{ left: 18, right: 18, top: 59 }}>
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full text-[18px] font-semibold" style={{ background: K.pri12, color: K.pri }}>
-          SB
+          {c.initials}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1 pt-0.5">
           <div className="text-[18px] leading-tight font-semibold tracking-tight">{c.name}</div>
@@ -1298,7 +1368,7 @@ function Aside({ st }: { st: PageState }) {
           </div>
           {(
             [
-              [Briefcase, 'Marketing Director'],
+              [Briefcase, c.title],
               [Building2, c.company],
               [Mail, c.email],
             ] as [IconT, string][]
@@ -1444,7 +1514,7 @@ const RAIL: [IconT, Panel | null][] = [
   [GitBranch, null],
 ];
 
-function SidePanel({ st, items }: { st: PageState; items: Item[] }) {
+function SidePanel({ st, items, earlier }: { st: PageState; items: Item[]; earlier: Item[] }) {
   return (
     <div className="absolute top-0 bottom-0 bg-white" style={{ right: 54, width: 320, borderLeft: `1px solid ${K.line}` }}>
       <div className="flex items-center justify-between px-4" style={{ height: 52 }}>
@@ -1462,7 +1532,7 @@ function SidePanel({ st, items }: { st: PageState; items: Item[] }) {
       {st.panel === 'activity' ? (
         <div className="px-4">
           {items.map((it) => (
-            <Collapse key={it.id} on={it.id === 'created' || it.id === 'tag' || st.shown.has(it.id)}>
+            <Collapse key={it.id} on={earlier.includes(it) || st.shown.has(it.id)}>
               <div className="flex gap-3" style={{ height: 60, paddingTop: 6 }}>
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full" style={{ background: K.soft, color: K.muted }}>
                   {(() => {
@@ -1522,11 +1592,174 @@ function SidePanel({ st, items }: { st: PageState; items: Item[] }) {
   );
 }
 
-function ContactPage({ st, extraTop }: { st: PageState; extraTop?: Item | null }) {
-  const vis = (it: Item) => (st.filter === 'all' || it.kind === st.filter) && (st.shown.has(it.id) || EARLIER.includes(it));
-  const todayItems = [...(extraTop ? [extraTop] : []), ...TODAY];
+type Brief = 'idle' | 'busy' | 'done';
+
+/** The Catch-up tab of the contact page (status line, first steps, Taspi brief, up next). */
+function CatchUp({ p, brief }: { p: Profile; brief: Brief }) {
+  const card = 'rounded-lg border bg-white';
+  return (
+    <div className="flex flex-col gap-3 px-6 pt-5">
+      <div className={`${card} flex h-12 items-center gap-4 px-3 text-[12.5px]`} style={{ borderColor: K.line, color: K.muted }}>
+        <span className="flex h-6 items-center gap-1.5 rounded-full px-2 text-[12px] font-semibold" style={{ background: K.infoBg, color: K.infoEm }}>
+          <span className="h-1.5 w-1.5 rounded-full bg-current" />
+          New
+        </span>
+        <span className="flex items-center gap-1.5">
+          <CalendarDays size={13} strokeWidth={1.75} />
+          Added 13 days ago · via Import
+        </span>
+        <span className="flex items-center gap-1.5 truncate">
+          <UsersRound size={13} strokeWidth={1.75} />
+          Owner: {p.owner}
+        </span>
+      </div>
+
+      <div className={`${card} p-3`} style={{ borderColor: K.line }}>
+        <div className="flex items-center justify-between text-[11px] font-semibold tracking-wide uppercase" style={{ color: K.muted }}>
+          First steps
+          <span className="tracking-normal">0/4</span>
+        </div>
+        <div className="mt-2 flex gap-3">
+          <div className="flex flex-1 flex-col">
+            {(
+              [
+                [StickyNote, 'Log a first note'],
+                [Mail, 'Send a first message'],
+                [ClipboardList, 'Plan a follow-up task'],
+                [CalendarClock, 'Book a meeting'],
+              ] as [IconT, string][]
+            ).map(([I, l]) => (
+              <div key={l} className="flex h-9 items-center gap-2.5 text-[13.5px]">
+                <span className="flex size-5 items-center justify-center rounded-full border" style={{ borderColor: K.line, color: K.muted }}>
+                  <I size={11} strokeWidth={1.9} />
+                </span>
+                {l}
+              </div>
+            ))}
+          </div>
+          <div className="w-[200px] rounded-md p-3" style={{ background: K.soft }}>
+            <div className="flex justify-between text-[12.5px]">
+              <span className="font-medium">Profile</span>
+              <span style={{ color: K.muted }}>6 of 6 filled</span>
+            </div>
+            <div className="mt-2 h-1.5 rounded-full" style={{ background: '#22C55E' }} />
+            <div className="mt-2 text-[12px] font-medium" style={{ color: K.okEm }}>
+              Profile complete
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={card} style={{ borderColor: K.pri30 }}>
+        <div className="flex items-center justify-between rounded-t-lg px-3 py-2.5" style={{ background: K.pri5, borderBottom: `1px solid ${K.pri30}` }}>
+          <span className="flex items-center gap-2 text-[14px] font-semibold">
+            <span className="flex h-5 items-center gap-1 rounded px-1.5 text-[10.5px] font-semibold text-white" style={{ background: K.pri }}>
+              <Brain size={10} strokeWidth={2} />
+              Taspi
+            </span>
+            Taspi brief
+          </span>
+          <PrimaryBtn t="brief" h={32} className="px-3 text-[13px]" busy={brief === 'busy'}>
+            {brief !== 'busy' && <Brain size={14} strokeWidth={1.9} />}
+            {brief === 'done' ? 'Regenerate' : 'Generate brief'}
+          </PrimaryBtn>
+        </div>
+        <div className="p-3">
+          <Collapse on={brief !== 'done'}>
+            <div className="text-[13px]" style={{ color: K.muted }}>
+              Taspi reads everything about this contact and tells you what matters and what to do next.
+            </div>
+            <div className="mt-2 flex gap-1.5">
+              {(
+                [
+                  [Sparkles, 'Key insights'],
+                  [ListChecks, 'Next best action'],
+                ] as [IconT, string][]
+              ).map(([I, l]) => (
+                <span key={l} className="flex h-6 items-center gap-1 rounded-md border px-2 text-[11.5px]" style={{ borderColor: K.line, color: K.muted }}>
+                  <I size={11} strokeWidth={1.9} />
+                  {l}
+                </span>
+              ))}
+            </div>
+          </Collapse>
+          <Collapse on={brief === 'done'}>
+            <div className="text-[11px] font-semibold tracking-wide uppercase" style={{ color: K.muted }}>
+              Key insights
+            </div>
+            <ul className="mt-1.5 flex flex-col gap-1 text-[13px]">
+              <li>• {p.title} at {p.company}, on a free trial since the import 13 days ago.</li>
+              <li>• Opened the trial onboarding email twice, no reply yet.</li>
+            </ul>
+            <div className="mt-2.5 text-[11px] font-semibold tracking-wide uppercase" style={{ color: K.muted }}>
+              Next best action
+            </div>
+            <div className="mt-1.5 text-[13px]">Send a short check-in about the trial and offer a 20 minute setup call.</div>
+          </Collapse>
+          <div className="mt-3 border-t pt-3" style={{ borderColor: K.line }}>
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[13px] font-medium" style={{ borderColor: K.pri, color: K.pri }}>
+              <Mail size={14} strokeWidth={1.75} />
+              Draft a first email
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className={`${card} p-3`} style={{ borderColor: K.line }}>
+        <div className="text-[11px] font-semibold tracking-wide uppercase" style={{ color: K.muted }}>
+          Up next
+        </div>
+        <div className="mt-1.5 flex items-center justify-between">
+          <span className="text-[13px]" style={{ color: K.muted }}>
+            Nothing scheduled yet.
+          </span>
+          <span className="flex gap-1.5">
+            <OutlineBtn h={28} className="px-2 text-[12px]">
+              <Plus size={12} strokeWidth={1.9} />
+              Task
+            </OutlineBtn>
+            <OutlineBtn h={28} className="px-2 text-[12px]">
+              <CalendarClock size={12} strokeWidth={1.9} />
+              Booking
+            </OutlineBtn>
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-dashed px-3 py-2.5 text-[12.5px]" style={{ borderColor: K.line, color: K.muted }}>
+        Not started yet
+        {['Invoice', 'Deal', 'Quotation', 'Project', 'Ticket'].map((l) => (
+          <span key={l} className="flex h-6 items-center gap-1 rounded-md border bg-white px-2 text-[12px]" style={{ borderColor: K.line, color: K.fg }}>
+            <Plus size={11} strokeWidth={1.9} />
+            {l}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ContactPage({
+  st,
+  extraTop,
+  p = SOFIA_P,
+  tab = 'Activities',
+  today = TODAY,
+  earlier = EARLIER,
+  brief = 'idle',
+}: {
+  st: PageState;
+  extraTop?: Item | null;
+  p?: Profile;
+  tab?: 'Catch-up' | 'Activities';
+  today?: Item[];
+  earlier?: Item[];
+  brief?: Brief;
+}) {
+  const vis = (it: Item) => (st.filter === 'all' || it.kind === st.filter) && (st.shown.has(it.id) || earlier.includes(it));
+  const todayItems = [...(extraTop ? [extraTop] : []), ...today];
   const anyToday = todayItems.some(vis);
-  const panelItems = [...(extraTop ? [extraTop] : []), ...TODAY, ...EARLIER];
+  const panelItems = [...(extraTop ? [extraTop] : []), ...today, ...earlier];
   return (
     <div className="absolute inset-0">
       {/* CRM sub-nav */}
@@ -1551,19 +1784,20 @@ function ContactPage({ st, extraTop }: { st: PageState; extraTop?: Item | null }
       </div>
 
       <div className="absolute" style={{ left: 0, right: 0, top: 44, bottom: 0 }}>
-        <Aside st={st} />
+        <Aside st={st} p={p} />
 
         {/* Middle column */}
         <div className="absolute top-0 bottom-0 overflow-hidden" style={{ left: 316, right: 374 }}>
           <div className="flex bg-white px-6" style={{ height: 44, borderBottom: `1px solid ${K.line}` }}>
             {['Catch-up', 'About', 'Activities', 'Conversations'].map((t) => (
-              <span key={t} className="relative flex h-full items-center px-3 text-[13px]" style={{ color: t === 'Activities' ? K.pri : K.muted, fontWeight: t === 'Activities' ? 600 : 500 }}>
+              <span key={t} data-t={`tab-${t}`} className="relative flex h-full items-center px-3 text-[13px]" style={{ color: t === tab ? K.pri : K.muted, fontWeight: t === tab ? 600 : 500 }}>
                 {t}
-                {t === 'Activities' && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
+                {t === tab && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
               </span>
             ))}
           </div>
-          <div className="px-6 pt-[22px]">
+          {tab === 'Catch-up' && <CatchUp p={p} brief={brief} />}
+          <div className="px-6 pt-[22px]" style={{ display: tab === 'Activities' ? undefined : 'none' }}>
             <div className="flex gap-1.5 overflow-hidden">
               {CHIPS.map(([l, k]) => {
                 const on = k === st.filter;
@@ -1608,10 +1842,10 @@ function ContactPage({ st, extraTop }: { st: PageState; extraTop?: Item | null }
                 ))}
               </div>
             </Collapse>
-            <Collapse on={EARLIER.some(vis)}>
-              <div className="pt-5 pb-2 text-[12px] font-semibold">Dec 18</div>
+            <Collapse on={earlier.some(vis)}>
+              <div className="pt-5 pb-2 text-[12px] font-semibold">{earlier === EARLIER ? 'Dec 18' : 'Dec 9'}</div>
               <div className="rounded-lg border bg-white py-1" style={{ borderColor: K.line }}>
-                {EARLIER.map((it) => (
+                {earlier.map((it) => (
                   <Collapse key={it.id} on={vis(it)}>
                     <TimelineRow it={it} />
                   </Collapse>
@@ -1621,7 +1855,7 @@ function ContactPage({ st, extraTop }: { st: PageState; extraTop?: Item | null }
           </div>
         </div>
 
-        <SidePanel st={st} items={panelItems} />
+        <SidePanel st={st} items={panelItems} earlier={earlier} />
 
         {/* Icon rail */}
         <div className="absolute top-0 right-0 bottom-0 flex flex-col items-center gap-2 bg-white pt-[14px]" style={{ width: 54, borderLeft: `1px solid ${K.line}` }}>
