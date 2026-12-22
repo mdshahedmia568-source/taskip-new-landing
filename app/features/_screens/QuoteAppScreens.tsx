@@ -1,0 +1,921 @@
+'use client';
+
+import { useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import {
+  BellRing,
+  Brain,
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  ChevronsLeft,
+  ChevronsRight,
+  ChevronLeft,
+  ChevronsUpDown,
+  CircleQuestionMark,
+  Copy,
+  Download,
+  Earth,
+  Ellipsis,
+  ExternalLink,
+  FileText,
+  Funnel,
+  House,
+  Inbox,
+  KeyRound,
+  Languages,
+  LayoutGrid,
+  ListChecks,
+  Mail,
+  MessageCircle,
+  Play,
+  Plus,
+  Printer,
+  Search,
+  Send,
+  Settings,
+  SquarePen,
+  Sparkles,
+  Columns3,
+  UsersRound,
+  X,
+} from 'lucide-react';
+import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, Spinner, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
+
+/*
+ * The quotations page, drawn from the live Taskip app (app.taskip.net, Quotations): the collapsed
+ * icon rail and white top bar, the Quotations list with its Quick summary, the Create New Quotation
+ * sheet with the client picker, and the quotation page (document preview, status, actions menu and
+ * the Activity panel). Colours are the app's own CSS variables and every size was measured on the
+ * live page, then laid out at a 1600px wide viewport. Names, numbers and the brand are fictional.
+ *
+ * Hero: create a quotation, open one that was sent, the client views and accepts it, convert it to
+ * an invoice, back to the list.
+ */
+
+const W = 1600;
+const H = 956;
+const RAIL = 72;
+const TOP = 72;
+
+const K = {
+  bg: '#F9F8F6',
+  fg: '#312E2B',
+  muted: '#706B66',
+  soft: '#F2F1ED',
+  line: '#E4E2DD',
+  lineSoft: 'rgba(228,226,221,.6)',
+  side: '#EAE8E1',
+  sideText: '#44403C',
+  pri: '#00B389',
+  okBg: 'rgba(33,196,93,.2)',
+  okEm: '#126E34',
+  infoBg: 'rgba(60,131,246,.2)',
+  infoEm: '#175DCF',
+  brainBg: 'rgba(59,130,246,.12)',
+  doc: '#525CEB',
+};
+const FONT = "'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+type IconT = ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: CSSProperties }>;
+
+function Wa({ size = 16, strokeWidth = 1.75 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z" />
+      <path d="M9 8.6c0 3.3 3 6.4 6.3 6.4l1-1.5-2-1-1 .8a5 5 0 0 1-2.9-2.9l.8-1-1-2z" />
+    </svg>
+  );
+}
+
+function Mark({ size = 28 }: { size?: number }) {
+  return (
+    <span className="flex shrink-0 items-center justify-center rounded-md" style={{ width: size, height: size, background: '#1F1D1A' }}>
+      <svg viewBox="0 0 24 24" width={size * 0.57} height={size * 0.57}>
+        <path d="M5 6h9a5 5 0 0 1 0 10H9v3H5z" fill="#fff" />
+        <path d="M9 10h5a1.5 1.5 0 0 1 0 3H9z" fill="#1F1D1A" />
+      </svg>
+    </span>
+  );
+}
+
+const PAL: [string, string][] = [
+  ['#DCFCE7', '#15803D'],
+  ['#EDE9FE', '#6D28D9'],
+  ['#DBEAFE', '#1D4ED8'],
+  ['#FEF3C7', '#92400E'],
+];
+function Ava({ name, size = 24 }: { name: string; size?: number }) {
+  const c = name[0].toUpperCase();
+  const [bg, fg] = 'AEFR'.includes(c) ? PAL[0] : 'NMOH'.includes(c) ? PAL[1] : 'LJGT'.includes(c) ? PAL[2] : PAL[3];
+  return (
+    <span className="flex shrink-0 items-center justify-center rounded-full font-semibold" style={{ width: size, height: size, background: bg, color: fg, fontSize: Math.round(size * 0.46) }}>
+      {c}
+    </span>
+  );
+}
+
+/* ── Shell: the collapsed icon rail and the top bar ── */
+
+const RAIL_TOP: [IconT, number][] = [
+  [Search, 104],
+  [LayoutGrid, 143],
+  [ListChecks, 181],
+  [Mail, 219],
+  [Wa as IconT, 257],
+];
+const RAIL_MID: [IconT, number][] = [
+  [Copy, 342],
+  [KeyRound, 381],
+  [UsersRound, 420],
+  [FileText, 461],
+  [Settings, 501],
+];
+
+function Rail() {
+  const icon = (I: IconT, y: number) => (
+    <span key={y} className="absolute flex items-center justify-center" style={{ left: 0, width: RAIL, top: y - 12, height: 24, color: K.sideText }}>
+      <I size={17} strokeWidth={1.75} />
+    </span>
+  );
+  return (
+    <div className="absolute top-0 bottom-0 left-0" style={{ width: RAIL, background: K.side }}>
+      <span className="absolute" style={{ left: 22, top: 22 }}>
+        <Mark size={28} />
+      </span>
+      {RAIL_TOP.map(([I, y]) => icon(I, y))}
+      <span className="absolute flex items-center justify-center" style={{ left: 0, width: RAIL, top: 280, height: 18, color: 'rgba(68,64,60,.5)' }}>
+        <Plus size={12} strokeWidth={2} />
+      </span>
+      <span className="absolute h-px" style={{ left: 14, right: 14, top: 312, background: 'rgba(0,0,0,.08)' }} />
+      {RAIL_MID.map(([I, y]) => icon(I, y))}
+      <span className="absolute flex items-center justify-center" style={{ left: 0, width: RAIL, bottom: 64, height: 24, color: K.pri }}>
+        <CircleQuestionMark size={21} strokeWidth={1.75} />
+      </span>
+      <span className="absolute flex items-center justify-center" style={{ left: 0, width: RAIL, bottom: 18, height: 24, color: '#5865F2' }}>
+        <MessageCircle size={19} strokeWidth={2.2} />
+      </span>
+    </div>
+  );
+}
+
+function Topbar({ t }: { t?: string }) {
+  const circle = (right: number, node: ReactNode, bg: string = K.soft, color: string = K.fg) => (
+    <span className="absolute flex items-center justify-center rounded-full" style={{ right, top: 20, width: 32, height: 32, background: bg, color }}>
+      {node}
+    </span>
+  );
+  return (
+    <div className="absolute top-0 right-0 bg-white" style={{ left: RAIL, height: TOP, borderBottom: `1px solid ${K.line}` }}>
+      <div className="absolute flex items-center gap-2" style={{ left: 34, top: 22, height: 28 }}>
+        <House size={16} strokeWidth={1.75} style={{ color: K.muted }} />
+        <ChevronRight size={13} strokeWidth={1.75} style={{ color: '#A8A29E' }} />
+        <span data-t={t} className="flex h-7 items-center rounded-md px-2 text-[13px] font-semibold" style={{ background: K.soft }}>
+          Quotations
+        </span>
+      </div>
+      <span className="absolute flex items-center justify-center rounded-full text-white" style={{ right: 368, top: 18, width: 36, height: 36, background: K.pri }}>
+        <Plus size={18} strokeWidth={2} />
+      </span>
+      <span className="absolute flex items-center gap-2 rounded-full px-4 text-[13px] font-medium whitespace-nowrap" style={{ right: 245, top: 18, width: 113, height: 36, background: K.soft }}>
+        <Play size={14} strokeWidth={2} style={{ color: K.pri }} />
+        Track time
+      </span>
+      {circle(204, <Brain size={16} strokeWidth={1.75} />, K.brainBg, K.infoEm)}
+      {circle(
+        159,
+        <>
+          <BellRing size={15} strokeWidth={1.75} />
+          <span className="absolute h-2 w-2 rounded-full ring-2 ring-white" style={{ right: 6, top: 6, background: K.pri }} />
+        </>,
+      )}
+      {circle(118, <Inbox size={15} strokeWidth={1.75} />)}
+      {circle(76, <Languages size={15} strokeWidth={1.75} />)}
+      <span className="absolute w-px" style={{ right: 63, top: 26, height: 20, background: K.line }} />
+      {circle(23, <span className="text-[14px] font-medium">E</span>, '#EDE9FE', '#374151')}
+    </div>
+  );
+}
+
+/* ── Quotations list ── */
+
+type Status = 'Draft' | 'Sent' | 'Accepted';
+type Quote = { id: string; no: string; subject: string; to: string; due: string; amount: string; status: Status; link?: boolean };
+
+const QUOTES: Quote[] = [
+  { id: 'q1003', no: 'Quo-Dec-2026-1003', subject: 'Website redesign', to: 'Noah Müller', due: '15 Jan 2027', amount: '$6400.00', status: 'Sent', link: true },
+  { id: 'q1002', no: 'Quo-Dec-2026-1002', subject: 'Brand refresh', to: 'Olivia Chen', due: '08 Jan 2027', amount: '$3250.00', status: 'Accepted', link: true },
+  { id: 'q1001', no: 'Quo-Dec-2026-1001', subject: 'SEO retainer', to: 'Liam Garcia', due: '28 Dec 2026', amount: 'N/A', status: 'Draft' },
+  { id: 'q1000', no: 'Quo-Nov-2026-1000', subject: 'Social media kit', to: 'Mia Rossi', due: '30 Nov 2026', amount: '$1500.00', status: 'Accepted' },
+];
+const NEW_QUOTE: Quote = { id: 'q1004', no: 'Quo-Dec-2026-1004', subject: 'Mobile app MVP', to: 'Ava Thompson', due: '31 Jan 2027', amount: 'N/A', status: 'Draft' };
+
+const COLS = [44, 430, 302, 215, 174, 186, 137];
+
+function StatusBadge({ s }: { s: Status }) {
+  const st: Record<Status, [string, string]> = { Draft: [K.soft, K.muted], Sent: [K.infoBg, K.infoEm], Accepted: [K.okBg, K.okEm] };
+  const [bg, fg] = st[s];
+  return (
+    <span className="inline-flex h-[22px] items-center gap-1 rounded-md px-2 text-[12px] font-medium transition-colors duration-500" style={{ background: bg, color: fg }}>
+      {s}
+      {s !== 'Accepted' && <ChevronDown size={11} strokeWidth={2} />}
+    </span>
+  );
+}
+
+function Box16() {
+  return <span className="block h-4 w-4 rounded border bg-white" style={{ borderColor: '#D6D3CD' }} />;
+}
+
+function QuoteRow({ q, fresh, hot }: { q: Quote; fresh?: boolean; hot?: boolean }) {
+  return (
+    <div className="flex items-center transition-colors duration-500" style={{ height: 53, borderBottom: `1px solid ${K.lineSoft}`, background: fresh ? 'rgba(0,179,137,.07)' : hot ? '#F4F3EF' : 'transparent' }}>
+      <span className="flex justify-center" style={{ width: COLS[0] }}>
+        <Box16 />
+      </span>
+      <span className="min-w-0" style={{ width: COLS[1], paddingLeft: 12 }}>
+        <span className="flex items-center gap-2 text-[14px] leading-5">
+          <span data-t={`row-${q.id}`} style={{ textDecoration: hot ? 'underline' : 'none' }}>
+            {q.no}
+          </span>
+          {q.link && <ExternalLink size={14} strokeWidth={1.75} style={{ color: K.pri }} />}
+        </span>
+        <span className="block text-[12px] leading-[18px]" style={{ color: K.muted }}>
+          {q.subject}
+        </span>
+      </span>
+      <span className="flex items-center gap-2 text-[14px]" style={{ width: COLS[2], paddingLeft: 12 }}>
+        <Ava name={q.to} size={20} />
+        {q.to}
+      </span>
+      <span className="text-[14px]" style={{ width: COLS[3] }}>
+        {q.due}
+      </span>
+      <span className="text-[14px]" style={{ width: COLS[4], paddingLeft: 12, fontSize: q.amount === 'N/A' ? 12 : 14 }}>
+        {q.amount}
+      </span>
+      <span style={{ width: COLS[5], paddingLeft: 12 }}>
+        <StatusBadge s={q.status} />
+      </span>
+      <span className="flex justify-end" style={{ width: COLS[6], paddingRight: 110 }}>
+        <span className="flex h-[22px] w-[26px] items-center justify-center rounded border bg-white" style={{ borderColor: K.line, color: K.muted }}>
+          <Ellipsis size={13} strokeWidth={2} />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function SumCard({ title, sub, edge, w, icons }: { title: string; sub: string; edge: string; w?: number; icons?: boolean }) {
+  return (
+    <div className="relative flex h-14 shrink-0 flex-col justify-center rounded-lg border pl-4" style={{ width: w, background: K.bg, borderColor: K.line, borderLeft: `4px solid ${edge}` }}>
+      <span className="text-[14px] leading-5 font-medium">{title}</span>
+      <span className="text-[12px] leading-[18px]" style={{ color: K.muted }}>
+        {sub}
+      </span>
+      {icons && (
+        <span className="absolute flex items-center gap-4" style={{ right: 20, top: 20, color: K.pri }}>
+          <BellRing size={14} strokeWidth={1.75} />
+          <Send size={14} strokeWidth={1.75} />
+        </span>
+      )}
+    </div>
+  );
+}
+
+type ListState = { rows: Quote[]; fresh: string | null; hot: string | null; accepted: boolean };
+
+function QuotationsPage({ st }: { st: ListState }) {
+  return (
+    <div className="absolute inset-0">
+      <div className="absolute text-[24px] leading-8 font-semibold" style={{ left: 20, top: 21 }}>
+        Quotations
+      </div>
+
+      {/* Quick summary */}
+      <div className="absolute rounded-xl border" style={{ left: 20, right: 20, top: 65, height: 246, borderColor: '#E3E4F4', backgroundImage: 'linear-gradient(to right, rgb(245,243,255), rgb(238,242,255))' }}>
+        <div className="absolute flex items-center gap-2 text-[14px] font-semibold" style={{ left: 25, top: 17 }}>
+          <Sparkles size={14} strokeWidth={1.75} style={{ color: K.pri }} />
+          Quick summary
+          <ChevronUp size={14} strokeWidth={2} />
+        </div>
+        <X size={14} strokeWidth={1.75} className="absolute" style={{ right: 18, top: 20, color: K.muted }} />
+        <div className="absolute text-[12px] font-semibold tracking-[.04em] uppercase" style={{ left: 25, top: 49, color: K.muted }}>
+          Awaiting response
+        </div>
+        <div className="absolute" style={{ left: 25, right: 25, top: 75 }}>
+          <div className="transition-opacity duration-500" style={{ opacity: st.accepted ? 0.45 : 1 }}>
+            <SumCard title="Website redesign" sub="$6400 · sent 12 Dec 2026" edge="#FACC15" icons />
+          </div>
+        </div>
+        <div className="absolute text-[12px] font-semibold tracking-[.04em] uppercase" style={{ left: 25, top: 147, color: K.muted }}>
+          Recently accepted
+        </div>
+        <div className="absolute flex gap-2" style={{ left: 25, right: 25, top: 173 }}>
+          {st.accepted && <SumCard title="Website redesign" sub="$6400" edge="#4ADE80" w={474} />}
+          <SumCard title="Brand refresh" sub="$3250" edge="#4ADE80" w={474} />
+          <SumCard title="Social media kit" sub="$1500" edge="#4ADE80" w={474} />
+        </div>
+      </div>
+
+      {/* Toolbar */}
+      <div className="absolute flex items-center gap-2 rounded-md border px-3" style={{ left: 20, top: 338, width: 236, height: 36, background: K.bg, borderColor: K.line }}>
+        <Search size={15} strokeWidth={1.75} style={{ color: K.muted }} />
+        <span className="text-[14px]" style={{ color: K.muted }}>
+          Search quotations
+        </span>
+      </div>
+      <div className="absolute flex items-center gap-2" style={{ right: 20, top: 335, height: 42 }}>
+        {[
+          [<Funnel key="f" size={15} strokeWidth={1.75} />, 'Filter', 40],
+          [null, 'Sort By Date', 40],
+          [<Columns3 key="c" size={15} strokeWidth={1.75} />, 'Fields', 36],
+          [<Settings key="s" size={15} strokeWidth={1.75} />, 'Quotation settings', 36],
+        ].map(([icon, l, h]) => (
+          <span key={l as string} className="inline-flex items-center gap-2 rounded-md border bg-white px-3.5 text-[14px] whitespace-nowrap" style={{ height: h as number, borderColor: K.line, fontWeight: (h as number) === 36 ? 500 : 400 }}>
+            {icon as ReactNode}
+            {l as string}
+            {(l === 'Filter' || l === 'Sort By Date') && <ChevronDown size={14} strokeWidth={1.75} style={{ color: K.muted }} />}
+          </span>
+        ))}
+        <span data-t="create" className="inline-flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium whitespace-nowrap text-white" style={{ background: K.pri }}>
+          <Plus size={15} strokeWidth={2} />
+          Create quotation
+        </span>
+      </div>
+
+      {/* Table */}
+      <div className="absolute" style={{ left: 20, right: 20, top: 381 }}>
+        <div className="flex items-center text-[10.5px] font-medium tracking-[.05em] uppercase" style={{ height: 36, color: K.muted, borderBottom: `1px solid ${K.line}` }}>
+          <span className="flex justify-center" style={{ width: COLS[0] }}>
+            <Box16 />
+          </span>
+          {['Quotation No', 'Bill To', 'Due Date', 'Amount', 'Status', 'Actions'].map((l, i) => (
+            <span key={l} style={{ width: COLS[i + 1], paddingLeft: i === 2 ? 0 : 12, textAlign: l === 'Actions' ? 'right' : 'left', paddingRight: l === 'Actions' ? 10 : 0 }}>
+              {l}
+            </span>
+          ))}
+        </div>
+        {st.rows.map((q) => (
+          <div key={q.id} className="grid" style={{ gridTemplateRows: '1fr', animation: q.id === st.fresh ? 'qa-in .5s ease' : undefined }}>
+            <QuoteRow q={q} fresh={q.id === st.fresh} hot={q.id === st.hot} />
+          </div>
+        ))}
+        <div className="flex items-center text-[12.5px]" style={{ height: 48, color: K.muted, background: K.bg }}>
+          <span style={{ paddingLeft: 16 }}>
+            1–{st.rows.length} of {st.rows.length}
+          </span>
+          <span className="ml-auto flex items-center gap-2">
+            Rows per page
+            <span className="flex h-7 items-center gap-1.5 rounded-md border bg-white px-2" style={{ borderColor: K.line, color: K.fg }}>
+              10 <ChevronDown size={12} strokeWidth={1.75} />
+            </span>
+          </span>
+          <span className="ml-5 flex items-center gap-1.5" style={{ paddingRight: 12 }}>
+            {[ChevronsLeft, ChevronLeft, null, ChevronRight, ChevronsRight].map((I, i) => (
+              <span key={i} className="flex h-7 w-7 items-center justify-center rounded-md border bg-white" style={{ borderColor: K.line, color: I ? K.muted : K.fg, fontWeight: I ? 400 : 500 }}>
+                {I ? <I size={13} strokeWidth={1.75} /> : '1'}
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Create New Quotation sheet ── */
+
+type SheetState = { on: boolean; picker: boolean; pickHot: string | null; client: string; subject: string; date: string; focus: 'subject' | null; busy: boolean };
+const SHEET_START: SheetState = { on: false, picker: false, pickHot: null, client: '', subject: '', date: '', focus: null, busy: false };
+
+const PICK = ['Liam Garcia', 'Mia Rossi', 'Noah Müller', 'Olivia Chen'];
+
+function SheetField({ label, top, children }: { label: string; top: number; children: ReactNode }) {
+  return (
+    <>
+      <div className="absolute text-[14px] font-medium" style={{ left: 25, top }}>
+        {label}
+      </div>
+      {children}
+    </>
+  );
+}
+
+function CreateSheet({ st }: { st: SheetState }) {
+  const box = (top: number, h: number, t: string, children: ReactNode, focus?: boolean) => (
+    <div data-t={t} className="absolute flex items-center gap-2.5 rounded-md border bg-white px-4 text-[14px]" style={{ left: 25, right: 28, top, height: h, borderColor: focus ? K.pri : K.line, boxShadow: focus ? '0 0 0 3px rgba(0,179,137,.15)' : 'none' }}>
+      {children}
+    </div>
+  );
+  return (
+    <>
+      <div className="absolute inset-0 z-30 transition-opacity duration-300" style={{ background: 'rgba(0,0,0,.4)', opacity: st.on ? 1 : 0, pointerEvents: 'none' }} />
+      <div className="absolute top-0 bottom-0 z-40 transition-transform duration-500 ease-out" style={{ right: 0, width: 500, background: K.bg, transform: st.on ? 'translateX(0)' : 'translateX(105%)', boxShadow: '-8px 0 24px rgba(0,0,0,.08)' }}>
+        <div className="absolute text-[20px] leading-7 font-semibold" style={{ left: 25, top: 24 }}>
+          Create New Quotation
+        </div>
+        <div className="absolute text-[14px]" style={{ left: 25, top: 59, color: K.muted }}>
+          Generate professional invoices in just a few clicks.
+        </div>
+
+        <SheetField label="Quote For" top={106}>
+          <div className="absolute flex gap-2" style={{ left: 25, right: 28, top: 133, height: 30 }}>
+            <span className="flex flex-1 items-center justify-center rounded text-[14px] font-medium text-white" style={{ background: K.pri }}>
+              Contact
+            </span>
+            <span className="flex flex-1 items-center justify-center rounded border bg-white text-[14px]" style={{ borderColor: K.line, color: K.muted }}>
+              Company
+            </span>
+          </div>
+        </SheetField>
+
+        <SheetField label="Select Contact" top={179}>
+          {box(
+            206,
+            45,
+            'pick',
+            <>
+              {st.client ? (
+                <>
+                  <Ava name={st.client} size={20} />
+                  <span>{st.client}</span>
+                </>
+              ) : (
+                <span style={{ color: K.muted }}>Select A Client...</span>
+              )}
+              <ChevronDown size={15} strokeWidth={1.75} className="ml-auto" style={{ color: K.muted }} />
+            </>,
+            st.picker,
+          )}
+        </SheetField>
+
+        <SheetField label="Subject" top={266}>
+          {box(
+            292,
+            40,
+            'subject',
+            <span className="flex items-center" style={{ color: st.subject ? K.fg : K.muted }}>
+              {st.subject || (st.focus === 'subject' ? '' : 'Enter quotation subject')}
+              {st.focus === 'subject' && <Caret />}
+            </span>,
+            st.focus === 'subject',
+          )}
+        </SheetField>
+
+        <SheetField label="Currency" top={348}>
+          {box(
+            374,
+            45,
+            'currency',
+            <>
+              <span className="text-[11px]" style={{ color: K.muted }}>
+                us
+              </span>
+              <span>United States dollar (USD) ($)</span>
+              <ChevronsUpDown size={15} strokeWidth={1.75} className="ml-auto" style={{ color: K.muted }} />
+            </>,
+          )}
+        </SheetField>
+
+        <SheetField label="Expiry Date" top={435}>
+          {box(
+            461,
+            40,
+            'date',
+            <>
+              <CalendarDays size={16} strokeWidth={1.75} style={{ color: K.muted }} />
+              <span style={{ color: st.date ? K.fg : K.muted }}>{st.date || 'Select a date'}</span>
+            </>,
+          )}
+        </SheetField>
+
+        {/* Client picker */}
+        <div
+          className="absolute z-10 overflow-hidden rounded-md border bg-white transition-all duration-200"
+          style={{ left: 25, top: 257, width: 298, borderColor: K.line, boxShadow: '0 8px 24px rgba(0,0,0,.1)', opacity: st.picker ? 1 : 0, transform: st.picker ? 'translateY(0)' : 'translateY(-4px)' }}
+        >
+          <div className="flex h-9 items-center gap-2 border-b px-3 text-[13.5px]" style={{ borderColor: K.line, color: K.muted }}>
+            <Search size={14} strokeWidth={1.75} />
+            Search client...
+          </div>
+          <div className="px-1.5 pt-2 pb-1">
+            <div className="px-1.5 pb-1 text-[11px] font-medium" style={{ color: K.muted }}>
+              Recent
+            </div>
+            {['Ava Thompson', ...PICK].map((n, i) => (
+              <div key={n + i}>
+                <div data-t={i === 0 ? 'pick-recent' : `pick-${n}`} className="flex h-[30px] items-center gap-2 rounded px-1.5 text-[13.5px]" style={{ background: (i === 0 && !st.pickHot) || st.pickHot === n ? K.soft : 'transparent' }}>
+                  <Ava name={n} size={18} />
+                  {n}
+                </div>
+                {i === 0 && <div className="my-1.5 h-px" style={{ background: K.line }} />}
+              </div>
+            ))}
+          </div>
+          <div className="flex h-[46px] items-center justify-center border-t text-[13.5px] font-medium" style={{ borderColor: K.line, color: K.pri }}>
+            + New Client
+          </div>
+        </div>
+
+        <div className="absolute flex gap-3" style={{ right: 28, bottom: 10 }}>
+          <span className="flex h-10 items-center rounded-md border bg-white px-4 text-[14px] font-medium" style={{ borderColor: K.line }}>
+            Cancel
+          </span>
+          <span data-t="sheet-create" className="flex h-10 items-center gap-2 rounded-md px-4 text-[14px] font-medium text-white" style={{ background: K.pri }}>
+            {st.busy && <Spinner size={14} />}
+            Create quotation
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ── The quotation page ── */
+
+type Act = { id: string; who: string; text: string; ago: string };
+
+const ACT_BASE: Act[] = [
+  { id: 'a-mail', who: 'Emma Davis', text: 'Quotation sent to client (noah.mueller@example.com) by mail', ago: '10 days ago' },
+  { id: 'a-sent', who: 'Emma Davis', text: 'Quotation #Quo-Dec-2026-1003 status changed to Sent', ago: '10 days ago' },
+  { id: 'a-new', who: 'Emma Davis', text: 'Quotation #Quo-Dec-2026-1003 was created', ago: '10 days ago' },
+];
+const ACT_LIVE: Act[] = [
+  { id: 'a-view', who: 'Noah Müller', text: 'Quotation #Quo-Dec-2026-1003 was viewed by the client (via email link)', ago: 'just now' },
+  { id: 'a-acc', who: 'Noah Müller', text: 'Quotation #Quo-Dec-2026-1003 status changed to Accepted', ago: 'just now' },
+  { id: 'a-inv', who: 'Emma Davis', text: 'Quotation #Quo-Dec-2026-1003 was converted to invoice', ago: 'just now' },
+];
+
+const ITEMS: [string, string, string, string][] = [
+  ['Discovery & UX audit', '1', '$1200', '$1200.00'],
+  ['UI design (12 screens)', '1', '$2800', '$2800.00'],
+  ['Front-end build', '1', '$2400', '$2400.00'],
+];
+
+function DocLogo({ size = 1 }: { size?: number }) {
+  return (
+    <span className="flex items-center gap-2" style={{ transform: `scale(${size})`, transformOrigin: 'left center' }}>
+      <Mark size={34} />
+      <span className="leading-none">
+        <span className="block text-[19px] font-extrabold tracking-[-.01em]" style={{ color: '#1F1D1A' }}>
+          Brightline
+        </span>
+        <span className="block text-[9px] font-semibold tracking-[.18em] uppercase" style={{ color: K.pri }}>
+          Studio
+        </span>
+      </span>
+    </span>
+  );
+}
+
+function QuoteDoc({ accepted }: { accepted: boolean }) {
+  const meta: [string, string][] = [
+    ['Quotation', 'Quo-Dec-2026-1003'],
+    ['Created at', '12 Dec 2026'],
+    ['Expired at', '15 Jan 2027'],
+    ['Subject', 'Website redesign'],
+  ];
+  return (
+    <div className="absolute overflow-hidden bg-white" style={{ left: 191, top: 112, width: 768, height: 1084, color: '#222' }}>
+      <div className="absolute top-0 bottom-0 left-0" style={{ width: 26, background: K.doc }} />
+      <div className="absolute" style={{ left: 64, top: 46 }}>
+        <DocLogo />
+      </div>
+      <div className="absolute flex items-center gap-2.5 text-[12px]" style={{ left: 416, top: 46, color: '#444' }}>
+        <span className="flex h-7 w-7 items-center justify-center text-white" style={{ background: K.doc }}>
+          <Mail size={14} strokeWidth={1.75} />
+        </span>
+        hello@brightline.studio
+      </div>
+      <div className="absolute text-center text-[46px] leading-none font-extrabold tracking-[.04em]" style={{ left: 416, right: 0, top: 104, color: K.doc }}>
+        QUOTATION
+      </div>
+      <div className="absolute" style={{ left: 416, right: 0, top: 157, height: 4, background: K.doc }} />
+
+      <div className="absolute" style={{ left: 64, top: 110, width: 324 }}>
+        <div className="text-[16px] font-extrabold tracking-[.03em]">BILL TO:</div>
+        <div className="mt-1.5 text-[12.5px] leading-[21px] font-bold" style={{ color: '#333' }}>
+          Noah Müller · Fabrikam GmbH
+        </div>
+        <div className="text-[12.5px] leading-[21px]" style={{ color: '#333' }}>
+          noah.mueller@example.com
+        </div>
+        <div className="mt-6 text-[16px] font-extrabold tracking-[.03em]">QUOTATION</div>
+        <div className="mt-1.5">
+          {meta.map(([l, v]) => (
+            <div key={l} className="flex text-[12.5px] leading-[21px]">
+              <span className="uppercase" style={{ width: 98, color: '#6B6B6B' }}>
+                {l}
+              </span>
+              <span style={{ color: '#333' }}>{v}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Items */}
+      <div className="absolute" style={{ left: 34, right: 0, top: 349 }}>
+        <div className="flex h-10 items-center text-[12.5px] font-semibold tracking-[.03em] text-white" style={{ background: K.doc }}>
+          <span style={{ width: 448, paddingLeft: 30 }}>ITEM(S)</span>
+          <span className="text-center" style={{ width: 70 }}>
+            QTY.
+          </span>
+          <span className="text-right" style={{ width: 76 }}>
+            PRICE
+          </span>
+          <span className="text-right" style={{ width: 90 }}>
+            AMOUNT
+          </span>
+        </div>
+        {ITEMS.map(([n, q, p, a]) => (
+          <div key={n} className="flex h-10 items-center border-b text-[12.5px]" style={{ borderColor: '#E5E5E5', color: '#333' }}>
+            <span className="font-semibold" style={{ width: 448, paddingLeft: 30 }}>
+              {n}
+            </span>
+            <span className="text-center" style={{ width: 70 }}>
+              {q}
+            </span>
+            <span className="text-right" style={{ width: 76 }}>
+              {p}
+            </span>
+            <span className="text-right" style={{ width: 90 }}>
+              {a}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="absolute" style={{ left: 64, top: 519 }}>
+        <div className="text-[15px] font-extrabold tracking-[.03em]">DEFAULT NOTE</div>
+        <div className="text-[12.5px]" style={{ color: '#555' }}>
+          50% upfront, the rest on launch.
+        </div>
+      </div>
+      <div className="absolute flex flex-col gap-2" style={{ left: 416, top: 519, width: 300 }}>
+        {[
+          ['SUBTOTAL', '$6400.00'],
+          ['TOTAL TAX', '$0.00'],
+          ['TOTAL', '$6400.00'],
+        ].map(([l, v]) => (
+          <div key={l} className="flex gap-2.5">
+            <span className="flex h-[33px] items-center justify-center text-[12.5px] font-semibold tracking-[.02em] text-white" style={{ width: 186, background: K.doc }}>
+              {l}
+            </span>
+            <span className="flex h-[33px] items-center justify-center text-[13px] font-semibold" style={{ width: 104, border: `1.5px solid ${K.doc}`, background: l === 'TOTAL' ? '#EEF0FD' : '#fff' }}>
+              {v}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Signature + stamp */}
+      <div className="absolute flex flex-col items-center" style={{ left: 416, top: 660, width: 300 }}>
+        <DocLogo size={0.9} />
+        <div className="mt-3 h-px w-full" style={{ background: '#C9CCF5' }} />
+        <div className="mt-1 text-[12px] tracking-[.08em]" style={{ color: '#6B6B6B' }}>
+          SIGNATURE
+        </div>
+      </div>
+      <div
+        className="absolute flex items-center justify-center rounded-lg text-[32px] font-extrabold tracking-[.06em]"
+        style={{
+          left: 238,
+          top: 640,
+          width: 236,
+          height: 118,
+          color: 'rgba(76,160,80,.75)',
+          border: '9px solid rgba(76,160,80,.6)',
+          transform: accepted ? 'rotate(-14deg) scale(1)' : 'rotate(-14deg) scale(1.6)',
+          opacity: accepted ? 1 : 0,
+          transition: 'transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s ease',
+        }}
+      >
+        ACCEPTED
+      </div>
+    </div>
+  );
+}
+
+const MENU: [IconT, string][] = [
+  [Earth, 'Publish'],
+  [Copy, 'Duplicate'],
+  [Send, 'Send to Client'],
+  [FileText, 'Convert to Invoice'],
+];
+
+type DetailState = { status: 'Sent' | 'Accepted'; acts: Act[]; menu: boolean; menuHot: string | null };
+const DETAIL_START: DetailState = { status: 'Sent', acts: [], menu: false, menuHot: null };
+
+function ActRow({ a, fresh }: { a: Act; fresh: boolean }) {
+  return (
+    <div className="grid" style={{ gridTemplateRows: '1fr', animation: fresh ? 'qa-in .5s ease' : undefined }}>
+      <div className="relative flex gap-2.5 pb-4">
+        <span className="relative z-10 mt-0.5">
+          <Ava name={a.who} size={17} />
+        </span>
+        <div className="min-w-0 flex-1 text-[13.5px] leading-[19px]" style={{ color: K.muted }}>
+          <span className="font-medium" style={{ color: K.fg }}>
+            {a.who}
+          </span>{' '}
+          {a.text}
+          <div className="mt-1 text-[12px]">{a.ago}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuotePage({ st }: { st: DetailState }) {
+  const acc = st.status === 'Accepted';
+  const acts = [...st.acts, ...ACT_BASE];
+  return (
+    <div className="absolute inset-0">
+      <div className="absolute text-[20px] leading-7 font-semibold" style={{ left: 20, top: 28 }}>
+        Quotation
+      </div>
+      <div className="absolute flex items-center gap-2" style={{ right: 24, top: 21 }}>
+        <span className="mr-1 flex h-8 w-8 items-center justify-center rounded-full" style={{ background: K.brainBg, color: K.infoEm }}>
+          <Brain size={15} strokeWidth={1.75} />
+        </span>
+        <span className="flex h-[42px] items-center gap-1.5 rounded-lg px-4 text-[14px] font-medium transition-colors duration-500" style={{ background: acc ? K.okBg : K.infoBg, color: acc ? K.okEm : K.infoEm }}>
+          {st.status}
+          {!acc && <ChevronDown size={14} strokeWidth={2} />}
+        </span>
+        <span className="flex h-[42px] w-[42px] items-center justify-center rounded-lg" style={{ background: K.soft }}>
+          <Printer size={16} strokeWidth={1.75} />
+        </span>
+        <span className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium" style={{ background: K.soft }}>
+          <Download size={15} strokeWidth={1.75} />
+          Download
+        </span>
+        <span className="flex h-[42px] items-center gap-2 rounded-lg px-4 text-[14px] font-medium text-white" style={{ background: K.pri }}>
+          <SquarePen size={15} strokeWidth={1.75} />
+          Edit Quotation
+        </span>
+        <span data-t="more" className="flex h-[42px] w-[42px] items-center justify-center rounded-lg border bg-white" style={{ borderColor: K.line }}>
+          <Ellipsis size={17} strokeWidth={2} />
+        </span>
+      </div>
+      <div className="absolute h-px" style={{ left: 20, right: 24, top: 79, background: K.line }} />
+
+      <QuoteDoc accepted={acc} />
+
+      {/* Activity panel */}
+      <div className="absolute overflow-hidden rounded-lg border" style={{ right: 24, top: 112, width: 350, bottom: 24, background: K.soft, borderColor: K.line }}>
+        <div className="mx-4 border-b pt-2.5 pb-2 text-[14px] font-semibold" style={{ borderColor: K.line }}>
+          Activity
+        </div>
+        <div className="mx-4 mt-2.5 flex text-[14px] font-medium">
+          <span className="border-b-2 px-2.5 pb-1.5" style={{ borderColor: K.pri, color: K.pri }}>
+            Activity
+          </span>
+          <span className="px-2.5 pb-1.5">Comments</span>
+        </div>
+        <div className="relative mx-4 mt-4">
+          <span className="absolute top-2 bottom-4 w-px" style={{ left: 8, background: K.line }} />
+          {acts.map((a) => (
+            <ActRow key={a.id} a={a} fresh={st.acts.includes(a)} />
+          ))}
+        </div>
+      </div>
+
+      {/* More menu */}
+      <div
+        className="absolute z-20 rounded-lg border bg-white p-1 transition-all duration-200"
+        style={{ right: 24, top: 70, width: 176, borderColor: K.line, boxShadow: '0 8px 24px rgba(0,0,0,.1)', opacity: st.menu ? 1 : 0, transform: st.menu ? 'translateY(0)' : 'translateY(-4px)' }}
+      >
+        {MENU.map(([I, l]) => (
+          <div key={l} data-t={`menu-${l}`} className="flex h-8 items-center gap-2.5 rounded px-2.5 text-[13.5px]" style={{ background: st.menuHot === l ? K.soft : 'transparent' }}>
+            <I size={14} strokeWidth={1.75} />
+            {l}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Hero ── */
+
+const LIST_START: ListState = { rows: QUOTES, fresh: null, hot: null, accepted: false };
+
+export function QuoteAppScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [list, setList] = useState<ListState>(LIST_START);
+  const [sh, setSh] = useState<SheetState>(SHEET_START);
+  const [dt, setDt] = useState<DetailState>(DETAIL_START);
+  const [page, setPage] = useState<'list' | 'detail'>('list');
+  const [cur, setCur] = useState<CursorState>(CURSOR_HIDDEN);
+  const lset = (p: Partial<ListState>) => setList((o) => ({ ...o, ...p }));
+  const sset = (p: Partial<SheetState>) => setSh((o) => ({ ...o, ...p }));
+  const dset = (p: Partial<DetailState>) => setDt((o) => ({ ...o, ...p }));
+  const addAct = (a: Act) => setDt((o) => ({ ...o, acts: [a, ...o.acts] }));
+
+  useScript(
+    ref,
+    async (s) => {
+      const R = () => ref.current;
+      await s.wait(900);
+      // Create a quotation
+      await clickOn(s, R(), setCur, 'create');
+      sset({ on: true });
+      await s.wait(800);
+      await clickOn(s, R(), setCur, 'pick', { travel: 650 });
+      sset({ picker: true });
+      await s.wait(700);
+      await clickOn(s, R(), setCur, 'pick-recent', { travel: 500 });
+      sset({ picker: false, client: 'Ava Thompson' });
+      await s.wait(450);
+      await clickOn(s, R(), setCur, 'subject', { travel: 500 });
+      sset({ focus: 'subject' });
+      await s.type((v) => sset({ subject: v }), 'Mobile app MVP', 60);
+      await s.wait(300);
+      await clickOn(s, R(), setCur, 'date', { travel: 550 });
+      sset({ focus: null, date: '31 Jan 2027' });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'sheet-create', { travel: 650 });
+      sset({ busy: true });
+      await s.wait(900);
+      setSh(SHEET_START);
+      lset({ rows: [NEW_QUOTE, ...QUOTES], fresh: NEW_QUOTE.id });
+      await s.wait(1700);
+      lset({ fresh: null });
+
+      // Open the one waiting on the client
+      await clickOn(s, R(), setCur, 'row-q1003', { travel: 700, dx: -20 });
+      lset({ hot: 'q1003' });
+      await s.wait(250);
+      setPage('detail');
+      await s.wait(1800);
+
+      // The client opens the link and accepts
+      setCur(CURSOR_HIDDEN);
+      addAct(ACT_LIVE[0]);
+      await s.wait(1500);
+      addAct(ACT_LIVE[1]);
+      dset({ status: 'Accepted' });
+      await s.wait(2000);
+
+      // Turn it into an invoice
+      await clickOn(s, R(), setCur, 'more', { travel: 800 });
+      dset({ menu: true });
+      await s.wait(600);
+      await clickOn(s, R(), setCur, 'menu-Convert to Invoice', { travel: 450 });
+      dset({ menuHot: 'Convert to Invoice' });
+      await s.wait(220);
+      dset({ menu: false, menuHot: null });
+      addAct(ACT_LIVE[2]);
+      await s.wait(2000);
+
+      // Back to the list
+      await clickOn(s, R(), setCur, 'crumb', { travel: 900 });
+      setList((o) => ({ ...o, hot: null, accepted: true, rows: o.rows.map((q) => (q.id === 'q1003' ? { ...q, status: 'Accepted' } : q)) }));
+      setPage('list');
+      await s.wait(1600);
+      setCur(CURSOR_HIDDEN);
+    },
+    {
+      reset: () => {
+        setList(LIST_START);
+        setSh(SHEET_START);
+        setDt(DETAIL_START);
+        setPage('list');
+        setCur(CURSOR_HIDDEN);
+      },
+      finish: () => {
+        setSh(SHEET_START);
+        setDt({ status: 'Accepted', acts: [ACT_LIVE[2], ACT_LIVE[1], ACT_LIVE[0]], menu: false, menuHot: null });
+        setPage('detail');
+        setCur(CURSOR_HIDDEN);
+      },
+      loopDelay: 1400,
+    },
+  );
+
+  const detail = page === 'detail';
+  return (
+    <div ref={ref}>
+      <ScaleFrame w={W} h={H}>
+        <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
+          <style>{'@keyframes qa-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'}</style>
+          <Rail />
+          <Topbar t="crumb" />
+          <span className="absolute z-10 flex items-center justify-center rounded-full border bg-white" style={{ left: RAIL - 10, top: 26, width: 20, height: 20, borderColor: K.line, color: K.muted }}>
+            <ChevronRight size={12} strokeWidth={2} />
+          </span>
+          <div className="absolute overflow-hidden" style={{ left: RAIL, top: TOP, right: 0, bottom: 0 }}>
+            <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: detail ? 0 : 1 }}>
+              <QuotationsPage st={list} />
+            </div>
+            <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: detail ? 1 : 0, background: K.bg, pointerEvents: 'none' }}>
+              <QuotePage st={dt} />
+            </div>
+          </div>
+          <CreateSheet st={sh} />
+        </div>
+        <Cursor state={cur} />
+      </ScaleFrame>
+    </div>
+  );
+}

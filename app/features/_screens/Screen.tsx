@@ -39,6 +39,7 @@ const LeadCaptureScreen = dynamic(() => import('./LeadAppScreens').then((m) => m
 const LeadActivityScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadActivityScreen), { ssr: false });
 const LeadScheduleScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadScheduleScreen), { ssr: false });
 const LeadConvertScreen = dynamic(() => import('./LeadAppScreens').then((m) => m.LeadConvertScreen), { ssr: false });
+const QuoteAppScreen = dynamic(() => import('./QuoteAppScreens').then((m) => m.QuoteAppScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -77,6 +78,7 @@ const FIXED: Record<string, ComponentType> = {
   agreement: AgreementScreen,
   invoiceEdit: InvoiceScreen,
   invoicePaid: PaymentScreen,
+  quoteApp: QuoteAppScreen,
   quoteManage: QuoteManageScreen,
   quoteBuild: QuoteBuildScreen,
   quoteBrand: QuoteBrandScreen,
