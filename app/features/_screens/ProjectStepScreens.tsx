@@ -40,11 +40,11 @@ import { DLG, Mention, TaskDialog, type Comment, type Dlg, type Event, type Task
  * files are sample data.
  */
 
-type Click = (id: string, o?: Parameters<typeof clickOn>[4]) => Promise<void>;
-const useCur = () => useState<CursorState>(CURSOR_HIDDEN);
+export type Click = (id: string, o?: Parameters<typeof clickOn>[4]) => Promise<void>;
+export const useCur = () => useState<CursorState>(CURSOR_HIDDEN);
 
-const SITE: Proj = { name: 'Website Redesign', key: 'WR', status: 'Working', prio: 'Medium', pct: 43, dates: '01 Dec 2026 – —', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 6 };
-const STAGES: Stages = [
+export const SITE: Proj = { name: 'Website Redesign', key: 'WR', status: 'Working', prio: 'Medium', pct: 43, dates: '01 Dec 2026 – —', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 6 };
+export const STAGES: Stages = [
   ['Planning', 'rgba(112,107,102,.3)', P],
   ['Design', 'rgba(60,131,246,.3)', '#3C83F6'],
   ['Review', 'rgba(245,159,10,.3)', '#F59F0A'],
@@ -54,16 +54,16 @@ const STAGES: Stages = [
 const BRIEF: Task = { id: 'WR-1', t: 'Project brief and sitemap', col: 3, date: '01 Dec → 04 Dec', prio: 'Medium', who: 'Noah Kim', status: 'Done' };
 const MOOD: Task = { id: 'WR-2', t: 'Brand moodboard', col: 3, date: '05 Dec → 11 Dec', prio: 'Low', who: 'Olivia Reed', status: 'Done' };
 const MOBILE: Task = { id: 'WR-3', t: 'Mobile layouts', col: 1, date: '21 Dec → 28 Dec', prio: 'Medium', who: 'Noah Kim', status: 'In Progress' };
-const HOME: Task = { id: 'WR-4', t: 'Homepage design', col: 1, date: '14 Dec → 24 Dec', prio: 'High', who: 'Olivia Reed', status: 'In Progress' };
-const SERVICES: Task = { id: 'WR-5', t: 'Services page design', col: 1, date: '18 Dec → 26 Dec', prio: 'Medium', who: 'Olivia Reed', status: 'In Progress' };
+export const HOME: Task = { id: 'WR-4', t: 'Homepage design', col: 1, date: '14 Dec → 24 Dec', prio: 'High', who: 'Olivia Reed', status: 'In Progress' };
+export const SERVICES: Task = { id: 'WR-5', t: 'Services page design', col: 1, date: '18 Dec → 26 Dec', prio: 'Medium', who: 'Olivia Reed', status: 'In Progress' };
 const COPY: Task = { id: 'WR-6', t: 'Write the homepage copy', col: 0, date: '20 Dec → 27 Dec', prio: 'Medium', who: 'Sofia Lane', status: 'To Do' };
 const FORM: Task = { id: 'WR-7', t: 'Contact form setup', col: 0, date: '26 Dec → 28 Dec', prio: 'Low', who: 'Lucas Hart', status: 'To Do' };
 /** While the homepage is still being designed. */
-const DOING = [COPY, FORM, HOME, SERVICES, MOBILE, BRIEF, MOOD];
+export const DOING = [COPY, FORM, HOME, SERVICES, MOBILE, BRIEF, MOOD];
 /** Once the homepage is approved: 3 of 7 tasks done. */
 const DONE = [COPY, FORM, SERVICES, MOBILE, { ...HOME, col: 3, status: 'Done' }, BRIEF, MOOD];
 
-const Page = ({ children }: { children: ReactNode }) => (
+export const Page = ({ children }: { children: ReactNode }) => (
   <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
     {children}
   </div>
@@ -264,7 +264,7 @@ export function ProjectNavScreen() {
 
 /* ── 2. Tasks: priority, subtasks, blockers, timer, board ── */
 
-const TASK: TaskInfo = {
+export const TASK: TaskInfo = {
   id: 'WR-5',
   title: 'Services page design',
   stage: 'Design',

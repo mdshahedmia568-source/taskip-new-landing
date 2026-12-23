@@ -64,6 +64,9 @@ const ProjectTasksScreen = dynamic(() => import('./ProjectStepScreens').then((m)
 const ProjectInboxScreen = dynamic(() => import('./ProjectStepScreens').then((m) => m.ProjectInboxScreen), { ssr: false });
 const ProjectViewsScreen = dynamic(() => import('./ProjectStepScreens').then((m) => m.ProjectViewsScreen), { ssr: false });
 const ProjectFilesScreen = dynamic(() => import('./ProjectStepScreens').then((m) => m.ProjectFilesScreen), { ssr: false });
+const ProjectTimeScreen = dynamic(() => import('./ProjectReportScreens').then((m) => m.ProjectTimeScreen), { ssr: false });
+const ProjectActivityScreen = dynamic(() => import('./ProjectReportScreens').then((m) => m.ProjectActivityScreen), { ssr: false });
+const ProjectReportsScreen = dynamic(() => import('./ProjectReportScreens').then((m) => m.ProjectReportsScreen), { ssr: false });
 const PortalHeroScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalHeroScreen), { ssr: false });
 const PortalDashboardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalDashboardScreen), { ssr: false });
 const PortalBoardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalBoardScreen), { ssr: false });
@@ -96,6 +99,9 @@ const FIXED: Record<string, ComponentType> = {
   projectInbox: ProjectInboxScreen,
   projectViews: ProjectViewsScreen,
   projectFiles: ProjectFilesScreen,
+  projectTime: ProjectTimeScreen,
+  projectActivity: ProjectActivityScreen,
+  projectReports: ProjectReportsScreen,
   portalHero: PortalHeroScreen,
   portalDashboard: PortalDashboardScreen,
   portalBoard: PortalBoardScreen,

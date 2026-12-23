@@ -2,11 +2,13 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import {
+  Activity,
   Bold,
   CalendarDays,
   Check,
   ChevronDown,
   CircleCheck,
+  Clock,
   Code,
   Ellipsis,
   Expand,
@@ -35,6 +37,7 @@ import {
   SquareCheckBig,
   SquarePen,
   Strikethrough,
+  Trash2,
   User,
   X,
 } from 'lucide-react';
@@ -62,8 +65,11 @@ const TABS: [DlgTab, number, number][] = [
 
 export type Sub = { t: string; done: boolean };
 export type Comment = { who: string; at: string; body: ReactNode };
-export type Event = { kind: 'edit' | 'user' | 'new' | 'file'; text: string; who: string; when: string; group: string };
+export type Event = { kind: 'edit' | 'user' | 'new' | 'file' | 'move'; text: string; who: string; when: string; group: string };
+/** The timer's own menu: what is tracked so far, and logging time by hand. */
+export type Track = { open: boolean; total: string; dur: string; note: string; focus: 'dur' | 'note' | null; logs: { t: string; at: string; dur: string; who: string }[] };
 export type Dlg = {
+  track?: Track;
   tab: DlgTab;
   prio: Prio;
   prioMenu: boolean;
@@ -285,7 +291,8 @@ function Attachments({ d }: { d: Dlg }) {
   );
 }
 
-const EV: Record<Event['kind'], [IconT, string, string]> = {
+export const EV: Record<Event['kind'], [IconT, string, string]> = {
+  move: [Activity, 'rgba(16,185,129,.1)', '#059669'],
   edit: [CalendarDays, 'rgba(16,185,129,.1)', '#059669'],
   file: [Paperclip, 'rgba(16,185,129,.1)', '#059669'],
   new: [Plus, 'rgba(16,185,129,.1)', '#059669'],
@@ -429,6 +436,64 @@ function Comments({ d, team }: { d: Dlg; team: string[] }) {
   );
 }
 
+function TimerMenu({ k }: { k: Track }) {
+  const field = (w: number, v: string, ph: string, id: 'dur' | 'note', mono?: boolean) => (
+    <span data-t={`log-${id}`} className={`flex h-8 items-center overflow-hidden rounded-md border px-2.5 text-[12px] whitespace-nowrap ${mono ? 'font-mono' : ''}`} style={{ width: w, borderColor: k.focus === id ? P : K.line }}>
+      {v || (k.focus === id ? '' : <span style={muted}>{ph}</span>)}
+      <Caret on={k.focus === id} />
+    </span>
+  );
+  return (
+    <At x={785} y={123} w={330} className="z-20 rounded-md border" style={{ ...POP, background: K.bg }}>
+      <div className="flex h-[49px] items-center justify-between border-b px-3.5 text-[12px]" style={{ borderColor: K.line, color: K.muted }}>
+        Total tracked
+        <span className="font-mono text-[16px]" style={{ color: K.fg }}>
+          {k.total}
+        </span>
+      </div>
+      <div className="flex h-10 items-center gap-2 border-b px-3.5 text-[12px]" style={{ borderColor: K.line }}>
+        <Clock size={13} strokeWidth={1.75} style={muted} />
+        Set estimate
+      </div>
+      <div className="border-b px-3 pt-2.5 pb-3" style={{ borderColor: K.line }}>
+        <div className="mb-1.5 text-[10px] leading-[15px] uppercase" style={muted}>
+          Log time entry
+        </div>
+        <div className="flex gap-1.5">
+          {field(84, k.dur, '1h 30m', 'dur', true)}
+          {field(160, k.note, 'What did you work on?', 'note')}
+          <span data-t="log-add" className="flex h-8 w-12 items-center justify-center rounded-md text-[12px] font-semibold" style={{ background: P, color: K.onPri }}>
+            Add
+          </span>
+        </div>
+      </div>
+      {k.logs.map((l) => (
+        <div key={l.t} className="flex items-center gap-2.5 border-b px-3.5 py-2 last:border-b-0" style={{ borderColor: K.line, animation: 'svc-fade .3s ease-out' }}>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold" style={{ background: K.soft, color: K.muted }}>
+            {initials(l.who)}
+          </span>
+          <span className="flex-1 text-[12px] leading-[18px]">
+            {l.t}
+            <span className="block text-[11px] leading-[16px]" style={muted}>
+              {l.at}
+            </span>
+          </span>
+          <span className="font-mono text-[12px]" style={muted}>
+            {l.dur}
+          </span>
+          <Trash2 size={14} strokeWidth={1.75} style={{ ...muted, opacity: 0.6 }} />
+        </div>
+      ))}
+    </At>
+  );
+}
+
+export const initials = (n: string) =>
+  n
+    .split(' ')
+    .map((p) => p[0])
+    .join('');
+
 export type TaskInfo = { id: string; title: string; stage: string; by: string; from: string; to: string; left: string; assignee: string; manager: string; others: [string, string][]; team: string[]; events: Event[] };
 
 export function TaskDialog({ d, task }: { d: Dlg; task: TaskInfo }) {
@@ -455,15 +520,18 @@ export function TaskDialog({ d, task }: { d: Dlg; task: TaskInfo }) {
             <ChevronDown size={12} />
           </span>
         </At>
-        <At x={run ? 986 : 1034} y={89} h={30} className="flex overflow-hidden rounded-md border text-[12px] font-medium" style={{ borderColor: run ? pa(40) : K.line }}>
-          <span data-t="timer" className="flex items-center gap-1.5 px-2.5 font-mono tabular-nums" style={{ background: run ? pa(10) : undefined, color: run ? P : K.fg }}>
+        <At x={920} y={89} w={196} h={30} className="flex justify-end">
+          <span className="flex overflow-hidden rounded-md border text-[12px] font-medium" style={{ borderColor: run ? pa(40) : K.line }}>
+            <span data-t="timer" className="flex items-center gap-1.5 px-2.5 font-mono tabular-nums" style={{ background: run ? pa(10) : undefined, color: run ? P : K.fg }}>
             {run ? <span className="h-[9px] w-[9px] rounded-[2px]" style={{ background: P }} /> : <Play size={14} strokeWidth={1.75} style={muted} />}
-            {run ? clock(d.sec!) : '0m'}
+            {run ? clock(d.sec!) : (d.track?.total ?? '0m')}
           </span>
-          <span className="flex w-[29px] items-center justify-center border-l" style={{ borderColor: K.line, color: K.muted }}>
+          <span data-t="timer-menu" className="flex w-[29px] items-center justify-center border-l" style={{ borderColor: K.line, color: K.muted }}>
             <ChevronDown size={14} />
           </span>
+          </span>
         </At>
+        {d.track?.open && <TimerMenu k={d.track} />}
         <At x={1124} y={89} w={131} h={30} className="flex overflow-hidden rounded-md border text-[12px] font-medium" style={{ borderColor: K.line }}>
           <span className="flex flex-1 items-center gap-1.5 px-2.5" style={{ background: pa(10), color: P }}>
             <Eye size={14} strokeWidth={1.75} />
