@@ -242,7 +242,7 @@ export function Cover({ art }: { art: Art }) {
 
 /* ── Sidebar and top bar ── */
 
-function Wa({ size = 16, strokeWidth = 1.75, style }: { size?: number; strokeWidth?: number; style?: CSSProperties }) {
+export function Wa({ size = 16, strokeWidth = 1.75, style }: { size?: number; strokeWidth?: number; style?: CSSProperties }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" style={style}>
       <path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z" />

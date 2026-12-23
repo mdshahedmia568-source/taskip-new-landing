@@ -58,10 +58,16 @@ const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) =>
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
 const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
-const PortalDashboardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDashboardScreen));
-const PortalBoardScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalBoardScreen));
-const PortalDomainScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalDomainScreen));
-const PortalMenuScreen = dynamic(() => import('./PortalScreens').then((m) => m.PortalMenuScreen));
+const PortalHeroScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalHeroScreen), { ssr: false });
+const PortalDashboardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalDashboardScreen), { ssr: false });
+const PortalBoardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalBoardScreen), { ssr: false });
+const PortalInvoiceScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalInvoiceScreen), { ssr: false });
+const PortalDomainScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalDomainScreen), { ssr: false });
+const PortalMenuScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalMenuScreen), { ssr: false });
+const PortalProgressScreen = dynamic(() => import('./PortalStepScreens').then((m) => m.PortalProgressScreen), { ssr: false });
+const PortalChatScreen = dynamic(() => import('./PortalStepScreens').then((m) => m.PortalChatScreen), { ssr: false });
+const PortalPayScreen = dynamic(() => import('./PortalStepScreens').then((m) => m.PortalPayScreen), { ssr: false });
+const PortalBrandScreen = dynamic(() => import('./PortalStepScreens').then((m) => m.PortalBrandScreen), { ssr: false });
 const ListScreen = dynamic(() => import('./ListScreen'));
 const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
@@ -78,10 +84,16 @@ const FIXED: Record<string, ComponentType> = {
   dealAdd: DealAddScreen,
   dealDetail: DealDetailScreen,
   dealRecord: DealRecordScreen,
+  portalHero: PortalHeroScreen,
   portalDashboard: PortalDashboardScreen,
   portalBoard: PortalBoardScreen,
+  portalInvoice: PortalInvoiceScreen,
   portalDomain: PortalDomainScreen,
   portalMenu: PortalMenuScreen,
+  portalProgress: PortalProgressScreen,
+  portalChat: PortalChatScreen,
+  portalPay: PortalPayScreen,
+  portalBrand: PortalBrandScreen,
   leadCreate: CreateLeadScreen,
   leadTimeline: LeadTimelineScreen,
   leadContacts: LeadContactsScreen,

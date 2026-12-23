@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Screen from '../_screens/Screen';
 import { screenRatio, type ScreenId } from '../_screens/meta';
 
-const STEP_MS = 9000;
+const STEP_MS = 13000;
 
 /**
  * Tabbed showcase of product screens: captions on the left, the active screen on the right.

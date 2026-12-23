@@ -45,7 +45,7 @@ const STAT_BG = ['#D0FBE8', '#F1F1F1', '#E0F2FE', '#F4E1D0'];
 const SCREENSHOT_SCREENS: Record<string, ScreenId> = {
   '/images/client-portal/client-portal-dashboard.webp': 'portalDashboard',
   '/images/client-portal/client-portal-project-board.webp': 'portalBoard',
-  '/images/client-portal/client-portal-invoice-payment.webp': 'invoicePaid',
+  '/images/client-portal/client-portal-invoice-payment.webp': 'portalInvoice',
   '/images/client-portal/client-portal-custom-domain.webp': 'portalDomain',
   '/images/client-portal/client-portal-menu-visibility.webp': 'portalMenu',
 };

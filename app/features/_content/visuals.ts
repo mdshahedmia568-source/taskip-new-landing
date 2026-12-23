@@ -17,7 +17,7 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   // Hero: Catalog → Create Service → service page → public page (live app UI) · Tiered packages · Intake · Showcase · Paid on order · Automated onboarding
   'service-catalog': { hero: 'serviceAppHero', sections: ['servicePackages', 'serviceIntake', 'serviceShowcase', 'serviceCheckout', 'serviceOnboarding'] },
   // Progress · Communication · Invoices · Branding
-  'client-portal': { hero: 'projectShared', sections: ['projectClose', 'projectShared', 'invoicePaid', 'projectShared'] },
+  'client-portal': { hero: 'portalHero', sections: ['portalProgress', 'portalChat', 'portalPay', 'portalBrand'] },
   // Teams · Members & permissions · Activity · Details · Invoice member time
   'team-management': { hero: 'list:team', sections: ['list:teams', 'list:team', 'report:workload', 'time', 'list:ledger'] },
   // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance
