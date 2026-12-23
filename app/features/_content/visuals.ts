@@ -22,7 +22,7 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'team-management': { hero: 'list:team', sections: ['list:teams', 'list:team', 'report:workload', 'time', 'list:ledger'] },
   // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance
   'project-management': {
-    hero: 'tour',
+    hero: 'projectHero',
     sections: ['projectClose', 'tour', 'projectShared', 'report:projects', 'list:documents', 'time', 'inbox:discussion', 'report:workload'],
   },
   // Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase

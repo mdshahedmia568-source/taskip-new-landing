@@ -58,6 +58,7 @@ const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) =>
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
 const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
+const ProjectHeroScreen = dynamic(() => import('./ProjectAppScreens').then((m) => m.ProjectHeroScreen), { ssr: false });
 const PortalHeroScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalHeroScreen), { ssr: false });
 const PortalDashboardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalDashboardScreen), { ssr: false });
 const PortalBoardScreen = dynamic(() => import('./PortalAppScreens').then((m) => m.PortalBoardScreen), { ssr: false });
@@ -84,6 +85,7 @@ const FIXED: Record<string, ComponentType> = {
   dealAdd: DealAddScreen,
   dealDetail: DealDetailScreen,
   dealRecord: DealRecordScreen,
+  projectHero: ProjectHeroScreen,
   portalHero: PortalHeroScreen,
   portalDashboard: PortalDashboardScreen,
   portalBoard: PortalBoardScreen,

@@ -13,6 +13,7 @@ export type ScreenId =
   | 'dealAdd'
   | 'dealDetail'
   | 'dealRecord'
+  | 'projectHero'
   | 'portalHero'
   | 'portalDashboard'
   | 'portalBoard'
@@ -82,6 +83,7 @@ export function screenRatio(id: ScreenId): number {
     dealAdd: 1440 / 860,
     dealDetail: 1440 / 860,
     dealRecord: 1440 / 860,
+    projectHero: 1600 / 956,
     portalHero: 1600 / 956,
     portalDashboard: 1600 / 956,
     portalBoard: 1600 / 956,
