@@ -414,6 +414,7 @@ export function Toggle({ on, t }: { on: boolean; t?: string }) {
 }
 
 const BARS = [23, 27, 23, 31, 29, 29, 36, 31, 37, 39, 35, 44, 40, 43];
+const BARS_2 = [23, 26, 21, 28, 25, 24, 30, 24, 29, 30, 26, 34, 29, 30];
 export type Stat = { l: string; v: string; sub: string; c: string; note: ReactNode; down?: boolean };
 
 /** The five number cards on top of the dashboard. */
@@ -435,13 +436,13 @@ export function Stats({ items, y, drawn, bg = '#fff' }: { items: Stat[]; y: numb
             {s.sub}
           </span>
           <span className="absolute flex items-end gap-[1.6px]" style={{ left: 147, top: 57, height: 44 }}>
-            {BARS.map((b, n) => (
-              <span key={n} className="w-[3.9px] rounded-[2px]" style={{ height: drawn ? (i === 0 || i === 2 ? b : 21 + ((n * 7) % 11)) : 3, background: s.c, transition: `height 550ms cubic-bezier(.3,.9,.4,1) ${i * 70 + n * 25}ms` }} />
+            {(i === 0 || i === 2 ? BARS : BARS_2).map((b, n) => (
+              <span key={n} className="w-[3.9px] rounded-[2px]" style={{ height: drawn ? b : 3, background: s.c, transition: `height 550ms cubic-bezier(.3,.9,.4,1) ${i * 70 + n * 25}ms` }} />
             ))}
           </span>
           <span className="absolute flex items-center gap-1.5 truncate border-t pt-3 text-[13px] whitespace-nowrap" style={{ left: 18, top: 117, width: 205, borderColor: K.line, color: K.muted }}>
             <span style={{ color: s.down ? K.danger : '#21C45D' }}>{s.down ? '↓' : '↑'}</span>
-            <span>{s.note}</span>
+            <span className="truncate">{s.note}</span>
           </span>
         </At>
       ))}

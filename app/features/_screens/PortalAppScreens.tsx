@@ -55,19 +55,15 @@ const Panel = ({ x, y, w, h, title, right, children, bg = '#fff' }: { x: number;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 type Key = 'total' | 'paid' | 'due';
-const SERIES: Record<Key, { l: string; c: string; bg: string; ink: string; v: number[] }> = {
-  total: { l: 'Total Sales', c: '#16A34A', bg: '#EAFAF3', ink: '#059669', v: [2.1, 2.6, 2.4, 3.3, 3.9, 3.6, 4.4, 4.1, 5.2, 5.0, 5.8, 6.4] },
-  paid: { l: 'Paid Amount', c: '#F59E0B', bg: '#FEF3E2', ink: '#B45309', v: [1.6, 2.2, 2.0, 2.5, 3.3, 3.1, 3.4, 3.7, 4.3, 4.4, 4.7, 5.5] },
-  due: { l: 'Due Amount', c: '#EF4444', bg: '#FEECEC', ink: '#DC2626', v: [0.5, 0.4, 0.4, 0.8, 0.6, 0.5, 1.0, 0.4, 0.9, 0.6, 1.1, 0.9] },
+/* The live chart's own curves (805x489 plot), copied point for point. */
+const FLAT = 'M76,459C97.727,459,119.455,459,141.182,459C162.909,459,184.636,459,206.364,459C228.091,459,249.818,459,271.545,459C293.273,459,315,459,336.727,459';
+const JUNE = 'C358.455,459,380.182,457.367,401.909,457.367C423.636,457.367,445.364,459,467.091,459';
+const TO_OCT = 'C488.818,459,510.545,459,532.273,459C554,459,575.727,459,597.455,459C619.182,459,640.909,459,662.636,459';
+const SERIES: Record<Key, { l: string; c: string; bg: string; ink: string; d: string }> = {
+  total: { l: 'Total Sales', c: '#16A34A', bg: '#EAFAF3', ink: '#059669', d: `${FLAT}${JUNE}${TO_OCT}C684.364,459,706.091,282.158,727.818,214.091C749.545,146.024,771.273,98.311,793,50.598` },
+  paid: { l: 'Paid Amount', c: '#F59E0B', bg: '#FEF3E2', ink: '#B45309', d: `${FLAT}C358.455,459,445.364,459,467.091,459${TO_OCT}C684.364,459,706.091,459,727.818,459C749.545,459,771.273,254.909,793,50.818` },
+  due: { l: 'Due Amount', c: '#EF4444', bg: '#FEECEC', ink: '#DC2626', d: `${FLAT}${JUNE}${TO_OCT}C684.364,459,706.091,214.091,727.818,214.091C749.545,214.091,771.273,336.435,793,458.78` },
 };
-const PX = (i: number) => 72 + i * 65.4;
-const PY = (v: number) => 460 - (v / 7) * 440;
-const line = (v: number[]) =>
-  v.reduce((d, n, i) => {
-    if (!i) return `M${PX(0)} ${PY(n)}`;
-    const m = (PX(i - 1) + PX(i)) / 2;
-    return `${d}C${m} ${PY(v[i - 1])} ${m} ${PY(n)} ${PX(i)} ${PY(n)}`;
-  }, '');
 
 function Sales({ off, drawn }: { off: Key[]; drawn: boolean }) {
   return (
@@ -80,8 +76,8 @@ function Sales({ off, drawn }: { off: Key[]; drawn: boolean }) {
           const s = SERIES[k];
           const no = off.includes(k);
           return (
-            <span key={k} data-t={`leg-${k}`} className="flex h-[31px] items-center gap-2 rounded-lg px-3.5 text-[11px] font-semibold transition-colors" style={{ background: no ? 'transparent' : s.bg, color: no ? K.muted : s.ink }}>
-              <span className="h-[9px] w-[9px] rounded-full" style={{ background: s.c, opacity: no ? 0.6 : 1 }} />
+            <span key={k} data-t={`leg-${k}`} className="flex h-[31px] items-center gap-2 rounded-lg px-3.5 text-[11px] font-semibold transition-colors" style={{ background: no ? 'transparent' : s.bg, color: no ? '#8A929C' : s.ink }}>
+              <span className="h-[9px] w-[9px] rounded-full" style={{ background: s.c }} />
               {s.l}
             </span>
           );
@@ -92,45 +88,60 @@ function Sales({ off, drawn }: { off: Key[]; drawn: boolean }) {
           <ChevronDown size={16} strokeWidth={1.75} style={{ color: K.muted }} />
         </span>
       </div>
-      <svg className="absolute" style={{ left: 16, top: 70 }} width={805} height={489} fontSize={11} fill="#A09B95">
+      <svg className="absolute" style={{ left: 16, top: 70 }} width={805} height={489} fontSize={11} fill="#A2A9B2">
         <defs>
-          <linearGradient id="cp-sales" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#16A34A" stopOpacity=".16" />
-            <stop offset="1" stopColor="#16A34A" stopOpacity="0" />
-          </linearGradient>
+          {(Object.keys(SERIES) as Key[]).map((k) => (
+            <linearGradient key={k} id={`cp-sales-${k}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor={SERIES[k].c} stopOpacity=".18" />
+              <stop offset="1" stopColor={SERIES[k].c} stopOpacity="0" />
+            </linearGradient>
+          ))}
+          <clipPath id="cp-sales-clip">
+            <rect x={70} y={0} width={730} height={470} style={{ transform: `scaleX(${drawn ? 1 : 0})`, transformOrigin: '70px 0', transition: drawn ? 'transform 1.5s ease' : undefined }} />
+          </clipPath>
         </defs>
-        {[0, 1400, 2800, 4200, 5600, 7000].map((v) => (
+        {[0, 550, 1100, 1650, 2200, 2750].map((v, i) => (
           <g key={v}>
-            <line x1={72} x2={792} y1={PY(v / 1000)} y2={PY(v / 1000)} stroke="#F2F1ED" />
-            <text x={62} y={PY(v / 1000) + 4} textAnchor="end">
-              {usd0(v / 5)}
+            <line x1={76} x2={793} y1={459 - i * 89.8} y2={459 - i * 89.8} stroke="#F1F4F6" />
+            <text x={65} y={459 - i * 89.8} dy=".355em" textAnchor="end">
+              {usd0(v)}
             </text>
           </g>
         ))}
         {MONTHS.map((m, i) => (
-          <text key={m} x={PX(i)} y={482} textAnchor="middle">
+          <text key={m} x={76 + i * 65.182} y={473} dy=".71em" textAnchor="middle">
             {m}
           </text>
         ))}
-        <path d={`${line(SERIES.total.v)}L${PX(11)} 460L${PX(0)} 460Z`} fill="url(#cp-sales)" style={{ opacity: drawn && !off.includes('total') ? 1 : 0, transition: 'opacity .8s' }} />
-        {(Object.keys(SERIES) as Key[]).map((k) => (
-          <path key={k} d={line(SERIES[k].v)} pathLength={1} fill="none" stroke={SERIES[k].c} strokeWidth={2.2} strokeDasharray={1} strokeDashoffset={drawn ? 0 : 1} style={{ opacity: off.includes(k) ? 0 : 1, transition: 'stroke-dashoffset 1.3s ease-out, opacity .3s' }} />
-        ))}
+        <g clipPath="url(#cp-sales-clip)">
+          {(Object.keys(SERIES) as Key[])
+            .filter((k) => !off.includes(k))
+            .map((k) => (
+              <g key={k}>
+                <path d={`${SERIES[k].d}L793,459L76,459Z`} fill={`url(#cp-sales-${k})`} fillOpacity={0.6} />
+                <path d={SERIES[k].d} fill="none" stroke={SERIES[k].c} strokeWidth={2.5} />
+              </g>
+            ))}
+        </g>
       </svg>
     </At>
   );
 }
 
 const SHARE: [string, string, number, number][] = [
-  ['Draft', '#64748B', 1, 8],
-  ['Working', '#3B82F6', 5, 42],
-  ['Review', '#EAB308', 1, 8],
-  ['Completed', '#22C55E', 5, 42],
+  ['Draft', '#64748B', 1, 25],
+  ['Working', '#3B82F6', 3, 75],
+  ['Review', '#EAB308', 0, 0],
+  ['Completed', '#22C55E', 0, 0],
+];
+/* The ring starts with Working and closes with Draft; empty statuses are not drawn. */
+const RING: [string, number, number][] = [
+  ['#3B82F6', 0, 75],
+  ['#64748B', 75, 25],
 ];
 
 function ProjectStatus({ drawn }: { drawn: boolean }) {
   const len = 2 * Math.PI * 80;
-  const starts = SHARE.map((_, i) => SHARE.slice(0, i).reduce((a, s) => a + s[3], 0));
   return (
     <At x={1169} y={325} w={407} h={575} className="rounded-lg bg-white" style={box}>
       <span className="absolute text-[20px] leading-7 font-semibold" style={{ left: 16, top: 18 }}>
@@ -140,15 +151,15 @@ function ProjectStatus({ drawn }: { drawn: boolean }) {
         <Pick>This Year</Pick>
       </span>
       <svg className="absolute" style={{ left: 16, top: 76 }} width={210} height={210} viewBox="0 0 210 210">
-        <circle cx={105} cy={105} r={62} fill="none" stroke="#E4E2DD" strokeDasharray="2 5" />
-        {SHARE.map(([l, c, , pct], i) => (
-          <circle key={l} cx={105} cy={105} r={80} fill="none" stroke={c} strokeWidth={17} strokeLinecap="round" strokeDasharray={`${drawn ? Math.max(1, (len * pct) / 100 - 22) : 0} ${len}`} strokeDashoffset={(-len * starts[i]) / 100 - 11} transform="rotate(-90 105 105)" style={{ transition: 'stroke-dasharray 1s ease-out', opacity: drawn ? 1 : 0 }} />
+        <circle cx={105} cy={105} r={62} fill="none" stroke="#D7DCE2" strokeWidth={1.75} strokeDasharray="0.6 7" strokeLinecap="round" />
+        {RING.map(([c, from, pct]) => (
+          <circle key={c} cx={105} cy={105} r={80} fill="none" stroke={c} strokeWidth={17} strokeLinecap="round" strokeDasharray={`${drawn ? Math.max(1, (len * pct) / 100 - 22) : 0} ${len}`} strokeDashoffset={(-len * from) / 100 - 11} transform="rotate(-90 105 105)" style={{ transition: 'stroke-dasharray 1s ease-out', opacity: drawn ? 1 : 0 }} />
         ))}
         <text x={105} y={93} textAnchor="middle" fontSize={11} fill="#7A7771">
           Total Projects
         </text>
         <text x={105} y={124} textAnchor="middle" fontSize={27} fontWeight={800} fill={K.fg}>
-          12
+          4
         </text>
       </svg>
       {SHARE.map(([l, c, , pct], i) => (
@@ -231,16 +242,16 @@ function LowerDash() {
     <>
       <Panel x={308} y={924} w={407} h={483} title="Tasks Overview" right={<SeeAll />}>
         <div className="flex h-[74px] flex-col items-center justify-center rounded-md" style={{ background: K.soft }}>
-          <span className="text-[17px] font-bold">48</span>
+          <span className="text-[17px] font-bold">3</span>
           <span className="text-[13px]" style={{ color: K.muted }}>
             Total Tasks
           </span>
         </div>
         {(
           [
-            ['To Do', 12, 25, K.muted],
-            ['In Progress', 16, 33, K.info],
-            ['Done', 20, 42, K.ok],
+            ['To Do', 3, 100, K.muted],
+            ['In Progress', 0, 0, K.info],
+            ['Done', 0, 0, K.ok],
           ] as [string, number, number, string][]
         ).map(([l, n, p, c]) => (
           <div key={l} className="mt-4">
@@ -351,11 +362,11 @@ const vs = (a: string, p: string) => (
 );
 const bold = (t: string) => <b className="font-semibold text-[#312E2B]">{t}</b>;
 const teamStats = (month: boolean): Stat[] => [
-  { l: 'Total Revenue', v: month ? '$1,280' : '$9,760', sub: month ? 'This Month' : 'This Year', c: '#7C5CFF', note: month ? vs('increased by 10%', 'month') : vs('increased by 34%', 'year') },
-  { l: 'Total Clients', v: '24', sub: 'All time', c: '#10B981', note: bold(month ? '+3 new this month' : '+14 new this year') },
-  { l: 'Total Invoice Send', v: month ? '6' : '36', sub: month ? 'This Month' : 'This Year', c: '#0EA5A3', note: month ? vs('increased by 20%', 'month') : vs('increased by 28%', 'year') },
-  { l: 'Total Project', v: '12', sub: '5 completed', c: '#3B82F6', note: bold(month ? '+2 new this month' : '+9 new this year') },
-  { l: 'Total Deals', v: '18', sub: 'All time', c: '#E5484D', note: bold(month ? '+4 new this month' : '+12 new this year') },
+  { l: 'Total Revenue', v: '$2500', sub: month ? 'This Month' : 'This Year', c: '#7C5CFF', note: vs('increased by 100%', month ? 'month' : 'year') },
+  { l: 'Total Clients', v: '14', sub: 'All time', c: '#10B981', note: bold(month ? '+7 new this month' : '+14 new this year') },
+  { l: 'Total Invoice Send', v: month ? '3' : '6', sub: month ? 'This Month' : 'This Year', c: '#0EA5A3', note: month ? vs('increased by 50%', 'month') : vs('increased by 100%', 'year') },
+  { l: 'Total Project', v: '4', sub: '0 completed', c: '#3B82F6', note: bold(month ? '+1 new this month' : '+4 new this year') },
+  { l: 'Total Deals', v: '12', sub: 'All time', c: '#E5484D', note: bold(month ? '+6 new this month' : '+12 new this year') },
 ];
 
 const Th = ({ cols, y }: { cols: [string, number][]; y: number }) => (
