@@ -48,6 +48,7 @@ const TimeAppHeroScreen = dynamic(() => import('./TimeAppScreens').then((m) => m
 const TimeAppTaskScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppTaskScreen), { ssr: false });
 const TimeAppApproveScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppApproveScreen), { ssr: false });
 const TimeAppLedgerScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppLedgerScreen), { ssr: false });
+const ServiceAppHeroScreen = dynamic(() => import('./ServiceAppScreens').then((m) => m.ServiceAppHeroScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -105,6 +106,7 @@ const FIXED: Record<string, ComponentType> = {
   invoiceGateways: InvoiceGatewaysScreen,
   invoiceTemplates: InvoiceTemplatesScreen,
   service: CreateServiceScreen,
+  serviceAppHero: ServiceAppHeroScreen,
   projectShared: () => <ProjectScreen mode="shared" />,
   projectClose: () => <ProjectScreen mode="close" />,
   workflow: WorkflowScreen,

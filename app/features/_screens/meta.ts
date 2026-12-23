@@ -46,6 +46,7 @@ export type ScreenId =
   | 'invoiceGateways'
   | 'invoiceTemplates'
   | 'service'
+  | 'serviceAppHero'
   | 'projectShared'
   | 'projectClose'
   | 'workflow'
@@ -103,6 +104,7 @@ export function screenRatio(id: ScreenId): number {
     invoiceGateways: 1440 / 804,
     invoiceTemplates: 1440 / 804,
     service: 960 / 742,
+    serviceAppHero: 1600 / 956,
     projectShared: 960 / 742,
     projectClose: 960 / 742,
     workflow: 1440 / 860,
