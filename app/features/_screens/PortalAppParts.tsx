@@ -4,6 +4,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import {
   Bell,
   Brain,
+  Building,
+  Calendar,
   CalendarClock,
   Check,
   ChevronDown,
@@ -13,16 +15,21 @@ import {
   ChevronsRight,
   ChevronsUpDown,
   CircleQuestionMark,
-  Copy,
+  CreditCard,
+  Database,
   Download,
   FileText,
   Files,
+  Folder,
   Folders,
+  Globe,
   House,
   Inbox,
   KeyRound,
   Languages,
   LayoutGrid,
+  LayoutList,
+  LifeBuoy,
   ListChecks,
   Mail,
   Megaphone,
@@ -33,9 +40,16 @@ import {
   Receipt,
   Search,
   Settings,
+  Shield,
+  ShoppingBag,
+  SlidersVertical,
   Sparkles,
+  Target,
+  TextCursorInput,
   Ticket,
+  User,
   UserCog,
+  Users,
   UsersRound,
   X,
 } from 'lucide-react';
@@ -201,7 +215,7 @@ function Menu({ client, open, active, main, logo }: { client?: boolean; open: st
 }
 
 /** The collapsed menu used by the settings and discussion pages. */
-function Rail({ logo, client }: { logo: boolean; client?: boolean }) {
+function Rail({ logo, client, active }: { logo: boolean; client?: boolean; active?: string }) {
   const ICO: [IconT, number][] = client
     ? [
         [Search, 104],
@@ -212,7 +226,7 @@ function Rail({ logo, client }: { logo: boolean; client?: boolean }) {
       ]
     : [
     [Search, 104],
-    [ListChecks, 143],
+    [LayoutList, 143],
     [Mail, 182],
     [Wa, 220],
     [Folders, 305],
@@ -226,11 +240,14 @@ function Rail({ logo, client }: { logo: boolean; client?: boolean }) {
       <span className="absolute" style={{ left: 21, top: 20 }}>
         <Mark size={32} own={logo} />
       </span>
-      {ICO.map(([I, y]) => (
-        <span key={y} className="absolute" style={{ left: 28, top: y - 8 }}>
-          <I size={17} strokeWidth={1.75} />
-        </span>
-      ))}
+      {ICO.map(([I, y]) => {
+        const on = active === 'Emails' && I === Mail;
+        return (
+          <span key={y} className="absolute flex h-9 w-14 items-center justify-center rounded-lg" style={{ left: 8, top: y - 18, background: on ? CARD : undefined, color: on ? P : undefined }}>
+            <I size={17} strokeWidth={1.75} />
+          </span>
+        );
+      })}
       <Plus size={11} className="absolute" style={{ left: 31, top: client ? 169 : 246, color: DIM }} />
       <span className="absolute h-px" style={{ left: 12, right: 12, top: client ? 197 : 274, background: 'rgba(0,0,0,.07)' }} />
       <CircleQuestionMark size={22} strokeWidth={1.75} className="absolute" style={{ left: 25, top: 869, color: P }} />
@@ -347,7 +364,7 @@ export function Stage({
         {children}
         {shell !== 'bare' && (
           <>
-            {rail ? <Rail logo={logo} client={client} /> : <Menu client={client} open={open} active={active} main={main} logo={logo} />}
+            {rail ? <Rail logo={logo} client={client} active={active} /> : <Menu client={client} open={open} active={active} main={main} logo={logo} />}
             <Bar crumbs={crumbs} left={left} client={client} />
             <span className="absolute z-10 flex h-6 w-6 items-center justify-center rounded-full border bg-white" style={{ left: left - 12, top: 22, borderColor: K.line, color: K.muted }}>
               {rail ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
@@ -510,19 +527,22 @@ const SETTINGS: (string | [string])[] = [
 ];
 const SET_ICON: Record<string, IconT> = {
   Overview: LayoutGrid,
-  'My Account': UserCog,
-  'Domain & Security': KeyRound,
-  'People & Access': UsersRound,
-  Customization: Settings,
-  'Data & Files': Copy,
-  'Projects & Tasks': Folders,
-  'Contacts & CRM': UsersRound,
+  'My Account': User,
+  General: Building,
+  'Domain & Security': Shield,
+  'People & Access': Users,
+  Customization: SlidersVertical,
+  'Data & Files': Database,
+  'Projects & Tasks': Folder,
+  'Contacts & CRM': Target,
   Inbox,
   'Email & WhatsApp': Mail,
-  Support: CircleQuestionMark,
-  Meetings: CalendarClock,
-  'Service Catalog': Package,
-  Invoices: Receipt,
+  Support: LifeBuoy,
+  Meetings: Calendar,
+  Forms: TextCursorInput,
+  'Service Catalog': ShoppingBag,
+  'Client Portal': Globe,
+  Billing: CreditCard,
 };
 
 export function SettingsNav({ active }: { active: string }) {
@@ -567,7 +587,7 @@ export function SettingsPage({ x, w, title, sub, tabs, tab, h, children }: { x: 
       </At>
       <At x={x} y={161} w={w} h={40} className="flex border-b text-[14px]" style={{ borderColor: K.line }}>
         {tabs.map((t) => (
-          <span key={t} className="flex h-10 items-center border-b-2 px-3" style={{ borderColor: t === tab ? P : 'transparent', color: t === tab ? K.fg : K.muted, fontWeight: t === tab ? 600 : 400 }}>
+          <span key={t} data-t={`set-${t}`} className="flex h-10 items-center border-b-2 px-3" style={{ borderColor: t === tab ? P : 'transparent', color: t === tab ? K.fg : K.muted, fontWeight: t === tab ? 600 : 400 }}>
             {t}
           </span>
         ))}
@@ -591,17 +611,19 @@ export const Label = ({ x, y, title, sub }: { x: number; y: number; title: strin
 
 export type Pay = 'idle' | 'busy' | 'paid';
 
-function Paper({ x, y, paid }: { x: number; y: number; paid: boolean }) {
+/** The invoice itself: 728px wide on the public page, 768px (`wide`) inside the app. */
+export function Paper({ x, y, paid, wide }: { x: number; y: number; paid: boolean; wide?: boolean }) {
+  const dx = wide ? 40 : 0;
   const pale = '#C6D8FF';
   const cols: [string, string, number][] = [
     ['Id', '1.', 46],
-    ['Item(s)', 'Website design and build', 236],
-    ['Qty.', '1', 80],
-    ['Price', '$2450', 128],
-    ['Amount', '$2450.00', 174],
+    ['Item(s)', 'Website design and build', wide ? 213 : 236],
+    ['Qty.', '1', wide ? 117 : 80],
+    ['Price', '$2450', wide ? 143 : 128],
+    ['Amount', '$2450.00', wide ? 185 : 174],
   ];
   const sum = (l: string, v: string, top: number) => (
-    <div className="absolute flex justify-between text-[16px]" style={{ left: 396, width: 285, top }}>
+    <div className="absolute flex justify-between text-[16px]" style={{ left: 396 + dx, width: 285, top }}>
       <span className="font-medium" style={{ color: K.muted }}>
         {l}
       </span>
@@ -609,7 +631,7 @@ function Paper({ x, y, paid }: { x: number; y: number; paid: boolean }) {
     </div>
   );
   return (
-    <At x={x} y={y} w={728} h={1258} className="rounded" style={{ background: CARD }}>
+    <At x={x} y={y} w={728 + dx} h={1258} className="rounded" style={{ background: CARD }}>
       <div className="absolute inset-x-0 top-0 rounded-t text-[16px] leading-6 text-white" style={{ height: 373, background: '#525CEB' }}>
         <span className="absolute text-[30px] leading-[45px] font-semibold" style={{ left: 32, top: 49 }}>
           Invoice
@@ -623,7 +645,7 @@ function Paper({ x, y, paid }: { x: number; y: number; paid: boolean }) {
           <div className="mt-1 font-medium text-white">Brightline Studio</div>
           <div className="mt-1">billing@brightline.example</div>
         </div>
-        <div className="absolute" style={{ left: 480, top: 161, color: pale }}>
+        <div className="absolute" style={{ left: wide ? 558 : 480, top: 161, color: pale }}>
           <div>Bill To</div>
           <div className="mt-1 font-medium text-white">Emma Davis</div>
           <div className="mt-1">emma@davis.example</div>
@@ -647,7 +669,7 @@ function Paper({ x, y, paid }: { x: number; y: number; paid: boolean }) {
         ))}
       </div>
       <span className="absolute h-px" style={{ left: 32, right: 32, top: 501, background: K.line }} />
-      <div className="absolute flex border text-[14px]" style={{ left: 32, top: 534, width: 664, height: 107, borderColor: K.line }}>
+      <div className="absolute flex border text-[14px]" style={{ left: 32, top: 534, width: 664 + dx, height: 107, borderColor: K.line }}>
         {cols.map(([h, v, w], i) => (
           <div key={h} className="border-l first:border-l-0" style={{ width: w, borderColor: K.line, textAlign: i === 4 ? 'right' : 'left' }}>
             <div className="flex h-[53px] items-center border-b px-3.5 font-medium" style={{ background: K.soft, borderColor: K.line, justifyContent: i === 4 ? 'flex-end' : undefined }}>
@@ -661,10 +683,10 @@ function Paper({ x, y, paid }: { x: number; y: number; paid: boolean }) {
       </div>
       {sum('Subtotal', '$2450.00', 685)}
       {sum('Total Tax', '$0.00', 733)}
-      <div className="absolute rounded-md" style={{ left: 376, top: 777, width: 310, height: 54, background: K.soft }} />
+      <div className="absolute rounded-md" style={{ left: 376 + dx, top: 777, width: 310, height: 54, background: K.soft }} />
       {sum('Total', '$2450.00', 792)}
       {paid && (
-        <div className="absolute flex items-center justify-center" style={{ left: 272, top: 690, width: 250, height: 130, animation: 'svc-pop .35s ease-out' }}>
+        <div className="absolute flex items-center justify-center" style={{ left: 272 + dx, top: 690, width: 250, height: 130, animation: 'svc-pop .35s ease-out' }}>
           <span className="flex items-center justify-center rounded-lg text-[62px] leading-none font-black tracking-[.04em]" style={{ width: 226, height: 104, transform: 'rotate(-20deg)', color: '#4CA64F', border: '9px solid #4CA64F', outline: '2px solid #4CA64F', outlineOffset: -16, opacity: 0.75 }}>
             PAID
           </span>
