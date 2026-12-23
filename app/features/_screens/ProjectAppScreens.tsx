@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
+  Activity,
   AlignCenter,
   AlignLeft,
   AlignRight,
@@ -22,6 +23,7 @@ import {
   Code,
   Columns3,
   Ellipsis,
+  FileText,
   Filter,
   Flag as FlagTab,
   Heading1,
@@ -44,7 +46,9 @@ import {
   Plus,
   Receipt,
   Rows3,
+  ScanEye,
   Search,
+  Settings,
   Smile,
   Sparkles,
   SquareCheckBig,
@@ -53,6 +57,7 @@ import {
   Table2,
   TrendingUp,
   Underline,
+  Users,
   X,
 } from 'lucide-react';
 import { Caret, CURSOR_HIDDEN, at, clickAt, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
@@ -66,19 +71,19 @@ import { Avatar, Meter, P, PBtn, Stage, pa, scrolled } from './PortalAppParts';
  * toast texts were read off those pages. Projects, people and tasks are sample data.
  */
 
-const FLAG = { Urgent: '#EF4444', High: '#F59F0A', Medium: '#3C83F6', Low: '#21C45D' };
-type Prio = keyof typeof FLAG;
-const DOT = { Draft: K.muted, Working: '#3C83F6', Review: '#F59F0A', Completed: '#21C45D' };
-type Status = keyof typeof DOT;
-const cap = 'text-[10.5px] leading-4 font-medium tracking-[.06em] uppercase whitespace-nowrap';
-const POP: CSSProperties = { borderColor: K.line, background: '#fff', boxShadow: '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1)', animation: 'svc-in .18s ease-out' };
+export const FLAG = { Urgent: '#EF4444', High: '#F59F0A', Medium: '#3C83F6', Low: '#21C45D' };
+export type Prio = keyof typeof FLAG;
+export const DOT = { Draft: K.muted, Working: '#3C83F6', Review: '#F59F0A', Completed: '#21C45D' };
+export type Status = keyof typeof DOT;
+export const cap = 'text-[10.5px] leading-4 font-medium tracking-[.06em] uppercase whitespace-nowrap';
+export const POP: CSSProperties = { borderColor: K.line, background: '#fff', boxShadow: '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1)', animation: 'svc-in .18s ease-out' };
 
-const PrioFlag = ({ p, size = 16 }: { p: Prio; size?: number }) => (
+export const PrioFlag = ({ p, size = 16 }: { p: Prio; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={FLAG[p]} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 21V4h14l-4 5 4 5H5" />
   </svg>
 );
-const Faces = ({ who, size = 24 }: { who: string[]; size?: number }) => (
+export const Faces = ({ who, size = 24 }: { who: string[]; size?: number }) => (
   <span className="flex -space-x-1.5">
     {who.map((n) => (
       <Avatar key={n} name={n} size={size} />
@@ -90,8 +95,8 @@ const Faces = ({ who, size = 24 }: { who: string[]; size?: number }) => (
 
 const NAME = 'Online Store Launch';
 const CLIENT = 'Emma Davis';
-type Row = { name: string; who: string[]; lead?: string; prio: Prio; pct: number; time: string; status: Status; health: number; team: string[] };
-const ROWS: Row[] = [
+export type Row = { name: string; who: string[]; lead?: string; prio: Prio; pct: number; time: string; status: Status; health: number; team: string[] };
+export const ROWS: Row[] = [
   { name: 'Website Redesign', who: ['Emma Davis'], lead: 'Olivia Reed', prio: 'Medium', pct: 43, time: '01 Dec 2026 – —', status: 'Working', health: 5, team: ['Noah Kim', 'Lucas Hart'] },
   { name: 'Brand Identity Package', who: ['Liam Carter'], prio: 'Medium', pct: 64, time: '20 Nov 2026 – —', status: 'Working', health: 4, team: ['Olivia Reed', 'Sofia Lane'] },
   { name: 'SEO Audit', who: [], prio: 'Low', pct: 25, time: '20 Dec 2026 – —', status: 'Draft', health: 5, team: ['Sofia Lane'] },
@@ -110,11 +115,11 @@ const HEADS: [string, number][] = [
   ['Health', 1371],
   ['Team', 1470],
 ];
-const Box = () => <span className="block h-4 w-4 rounded border" style={{ borderColor: K.line }} />;
+export const Box = () => <span className="block h-4 w-4 rounded border" style={{ borderColor: K.line }} />;
 
-function Tool({ x, y = 152, w, h = 36, on, children }: { x: number; y?: number; w: number; h?: number; on?: boolean; children: ReactNode }) {
+export function Tool({ x, y = 152, w, h = 36, on, t, children }: { x: number; y?: number; w: number; h?: number; on?: boolean; t?: string; children: ReactNode }) {
   return (
-    <At x={x} y={y} w={w} h={h} className="flex items-center gap-1.5 rounded-[7px] border px-[11px] text-[13px] whitespace-nowrap" style={{ borderColor: on ? pa(40) : K.line, background: on ? pa(5) : h === 36 ? '#fff' : K.bg, color: on ? P : K.fg, fontWeight: h === 36 ? 500 : 400 }}>
+    <At x={x} y={y} w={w} h={h} t={t} className="flex items-center gap-1.5 rounded-[7px] border px-[11px] text-[13px] whitespace-nowrap" style={{ borderColor: on ? pa(40) : K.line, background: on ? pa(5) : h === 36 ? '#fff' : K.bg, color: on ? P : K.fg, fontWeight: h === 36 ? 500 : 400 }}>
       {children}
     </At>
   );
@@ -137,9 +142,26 @@ function StatusMenu({ x, y, value }: { x: number; y: number; value: Status }) {
   );
 }
 
-function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
+/** What the list's toolbar has changed: the search text, filter chips, grouping and hidden columns. */
+export type ListTools = { q: string; focus: boolean; filter: string | null; byStatus: boolean; noProgram: boolean; open: 'filter' | 'group' | 'columns' | null };
+const PLAIN: ListTools = { q: '', focus: false, filter: null, byStatus: false, noProgram: false, open: null };
+/** Column positions once Program is hidden: [heading, cell]. */
+const WIDE: Record<string, [number, number]> = { Client: [639, 624], Manager: [722, 707], Priority: [821, 807], Progress: [955, 941], Timeline: [1077, 1063], Status: [1212, 1198], Health: [1343, 1329], Team: [1450, 1435] };
+
+export function Projects({ rows, menu, tools = PLAIN, children }: { rows: Row[]; menu: boolean; tools?: ListTools; children?: ReactNode }) {
   const n = rows.length;
-  const foot = 281 + n * 44;
+  const dy = tools.filter ? 34 : 0;
+  const groups: [string, Row[]][] = tools.byStatus ? (Object.keys(DOT) as Status[]).map((l): [string, Row[]] => [l, rows.filter((r) => r.status === l)]).filter(([, g]) => g.length > 0) : [['No category', rows]];
+  const tops = groups.map((_, g) => 237 + dy + groups.slice(0, g).reduce((a, [, x]) => a + 44 + x.length * 44, 0));
+  const rowY = (r: Row) => {
+    const g = groups.findIndex(([, x]) => x.includes(r));
+    return tops[g] + 44 + groups[g][1].indexOf(r) * 44;
+  };
+  const foot = 237 + dy + groups.length * 44 + n * 44;
+  const fw = tools.filter ? 24 : 0;
+  const gx = 726 + fw;
+  const gw = tools.byStatus ? 129 : 147;
+  const cx = (l: string, x: number) => (tools.noProgram ? (WIDE[l]?.[1] ?? x) : x);
   const top = (x: number, w: number, I: IconT, l: string, primary?: boolean) => (
     <At x={x} y={93} t={primary ? 'create' : undefined}>
       <PBtn h={34} w={w} primary={primary} style={{ borderRadius: 8 }}>
@@ -162,45 +184,64 @@ function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
       {top(1327, 108, Receipt, 'Expenses')}
       {top(1443, 137, Plus, 'Create Project', true)}
       <At x={308} y={139} w={1272} h={foot + 76 - 139} className="rounded-xl bg-white" />
-      <Tool x={320} w={237}>
+      <Tool x={320} w={237} t="search">
         <Search size={16} strokeWidth={1.75} style={{ color: K.muted }} />
-        <span className="pl-1 text-[14px] font-normal" style={{ color: K.muted }}>
-          Search projects
+        <span className="pl-1 text-[14px] font-normal" style={{ color: tools.q ? K.fg : K.muted }}>
+          {tools.q || (tools.focus ? '' : 'Search projects')}
+          <Caret on={tools.focus} />
         </span>
       </Tool>
-      <Tool x={565} w={75}>
+      <Tool x={565} w={75 + fw} on={tools.open === 'filter' || !!tools.filter} t="filter">
         <Filter size={14} strokeWidth={1.75} />
         Filter
+        {tools.filter && (
+          <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[11px] font-semibold" style={{ background: P, color: K.onPri }}>
+            1
+          </span>
+        )}
       </Tool>
-      <Tool x={648} w={70}>
+      <Tool x={648 + fw} w={70}>
         <ArrowUpDown size={14} strokeWidth={1.75} />
         Sort
       </Tool>
-      <Tool x={726} w={147} on>
+      <Tool x={gx} w={gw} on t="group">
         <Rows3 size={14} strokeWidth={1.75} />
-        Group: Category
+        Group: {tools.byStatus ? 'Status' : 'Category'}
       </Tool>
-      <Tool x={881} w={99}>
+      <Tool x={gx + gw + 8} w={99} on={tools.open === 'columns'} t="columns">
         <Columns3 size={14} strokeWidth={1.75} />
         Columns
       </Tool>
-      <At x={320} y={201} w={1248} h={36} className="border-b" style={{ borderColor: K.line }} />
-      <At x={332} y={210}>
+      {tools.filter && (
+        <At x={320} y={197} h={26} className="flex items-center gap-3.5 text-[12.5px] whitespace-nowrap">
+          <span className="flex h-[26px] items-center gap-2 rounded-md border px-2.5" style={{ borderColor: K.line }}>
+            {tools.filter}
+            <X size={11} strokeWidth={2} />
+          </span>
+          <span data-t="clear" className="font-medium" style={{ color: P }}>
+            Clear all
+          </span>
+        </At>
+      )}
+      <At x={320} y={201 + dy} w={1248} h={36} className="border-b" style={{ borderColor: K.line }} />
+      <At x={332} y={210 + dy}>
         <Box />
       </At>
-      {HEADS.map(([l, x]) => (
-        <At key={l} x={x} y={211} className={cap} style={{ color: K.muted }}>
+      {HEADS.filter(([l]) => !(tools.noProgram && l === 'Program')).map(([l, x]) => (
+        <At key={l} x={tools.noProgram ? (WIDE[l]?.[0] ?? x) : x} y={211 + dy} className={cap} style={{ color: K.muted }}>
           {l}
         </At>
       ))}
-      <At x={320} y={237} w={1248} h={44} className="flex items-center gap-2 border-b px-3 text-[12.5px] font-semibold" style={{ borderColor: K.line }}>
-        No category
-        <span className="rounded-full px-2 text-[11.5px] leading-[22px] font-medium" style={{ background: K.soft, color: K.muted }}>
-          {n}
-        </span>
-      </At>
-      {rows.map((r, i) => {
-        const y = 281 + i * 44;
+      {groups.map(([l, g], i) => (
+        <At key={l} x={320} y={tops[i]} w={1248} h={44} className="flex items-center gap-2 border-b px-3 text-[12.5px] font-semibold" style={{ borderColor: K.line }}>
+          {l}
+          <span className="rounded-full px-2 text-[11.5px] leading-[22px] font-medium" style={{ background: K.soft, color: K.muted }}>
+            {g.length}
+          </span>
+        </At>
+      ))}
+      {rows.map((r) => {
+        const y = rowY(r);
         const dash = <span style={{ color: K.muted }}>—</span>;
         const cell = (x: number, node: ReactNode) => (
           <At x={x} y={y} h={44} className="flex items-center text-[12.5px] whitespace-nowrap">
@@ -212,23 +253,23 @@ function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
           <div key={r.name}>
             <At x={320} y={y} w={1248} h={44} className="border-b" style={{ borderColor: K.line }} />
             {cell(332, <Box />)}
-            {cell(376, <span className="text-[13.5px] font-medium">{r.name}</span>)}
-            {cell(597, r.who.length ? <Faces who={r.who} /> : dash)}
-            {cell(673, dash)}
-            {cell(768, r.lead ? <Avatar name={r.lead} /> : dash)}
+            {cell(376, <span data-t={`p-${r.name}`} className="text-[13.5px] font-medium">{r.name}</span>)}
+            {cell(cx('Client', 597), r.who.length ? <Faces who={r.who} /> : dash)}
+            {!tools.noProgram && cell(673, dash)}
+            {cell(cx('Manager', 768), r.lead ? <Avatar name={r.lead} /> : dash)}
             {cell(
-              863,
+              cx('Priority', 863),
               <span className={chip} style={{ borderColor: K.line, color: K.muted }}>
                 <PrioFlag p={r.prio} />
                 {r.prio}
                 <ChevronDown size={12} />
               </span>,
             )}
-            {cell(989, <Meter v={r.pct} className="w-[45px]" />)}
-            {cell(1041, <span className="w-10 text-right font-medium">{r.pct}%</span>)}
-            {cell(1105, <span className="w-[118px] truncate">{r.time}</span>)}
+            {cell(cx('Progress', 989), <Meter v={r.pct} className="w-[45px]" />)}
+            {cell(cx('Progress', 989) + 52, <span className="w-10 text-right font-medium">{r.pct}%</span>)}
+            {cell(cx('Timeline', 1105), <span className="w-[118px] truncate">{r.time}</span>)}
             {cell(
-              1233,
+              cx('Status', 1233),
               <span data-t={r.name === 'SEO Audit' ? 'status' : undefined} className={chip} style={{ borderColor: K.line, color: K.muted }}>
                 <span className="h-2 w-2 rounded-full" style={{ background: DOT[r.status] }} />
                 {r.status}
@@ -236,7 +277,7 @@ function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
               </span>,
             )}
             {cell(
-              1357,
+              cx('Health', 1357),
               <span className="leading-4">
                 On track
                 <span className="mt-1 flex gap-0.5">
@@ -246,7 +287,7 @@ function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
                 </span>
               </span>,
             )}
-            {cell(1457, <Faces who={r.team} />)}
+            {cell(cx('Team', 1457), <Faces who={r.team} />)}
             {cell(1533, <Ellipsis size={14} strokeWidth={1.75} style={{ color: K.muted }} />)}
           </div>
         );
@@ -267,13 +308,14 @@ function Projects({ rows, menu }: { rows: Row[]; menu: boolean }) {
         </At>
       ))}
       {menu && <StatusMenu x={1233} y={281 + draft * 44 + 38} value="Draft" />}
+      {children}
     </div>
   );
 }
 
 /* ── Create Project: the chooser and the form ── */
 
-const Overlay = () => <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.4)', animation: 'svc-fade .2s ease-out' }} />;
+export const Overlay = () => <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.4)', animation: 'svc-fade .2s ease-out' }} />;
 
 function Chooser() {
   return (
@@ -543,93 +585,138 @@ const TABS: [string, IconT][] = [
   ['Finance', CircleDollarSign],
 ];
 
-type Task = { id: string; t: string; col: number };
+const MORE: [string, IconT][] = [
+  ['Overview', ScanEye],
+  ['Members', Users],
+  ['Activity', Activity],
+  ['Files', FileText],
+  ['Settings', Settings],
+];
+
+export type Task = { id: string; t: string; col: number; date?: string; prio?: Prio; who?: string; status?: string };
 const FIRST: Task = { id: 'OSL-1', t: 'Set up the payment gateway', col: 0 };
 const SECOND: Task = { id: 'OSL-2', t: 'Design the product page', col: 0 };
-const PITCH = 322;
-const STAGES: [string, string, string][] = [
+export const PITCH = 322;
+export type Stages = [name: string, boardDot: string, dot: string][];
+export const STAGES: Stages = [
   ['Planned', 'rgba(112,107,102,.3)', P],
   ['To Do', 'rgba(112,107,102,.3)', '#3C83F6'],
   ['In Progress', 'rgba(60,131,246,.3)', '#F59F0A'],
   ['Completed', 'rgba(33,196,93,.3)', '#21C45D'],
 ];
-const state = (t: Task): [string, string] => (t.col === 2 ? ['In Progress', '#3C83F6'] : ['To Do', K.muted]);
-const TaskId = ({ children }: { children: ReactNode }) => (
+const S_DOT: Record<string, string> = { 'To Do': K.muted, 'In Progress': '#3C83F6', Review: '#F59F0A', Done: '#21C45D' };
+const state = (t: Task): [string, string] => {
+  const l = t.status ?? (t.col === 2 ? 'In Progress' : 'To Do');
+  return [l, S_DOT[l]];
+};
+export const TaskId = ({ children }: { children: ReactNode }) => (
   <span className="rounded px-1.5 font-mono text-[11px] leading-[19px]" style={{ background: 'rgba(242,241,237,.6)', color: K.muted }}>
     {children}
   </span>
 );
-const chip = 'flex h-6 items-center gap-1.5 rounded-full border px-2 text-[12.5px] font-medium whitespace-nowrap';
+export const chip = 'flex h-6 items-center gap-1.5 rounded-full border px-2 text-[12.5px] font-medium whitespace-nowrap';
 
-function Head({ view }: { view: 'Kanban' | 'List' }) {
+export type Proj = { name: string; key: string; status: Status; prio: Prio; pct: number; dates: string; lead?: string; members: string[]; backlog?: number };
+const NEW: Proj = { name: NAME, key: 'OSL', status: 'Draft', prio: 'High', pct: 0, dates: '23 Dec 2026 – 31 Dec 2026', members: ['Noah Kim'] };
+const BADGE: Record<Status, [string, string]> = { Draft: [K.soft, K.muted], Working: ['rgba(60,131,246,.2)', K.info], Review: [K.warnBg, K.warn], Completed: [K.okBg, K.ok] };
+
+/** Project title, tabs and task toolbar. `x` is where the page starts: 316, or 100 with the menu collapsed. */
+export function Head({ view, p = NEW, tab = 'Tasks', more, x: X0 = 316, children }: { view?: 'Kanban' | 'List'; p?: Proj; tab?: string; more?: boolean; x?: number; children?: ReactNode }) {
   return (
     <>
-      <At x={316} y={89} className="flex items-center gap-2.5 text-[21px] leading-[25px] font-semibold whitespace-nowrap">
-        {NAME}
+      <At x={X0} y={89} className="flex items-center gap-2.5 text-[21px] leading-[25px] font-semibold whitespace-nowrap">
+        {p.name}
         <span className="rounded px-[5px] font-mono text-[12px] leading-[22px] font-normal" style={{ background: 'rgba(242,241,237,.6)', color: K.muted }}>
-          OSL
+          {p.key}
         </span>
-        <span className="flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium" style={{ background: K.soft, color: K.muted }}>
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: K.muted }} />
-          Draft
+        <span className="flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium" style={{ background: BADGE[p.status][0], color: BADGE[p.status][1] }}>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: DOT[p.status] }} />
+          {p.status}
           <ChevronDown size={12} className="ml-0.5" />
         </span>
         <span className="flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium" style={{ background: 'rgba(33,196,93,.15)', color: '#21C45D' }}>
           On track <span>100</span>
         </span>
         <span className="flex h-6 items-center gap-1 rounded-full border px-2.5 text-[12px] font-medium" style={{ borderColor: K.line, color: K.muted }}>
-          <PrioFlag p="High" />
-          High
+          <PrioFlag p={p.prio} />
+          {p.prio}
           <ChevronDown size={12} />
         </span>
       </At>
-      <At x={316} y={119} className="flex items-center gap-1.5 text-[12.5px] leading-[19px]" style={{ color: K.muted }}>
+      <At x={X0} y={119} className="flex items-center gap-1.5 text-[12.5px] leading-[19px]" style={{ color: K.muted }}>
         <CalendarDays size={12} strokeWidth={1.75} />
-        23 Dec 2026 – 31 Dec 2026
+        {p.dates}
       </At>
       <At x={1159} y={93} className={cap} style={{ color: K.muted }}>
         Progress
       </At>
       <At x={1159} y={120} w={104}>
-        <Meter v={0} h={5} />
+        <Meter v={p.pct} h={5} />
       </At>
       <At x={1271} y={114} className="text-[12px] leading-[18px] font-medium">
-        0%
+        {p.pct}%
       </At>
       <At x={1318} y={94} w={1} h={34} style={{ background: K.line }} />
       <At x={1340} y={91} className={cap} style={{ color: K.muted }}>
         Project Lead
       </At>
-      <At x={1340} y={112} w={22} h={22} className="flex items-center justify-center rounded-full border border-dashed" style={{ borderColor: K.line, color: K.muted }}>
-        <Plus size={12} />
-      </At>
+      {p.lead ? (
+        <At x={1340} y={112}>
+          <Avatar name={p.lead} size={22} />
+        </At>
+      ) : (
+        <At x={1340} y={112} w={22} h={22} className="flex items-center justify-center rounded-full border border-dashed" style={{ borderColor: K.line, color: K.muted }}>
+          <Plus size={12} />
+        </At>
+      )}
       <At x={1442} y={94} w={1} h={34} style={{ background: K.line }} />
       <At x={1464} y={91} className={cap} style={{ color: K.muted }}>
         Members
       </At>
       <At x={1464} y={112}>
-        <Avatar name="Noah Kim" size={22} />
+        <Faces who={p.members} size={22} />
       </At>
       <At x={1540} y={100} w={32} h={32} className="flex items-center justify-center rounded-[5px] border" style={{ borderColor: K.line }}>
         <Ellipsis size={13} />
       </At>
-      <At x={316} y={150} w={1256} h={37} className="flex overflow-hidden border-b text-[13px] whitespace-nowrap" style={{ borderColor: K.line }}>
-        {TABS.map(([l, I], i) => (
-          <span key={l} className="flex h-9 shrink-0 items-center gap-1.5 border-b-2 px-[11px]" style={{ borderColor: i ? 'transparent' : P, color: i ? K.muted : P, fontWeight: i ? 400 : 500 }}>
-            <I size={15} strokeWidth={1.75} />
-            {l}
+      <At x={X0} y={150} w={1572 - X0} h={37} className="overflow-hidden border-b text-[13px] whitespace-nowrap" style={{ borderColor: K.line }}>
+        {/* With "See more" open the tabs are wider than the page, so the row is scrolled to its end. */}
+        <div className={`flex${more && X0 > 200 ? ' absolute right-0' : ''}`}>
+          {[...TABS, ...(more ? MORE : [])].map(([l, I]) => (
+            <span key={l} data-t={`tab-${l}`} className="flex h-9 shrink-0 items-center gap-1.5 border-b-2 px-[11px]" style={{ borderColor: l === tab ? P : 'transparent', color: l === tab ? P : K.muted, fontWeight: l === tab ? 500 : 400 }}>
+              <I size={15} strokeWidth={1.75} />
+              {l}
+              {l === 'Backlog' && !!p.backlog && (
+                <span className="rounded-full px-1.5 text-[11px] leading-[17px] font-semibold" style={{ background: P, color: K.onPri }}>
+                  {p.backlog}
+                </span>
+              )}
+            </span>
+          ))}
+          <span data-t="more" className="flex h-9 shrink-0 items-center gap-1.5 px-[11px]" style={{ color: K.muted }}>
+            {more ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+            {more ? 'See less' : 'See more'}
           </span>
-        ))}
-        <span className="flex h-9 shrink-0 items-center gap-1.5 px-[11px]" style={{ color: K.muted }}>
-          <ChevronRight size={14} />
-          See more
-        </span>
+        </div>
       </At>
-      <At x={1467} y={154} w={1} h={28} style={{ background: K.line }} />
-      <At x={1480} y={154} w={91} h={28} className="flex items-center justify-between rounded-[7px] border px-2.5 text-[12.5px]" style={{ borderColor: K.line, color: K.muted }}>
-        All tasks
-        <ChevronDown size={14} />
-      </At>
+      {!more && (
+        <>
+          <At x={1467} y={154} w={1} h={28} style={{ background: K.line }} />
+          <At x={1480} y={154} w={91} h={28} className="flex items-center justify-between rounded-[7px] border px-2.5 text-[12.5px]" style={{ borderColor: K.line, color: K.muted }}>
+            All tasks
+            <ChevronDown size={14} />
+          </At>
+        </>
+      )}
+      {view && <TaskTools view={view} />}
+      {children}
+    </>
+  );
+}
+
+function TaskTools({ view }: { view: 'Kanban' | 'List' }) {
+  return (
+    <>
       <At x={316} y={197} w={236} h={32} className="flex items-center rounded-[7px] border px-0.5 text-[13px]" style={{ background: 'rgba(242,241,237,.6)', borderColor: K.line }}>
         {(
           [
@@ -647,26 +734,35 @@ function Head({ view }: { view: 'Kanban' | 'List' }) {
           );
         })}
       </At>
-      <Tool x={559} y={197} w={236} h={32}>
+      <TaskFilters x={559} />
+    </>
+  );
+}
+
+/** Search, Filter, Group, Manage stages and Fields, the same on every task view. */
+export function TaskFilters({ x }: { x: number }) {
+  return (
+    <>
+      <Tool x={x} y={197} w={236} h={32}>
         <Search size={14} strokeWidth={1.75} style={{ color: K.muted }} />
         <span className="pl-0.5" style={{ color: K.muted }}>
           Search tasks…
         </span>
       </Tool>
-      <Tool x={803} y={197} w={73} h={32}>
+      <Tool x={x + 244} y={197} w={73} h={32}>
         <Filter size={14} strokeWidth={1.75} />
         <span className="font-medium">Filter</span>
       </Tool>
-      <Tool x={884} y={197} w={126} h={32}>
+      <Tool x={x + 325} y={197} w={126} h={32}>
         <Rows3 size={14} strokeWidth={1.75} style={{ color: K.muted }} />
         <span style={{ color: K.muted }}>Group:</span>
         <span className="font-medium">Stage</span>
       </Tool>
-      <Tool x={1018} y={197} w={136} h={32}>
+      <Tool x={x + 459} y={197} w={136} h={32}>
         <Columns3 size={14} strokeWidth={1.75} />
         Manage stages
       </Tool>
-      <Tool x={1162} y={197} w={90} h={32}>
+      <Tool x={x + 603} y={197} w={90} h={32}>
         <ListChecks size={14} strokeWidth={1.75} />
         Fields…
       </Tool>
@@ -677,7 +773,11 @@ function Head({ view }: { view: 'Kanban' | 'List' }) {
 type Quick = { open: boolean; v: string; busy: boolean };
 const SHUT: Quick = { open: false, v: '', busy: false };
 
-function Card({ t, drag }: { t: Task; drag: number }) {
+/** A card being dragged: how many columns it moves, and whether it is on its way. */
+export type Drag = { id: string; by: number; go: boolean };
+
+function Card({ t, drag }: { t: Task; drag: Drag | null }) {
+  const prio = t.prio ?? 'Low';
   const [st, dot] = state(t);
   return (
     <div
@@ -686,7 +786,7 @@ function Card({ t, drag }: { t: Task; drag: number }) {
       style={{
         background: K.bg,
         boxShadow: drag ? '0 12px 28px rgba(0,0,0,.16)' : '0 1px 2px rgba(0,0,0,.06)',
-        transform: drag ? `translateX(${drag > 1 ? PITCH * 2 : 0}px) rotate(1.5deg)` : undefined,
+        transform: drag ? `translateX(${drag.go ? PITCH * drag.by : 0}px) rotate(1.5deg)` : undefined,
         transition: drag ? 'transform 750ms cubic-bezier(.45,.05,.25,1)' : undefined,
         animation: drag ? undefined : 'svc-fade .3s ease-out',
       }}
@@ -696,11 +796,11 @@ function Card({ t, drag }: { t: Task; drag: number }) {
       </div>
       <div className="mt-[3px] flex gap-1.5 text-[15px] leading-[21px] font-medium">
         <SquareCheckBig size={14} strokeWidth={1.75} className="mt-0.5 shrink-0" style={{ color: K.muted }} />
-        <span style={{ width: 196 }}>{t.t}</span>
+        <span style={{ width: 196, color: st === 'Done' ? K.muted : undefined }}>{t.t}</span>
       </div>
       <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] leading-[19px]" style={{ color: K.muted }}>
         <CalendarDays size={14} strokeWidth={1.75} />
-        23 Dec → —
+        {t.date ?? '23 Dec → —'}
       </div>
       <div className="mt-2.5 flex items-center gap-2" style={{ color: K.muted }}>
         <span className={chip} style={{ borderColor: K.line }}>
@@ -709,12 +809,12 @@ function Card({ t, drag }: { t: Task; drag: number }) {
           <ChevronDown size={12} />
         </span>
         <span className={chip} style={{ borderColor: K.line }}>
-          <PrioFlag p="Low" />
-          Low
+          <PrioFlag p={prio} />
+          {prio}
           <ChevronDown size={12} />
         </span>
         <span className="ml-auto">
-          <Avatar name="Noah Kim" />
+          <Avatar name={t.who ?? 'Noah Kim'} />
         </span>
       </div>
     </div>
@@ -736,15 +836,16 @@ function Count({ n }: { n: number }) {
   );
 }
 
-function Board({ tasks, quick, drag }: { tasks: Task[]; quick: Quick; drag: number }) {
+export function Board({ tasks, quick = SHUT, drag = null, stages = STAGES }: { tasks: Task[]; quick?: Quick; drag?: Drag | null; stages?: Stages }) {
+  const from = drag ? tasks.find((t) => t.id === drag.id)!.col : -1;
   return (
     <>
       <Count n={tasks.length} />
-      {STAGES.map(([l, dot], c) => {
+      {stages.map(([l, dot], c) => {
         const col = tasks.filter((t) => t.col === c);
         const form = !c && quick.open;
         return (
-          <At key={l} x={316 + c * PITCH} y={239} w={308} h={693} className="rounded-[10px] px-2 pt-1" style={{ background: drag > 1 && c === 2 ? '#EEECE8' : K.soft, zIndex: drag && !c ? 5 : undefined, transition: 'background .2s' }}>
+          <At key={l} x={316 + c * PITCH} y={239} w={308} h={693} className="rounded-[10px] px-2 pt-1" style={{ background: drag?.go && c === from + drag.by ? '#EEECE8' : K.soft, zIndex: c === from ? 5 : undefined, transition: 'background .2s' }}>
             <div className="flex h-[34px] items-center gap-2 px-0.5 text-[13.5px] font-semibold">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} />
               {l}
@@ -755,7 +856,7 @@ function Board({ tasks, quick, drag }: { tasks: Task[]; quick: Quick; drag: numb
             </div>
             <div className="mb-2 h-px" style={{ background: K.line }} />
             {col.map((t) => (
-              <Card key={t.id} t={t} drag={t.id === SECOND.id ? drag : 0} />
+              <Card key={t.id} t={t} drag={drag?.id === t.id ? drag : null} />
             ))}
             {form && (
               <div className="rounded-lg border px-2.5 py-[9px]" style={{ borderColor: pa(50), background: K.bg, boxShadow: INPUT_SHADOW, animation: 'svc-fade .2s ease-out' }}>
@@ -799,7 +900,7 @@ const COLS: [string, number][] = [
   ['Assignee', 1436],
 ];
 
-function ListView({ tasks }: { tasks: Task[] }) {
+export function ListView({ tasks, stages = STAGES }: { tasks: Task[]; stages?: Stages }) {
   let y = 283;
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .25s ease-out' }}>
@@ -810,7 +911,7 @@ function ListView({ tasks }: { tasks: Task[] }) {
         </At>
       ))}
       <At x={288} y={269} w={1312} h={1} style={{ background: K.line }} />
-      {STAGES.map(([l, , dot], c) => {
+      {stages.map(([l, , dot], c) => {
         const col = tasks.filter((t) => t.col === c);
         const top = y;
         y += 36 + Math.max(1, col.length) * 44 + 14;
@@ -850,7 +951,7 @@ function ListView({ tasks }: { tasks: Task[] }) {
                     <>
                       <SquareCheckBig size={14} strokeWidth={1.75} />
                       <TaskId>{t.id}</TaskId>
-                      <span className="text-[15px] font-medium" style={{ color: K.fg }}>
+                      <span className="text-[15px] font-medium" style={{ color: st === 'Done' ? K.muted : K.fg }}>
                         {t.t}
                       </span>
                     </>,
@@ -858,8 +959,8 @@ function ListView({ tasks }: { tasks: Task[] }) {
                   {cell(
                     670,
                     <span className={chip} style={{ borderColor: K.line }}>
-                      <PrioFlag p="Low" />
-                      Low
+                      <PrioFlag p={t.prio ?? 'Low'} />
+                      {t.prio ?? 'Low'}
                       <ChevronDown size={12} />
                     </span>,
                   )}
@@ -874,11 +975,11 @@ function ListView({ tasks }: { tasks: Task[] }) {
                     1100,
                     <>
                       <CalendarDays size={14} strokeWidth={1.75} />
-                      23 Dec → —
+                      {t.date ?? '23 Dec → —'}
                     </>,
                   )}
                   {cell(1286, <span className="text-[11.5px]" style={{ color: K.fg }}>N/A</span>)}
-                  {cell(1436, <Avatar name="Noah Kim" />)}
+                  {cell(1436, <Avatar name={t.who ?? 'Noah Kim'} />)}
                   {cell(1552, <Ellipsis size={16} strokeWidth={1.75} />)}
                 </At>
               );
@@ -1014,7 +1115,7 @@ export function ProjectHeroScreen() {
         ) : (
           <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
             <Head view={s.page} />
-            {s.page === 'Kanban' ? <Board tasks={s.tasks} quick={s.quick} drag={s.drag} /> : <ListView tasks={s.tasks} />}
+            {s.page === 'Kanban' ? <Board tasks={s.tasks} quick={s.quick} drag={s.drag ? { id: SECOND.id, by: 2, go: s.drag > 1 } : null} /> : <ListView tasks={s.tasks} />}
           </div>
         )}
         {s.step && <Overlay />}

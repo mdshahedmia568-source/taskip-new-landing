@@ -20,10 +20,10 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'client-portal': { hero: 'portalHero', sections: ['portalProgress', 'portalChat', 'portalPay', 'portalBrand'] },
   // Teams · Members & permissions · Activity · Details · Invoice member time
   'team-management': { hero: 'list:team', sections: ['list:teams', 'list:team', 'report:workload', 'time', 'list:ledger'] },
-  // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance
+  // Dashboard · Tasks · Project inbox · Views · Files (live app UI) · Time · Activity log · Team performance
   'project-management': {
     hero: 'projectHero',
-    sections: ['projectClose', 'tour', 'projectShared', 'report:projects', 'list:documents', 'time', 'inbox:discussion', 'report:workload'],
+    sections: ['projectNav', 'projectTasks', 'projectInbox', 'projectViews', 'projectFiles', 'time', 'inbox:discussion', 'report:workload'],
   },
   // Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
   'e-signatures': { hero: 'agreement', sections: ['list:documents', 'agreement', 'list:documents', 'agreement', 'list:documents'] },

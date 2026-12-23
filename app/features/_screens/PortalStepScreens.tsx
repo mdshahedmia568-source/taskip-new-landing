@@ -596,7 +596,7 @@ const BY_STAGE: [number, number, number][] = [
   [0, 0, 0],
 ];
 
-function TeamOverview({ drawn, y }: { drawn: boolean; y: number }) {
+export function TeamOverview({ drawn, y }: { drawn: boolean; y: number }) {
   const len = 2 * Math.PI * 41;
   const card = 'rounded-[14px] border';
   return (
@@ -1074,7 +1074,7 @@ function Emails({ s }: { s: TalkSt }) {
 
 const CHANNEL = 'Website Redesign';
 const POST = 'Hi Emma! The lighter green is on the button now. Here is the new version.';
-type Chat = { who: string; at: string; text: string; file?: string };
+export type Chat = { who: string; at: string; text: ReactNode; file?: string };
 
 function Line({ m, react }: { m: Chat; react?: boolean }) {
   return (
@@ -1120,7 +1120,11 @@ const HISTORY: Chat[] = [
   { who: 'Emma Davis', at: '09:20 AM', text: 'Perfect, thank you. I added our new photos to the project files.' },
 ];
 
-function Discussions({ s }: { s: TalkSt }) {
+export type ChatView = { focus: boolean; msg: ReactNode; typing: string | null; lines: Chat[]; liked?: number };
+const CLIENT_CHAT = { people: ['Emma Davis', ME, 'Olivia Reed', 'Lucas Hart'], note: '4 members · 3 online' };
+
+/** The Discussions page, on the client's channel or (`inbox`) on the project's own inbox. */
+export function Discussions({ v, inbox, people = CLIENT_CHAT.people, note = CLIENT_CHAT.note }: { v: ChatView; inbox?: boolean; people?: string[]; note?: string }) {
   const mute = { size: 16, strokeWidth: 1.75, style: { color: K.muted } };
   const head = (l: string, y: number, n?: number) => (
     <At x={92} y={y} w={260} className="flex justify-between text-[12px] leading-[18px]">
@@ -1179,14 +1183,15 @@ function Discussions({ s }: { s: TalkSt }) {
       <At x={84} y={232} w={272} h={1} style={{ background: K.line }} />
       {head('Channels', 241, 2)}
       {row(267, hash, 'General')}
-      {row(298, hash, CHANNEL, true)}
+      {row(298, hash, inbox ? 'Design team' : CHANNEL, !inbox)}
       {head('Project Inboxes', 335, 1)}
       {row(
         360,
         <span className="flex h-5 w-5 items-center justify-center rounded-md" style={{ background: K.bg, color: K.warn }}>
           <Inbox size={14} strokeWidth={1.75} />
         </span>,
-        'Brand Identity Package',
+        inbox ? CHANNEL : 'Brand Identity Package',
+        inbox,
       )}
       {head('Direct Messages', 398)}
       {['Noah Kim (You)', 'Olivia Reed', 'Lucas Hart'].map((n, i) => (
@@ -1212,10 +1217,10 @@ function Discussions({ s }: { s: TalkSt }) {
         Messages and files for this project
       </At>
       <At x={1210} y={101}>
-        <Faces who={['Emma Davis', ME, 'Olivia Reed', 'Lucas Hart']} />
+        <Faces who={people} />
       </At>
       <At x={1303} y={105} className="text-[10px] leading-[15px]" style={{ color: K.muted }}>
-        4 members · 3 online
+        {note}
       </At>
       {[Search, Rows3, Volume2, Info].map((I, i) => (
         <At key={i} x={1416 + i * 44} y={105}>
@@ -1244,21 +1249,19 @@ function Discussions({ s }: { s: TalkSt }) {
           </span>
           <span className="h-px flex-1" style={{ background: K.line }} />
         </div>
-        {HISTORY.map((m) => (
-          <Line key={m.at} m={m} />
+        {v.lines.map((m, i) => (
+          <Line key={m.at} m={m} react={v.liked === i} />
         ))}
-        {s.posted && <Line m={{ who: ME, at: '11:16 AM', text: POST, file: 'homepage-draft-v2.pdf' }} react={s.back} />}
-        {s.back && <Line m={{ who: 'Emma Davis', at: '11:18 AM', text: 'I love it, approved! It is so easy to follow everything in one place.' }} />}
-        {s.typing && (
+        {v.typing && (
           <div className="px-4 py-2 text-[12px]" style={{ color: K.muted }}>
-            Emma Davis is typing...
+            {v.typing} is typing...
           </div>
         )}
       </At>
-      <At x={384} y={817} w={1188} h={111} t="composer" className="rounded-[24px] border bg-white px-6 pt-[22px]" style={{ borderColor: s.focus ? P : pa(30), boxShadow: `0 0 0 2px ${pa(12)}, 0 8px 20px rgba(0,0,0,.06)` }}>
-        <span className="text-[14px]" style={{ color: s.msg ? K.fg : K.muted }}>
-          {s.msg || (s.focus ? '' : `Message #${CHANNEL}`)}
-          <Caret on={s.focus} />
+      <At x={384} y={817} w={1188} h={111} t="composer" className="rounded-[24px] border bg-white px-6 pt-[22px]" style={{ borderColor: v.focus ? P : pa(30), boxShadow: `0 0 0 2px ${pa(12)}, 0 8px 20px rgba(0,0,0,.06)` }}>
+        <span className="text-[14px]" style={{ color: v.msg ? K.fg : K.muted }}>
+          {v.msg || (v.focus ? '' : `Message #${CHANNEL}`)}
+          <Caret on={v.focus} />
         </span>
         <span className="absolute flex items-center gap-4" style={{ left: 8, bottom: 8 }}>
           <span className="flex h-8 w-8 items-center justify-center rounded-full" style={{ background: K.soft }}>
@@ -1328,10 +1331,15 @@ export function PortalChatScreen() {
       loopDelay: 500,
     },
   );
+  const lines: Chat[] = [
+    ...HISTORY,
+    ...(s.posted ? [{ who: ME, at: '11:16 AM', text: POST, file: 'homepage-draft-v2.pdf' }] : []),
+    ...(s.back ? [{ who: 'Emma Davis', at: '11:18 AM', text: 'I love it, approved! It is so easy to follow everything in one place.' }] : []),
+  ];
   return (
     <div ref={ref}>
       <Stage shell="settings" active={s.page === 'mail' ? 'Emails' : undefined} crumbs={[s.page === 'mail' ? 'Emails' : 'Discussions']} toast={s.toast} cur={cur}>
-        {s.page === 'mail' ? <Emails s={s} /> : <Discussions s={s} />}
+        {s.page === 'mail' ? <Emails s={s} /> : <Discussions v={{ focus: s.focus, msg: s.msg, typing: s.typing ? 'Emma Davis' : null, lines, liked: s.back ? 2 : undefined }} />}
       </Stage>
     </div>
   );
