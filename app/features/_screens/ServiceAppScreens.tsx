@@ -10,6 +10,7 @@ import {
   Bold,
   Brain,
   Check,
+  ClipboardList,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -24,6 +25,7 @@ import {
   Ellipsis,
   FileText,
   FileUp,
+  Files,
   Filter,
   Heading1,
   Heading2,
@@ -48,6 +50,7 @@ import {
   Pilcrow,
   Play,
   Plus,
+  Receipt,
   RefreshCw,
   Search,
   Settings,
@@ -56,9 +59,11 @@ import {
   SquareArrowOutUpRight,
   SquarePen,
   Strikethrough,
+  TrendingUp,
   Trash2,
   Underline,
   UsersRound,
+  Wallet,
   X,
 } from 'lucide-react';
 import { Caret, Cursor, CURSOR_HIDDEN, ScaleFrame, clickOn, useScript, type CursorState } from '../../(homepage)/_mockups/kit';
@@ -76,13 +81,13 @@ import { WorkspaceMark } from '../../(homepage)/_mockups/app/ui';
  * see its packages and delivery settings → Public Preview → compare packages.
  */
 
-const W = 1600;
-const H = 956;
-const SIDE = 288;
-const TOP = 73;
-const SCROLL_MS = 700;
+export const W = 1600;
+export const H = 956;
+export const SIDE = 288;
+export const TOP = 73;
+export const SCROLL_MS = 700;
 
-const K = {
+export const K = {
   bg: '#F9F8F6',
   white: '#FFFFFF',
   fg: '#312E2B',
@@ -104,13 +109,13 @@ const K = {
   info: '#175DCF',
   infoBg: 'rgba(60,131,246,.1)',
 };
-const FONT = "'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const INPUT_SHADOW = '0 1px 2px rgba(0,0,0,.05)';
+export const FONT = "'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const INPUT_SHADOW = '0 1px 2px rgba(0,0,0,.05)';
 
-type IconT = ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: CSSProperties }>;
+export type IconT = ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: CSSProperties }>;
 
 /** Box at the live page's own viewport coordinates. */
-function At({ x, y, w, h, className = '', style, t, children }: { x: number; y: number; w?: number; h?: number; className?: string; style?: CSSProperties; t?: string; children?: ReactNode }) {
+export function At({ x, y, w, h, className = '', style, t, children }: { x: number; y: number; w?: number; h?: number; className?: string; style?: CSSProperties; t?: string; children?: ReactNode }) {
   return (
     <div data-t={t} className={`absolute ${className}`} style={{ left: x, top: y, width: w, height: h, ...style }}>
       {children}
@@ -120,12 +125,12 @@ function At({ x, y, w, h, className = '', style, t, children }: { x: number; y: 
 
 /* ── Sample data ── */
 
-type Pkg = { name: string; price: number; desc: string; days: number; rev: number; items: string[] };
+export type Pkg = { name: string; price: number; desc: string; days: number; rev: number; items: string[] };
 type Art = 'web' | 'brand' | 'writing' | 'app';
-type Service = { id: string; name: string; desc: string; art: Art; pkgs: Pkg[] };
+export type Service = { id: string; name: string; desc: string; art: Art; pkgs: Pkg[] };
 
 const COMMON = ['Mobile responsive design', 'Contact form integration', 'Custom animations', 'E-commerce functionality'];
-const WEB: Service = {
+export const WEB: Service = {
   id: 'web',
   name: 'Web Design',
   art: 'web',
@@ -163,10 +168,10 @@ const NEW: Service = {
 };
 const FAQS = ['What do you need from me to get started?', 'Do you provide hosting or domain services?', 'Will my website be mobile-friendly?', 'What happens after delivery?'];
 
-const usd = (n: number) => `$${n.toLocaleString('en-US')}.00`;
+export const usd = (n: number) => `$${n.toLocaleString('en-US')}.00`;
 
 /** Sample cover images, drawn so they crop like a photo at any size. */
-function Cover({ art }: { art: Art }) {
+export function Cover({ art }: { art: Art }) {
   const bg = { web: ['#C7D7FE', '#E9D5FF'], brand: ['#FDE68A', '#FCA5A5'], writing: ['#BBF7D0', '#A5F3FC'], app: ['#BAE6FD', '#C7D2FE'] }[art];
   const id = `svc-${art}`;
   return (
@@ -260,7 +265,18 @@ const SECTIONS: { I: IconT; l: string }[] = [
   { I: Settings, l: 'Administrative' },
 ];
 
-function Sidebar({ active }: { active?: string }) {
+/** Pages listed under "Docs & finance" when that group is open. */
+const DOCS: { I: IconT; l: string }[] = [
+  { I: FileText, l: 'Quotations' },
+  { I: Receipt, l: 'Invoices' },
+  { I: TrendingUp, l: 'Profit' },
+  { I: Wallet, l: 'Expenses' },
+  { I: ClipboardList, l: 'Forms' },
+  { I: Files, l: 'Documents' },
+];
+
+export function Sidebar({ active, docs }: { active?: string; docs?: boolean }) {
+  const shift = docs ? DOCS.length * 38 + 1 : 0;
   return (
     <div className="absolute top-0 bottom-0 left-0" style={{ width: SIDE, background: K.side }}>
       <div className="absolute flex items-center gap-2 rounded-lg bg-white px-2.5" style={{ left: 28, top: 14, width: 220, height: 44, boxShadow: '0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04)' }}>
@@ -292,12 +308,19 @@ function Sidebar({ active }: { active?: string }) {
       </div>
       <div className="absolute h-px" style={{ left: 12, right: 12, top: 354, background: 'rgba(0,0,0,.07)' }} />
       {SECTIONS.map(({ I, l }, i) => (
-        <div key={l} className="absolute flex items-center gap-2 text-[12px] font-semibold tracking-[.02em] uppercase" style={{ left: 0, top: 363 + i * 34, width: SIDE, height: 34, paddingLeft: 16, paddingRight: 16, color: K.sideText }}>
+        <div key={l} data-t={i === 3 ? 'side-docs' : undefined} className="absolute flex items-center gap-2 text-[12px] font-semibold tracking-[.02em] uppercase transition-[top] duration-200" style={{ left: 0, top: 363 + i * 34 + (i > 3 ? shift : 0), width: SIDE, height: 34, paddingLeft: 16, paddingRight: 16, color: K.sideText }}>
           <I size={14} strokeWidth={1.9} />
           <span className="flex-1">{l}</span>
-          <ChevronDown size={14} strokeWidth={1.75} style={{ color: 'rgba(68,64,60,.6)' }} />
+          <ChevronDown size={14} strokeWidth={1.75} style={{ color: 'rgba(68,64,60,.6)', transform: docs && i === 3 ? 'rotate(180deg)' : undefined }} />
         </div>
       ))}
+      {docs &&
+        DOCS.map(({ I, l }, i) => (
+          <div key={l} data-t={`side-${l}`} className="absolute flex items-center gap-2 rounded-lg text-[14px]" style={{ left: 8, top: 499 + i * 38, width: 272, height: 36, paddingLeft: 28, color: l === active ? K.pri : K.sideText, background: l === active ? '#FBFAF9' : undefined, fontWeight: l === active ? 500 : 400, animation: 'svc-in .2s ease-out' }}>
+            <I size={16} strokeWidth={1.75} />
+            {l}
+          </div>
+        ))}
       <div className="absolute h-px" style={{ left: 0, right: 0, bottom: 79, background: 'rgba(0,0,0,.07)' }} />
       <div className="absolute flex items-center" style={{ left: 8, right: 8, bottom: 8, height: 63 }}>
         <CircleQuestionMark size={22} strokeWidth={1.75} style={{ color: K.pri, marginLeft: 14 }} />
@@ -317,7 +340,7 @@ function Sidebar({ active }: { active?: string }) {
   );
 }
 
-function Topbar({ crumbs }: { crumbs: string[] }) {
+export function Topbar({ crumbs }: { crumbs: string[] }) {
   const circle = (right: number, node: ReactNode, bg: string = K.soft, color: string = K.muted) => (
     <span className="absolute flex items-center justify-center rounded-full" style={{ right, top: 18, width: 36, height: 36, background: bg, color }}>
       {node}
@@ -362,9 +385,12 @@ function Topbar({ crumbs }: { crumbs: string[] }) {
   );
 }
 
+export const KEYFRAMES =
+  '@keyframes svc-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@keyframes svc-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@keyframes svc-fade{from{opacity:0}to{opacity:1}}@keyframes svc-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}';
+
 /* ── Small pieces ── */
 
-function Btn({ children, kind = 'plain', t, w, h = 32, press, style }: { children: ReactNode; kind?: 'plain' | 'primary' | 'soft' | 'softPri'; t?: string; w?: number; h?: number; press?: boolean; style?: CSSProperties }) {
+export function Btn({ children, kind = 'plain', t, w, h = 32, press, style }: { children: ReactNode; kind?: 'plain' | 'primary' | 'soft' | 'softPri'; t?: string; w?: number; h?: number; press?: boolean; style?: CSSProperties }) {
   const S = {
     plain: { background: K.bg, color: K.fg, borderColor: K.line },
     primary: { background: K.pri, color: K.onPri, borderColor: K.pri },
@@ -415,7 +441,7 @@ function Dot({ on }: { on: boolean }) {
   );
 }
 
-const Box = ({ x, y }: { x: number; y: number }) => <At x={x} y={y} w={16} h={16} className="rounded border" style={{ borderColor: K.line }} />;
+export const Box = ({ x, y }: { x: number; y: number }) => <At x={x} y={y} w={16} h={16} className="rounded border" style={{ borderColor: K.line }} />;
 
 const Seg = ({ on, children, t, w }: { on?: boolean; children: ReactNode; t?: string; w: number }) => (
   <span
@@ -429,7 +455,7 @@ const Seg = ({ on, children, t, w }: { on?: boolean; children: ReactNode; t?: st
 
 /* ── Services: Catalog tab ── */
 
-function Pager({ y, n }: { y: number; n: number }) {
+export function Pager({ y, n }: { y: number; n: number }) {
   const sq = 'absolute flex h-7 w-7 items-center justify-center rounded-md border';
   return (
     <At x={308} y={y} w={1272} h={48} className="text-[12.5px]" style={{ color: K.muted }}>
@@ -594,7 +620,7 @@ function CatalogPage({ services, grid, hot }: { services: Service[]; grid: boole
 
 /* ── Create Service form and a service's own page ── */
 
-type Form = { name: string; desc: string; cover: boolean; pkgs: Pkg[]; focus: string | null; creating: boolean };
+export type Form = { name: string; desc: string; cover: boolean; pkgs: Pkg[]; focus: string | null; creating: boolean };
 const FORM_START: Form = { name: '', desc: '', cover: false, pkgs: [], focus: null, creating: false };
 
 const TOOLS: (IconT | null)[] = [Pilcrow, Heading1, Heading2, Heading3, null, Bold, Italic, Underline, Strikethrough, null, List, ListOrdered, Code, null, AlignLeft, AlignCenter, AlignRight, null, Link, Smile, Paperclip, Sparkles, null, Maximize];
@@ -675,7 +701,7 @@ function PackageCard({ p }: { p: Pkg }) {
   );
 }
 
-function SwitchRow({ title, sub, on, children }: { title: string; sub: string; on: boolean; children?: ReactNode }) {
+function SwitchRow({ title, sub, on, t, children }: { title: string; sub: string; on: boolean; t?: string; children?: ReactNode }) {
   return (
     <div className="mt-4 overflow-hidden rounded-lg border" style={{ borderColor: K.line }}>
       <div className="flex h-[72px] items-center justify-between px-4">
@@ -685,8 +711,8 @@ function SwitchRow({ title, sub, on, children }: { title: string; sub: string; o
             {sub}
           </div>
         </div>
-        <span className="flex h-6 w-11 items-center rounded-full p-0.5" style={{ background: on ? K.pri : K.line, justifyContent: on ? 'flex-end' : 'flex-start' }}>
-          <span className="h-5 w-5 rounded-full" style={{ background: K.bg, boxShadow: '0 2px 5px rgba(0,0,0,.15)' }} />
+        <span data-t={t} className="flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-200" style={{ background: on ? K.pri : K.line }}>
+          <span className="h-5 w-5 rounded-full transition-transform duration-200" style={{ background: K.bg, transform: on ? 'translateX(20px)' : undefined, boxShadow: '0 2px 5px rgba(0,0,0,.15)' }} />
         </span>
       </div>
       {children}
@@ -694,8 +720,21 @@ function SwitchRow({ title, sub, on, children }: { title: string; sub: string; o
   );
 }
 
+/** Finished work a service can show; the sample entries of the portfolio picker. */
+export const WORKS: { name: string; desc: string; art: Art }[] = [
+  { name: 'Northwind Studio Website', desc: 'Marketing site with a booking form.', art: 'web' },
+  { name: 'Meadowlane Rebrand', desc: 'Logo, colours and brand guide.', art: 'brand' },
+];
+export const FAQ_OPEN = 2;
+export const FAQ_ANSWER = 'Absolutely. All our websites are built with a mobile-first approach and tested across major devices and browsers.';
+
+/** Parts of the service page that only the step screens change. */
+export type Extra = { type?: string; typeOpen?: boolean; portOpen?: boolean; port?: number[]; faq?: boolean; project?: boolean; invoice?: boolean; dirty?: boolean };
+
 /** `saved` draws the service's own page (tabs, public link); otherwise it is the Create form. */
-function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art; saved: boolean; demo: boolean; scroll: number; press: string | null }) {
+export function ServicePage({ f, art, saved, demo, scroll, press, x = {} }: { f: Form; art: Art; saved: boolean; demo: boolean; scroll: number; press: string | null; x?: Extra }) {
+  const type = x.type ?? 'One-Time';
+  const port = x.port ?? [];
   const top = saved ? 272 : 229;
   const stick = Math.min(scroll, top - 109);
   const move = (y: number): CSSProperties => ({ transform: `translateY(${-y}px)`, transition: `transform ${SCROLL_MS}ms cubic-bezier(.45,.05,.25,1)` });
@@ -713,7 +752,7 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
     ['packages', 'Service Packages', f.pkgs.length > 0],
     ['addons', 'Add-ons', false],
     ['delivery', 'Delivery and Automation', saved],
-    ['portfolio', 'Portfolio', false],
+    ['portfolio', 'Portfolio', port.length > 0],
     ['faqs', 'FAQs', demo],
   ];
   const chip = (text: string, bg: string, color: string) => (
@@ -734,7 +773,7 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
         </At>
         <At x={308} y={187} className="flex items-center gap-2 text-[14px] whitespace-nowrap" style={{ color: K.muted }}>
           {saved ? chip('Published', K.okBg, K.ok) : chip('Draft', K.warnBg, K.warn)}
-          {saved ? 'All changes saved' : dirty ? chip('Unsaved changes', K.warnBg, K.warn) : 'Not saved yet'}
+          {saved && !x.dirty ? 'All changes saved' : saved || dirty ? chip('Unsaved changes', K.warnBg, K.warn) : 'Not saved yet'}
         </At>
         <div className="absolute flex gap-2" style={{ right: 24, top: 163 }}>
           {saved ? (
@@ -744,7 +783,7 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
                 Public Preview
               </Btn>
               <Btn>Unpublish</Btn>
-              <Btn kind="primary" style={{ opacity: 0.7 }}>
+              <Btn kind="primary" t="save" style={{ opacity: x.dirty ? 1 : 0.7 }}>
                 Save Changes
               </Btn>
             </>
@@ -793,9 +832,21 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
               <Label>Service Category</Label>
               <Select value="Select category" muted />
             </div>
-            <div>
+            <div className="relative">
               <Label>Service Type</Label>
-              <Select value="One-Time" />
+              <div data-t="type">
+                <Select value={type} />
+              </div>
+              {x.typeOpen && (
+                <div className="absolute right-0 left-0 z-10 rounded-md border bg-white p-1 text-[14px]" style={{ top: 68, borderColor: K.line, boxShadow: '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1)', animation: 'svc-pop .15s ease-out' }}>
+                  {['One-Time', 'Subscription'].map((o) => (
+                    <div key={o} data-t={`type-${o}`} className="flex h-8 items-center gap-2 rounded px-2" style={{ background: o === type ? '#EEECE8' : undefined }}>
+                      <Check size={16} strokeWidth={1.75} style={{ opacity: o === type ? 1 : 0 }} />
+                      {o}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <div className="mt-4">
@@ -919,8 +970,8 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
               </div>
             )}
           </SwitchRow>
-          <SwitchRow title="Auto Create Project on Order Success" sub="Tasks, time and files for the order live on the project." on />
-          <SwitchRow title="Auto Create Invoice on Order Success" sub="Sent to the client when the order is paid." on />
+          <SwitchRow title="Auto Create Project on Order Success" sub="Tasks, time and files for the order live on the project." on={x.project ?? true} t="sw-project" />
+          <SwitchRow title="Auto Create Invoice on Order Success" sub="Sent to the client when the order is paid." on={x.invoice ?? true} t="sw-invoice" />
         </Section>
 
         <Section id="portfolio" title="Portfolio" sub="Past work shown on the public page.">
@@ -928,8 +979,58 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
           <div className="mb-4 text-[14px] leading-5" style={{ color: K.muted }}>
             Showcase your previous work and projects
           </div>
-          <Select value="Select portfolios" muted />
-          <div className="h-4" />
+          <div className="relative">
+            <div data-t="port">
+              <Select value={port.length ? `${port.length} portfolio(s) selected` : 'Select portfolios'} muted />
+            </div>
+            {x.portOpen && (
+              <div className="absolute right-0 left-0 z-10 overflow-hidden rounded-lg border text-[14px]" style={{ top: 48, borderColor: K.line, background: K.bg, boxShadow: '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)', animation: 'svc-pop .15s ease-out' }}>
+                <div className="flex h-[41px] items-center gap-2 border-b px-3" style={{ borderColor: K.line, color: K.pri }}>
+                  <Plus size={16} strokeWidth={1.75} />
+                  Create New Portfolio
+                </div>
+                {WORKS.map((w, i) => {
+                  const on = port.includes(i);
+                  return (
+                    <div key={w.name} data-t={`port-${i}`} className="flex h-[60px] items-center gap-3 px-3" style={{ background: on ? K.soft : undefined }}>
+                      <span className="flex h-5 w-5 items-center justify-center rounded border" style={{ background: on ? K.pri : undefined, borderColor: on ? K.pri : K.line, color: K.onPri }}>
+                        {on && <Check size={12} strokeWidth={2.5} />}
+                      </span>
+                      <span className="relative h-10 w-10 overflow-hidden rounded">
+                        <Cover art={w.art} />
+                      </span>
+                      <span>
+                        <span className="block leading-5 font-medium">{w.name}</span>
+                        <span className="block text-[12px] leading-[18px]" style={{ color: K.muted }}>
+                          {w.desc}
+                        </span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          {port.length ? (
+            <div className="mt-4 flex gap-4">
+              {port.map((i) => (
+                <div key={i} className="h-[212px] w-[215px] overflow-hidden rounded-lg border" style={{ borderColor: K.line, animation: 'svc-in .3s ease-out' }}>
+                  <div className="relative h-[132px]" style={{ background: K.soft }}>
+                    <Cover art={WORKS[i].art} />
+                  </div>
+                  <div className="flex items-center gap-1 px-4 pt-4 text-[14px] leading-5 font-medium">
+                    <span className="min-w-0 flex-1 truncate">{WORKS[i].name}</span>
+                    <Trash2 size={16} strokeWidth={1.75} style={{ color: K.danger }} />
+                  </div>
+                  <div className="mt-2 truncate px-4 text-[12px] leading-[18px]" style={{ color: K.muted }}>
+                    {WORKS[i].desc}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="h-4" />
+          )}
         </Section>
 
         <Section id="faqs" title="FAQs" sub="Answer the questions clients ask before they buy.">
@@ -941,12 +1042,24 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
             </Btn>
           </div>
           {demo &&
-            FAQS.map((q) => (
-              <div key={q} className="mt-3 flex h-[54px] items-center justify-between rounded-lg border px-4 text-[14px] font-medium" style={{ borderColor: K.line }}>
-                {q}
-                <ChevronDown size={18} strokeWidth={1.75} style={{ color: K.muted }} />
-              </div>
-            ))}
+            FAQS.map((q, i) => {
+              const open = Boolean(x.faq) && i === FAQ_OPEN;
+              return (
+                <div key={q} data-t={`faq-${i}`} className="mt-3 overflow-hidden rounded-lg border px-4 transition-[height] duration-300" style={{ borderColor: K.line, height: open ? 150 : 54 }}>
+                  <div className="flex h-[52px] items-center justify-between text-[14px] font-medium">
+                    {q}
+                    <ChevronDown size={18} strokeWidth={1.75} style={{ color: K.muted, transform: open ? 'rotate(180deg)' : undefined, transition: 'transform .3s' }} />
+                  </div>
+                  <div className="text-[14px] leading-5" style={{ color: K.muted }}>
+                    {FAQ_ANSWER}
+                  </div>
+                  <div className="mt-[18px] flex justify-end gap-5" style={{ color: K.muted }}>
+                    <SquarePen size={16} strokeWidth={1.75} />
+                    <Trash2 size={16} strokeWidth={1.75} />
+                  </div>
+                </div>
+              );
+            })}
         </Section>
       </div>
 
@@ -961,7 +1074,7 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
           </div>
           <div className="px-4 pt-[14px] pb-4">
             <div className="text-[12px] leading-[18px]" style={{ color: K.muted }}>
-              One-Time
+              {type}
             </div>
             <div className="mt-2 text-[14px] leading-5 font-semibold">{f.name || 'Service Name'}</div>
             <div className="mt-2 line-clamp-2 text-[13px] leading-5" style={{ color: K.muted }}>
@@ -1006,8 +1119,8 @@ function ServicePage({ f, art, saved, demo, scroll, press }: { f: Form; art: Art
 /* ── Dialogs ── */
 
 type Dialog = 'choose' | 'package' | null;
-type Draft = { name: string; desc: string; days: string; rev: string; price: string; items: string[]; focus: string | null };
-const DRAFT_START: Draft = { name: '', desc: '', days: '1', rev: '0', price: '0', items: [''], focus: null };
+export type Draft = { name: string; desc: string; days: string; rev: string; price: string; items: string[]; focus: string | null };
+export const DRAFT_START: Draft = { name: '', desc: '', days: '1', rev: '0', price: '0', items: [''], focus: null };
 
 function Choose({ hot }: { hot: boolean }) {
   return (
@@ -1039,7 +1152,7 @@ function Choose({ hot }: { hot: boolean }) {
   );
 }
 
-function AddPackage({ d }: { d: Draft }) {
+export function AddPackage({ d }: { d: Draft }) {
   const input = (id: string, v: string, ph = '') => (
     <div data-t={`pk-${id}`} className="flex h-11 flex-1 items-center rounded-md border bg-white px-3 text-[14px]" style={{ borderColor: K.line, color: v ? K.fg : K.muted, boxShadow: INPUT_SHADOW }}>
       {v || (d.focus === id ? '' : ph)}
@@ -1057,7 +1170,7 @@ function AddPackage({ d }: { d: Draft }) {
     </div>
   );
   return (
-    <div className="absolute rounded-lg border p-6" style={{ left: 464, top: d.items.length > 1 ? 100 : 142, width: 672, background: K.bg, borderColor: K.line, boxShadow: '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)', animation: 'svc-pop .2s ease-out' }}>
+    <div className="absolute rounded-lg border p-6" style={{ left: 464, top: [142, 100, 60][d.items.length - 1] ?? 60, width: 672, background: K.bg, borderColor: K.line, boxShadow: '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)', animation: 'svc-pop .2s ease-out' }}>
       <X size={16} strokeWidth={1.75} className="absolute" style={{ right: 16, top: 16, color: K.muted }} />
       <div className="mb-[19px] text-[20px] leading-5 font-semibold">Add Package</div>
       {label('Package Name')}
@@ -1112,104 +1225,178 @@ function AddPackage({ d }: { d: Draft }) {
 
 /* ── Public page ── */
 
-function PublicPage({ s, tab }: { s: Service; tab: number }) {
+export function PublicPage({ s, tab, scroll = 0, port = [], faq }: { s: Service; tab: number; scroll?: number; port?: number[]; faq?: boolean }) {
   const p = s.pkgs[tab];
-  const rows = [s.pkgs[0].items[0], ...COMMON];
+  const rows = [...new Set(s.pkgs.flatMap((q) => q.items))];
+  const move = (y: number): CSSProperties => ({ transform: `translateY(${-y}px)`, transition: `transform ${SCROLL_MS}ms cubic-bezier(.45,.05,.25,1)` });
   return (
     <div className="absolute inset-0 z-20 overflow-hidden" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
-      <At x={222} y={24} w={1152} h={53} className="border-b" style={{ borderColor: K.line }}>
-        <span className="absolute text-[20px] leading-[30px] font-semibold" style={{ top: 3 }}>
-          {s.name}
-        </span>
-        <span className="absolute top-0 right-0 flex h-9 w-[123px] items-center justify-center gap-2 rounded-lg text-[14px] font-medium" style={{ background: K.pri, color: K.onPri }}>
-          <Link size={16} strokeWidth={1.75} />
-          Copy Link
-        </span>
-      </At>
-      <At x={222} y={101} w={760} h={428} className="overflow-hidden rounded-xl">
-        <Cover art={s.art} />
-      </At>
-      <At x={222} y={552} w={760} className="text-[14px] leading-6" style={{ color: K.muted }}>
-        {s.desc}
-      </At>
-      <At x={222} y={624} className="text-[18px] leading-[27px] font-semibold">
-        Compare Price
-      </At>
-      <At x={222} y={667} w={760} h={400} className="overflow-hidden rounded-xl border" style={{ borderColor: K.line }}>
-        <div className="flex h-[151px] w-[819px] border-b" style={{ borderColor: K.line }}>
-          <span className="flex w-[180px] shrink-0 items-center pl-5 text-[14px] font-medium" style={{ color: K.muted }}>
-            Package
+      <div data-pub className="absolute inset-0" style={move(scroll)}>
+        <At x={222} y={24} w={1152} h={53} className="border-b" style={{ borderColor: K.line }}>
+          <span className="absolute text-[20px] leading-[30px] font-semibold" style={{ top: 3 }}>
+            {s.name}
           </span>
-          {s.pkgs.map((q) => (
-            <span key={q.name} className="flex w-[213px] shrink-0 flex-col items-center border-l px-4 pt-4 text-center" style={{ borderColor: K.line }}>
-              <span className="text-[14px] leading-5 font-medium" style={{ color: K.muted }}>
+          <span data-t="copy" className="absolute top-0 right-0 flex h-9 w-[123px] items-center justify-center gap-2 rounded-lg text-[14px] font-medium" style={{ background: K.pri, color: K.onPri }}>
+            <Link size={16} strokeWidth={1.75} />
+            Copy Link
+          </span>
+        </At>
+        <At x={222} y={101} w={760} h={428} className="overflow-hidden rounded-xl">
+          <Cover art={s.art} />
+        </At>
+        <At x={222} y={552} w={760}>
+          <div className="h-12 text-[14px] leading-6" style={{ color: K.muted }}>
+            {s.desc}
+          </div>
+          <div className="mt-6 text-[18px] leading-[27px] font-semibold">Compare Price</div>
+          <div data-sec="compare" className="mt-4 overflow-hidden rounded-xl border" style={{ borderColor: K.line }}>
+            <div className="flex h-[151px] w-[819px] border-b" style={{ borderColor: K.line }}>
+              <span className="flex w-[180px] shrink-0 items-center pl-5 text-[14px] font-medium" style={{ color: K.muted }}>
+                Package
+              </span>
+              {s.pkgs.map((q) => (
+                <span key={q.name} className="flex w-[213px] shrink-0 flex-col items-center border-l px-4 pt-4 text-center" style={{ borderColor: K.line }}>
+                  <span className="text-[14px] leading-5 font-medium" style={{ color: K.muted }}>
+                    {q.name}
+                  </span>
+                  <span className="mt-1 text-[24px] leading-8 font-bold">${q.price}.00</span>
+                  <span className="mt-2 text-[12px] leading-[18px] font-bold" style={{ color: K.muted }}>
+                    {q.desc}
+                  </span>
+                </span>
+              ))}
+            </div>
+            {rows.map((r, i) => (
+              <div key={r} className="flex min-h-[53px] w-[819px] items-stretch border-b text-[14px] leading-5" style={{ borderColor: K.line, background: i % 2 ? K.bg : 'rgba(242,241,237,.3)' }}>
+                <span className="w-[180px] shrink-0 py-4 pr-4 pl-5">{r}</span>
+                {s.pkgs.map((q) => (
+                  <span key={q.name} className="flex w-[213px] shrink-0 items-center justify-center border-l" style={{ borderColor: K.line, color: q.items.includes(r) ? K.pri : K.muted }}>
+                    {q.items.includes(r) ? <Check size={20} strokeWidth={1.75} /> : <X size={20} strokeWidth={1.75} />}
+                  </span>
+                ))}
+              </div>
+            ))}
+            {(
+              [
+                ['Revision', (q: Pkg) => q.rev],
+                [
+                  'Delivery Time',
+                  (q: Pkg) => (
+                    <>
+                      <span className="mr-2 h-[10px] w-[10px] rounded-full" style={{ background: K.pri }} />
+                      {q.days} Days
+                    </>
+                  ),
+                ],
+              ] as [string, (q: Pkg) => ReactNode][]
+            ).map(([l, cell], i) => (
+              <div key={l} className="flex h-[53px] w-[819px] border-b text-[14px]" style={{ borderColor: K.line, background: (rows.length + i) % 2 ? K.bg : 'rgba(242,241,237,.3)' }}>
+                <span className="flex w-[180px] shrink-0 items-center pl-5">{l}</span>
+                {s.pkgs.map((q) => (
+                  <span key={q.name} className="flex w-[213px] shrink-0 items-center justify-center border-l" style={{ borderColor: K.line }}>
+                    {cell(q)}
+                  </span>
+                ))}
+              </div>
+            ))}
+            <div className="flex h-[117px] w-[819px] text-[14px] font-medium">
+              <span className="flex w-[180px] shrink-0 items-center pl-5">Total</span>
+              {s.pkgs.map((q) => (
+                <span key={q.name} className="flex w-[213px] shrink-0 flex-col items-center border-l pt-5" style={{ borderColor: K.line }}>
+                  <span className="text-[20px] leading-7 font-bold">${q.price}.00</span>
+                  <span className="mt-3 flex h-9 w-[106px] items-center justify-center rounded-md" style={{ background: K.pri, color: K.onPri }}>
+                    Select
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+          {port.length > 0 && (
+            <div data-sec="portfolio" className="mt-6 pt-8">
+              <div className="mb-4 text-[18px] leading-[27px] font-semibold">Portfolio</div>
+              <div className="flex gap-6">
+                {port.map((i) => (
+                  <div key={i}>
+                    <div className="relative mb-2 h-[120px] w-[160px] overflow-hidden rounded-xl">
+                      <Cover art={WORKS[i].art} />
+                    </div>
+                    <div data-t={`see-${i}`} className="text-[14px] leading-5 font-medium" style={{ color: K.pri }}>
+                      See Details
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          <div data-sec="faq" className="mt-6 pt-8 pb-10">
+            <div className="mb-4 text-[18px] leading-[27px] font-semibold">Frequently Asked Questions</div>
+            {FAQS.map((q, i) => {
+              const open = Boolean(faq) && i === FAQ_OPEN;
+              return (
+                <div key={q} data-t={`pfaq-${i}`} className="overflow-hidden transition-[height] duration-300" style={{ height: open ? 133 : 65, borderTop: i ? `1px solid ${K.line}` : undefined }}>
+                  <div className="flex h-[64px] items-center justify-between pr-1.5 text-[16px] font-medium">
+                    {q}
+                    <ChevronDown size={20} strokeWidth={1.75} style={{ transform: open ? 'rotate(180deg)' : undefined, transition: 'transform .3s' }} />
+                  </div>
+                  <div className="text-[16px] leading-[26px]" style={{ color: K.muted }}>
+                    {FAQ_ANSWER}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </At>
+      </div>
+      {/* The package card stays 48px from the top while the page scrolls */}
+      <div className="absolute inset-0" style={move(Math.min(scroll, 53))}>
+        <At x={1006} y={101} w={368} className="overflow-hidden rounded-xl border pb-6" style={{ borderColor: K.line }}>
+          <div className="flex h-12 p-1" style={{ background: K.soft }}>
+            {s.pkgs.map((q, i) => (
+              <span key={q.name} data-t={`pub-${i}`} className="flex flex-1 items-center justify-center rounded-md text-[14px] font-medium transition-colors duration-200" style={{ background: i === tab ? K.bg : 'transparent', color: i === tab ? K.fg : K.muted }}>
                 {q.name}
-              </span>
-              <span className="mt-1 text-[24px] leading-8 font-bold">${q.price}.00</span>
-              <span className="mt-2 text-[12px] leading-[18px] font-bold" style={{ color: K.muted }}>
-                {q.desc}
-              </span>
-            </span>
-          ))}
-        </div>
-        {rows.map((r, i) => (
-          <div key={r} className="flex min-h-[53px] w-[819px] items-stretch border-b text-[14px] leading-5" style={{ borderColor: K.line, background: i % 2 ? K.bg : 'rgba(242,241,237,.3)' }}>
-            <span className="w-[180px] shrink-0 py-4 pr-4 pl-5">{r}</span>
-            {s.pkgs.map((q) => (
-              <span key={q.name} className="flex w-[213px] shrink-0 items-center justify-center border-l" style={{ borderColor: K.line, color: q.items.includes(r) ? K.pri : K.muted }}>
-                {q.items.includes(r) ? <Check size={20} strokeWidth={1.75} /> : <X size={20} strokeWidth={1.75} />}
               </span>
             ))}
           </div>
-        ))}
-      </At>
-      <At x={1006} y={101} w={368} h={546} className="overflow-hidden rounded-xl border" style={{ borderColor: K.line }}>
-        <div className="flex h-12 p-1" style={{ background: K.soft }}>
-          {s.pkgs.map((q, i) => (
-            <span key={q.name} data-t={`pub-${i}`} className="flex flex-1 items-center justify-center rounded-md text-[14px] font-medium transition-colors duration-200" style={{ background: i === tab ? K.bg : 'transparent', color: i === tab ? K.fg : K.muted }}>
-              {q.name}
-            </span>
-          ))}
-        </div>
-        <div className="px-6 pt-6 text-[14px] leading-5" style={{ color: K.muted }}>
-          <div className="flex items-center justify-between" style={{ color: K.fg }}>
-            <span className="text-[20px] leading-7 font-semibold">{p.name}</span>
-            <span className="text-[24px] leading-8 font-bold">${p.price}.00</span>
-          </div>
-          <div className="mt-3 h-10">{p.desc}</div>
-          <div className="mt-4 flex gap-6">
-            <span className="flex items-center gap-2">
-              <Clock size={19} strokeWidth={1.75} />
-              {p.days} Days delivery
-            </span>
-            <span className="flex items-center gap-2">
-              <RefreshCw size={18} strokeWidth={1.75} />
-              {p.rev} Revisions
-            </span>
-          </div>
-          <div className="mt-6 mb-3 font-medium" style={{ color: K.fg }}>
-            Features
-          </div>
-          {p.items.map((x) => (
-            <div key={x} className="mb-[10px] flex items-center gap-[10px]">
-              <CircleCheck size={20} strokeWidth={2} fill={K.pri} color={K.bg} />
-              {x}
+          <div className="px-6 pt-6 text-[14px] leading-5" style={{ color: K.muted }}>
+            <div className="flex items-center justify-between" style={{ color: K.fg }}>
+              <span className="text-[20px] leading-7 font-semibold">{p.name}</span>
+              <span className="text-[24px] leading-8 font-bold">${p.price}.00</span>
             </div>
-          ))}
-          <div data-t="purchase" className="mt-8 flex h-11 items-center justify-center rounded-lg text-[16px] font-medium" style={{ background: K.pri, color: K.onPri }}>
-            Purchase Order
+            <div className="mt-3 h-10">{p.desc}</div>
+            <div className="mt-4 flex gap-6">
+              <span className="flex items-center gap-2">
+                <Clock size={19} strokeWidth={1.75} />
+                {p.days} Days delivery
+              </span>
+              <span className="flex items-center gap-2">
+                <RefreshCw size={18} strokeWidth={1.75} />
+                {p.rev} Revisions
+              </span>
+            </div>
+            <div className="mt-6 mb-3 font-medium" style={{ color: K.fg }}>
+              Features
+            </div>
+            {p.items.map((x) => (
+              <div key={x} className="mb-[10px] flex items-center gap-[10px]">
+                <CircleCheck size={20} strokeWidth={2} fill={K.pri} color={K.bg} />
+                {x}
+              </div>
+            ))}
+            <div data-t="purchase" className="mt-8 flex h-11 items-center justify-center rounded-lg text-[16px] font-medium" style={{ background: K.pri, color: K.onPri }}>
+              Purchase Order
+            </div>
+            <div className="mt-3 flex h-11 items-center justify-center rounded-lg border text-[16px] font-medium" style={{ borderColor: K.line, color: K.fg }}>
+              Compare Feature
+            </div>
           </div>
-          <div className="mt-3 flex h-11 items-center justify-center rounded-lg border text-[16px] font-medium" style={{ borderColor: K.line, color: K.fg }}>
-            Compare Feature
-          </div>
-        </div>
-      </At>
+        </At>
+      </div>
     </div>
   );
 }
 
 /** The app's success toast: green tick, title and a bar that runs out. */
-function SuccessToast({ text }: { text: string }) {
+export function SuccessToast({ text }: { text: string }) {
   return (
     <div
       className="absolute z-40 flex items-center gap-3 overflow-hidden rounded border pl-3.5"
@@ -1231,7 +1418,7 @@ type Page = 'catalog' | 'create' | 'new' | 'web' | 'public';
 type State = { page: Page; grid: boolean; added: boolean; hot: string | null; dialog: Dialog; scroll: number; toast: boolean; press: string | null; tab: number };
 const START: State = { page: 'catalog', grid: false, added: false, hot: null, dialog: null, scroll: 0, toast: false, press: null, tab: 0 };
 
-const saved = (s: Service): Form => ({ name: s.name, desc: s.desc, cover: true, pkgs: s.pkgs, focus: null, creating: false });
+export const saved = (s: Service): Form => ({ name: s.name, desc: s.desc, cover: true, pkgs: s.pkgs, focus: null, creating: false });
 
 export function ServiceAppHeroScreen() {
   const ref = useRef<HTMLDivElement>(null);
@@ -1378,7 +1565,7 @@ export function ServiceAppHeroScreen() {
   return (
     <div ref={ref}>
       <ScaleFrame w={W} h={H}>
-        <style>{'@keyframes svc-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@keyframes svc-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@keyframes svc-fade{from{opacity:0}to{opacity:1}}@keyframes svc-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}'}</style>
+        <style>{KEYFRAMES}</style>
         <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
           {st.page === 'catalog' && <CatalogPage services={services} grid={st.grid} hot={st.hot} />}
           {st.page === 'create' && <ServicePage key="create" f={f} art="brand" saved={false} demo={false} scroll={st.scroll} press={null} />}

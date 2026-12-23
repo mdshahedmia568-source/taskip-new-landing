@@ -15,7 +15,7 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   // Hero: Quotations list → Create sheet → quotation page (live app UI) · Manage · Build · Brand · Convert (all live app UI)
   'quotation-software': { hero: 'quoteApp', sections: ['quoteAppManage', 'quoteAppBuild', 'quoteAppBrand', 'quoteAppConvert'] },
   // Hero: Catalog → Create Service → service page → public page (live app UI) · Tiered packages · Intake · Showcase · Paid on order · Automated onboarding
-  'service-catalog': { hero: 'serviceAppHero', sections: ['service', 'list:forms', 'service', 'invoicePaid', 'workflow'] },
+  'service-catalog': { hero: 'serviceAppHero', sections: ['servicePackages', 'serviceIntake', 'serviceShowcase', 'serviceCheckout', 'serviceOnboarding'] },
   // Progress · Communication · Invoices · Branding
   'client-portal': { hero: 'projectShared', sections: ['projectClose', 'projectShared', 'invoicePaid', 'projectShared'] },
   // Teams · Members & permissions · Activity · Details · Invoice member time

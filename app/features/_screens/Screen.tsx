@@ -49,6 +49,11 @@ const TimeAppTaskScreen = dynamic(() => import('./TimeAppScreens').then((m) => m
 const TimeAppApproveScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppApproveScreen), { ssr: false });
 const TimeAppLedgerScreen = dynamic(() => import('./TimeAppScreens').then((m) => m.TimeAppLedgerScreen), { ssr: false });
 const ServiceAppHeroScreen = dynamic(() => import('./ServiceAppScreens').then((m) => m.ServiceAppHeroScreen), { ssr: false });
+const ServicePackagesScreen = dynamic(() => import('./ServiceStepScreens').then((m) => m.ServicePackagesScreen), { ssr: false });
+const ServiceIntakeScreen = dynamic(() => import('./ServiceStepScreens').then((m) => m.ServiceIntakeScreen), { ssr: false });
+const ServiceShowcaseScreen = dynamic(() => import('./ServiceStepScreens').then((m) => m.ServiceShowcaseScreen), { ssr: false });
+const ServiceCheckoutScreen = dynamic(() => import('./ServiceStepScreens').then((m) => m.ServiceCheckoutScreen), { ssr: false });
+const ServiceOnboardingScreen = dynamic(() => import('./ServiceStepScreens').then((m) => m.ServiceOnboardingScreen), { ssr: false });
 const QuoteManageScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteManageScreen), { ssr: false });
 const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBuildScreen), { ssr: false });
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
@@ -107,6 +112,11 @@ const FIXED: Record<string, ComponentType> = {
   invoiceTemplates: InvoiceTemplatesScreen,
   service: CreateServiceScreen,
   serviceAppHero: ServiceAppHeroScreen,
+  servicePackages: ServicePackagesScreen,
+  serviceIntake: ServiceIntakeScreen,
+  serviceShowcase: ServiceShowcaseScreen,
+  serviceCheckout: ServiceCheckoutScreen,
+  serviceOnboarding: ServiceOnboardingScreen,
   projectShared: () => <ProjectScreen mode="shared" />,
   projectClose: () => <ProjectScreen mode="close" />,
   workflow: WorkflowScreen,
