@@ -60,6 +60,7 @@ const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => 
 const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
 const TeamHeroScreen = dynamic(() => import('./TeamAppScreens').then((m) => m.TeamHeroScreen), { ssr: false });
 const DocHeroScreen = dynamic(() => import('./DocAppScreens').then((m) => m.DocHeroScreen), { ssr: false });
+const FormHeroScreen = dynamic(() => import('./FormAppScreens').then((m) => m.FormHeroScreen), { ssr: false });
 const DocSignScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocSignScreen), { ssr: false });
 const DocLegalScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocLegalScreen), { ssr: false });
 const DocTemplateScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocTemplateScreen), { ssr: false });
@@ -107,6 +108,7 @@ const FIXED: Record<string, ComponentType> = {
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
   docHero: DocHeroScreen,
+  formHero: FormHeroScreen,
   docSign: DocSignScreen,
   docLegal: DocLegalScreen,
   docTemplate: DocTemplateScreen,

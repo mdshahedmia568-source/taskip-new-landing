@@ -27,8 +27,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   },
   // Hero: Documents → Create Document → editor → Share → Save (live app UI) · Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
   'e-signatures': { hero: 'docHero', sections: ['docSign', 'docLegal', 'docTemplate', 'docClient', 'docTrack'] },
-  // Builder · Field types · Dashboard · Submissions · Share & brand
-  'form-builder': { hero: 'list:forms', sections: ['service', 'leadCreate', 'list:forms', 'leadCreate', 'list:forms'] },
+  // Hero: Forms → Create Form → add & drag fields → field settings → Save → public form (live app UI) · Builder · Field types · Dashboard · Submissions · Share & brand
+  'form-builder': { hero: 'formHero', sections: ['service', 'leadCreate', 'list:forms', 'leadCreate', 'list:forms'] },
   // One dashboard · Assign, tag, notes · AI replies & summaries · Chat to lead
   whatsapp: { hero: 'inbox:whatsapp', sections: ['inbox:whatsapp', 'list:team', 'taspi', 'leadCreate'] },
   // Full context · AI summary & reply · Connect any inbox · Never lose an interaction
