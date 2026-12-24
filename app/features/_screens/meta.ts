@@ -14,6 +14,11 @@ export type ScreenId =
   | 'dealDetail'
   | 'dealRecord'
   | 'docHero'
+  | 'docSign'
+  | 'docLegal'
+  | 'docTemplate'
+  | 'docClient'
+  | 'docTrack'
   | 'teamHero'
   | 'teamCreate'
   | 'teamMembers'
@@ -99,6 +104,11 @@ export function screenRatio(id: ScreenId): number {
     dealDetail: 1440 / 860,
     dealRecord: 1440 / 860,
     docHero: 1600 / 956,
+    docSign: 1600 / 956,
+    docLegal: 1600 / 956,
+    docTemplate: 1600 / 956,
+    docClient: 1600 / 956,
+    docTrack: 1600 / 956,
     teamHero: 1600 / 956,
     teamCreate: 1600 / 956,
     teamMembers: 1600 / 956,

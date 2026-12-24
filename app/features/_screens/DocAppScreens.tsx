@@ -44,42 +44,52 @@ const INK = '#373530';
 
 /* ── The app's own icons (Tabler) ── */
 
-const Ico = ({ d, size = 16, sw = 2, style }: { d: string[]; size?: number; sw?: number; style?: CSSProperties }) => (
+export const Ico = ({ d, size = 16, sw = 2, style }: { d: string[]; size?: number; sw?: number; style?: CSSProperties }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" className="shrink-0" style={style}>
     {d.map((p) => (
       <path key={p} d={p} />
     ))}
   </svg>
 );
-const FILE = ['M14 3v4a1 1 0 0 0 1 1h4', 'M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z', 'M9 9l1 0', 'M9 13l6 0', 'M9 17l6 0'];
-const TEMPLATE = ['M4 4m0 1a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1z', 'M4 12m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z', 'M14 12l6 0', 'M14 16l6 0', 'M14 20l6 0'];
-const BACK = ['M5 12l14 0', 'M5 12l6 6', 'M5 12l6 -6'];
-const CAL = ['M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z', 'M16 3l0 4', 'M8 3l0 4', 'M4 11l16 0'];
-const MINUS = ['M5 12l14 0'];
-const PLUS = ['M12 5l0 14', 'M5 12l14 0'];
-const FULL = ['M4 8v-2a2 2 0 0 1 2 -2h2', 'M4 16v2a2 2 0 0 0 2 2h2', 'M16 4h2a2 2 0 0 1 2 2v2', 'M16 20h2a2 2 0 0 0 2 -2v-2'];
-const KEYS = ['M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z', 'M6 10l0 .01', 'M10 10l0 .01', 'M14 10l0 .01', 'M18 10l0 .01', 'M6 14l0 .01', 'M18 14l0 .01', 'M10 14l4 .01'];
+export const FILE = ['M14 3v4a1 1 0 0 0 1 1h4', 'M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z', 'M9 9l1 0', 'M9 13l6 0', 'M9 17l6 0'];
+export const TEMPLATE = ['M4 4m0 1a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1z', 'M4 12m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z', 'M14 12l6 0', 'M14 16l6 0', 'M14 20l6 0'];
+export const BACK = ['M5 12l14 0', 'M5 12l6 6', 'M5 12l6 -6'];
+export const CAL = ['M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z', 'M16 3l0 4', 'M8 3l0 4', 'M4 11l16 0'];
+export const MINUS = ['M5 12l14 0'];
+export const PLUS = ['M12 5l0 14', 'M5 12l14 0'];
+export const FULL = ['M4 8v-2a2 2 0 0 1 2 -2h2', 'M4 16v2a2 2 0 0 0 2 2h2', 'M16 4h2a2 2 0 0 1 2 2v2', 'M16 20h2a2 2 0 0 0 2 -2v-2'];
+export const KEYS = ['M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z', 'M6 10l0 .01', 'M10 10l0 .01', 'M14 10l0 .01', 'M18 10l0 .01', 'M6 14l0 .01', 'M18 14l0 .01', 'M10 14l4 .01'];
 const USER_PLUS = ['M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0', 'M16 19h6', 'M19 16v6', 'M6 21v-2a4 4 0 0 1 4 -4h4'];
-const EDIT = ['M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1', 'M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z', 'M16 5l3 3'];
+export const EDIT = ['M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1', 'M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z', 'M16 5l3 3'];
 
 /* ── The document list ── */
 
 const TITLE = 'Business Sales Proposal';
 const DOCS = ['Website Redesign Proposal', 'SEO Retainer Proposal', 'Brand Identity Proposal', 'Mobile App Proposal', 'Content Marketing Proposal', 'Online Store Proposal'];
+type Tag = 'Proposal' | 'Self Signed' | 'Sign by Others';
+export type DocRow = { n: string; tag: Tag; exp?: string };
+const PROPOSALS: DocRow[] = DOCS.map((n) => ({ n, tag: 'Proposal' }));
 const Box = () => <span className="block h-4 w-4 rounded border" style={line} />;
 
-function DocList() {
-  const end = 239 + DOCS.length * 49 + 27;
+export function DocList({ rows = PROPOSALS, q = '', typing }: { rows?: DocRow[]; q?: string; typing?: boolean }) {
+  const end = 239 + rows.length * 49 + 27;
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
       <At x={308} y={93} className="text-[24px] leading-8 font-semibold">
         Documents
       </At>
-      <At x={308} y={139} w={320} h={38} className="flex items-center gap-2 rounded-md border px-[9px] text-[14px]" style={{ ...line, ...muted }}>
+      <At x={308} y={139} w={320} h={38} t="search" className="flex items-center gap-2 rounded-md border px-[9px] text-[14px]" style={{ ...line, ...muted }}>
         <Search size={15} strokeWidth={1.75} />
-        Search documents
+        {q || typing ? (
+          <span style={{ color: K.fg }}>
+            {q}
+            <Caret on={!!typing} />
+          </span>
+        ) : (
+          'Search documents'
+        )}
       </At>
-      <At x={1200.9} y={138} w={80.8} h={40} className="flex items-center gap-2 rounded-md border px-3 text-[13px]" style={{ ...line, ...muted }}>
+      <At x={1200.9} y={138} w={80.8} h={40} t="filter" className="flex items-center gap-2 rounded-md border px-3 text-[13px]" style={{ ...line, ...muted }}>
         <Filter size={16} strokeWidth={1.75} />
         Filter
       </At>
@@ -109,15 +119,15 @@ function DocList() {
           </At>
         ))}
       </At>
-      {DOCS.map((d, i) => (
-        <At key={d} x={308} y={239 + i * 49} w={1272} h={49} className={i ? 'border-t' : ''} style={line}>
+      {rows.map((d, i) => (
+        <At key={d.n} x={308} y={239 + i * 49} w={1272} h={49} className={i ? 'border-t' : ''} style={line}>
           <At x={12} y={15}>
             <Box />
           </At>
           <At x={56} y={13} className="flex h-[22px] items-center gap-3 text-[14px] whitespace-nowrap">
-            {d}
-            <span className="flex h-[22px] items-center rounded-md px-2 text-[12px] font-medium" style={{ background: K.infoBg, color: K.info }}>
-              Proposal
+            {d.n}
+            <span className="flex h-[22px] items-center rounded-md px-2 text-[12px] font-medium" style={d.tag === 'Self Signed' ? { background: 'rgba(245,159,10,.1)', color: K.warn } : { background: K.infoBg, color: K.info }}>
+              {d.tag}
             </span>
             <SquareArrowOutUpRight size={15} strokeWidth={1.9} style={{ color: P }} />
           </At>
@@ -127,17 +137,17 @@ function DocList() {
           <At x={766} y={15} className="text-[12px] leading-[18px]">
             N/A
           </At>
-          <At x={966} y={15} className="text-[12px] leading-[18px]">
-            N/A
+          <At x={966} y={d.exp ? 14 : 15} className={d.exp ? 'text-[14px] leading-5 whitespace-nowrap' : 'text-[12px] leading-[18px]'}>
+            {d.exp ?? 'N/A'}
           </At>
-          <At x={1139} y={12} w={24} h={24} className="flex items-center justify-center rounded-[5px] border" style={line}>
+          <At x={1139} y={12} w={24} h={24} t={`more-${i}`} className="flex items-center justify-center rounded-[5px] border" style={line}>
             <Ellipsis size={12} />
           </At>
         </At>
       ))}
       <At x={308} y={end} w={1272} h={48} className="border-t text-[12.5px]" style={{ ...line, ...muted }}>
         <At x={16} y={14}>
-          1–{DOCS.length} of {DOCS.length}
+          1–{rows.length} of {rows.length}
         </At>
         <At x={934} y={14} className="whitespace-nowrap">
           Rows per page
@@ -168,7 +178,7 @@ type Form = { hot: string | null; cal: boolean; date: string; busy: boolean };
 const FORM: Form = { hot: null, cal: false, date: '', busy: false };
 const TITLES: Record<Step, [string, number]> = { 1: ['What would you like to create?', 392], 2: ['How would you like to start?', 682], 3: ['Almost there!', 412] };
 
-function Steps({ step }: { step: Step }) {
+export function Steps({ step }: { step: Step }) {
   return (
     <>
       {['Details', 'Content', 'Details'].map((l, i) => {
@@ -192,7 +202,7 @@ function Steps({ step }: { step: Step }) {
   );
 }
 
-const FootBtn = ({ x, y, w, primary, t, dim, children }: { x: number; y: number; w: number; primary?: boolean; t?: string; dim?: boolean; children: ReactNode }) => (
+export const FootBtn = ({ x, y, w, primary, t, dim, children }: { x: number; y: number; w: number; primary?: boolean; t?: string; dim?: boolean; children: ReactNode }) => (
   <At x={x} y={y} w={w} h={42} t={t} className="flex items-center justify-center gap-3 rounded-lg border text-[14px] font-medium whitespace-nowrap" style={{ borderColor: primary ? 'transparent' : K.line, background: primary ? P : K.bg, color: primary ? K.onPri : K.fg, opacity: dim ? 0.7 : 1 }}>
     {children}
   </At>
