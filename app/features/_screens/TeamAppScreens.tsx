@@ -34,6 +34,7 @@ import {
   ShieldCheck,
   Smile,
   SquarePen,
+  Trash2,
   Strikethrough,
   Underline,
   Users,
@@ -53,30 +54,30 @@ import { useCur, type Click } from './ProjectStepScreens';
 
 const muted: CSSProperties = { color: K.muted };
 const line: CSSProperties = { borderColor: K.line };
-const GREEN = '#21C45D';
-const BLUE = '#3C83F6';
-const RED = '#EF4444';
-const AMBER = '#F59F0A';
+export const GREEN = '#21C45D';
+export const BLUE = '#3C83F6';
+export const RED = '#EF4444';
+export const AMBER = '#F59F0A';
 const link = 'text-[12.5px] font-medium';
 
 /* ── Sample workspace ── */
 
 type Role = 'Administrator' | 'Manager' | 'Member';
-type Person = { name: string; job: string; role: Role; open: number; hours: number };
+export type Person = { name: string; job: string; role: Role; open: number; hours: number };
 const person = (name: string, job: string, role: Role, open: number, hours: number): Person => ({ name, job, role, open, hours });
-const AVA = person('Ava Brooks', 'QA Engineer', 'Member', 3, 12);
-const PEOPLE = ['Ava Brooks', 'Ethan Cole', 'Lucas Hart', 'Mia Torres', 'Noah Kim', 'Olivia Reed', 'Sofia Lane'];
-const WEB = [
+export const AVA = person('Ava Brooks', 'QA Engineer', 'Member', 3, 12);
+export const PEOPLE = ['Ava Brooks', 'Ethan Cole', 'Lucas Hart', 'Mia Torres', 'Noah Kim', 'Olivia Reed', 'Sofia Lane'];
+export const WEB = [
   person('Noah Kim', 'Team Lead', 'Administrator', 6, 32),
   person('Lucas Hart', 'Frontend Developer', 'Member', 8, 36),
   person('Mia Torres', 'Project Manager', 'Manager', 4, 26),
   person('Ethan Cole', 'Backend Developer', 'Member', 5, 28),
 ];
-const mail = (n: string) => `${n.split(' ')[0].toLowerCase()}@brightline.example`;
+export const mail = (n: string) => `${n.split(' ')[0].toLowerCase()}@brightline.example`;
 
-type Team = { name: string; dept: string; people: string[]; date: string };
-const DESIGN: Team = { name: 'Design Studio', dept: 'Design', people: ['Olivia Reed', 'Sofia Lane'], date: '23 Dec, 2026' };
-const TEAMS: Team[] = [
+export type Team = { name: string; dept: string; people: string[]; date: string };
+export const DESIGN: Team = { name: 'Design Studio', dept: 'Design', people: ['Olivia Reed', 'Sofia Lane'], date: '23 Dec, 2026' };
+export const TEAMS: Team[] = [
   { name: 'Web Development', dept: 'Web App Development', people: WEB.map((p) => p.name), date: '05 Jan, 2026' },
   { name: 'Growth Marketing', dept: 'Sales and Marketing', people: ['Sofia Lane', 'Ava Brooks'], date: '12 Feb, 2026' },
   { name: 'Client Support', dept: 'Customer Support', people: ['Mia Torres', 'Ava Brooks', 'Ethan Cole'], date: '03 Mar, 2026' },
@@ -102,7 +103,7 @@ const PROJECTS: Proj[] = [
   { t: 'Online Store Launch', team: ['Noah Kim', 'Ethan Cole', 'Mia Torres'], pct: 64, done: '18 / 28', due: '29 Jan, 2027', rev: 4600, cost: 2140, budget: 71, hours: 52 },
   { t: 'Booking App', team: ['Lucas Hart', 'Ethan Cole'], pct: 25, done: '6 / 24', due: '26 Feb, 2027', rev: 2200, cost: 1080, budget: 34, hours: 28 },
 ];
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const total = (k: 'rev' | 'cost' | 'hours') => PROJECTS.reduce((a, p) => a + p[k], 0);
 const PROFIT = total('rev') - total('cost');
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -119,14 +120,14 @@ const MONTHS: [string, number, number][] = [
 /* ── Small pieces ── */
 
 /** The app's own Insights icon: three outlined bars. */
-const Bars = ({ size = 16, strokeWidth = 1.75 }: { size?: number | string; strokeWidth?: number | string }) => (
+export const Bars = ({ size = 16, strokeWidth = 1.75 }: { size?: number | string; strokeWidth?: number | string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinejoin="round">
     <path d="M3 13h6v7H3zM9 9h6v11H9zM15 4h6v16h-6z" />
   </svg>
 );
 
-const Box = ({ t }: { t?: string }) => <span data-t={t} className="block h-4 w-4 rounded border" style={line} />;
-const Faces = ({ names, more, size = 24 }: { names: string[]; more?: number; size?: number }) => (
+export const Box = ({ t }: { t?: string }) => <span data-t={t} className="block h-4 w-4 rounded border" style={line} />;
+export const Faces = ({ names, more, size = 24 }: { names: string[]; more?: number; size?: number }) => (
   <span className="flex">
     {names.map((n, i) => (
       <span key={n} className="rounded-full" style={{ marginLeft: i ? (size === 24 ? -6 : -8) : 0, border: size === 24 ? undefined : '2px solid #fff', background: '#fff' }}>
@@ -141,7 +142,7 @@ const Faces = ({ names, more, size = 24 }: { names: string[]; more?: number; siz
   </span>
 );
 /** Thin meter that grows to its value. */
-const Bar = ({ v, c = P, w }: { v: number; c?: string; w?: number }) => (
+export const Bar = ({ v, c = P, w }: { v: number; c?: string; w?: number }) => (
   <span className="block h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: K.soft, width: w, flex: w ? 'none' : undefined }}>
     <span className="block h-full origin-left rounded-full" style={{ width: `${v}%`, background: c, animation: 'tm-x .9s cubic-bezier(.3,.9,.4,1)' }} />
   </span>
@@ -152,7 +153,7 @@ const Health = ({ l = 'On track', c = GREEN }: { l?: string; c?: string }) => (
     {l}
   </span>
 );
-const Panel = ({ title, right, children, flush }: { title: string; right?: ReactNode; children: ReactNode; flush?: boolean }) => (
+export const Panel = ({ title, right, children, flush }: { title: string; right?: ReactNode; children: ReactNode; flush?: boolean }) => (
   <div className="overflow-hidden rounded-[10px] border bg-white text-[13px]" style={line}>
     <div className="flex items-center justify-between px-4 pt-3.5 pb-2.5 leading-[19px]">
       <span className="text-[13.5px] font-semibold">{title}</span>
@@ -162,7 +163,7 @@ const Panel = ({ title, right, children, flush }: { title: string; right?: React
   </div>
 );
 type Kpi = { l: string; v: ReactNode; hint?: string; c?: string; hc?: string };
-const Kpis = ({ items }: { items: Kpi[] }) => (
+export const Kpis = ({ items }: { items: Kpi[] }) => (
   <div className="flex rounded-[10px] border bg-white" style={{ ...line, height: 97 }}>
     {items.map((k, i) => (
       <div key={k.l} className={`min-w-0 flex-1 px-4 pt-3 ${i ? 'border-l' : ''}`} style={line}>
@@ -184,7 +185,7 @@ const Kpis = ({ items }: { items: Kpi[] }) => (
 
 /* ── The team list ── */
 
-function Pager({ y, n }: { y: number; n: number }) {
+export function Pager({ y, n }: { y: number; n: number }) {
   const box = 'absolute flex h-7 w-7 items-center justify-center rounded-md border';
   return (
     <At x={389} y={y} w={1150} h={48} className="border-t text-[12.5px]" style={{ ...line, ...muted }}>
@@ -212,7 +213,30 @@ function Pager({ y, n }: { y: number; n: number }) {
   );
 }
 
-function TeamsPage({ teams, grid }: { teams: Team[]; grid: boolean }) {
+export function PeopleHead({ tab, sub }: { tab: 'Teams' | 'Members' | 'Permissions'; sub: string }) {
+  return (
+    <>
+      <At x={364} y={93} className="text-[24px] leading-7 font-semibold">
+        People & Access
+      </At>
+      <At x={364} y={125} className="text-[14px] leading-5" style={muted}>
+        {sub}
+      </At>
+      <At x={364} y={160} w={1200} h={41} className="flex gap-1 border-b text-[14px]" style={line}>
+        {['Teams', 'Members', 'Permissions'].map((t) => (
+          <span key={t} data-t={`pt-${t}`} className="flex h-10 items-center border-b-2 px-3" style={{ borderColor: t === tab ? P : 'transparent', color: t === tab ? K.fg : K.muted, fontWeight: t === tab ? 600 : 400 }}>
+            {t}
+          </span>
+        ))}
+      </At>
+    </>
+  );
+}
+
+/** `dept` is the picked department, `pop` the open list: the department filter or a team's menu. */
+export function TeamsPage({ teams: all, grid, dept, pop }: { teams: Team[]; grid: boolean; dept?: string; pop?: string | null }) {
+  const teams = dept ? all.filter((t) => t.dept === dept) : all;
+  const menuAt = teams.findIndex((t) => t.name === pop);
   const rows = Math.ceil(teams.length / 3);
   const end = grid ? 296 + rows * 159 : 336 + teams.length * 44;
   const seg = (l: string, I: IconT, on: boolean, w: number) => (
@@ -223,19 +247,7 @@ function TeamsPage({ teams, grid }: { teams: Team[]; grid: boolean }) {
   );
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
-      <At x={364} y={93} className="text-[24px] leading-7 font-semibold">
-        People & Access
-      </At>
-      <At x={364} y={125} className="text-[14px] leading-5" style={muted}>
-        Groups of members and the department they belong to.
-      </At>
-      <At x={364} y={160} w={1200} h={41} className="flex gap-1.5 border-b text-[14px]" style={line}>
-        {['Teams', 'Members', 'Permissions'].map((t, i) => (
-          <span key={t} className="flex h-10 items-center border-b-2 px-3" style={{ borderColor: i ? 'transparent' : P, color: i ? K.muted : K.fg, fontWeight: i ? 400 : 600 }}>
-            {t}
-          </span>
-        ))}
-      </At>
+      <PeopleHead tab="Teams" sub="Groups of members and the department they belong to." />
       <At x={364} y={221} w={1200} h={end + 48 + 21 - 221} className="rounded-md border bg-white" style={line} />
       <At x={389} y={252} w={134} h={34} className="flex rounded-[7px] border p-0.5" style={{ ...line, background: K.soft }}>
         {seg('List', List, !grid, 61)}
@@ -245,9 +257,9 @@ function TeamsPage({ teams, grid }: { teams: Team[]; grid: boolean }) {
         <Search size={14} strokeWidth={1.75} />
         Search teams...
       </At>
-      <At x={775} y={253} w={182} h={32} className="flex items-center gap-1.5 rounded-[7px] border px-2.5 text-[13px] whitespace-nowrap" style={line}>
+      <At x={775} y={253} h={32} t="dept-filter" className="flex items-center gap-1.5 rounded-[7px] border px-2.5 text-[13px] whitespace-nowrap" style={{ borderColor: pop === 'dept' ? P : K.line, width: dept ? undefined : 182 }}>
         <Filter size={14} strokeWidth={1.75} style={muted} />
-        <span className="flex-1">Filter by department</span>
+        <span className="flex-1">{dept ?? 'Filter by department'}</span>
         <ChevronDown size={15} strokeWidth={1.75} />
       </At>
       <At x={1431} y={253} w={108} h={32} t="add-team" className="flex items-center justify-center gap-1.5 rounded-[7px] text-[13px] font-medium" style={{ background: P, color: K.onPri }}>
@@ -309,12 +321,35 @@ function TeamsPage({ teams, grid }: { teams: Team[]; grid: boolean }) {
               <At x={803} y={12} className="leading-5" style={muted}>
                 {t.date}
               </At>
-              <Ellipsis size={16} className="absolute" style={{ left: 1116, top: 14, ...muted }} />
+              <span data-t={`more-${t.name}`} className="absolute" style={{ left: 1116, top: 14, ...muted }}>
+                <Ellipsis size={16} />
+              </span>
             </At>
           ))}
         </>
       )}
       <Pager y={end} n={teams.length} />
+      {pop === 'dept' && (
+        <At x={775} y={289} w={274} h={426} className="z-10 rounded-md border p-1" style={POP}>
+          {DEPTS.map((d, i) => (
+            <div key={d} data-t={`fd-${d}`} className="flex h-8 items-center rounded pl-8 text-[14px]" style={{ background: i ? undefined : '#EEECE8' }}>
+              {d}
+            </div>
+          ))}
+        </At>
+      )}
+      {menuAt >= 0 && (
+        <At x={1398} y={376 + menuAt * 44} w={128} h={76} className="z-10 rounded-md border p-1 text-[14px]" style={POP}>
+          <div data-t="team-edit" className="flex h-[33px] items-center gap-2 rounded px-2">
+            <SquarePen size={16} strokeWidth={1.75} />
+            Edit
+          </div>
+          <div data-t="team-delete" className="flex h-[33px] items-center gap-2 rounded px-2" style={{ color: K.danger }}>
+            <Trash2 size={16} strokeWidth={1.75} />
+            Delete
+          </div>
+        </At>
+      )}
     </div>
   );
 }
@@ -388,12 +423,12 @@ function Members({ y, label, ph, picked, open }: { y: number; label: ReactNode; 
   );
 }
 
-function Panel2({ title, sub, children }: { title: string; sub: string; children: ReactNode }) {
+export function Panel2({ title, sub, w = 600, children }: { title: string; sub: string; w?: number; children: ReactNode }) {
   return (
     <>
       <div className="absolute inset-0 z-20" style={{ background: 'rgba(0,0,0,.5)', animation: 'svc-fade .25s ease-out' }} />
-      <At x={1000} y={0} w={600} h={956} className="z-30" style={{ background: K.bg, boxShadow: '-10px 0 30px rgba(0,0,0,.12)', animation: 'tm-slide .35s cubic-bezier(.3,.9,.4,1)' }}>
-        <X size={16} strokeWidth={1.75} className="absolute" style={{ left: 568, top: 16 }} />
+      <At x={1600 - w} y={0} w={w} h={956} className="z-30" style={{ background: K.bg, boxShadow: '-10px 0 30px rgba(0,0,0,.12)', animation: 'tm-slide .35s cubic-bezier(.3,.9,.4,1)' }}>
+        <X size={16} strokeWidth={1.75} className="absolute" style={{ left: w - 32, top: 16 }} />
         <At x={25} y={24} className="text-[20px] leading-7 font-semibold">
           {title}
         </At>
@@ -422,13 +457,13 @@ const Foot = ({ y, l, w, busy, t }: { y: number; l: string; w: number; busy: boo
   </>
 );
 
-type Form = { name: string; dept: string; people: string[]; desc: string; focus: 'name' | 'desc' | null; pop: 'dept' | 'members' | null; busy: boolean };
-const FORM: Form = { name: '', dept: '', people: [], desc: '', focus: null, pop: null, busy: false };
+export type Form = { name: string; dept: string; people: string[]; desc: string; focus: 'name' | 'desc' | null; pop: 'dept' | 'members' | null; busy: boolean };
+export const FORM: Form = { name: '', dept: '', people: [], desc: '', focus: null, pop: null, busy: false };
 
-function AddTeam({ f }: { f: Form }) {
+export function AddTeam({ f, edit }: { f: Form; edit?: boolean }) {
   const field = 'flex items-center rounded-md border bg-white px-3 text-[14px]';
   return (
-    <Panel2 title="Add Team" sub="Create a new team for your workspace.">
+    <Panel2 title={edit ? 'Edit Team' : 'Add Team'} sub={edit ? 'Modify team details.' : 'Create a new team for your workspace.'}>
       <At x={25} y={106} className="text-[14px] leading-5 font-medium">
         Team Name
       </At>
@@ -472,7 +507,7 @@ function AddTeam({ f }: { f: Form }) {
         </span>
         <span className="absolute h-1 w-12 rounded-full" style={{ left: 252, bottom: 2, background: K.line }} />
       </At>
-      <Foot y={625} l="Create Team" w={119} busy={f.busy} t="create" />
+      <Foot y={625} l={edit ? 'Update Team' : 'Create Team'} w={edit ? 122 : 119} busy={f.busy} t="create" />
       {f.pop === 'dept' && (
         <At x={25} y={264} w={553} h={426} className="z-10 rounded-md border p-1" style={POP}>
           {DEPTS.map((d, i) => (
@@ -488,7 +523,7 @@ function AddTeam({ f }: { f: Form }) {
 
 /* ── A team's own page ── */
 
-type Tab = 'Overview' | 'Members' | 'Projects' | 'Insights' | 'Activity';
+export type Tab = 'Overview' | 'Members' | 'Projects' | 'Insights' | 'Activity';
 const TABS: [Tab, IconT, number, number][] = [
   ['Overview', LayoutGrid, 0, 113],
   ['Members', Users, 115, 140],
@@ -646,7 +681,7 @@ function MemberTable({ team }: { team: Person[] }) {
           12,
           44,
           [
-            <span key="n" className="font-medium">
+            <span key="n" data-t={`mm-${p.name}`} className="font-medium">
               {p.name}
             </span>,
             mail(p.name),
@@ -896,9 +931,70 @@ const DAYS: [string, string | null, [number, string][]][] = [
   ['Mon, Dec 21, 2026', 'Noah Kim', [[1, 'Invoices'], [2, 'Tasks']]],
 ];
 
-function Daily() {
-  const pick = (l: string) => (
-    <span className="flex h-8 w-36 items-center justify-between rounded-md border bg-white px-3" style={{ borderColor: '#C7C3BD' }}>
+export type Log = { on: boolean; who: string | null; pop: boolean };
+type Mod = 'project' | 'auth' | 'team' | 'invoice';
+const MOD: Record<Mod, [string, string]> = {
+  project: ['rgba(60,131,246,.2)', K.info],
+  auth: [K.soft, K.muted],
+  team: [K.soft, K.muted],
+  invoice: [K.warnBg, K.warn],
+};
+const LOG: [string, string, string, Mod, string, string][] = [
+  ['Dec 23, 2026, 11:42 AM', 'Noah Kim', 'Invited team member', 'team', '3251290291921', '203.0.113.18'],
+  ['Dec 23, 2026, 11:15 AM', 'Noah Kim', 'Created task', 'project', '3251290245512', '203.0.113.18'],
+  ['Dec 22, 2026, 04:36 PM', 'Lucas Hart', 'Created task', 'project', '3251290245508', '203.0.113.42'],
+  ['Dec 22, 2026, 02:09 PM', 'Mia Torres', 'Created invoice', 'invoice', '3251290245241', '203.0.113.27'],
+  ['Dec 22, 2026, 10:21 AM', 'Mia Torres', 'Created task', 'project', '3251290245503', '203.0.113.27'],
+  ['Dec 21, 2026, 05:58 PM', 'Ethan Cole', 'Logged out', 'auth', '3251290291919', '203.0.113.35'],
+  ['Dec 21, 2026, 03:12 PM', 'Noah Kim', 'Created invoice', 'invoice', '3251290245235', '203.0.113.18'],
+  ['Dec 21, 2026, 09:40 AM', 'Ethan Cole', 'Created task', 'project', '3251290245496', '203.0.113.35'],
+];
+const LOG_X = [16, 232, 529, 746, 858, 1017];
+
+function LogTable({ who }: { who: string | null }) {
+  const rows = LOG.filter((r) => !who || r[1] === who);
+  return (
+    <div className="overflow-hidden rounded-lg border text-[12px]" style={{ borderColor: '#C7C3BD', ...muted }}>
+      <div className="relative h-[42px] font-medium" style={{ background: K.soft }}>
+        {['When', 'Who', 'Action', 'Module', 'Subject ID', 'IP'].map((l, i) => (
+          <span key={l} className="absolute inset-y-0 flex items-center" style={{ left: LOG_X[i] }}>
+            {l}
+          </span>
+        ))}
+      </div>
+      {rows.map(([when, name, act, mod, id, ip], i) => (
+        <div key={when} className={`relative h-[47px] ${i ? 'border-t' : ''}`} style={{ borderColor: '#C7C3BD', animation: `svc-in .35s ease-out ${i * 50}ms backwards` }}>
+          {[
+            when,
+            mail(name),
+            <span key="a" className="text-[14px]" style={{ color: K.fg }}>
+              {act}
+            </span>,
+            <span key="m" className="flex h-[22px] items-center rounded-full px-2 font-medium" style={{ background: MOD[mod][0], color: MOD[mod][1] }}>
+              {mod}
+            </span>,
+            id,
+            ip,
+          ].map((c, j) => (
+            <span key={j} className="absolute inset-y-0 flex items-center whitespace-nowrap" style={{ left: LOG_X[j] }}>
+              {c}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Daily({ log = { on: false, who: null, pop: false } }: { log?: Log }) {
+  const count = LOG.filter((r) => !log.who || r[1] === log.who).length;
+  const seg = (l: string, on: boolean, w: number) => (
+    <span data-t={`ds-${l}`} className="flex items-center justify-center" style={{ width: w, background: on ? K.soft : undefined, borderBottom: `2px solid ${on ? P : 'transparent'}`, color: on ? K.fg : K.muted, fontWeight: on ? 500 : 400 }}>
+      {l}
+    </span>
+  );
+  const pick = (l: string, t?: string) => (
+    <span data-t={t} className="flex h-8 w-36 items-center justify-between rounded-md border bg-white px-3" style={{ borderColor: '#C7C3BD' }}>
       {l}
       <ChevronDown size={16} strokeWidth={1.75} style={muted} />
     </span>
@@ -906,23 +1002,34 @@ function Daily() {
   return (
     <div className="pt-[17px] text-[14px]">
       <div className="flex h-10 w-[230px] overflow-hidden rounded-md border" style={line}>
-        <span className="flex w-[126px] items-center justify-center border-b-2 font-medium" style={{ background: K.soft, borderColor: P }}>
-          Daily Summary
-        </span>
-        <span className="flex flex-1 items-center justify-center border-l" style={{ ...line, ...muted }}>
-          Activity Log
-        </span>
+        {seg('Daily Summary', !log.on, 126)}
+        <span className="w-px" style={{ background: K.line }} />
+        {seg('Activity Log', log.on, 102)}
       </div>
-      <div className="mt-[27px] mb-4 flex h-10 items-center gap-3">
-        <span className="flex-1 font-medium">Daily Summary</span>
-        {pick('All users')}
+      <div className="relative mt-[27px] mb-4 flex h-10 items-center gap-3">
+        <span className="flex-1 font-medium">{log.on ? `Activity Log (${count})` : 'Daily Summary'}</span>
+        {log.pop && (
+          <At x={592} y={40} w={200} className="z-10 rounded-md border p-1" style={POP}>
+            {['All users', ...WEB.map((p) => p.name)].map((n) => {
+              const on = n === (log.who ?? 'All users');
+              return (
+                <div key={n} data-t={`u-${n}`} className="flex h-8 items-center gap-2 rounded px-2" style={{ background: on ? '#EEECE8' : undefined }}>
+                  <Check size={16} strokeWidth={1.75} style={{ opacity: on ? 1 : 0 }} />
+                  {n}
+                </div>
+              );
+            })}
+          </At>
+        )}
+        {pick(log.who ?? 'All users', 'users')}
         {pick('All modules')}
         <span className="flex h-10 w-[243px] items-center justify-between rounded-md border bg-white pr-2 pl-4 font-medium" style={line}>
           Dec 17, 2026 - Dec 23, 2026
           <ChevronDown size={18} strokeWidth={1.75} style={muted} />
         </span>
       </div>
-      {DAYS.map(([d, who, tags], i) => (
+      {log.on && <LogTable key={log.who} who={log.who} />}
+      {!log.on && DAYS.map(([d, who, tags], i) => (
         <div key={i} className="mb-3 h-[90px] rounded-lg border bg-white px-4 pt-5" style={{ borderColor: '#C7C3BD', animation: `svc-in .35s ease-out ${i * 70}ms backwards` }}>
           <div className="flex items-center gap-2 leading-5">
             <span className="font-medium">{d}</span>
@@ -946,7 +1053,7 @@ function Daily() {
   );
 }
 
-function Details({ tab, team, y }: { tab: Tab; team: Person[]; y: number }) {
+export function Details({ tab, team, y, log }: { tab: Tab; team: Person[]; y: number; log?: Log }) {
   const util = pct(team.reduce((a, p) => a + p.hours, 0) / (team.length * 40));
   const n: Partial<Record<Tab, number>> = { Members: team.length, Projects: PROJECTS.length };
   const names = team.map((p) => p.name);
@@ -1042,13 +1149,15 @@ function Details({ tab, team, y }: { tab: Tab; team: Person[]; y: number }) {
             {tab === 'Members' && <MemberTable team={team} />}
             {tab === 'Projects' && <ProjectTable />}
             {tab === 'Insights' && <Insights />}
-            {tab === 'Activity' && <Daily />}
+            {tab === 'Activity' && <Daily log={log} />}
           </div>
         </div>
       </At>
     </div>
   );
 }
+
+export const TM_KEYFRAMES = '@keyframes tm-x{from{transform:scaleX(0)}to{transform:none}}@keyframes tm-y{from{transform:scaleY(0)}to{transform:none}}@keyframes tm-slide{from{transform:translateX(100%)}to{transform:none}}';
 
 /* ── The film ── */
 
@@ -1154,7 +1263,7 @@ export function TeamHeroScreen() {
   return (
     <div ref={ref}>
       <Stage shell="settings" crumbs={['Settings', 'Team & Permissions', 'Teams']} toast={s.toast} cur={cur}>
-        <style>{'@keyframes tm-x{from{transform:scaleX(0)}to{transform:none}}@keyframes tm-y{from{transform:scaleY(0)}to{transform:none}}@keyframes tm-slide{from{transform:translateX(100%)}to{transform:none}}'}</style>
+        <style>{TM_KEYFRAMES}</style>
         {s.page === 'teams' ? <TeamsPage teams={s.made ? [DESIGN, ...TEAMS] : TEAMS} grid={s.grid} /> : <Details tab={s.tab} team={s.joined ? [...WEB, AVA] : WEB} y={s.y} />}
         <SettingsNav active="People & Access" />
         {s.panel === 'team' && <AddTeam f={s.f} />}

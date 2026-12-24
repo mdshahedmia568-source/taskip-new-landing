@@ -1891,7 +1891,7 @@ function Dialog({ on, title, sub, children }: { on: boolean; title: string; sub:
   );
 }
 
-function Shell2({ tab, children, overlay }: { tab: Tab; children: ReactNode; overlay?: ReactNode }) {
+export function Shell2({ tab, children, overlay }: { tab: Tab; children: ReactNode; overlay?: ReactNode }) {
   return (
     <div className="absolute inset-0 overflow-hidden text-left antialiased" style={{ fontFamily: FONT, color: K.fg, background: K.bg, fontFeatureSettings: "'cv11'" }}>
       <Sidebar />
@@ -2157,8 +2157,8 @@ export function TimeAppApproveScreen() {
 
 /* ── Step 3: Billable Ledger → invoice ── */
 
-type LStatus = 'Not invoiced' | 'In draft invoice' | 'Invoiced' | "Won't bill";
-type LRow = { id: string; day: string; project: string; who: string; client: string; work: string; min: number; rate: number; st: LStatus };
+export type LStatus = 'Not invoiced' | 'In draft invoice' | 'Invoiced' | "Won't bill";
+export type LRow = { id: string; day: string; project: string; who: string; client: string; work: string; min: number; rate: number; st: LStatus };
 const LROWS: LRow[] = [
   { id: 'l1', day: 'Dec 22, 2026', project: 'Website redesign', who: 'Emma Davis', client: 'Fabrikam GmbH', work: 'Homepage wireframes', min: 135, rate: 80, st: 'Not invoiced' },
   { id: 'l2', day: 'Dec 22, 2026', project: 'Website redesign', who: 'Noah Kim', client: 'Fabrikam GmbH', work: 'Client feedback round', min: 40, rate: 80, st: 'Not invoiced' },
@@ -2178,16 +2178,17 @@ const amt = (r: LRow) => (r.min / 60) * r.rate;
 const usd = (n: number) => `USD ${n.toFixed(2)}`;
 const CLIENT_OPTS = ['Lumen Studio', 'Fabrikam GmbH', 'Northwind Co.'];
 
-type LgSt = { filter: 'All' | LStatus; fMenu: boolean; fHot: string | null; sel: string[]; dlg: boolean; cMenu: boolean; cHot: string | null; client: string | null; assigned: boolean; busy: boolean; drafted: boolean };
-const LG_START: LgSt = { filter: 'All', fMenu: false, fHot: null, sel: [], dlg: false, cMenu: false, cHot: null, client: null, assigned: false, busy: false, drafted: false };
+export type LgSt = { filter: 'All' | LStatus; fMenu: boolean; fHot: string | null; sel: string[]; dlg: boolean; cMenu: boolean; cHot: string | null; client: string | null; assigned: boolean; busy: boolean; drafted: boolean };
+const DRAFT_IDS = ['l1', 'l2', 'b1', 'b2', 'b3'];
+export const LG_START: LgSt = { filter: 'All', fMenu: false, fHot: null, sel: [], dlg: false, cMenu: false, cHot: null, client: null, assigned: false, busy: false, drafted: false };
 
-function LedgerPanel({ st }: { st: LgSt }) {
-  const rows = LROWS.map((r) => ({
+export function LedgerPanel({ st, data = LROWS, member }: { st: LgSt; data?: LRow[]; member?: { v: string | null; open: boolean; people: string[] } }) {
+  const rows = data.map((r) => ({
     ...r,
     client: r.id === 'l4' && st.assigned ? 'Lumen Studio' : r.client,
-    st: st.drafted && (r.id === 'l1' || r.id === 'l2') ? ('In draft invoice' as LStatus) : r.st,
+    st: st.drafted && DRAFT_IDS.includes(r.id) ? ('In draft invoice' as LStatus) : r.st,
   }));
-  const shown = rows.filter((r) => st.filter === 'All' || r.st === st.filter);
+  const shown = rows.filter((r) => (st.filter === 'All' || r.st === st.filter) && (!member?.v || r.who === member.v));
   const sum = (s: LStatus) => rows.filter((r) => r.st === s).reduce((a, r) => a + amt(r), 0);
   const sel = rows.filter((r) => st.sel.includes(r.id));
   const C = { box: 12, day: 40, project: 150, who: 310, client: 460, work: 610, hrs: 850, rate: 915, amt: 1010, st: 1100 };
@@ -2217,10 +2218,36 @@ function LedgerPanel({ st }: { st: LgSt }) {
       </div>
       <div className="relative mt-3 flex h-[46px] items-center gap-2 rounded-md border px-2 text-[12.5px]" style={{ borderColor: K.line }}>
         {['All projects', 'All clients', 'All team members'].map((l) => (
-          <span key={l} className="flex h-[32px] w-[150px] items-center justify-between rounded-md border bg-white px-2.5" style={{ borderColor: K.line, color: K.muted }}>
-            {l} <ChevronDown size={13} strokeWidth={1.75} />
+          <span
+            key={l}
+            data-t={l === 'All team members' ? 'lmember' : undefined}
+            className="flex h-[32px] w-[150px] items-center justify-between rounded-md border bg-white px-2.5"
+            style={{ borderColor: member?.open && l === 'All team members' ? K.pri : K.line, color: member?.v && l === 'All team members' ? K.fg : K.muted }}
+          >
+            {(l === 'All team members' && member?.v) || l} {l === 'All team members' ? <ChevronsUpDown size={13} strokeWidth={1.75} /> : <ChevronDown size={13} strokeWidth={1.75} />}
           </span>
         ))}
+        {member?.open && (
+          <div className="absolute z-20 overflow-hidden rounded-md border bg-white" style={{ left: 324, top: 42, width: 220, borderColor: K.line, boxShadow: '0 8px 20px rgba(0,0,0,.1)' }}>
+            <div className="flex h-[49px] items-center gap-2 border-b px-6 text-[14px]" style={{ borderColor: K.line, color: K.muted }}>
+              <Search size={16} strokeWidth={1.75} />
+              All team members
+            </div>
+            <div className="p-1">
+              {member.people.map((n, i) => (
+                <div key={n} data-t={`lm-${n}`} className="flex h-12 items-center gap-2 rounded px-2" style={{ background: i ? undefined : '#EEECE8' }}>
+                  <Ava2 who={n} size={30} />
+                  <span className="text-[12px] leading-[18px]">
+                    <span className="block font-medium">{n}</span>
+                    <span className="block" style={{ color: K.muted }}>
+                      {n.split(' ')[0].toLowerCase()}@brightline.example
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <span data-t="lfilter" className="flex h-[32px] w-[130px] items-center justify-between rounded-md border bg-white px-2.5" style={{ borderColor: st.fMenu ? K.pri : K.line }}>
           {st.filter} <ChevronDown size={13} strokeWidth={1.75} style={{ color: K.muted }} />
         </span>

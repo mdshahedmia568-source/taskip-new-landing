@@ -59,6 +59,11 @@ const QuoteBuildScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => 
 const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteBrandScreen), { ssr: false });
 const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
 const TeamHeroScreen = dynamic(() => import('./TeamAppScreens').then((m) => m.TeamHeroScreen), { ssr: false });
+const TeamCreateScreen = dynamic(() => import('./TeamStepScreens').then((m) => m.TeamCreateScreen), { ssr: false });
+const TeamMembersScreen = dynamic(() => import('./TeamStepScreens').then((m) => m.TeamMembersScreen), { ssr: false });
+const TeamActivityScreen = dynamic(() => import('./TeamStepScreens').then((m) => m.TeamActivityScreen), { ssr: false });
+const TeamDetailScreen = dynamic(() => import('./TeamStepScreens').then((m) => m.TeamDetailScreen), { ssr: false });
+const TeamBillingScreen = dynamic(() => import('./TeamStepScreens').then((m) => m.TeamBillingScreen), { ssr: false });
 const ProjectHeroScreen = dynamic(() => import('./ProjectAppScreens').then((m) => m.ProjectHeroScreen), { ssr: false });
 const ProjectNavScreen = dynamic(() => import('./ProjectStepScreens').then((m) => m.ProjectNavScreen), { ssr: false });
 const ProjectTasksScreen = dynamic(() => import('./ProjectStepScreens').then((m) => m.ProjectTasksScreen), { ssr: false });
@@ -95,6 +100,11 @@ const FIXED: Record<string, ComponentType> = {
   dealDetail: DealDetailScreen,
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
+  teamCreate: TeamCreateScreen,
+  teamMembers: TeamMembersScreen,
+  teamActivity: TeamActivityScreen,
+  teamDetail: TeamDetailScreen,
+  teamBilling: TeamBillingScreen,
   projectHero: ProjectHeroScreen,
   projectNav: ProjectNavScreen,
   projectTasks: ProjectTasksScreen,

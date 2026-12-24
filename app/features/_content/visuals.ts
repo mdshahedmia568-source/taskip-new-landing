@@ -18,8 +18,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'service-catalog': { hero: 'serviceAppHero', sections: ['servicePackages', 'serviceIntake', 'serviceShowcase', 'serviceCheckout', 'serviceOnboarding'] },
   // Progress · Communication · Invoices · Branding
   'client-portal': { hero: 'portalHero', sections: ['portalProgress', 'portalChat', 'portalPay', 'portalBrand'] },
-  // Teams · Members & permissions · Activity · Details · Invoice member time
-  'team-management': { hero: 'teamHero', sections: ['list:teams', 'list:team', 'report:workload', 'time', 'list:ledger'] },
+  // Create & edit teams · Members & permissions · Activity log · Team & member details · Invoice member time (live app UI)
+  'team-management': { hero: 'teamHero', sections: ['teamCreate', 'teamMembers', 'teamActivity', 'teamDetail', 'teamBilling'] },
   // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance (live app UI)
   'project-management': {
     hero: 'projectHero',
