@@ -25,8 +25,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
     hero: 'projectHero',
     sections: ['projectNav', 'projectTasks', 'projectInbox', 'projectViews', 'projectFiles', 'projectTime', 'projectActivity', 'projectReports'],
   },
-  // Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
-  'e-signatures': { hero: 'agreement', sections: ['list:documents', 'agreement', 'list:documents', 'agreement', 'list:documents'] },
+  // Hero: Documents → Create Document → editor → Share → Save (live app UI) · Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
+  'e-signatures': { hero: 'docHero', sections: ['list:documents', 'agreement', 'list:documents', 'agreement', 'list:documents'] },
   // Builder · Field types · Dashboard · Submissions · Share & brand
   'form-builder': { hero: 'list:forms', sections: ['service', 'leadCreate', 'list:forms', 'leadCreate', 'list:forms'] },
   // One dashboard · Assign, tag, notes · AI replies & summaries · Chat to lead
