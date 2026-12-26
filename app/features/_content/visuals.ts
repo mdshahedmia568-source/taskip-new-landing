@@ -51,8 +51,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'embed-widgets': { hero: 'projectShared', sections: ['projectShared', 'list:documents', 'inbox:discussion', 'list:team'] },
   // Revenue · Project health · Services · Workload
   'reporting-analytics': { hero: 'report:revenue', sections: ['report:revenue', 'report:projects', 'report:services', 'report:workload'] },
-  // Revenue/cost/profit · Billing types · Expenses · Profit tracker · Gaps shown · Client view
-  'project-profitability': { hero: 'list:profit', sections: ['report:revenue', 'list:invoices', 'list:expenses', 'list:profit', 'report:projects', 'projectShared'] },
+  // Hero: Profit → period → compare → chart → sort → billing type → a project's Finance tab (live app UI) · Revenue/cost/profit · Billing types · Expenses · Profit tracker · Gaps shown · Client view
+  'project-profitability': { hero: 'profitHero', sections: ['report:revenue', 'list:invoices', 'list:expenses', 'list:profit', 'report:projects', 'projectShared'] },
   // At the budget · Alerts · Refused time · Client approves · Bill later · Policy
   'project-budget-approval': { hero: 'list:profit', sections: ['report:projects', 'list:invoices', 'list:approvals', 'projectShared', 'list:invoices', 'time'] },
 };
