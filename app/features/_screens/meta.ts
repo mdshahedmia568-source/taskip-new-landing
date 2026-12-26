@@ -15,6 +15,12 @@ export type ScreenId =
   | 'dealRecord'
   | 'docHero'
   | 'profitHero'
+  | 'profitFinance'
+  | 'profitBilling'
+  | 'profitExpense'
+  | 'profitCompare'
+  | 'profitGaps'
+  | 'profitClient'
   | 'formHero'
   | 'formBuild'
   | 'formFields'
@@ -112,6 +118,12 @@ export function screenRatio(id: ScreenId): number {
     dealRecord: 1440 / 860,
     docHero: 1600 / 956,
     profitHero: 1600 / 956,
+    profitFinance: 1600 / 956,
+    profitBilling: 1600 / 956,
+    profitExpense: 1600 / 956,
+    profitCompare: 1600 / 956,
+    profitGaps: 1600 / 956,
+    profitClient: 1600 / 956,
     formHero: 1600 / 956,
     formBuild: 1600 / 956,
     formFields: 1600 / 956,

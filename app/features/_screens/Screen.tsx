@@ -61,6 +61,12 @@ const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) =
 const TeamHeroScreen = dynamic(() => import('./TeamAppScreens').then((m) => m.TeamHeroScreen), { ssr: false });
 const DocHeroScreen = dynamic(() => import('./DocAppScreens').then((m) => m.DocHeroScreen), { ssr: false });
 const ProfitHeroScreen = dynamic(() => import('./ProfitAppScreens').then((m) => m.ProfitHeroScreen), { ssr: false });
+const ProfitFinanceScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitFinanceScreen), { ssr: false });
+const ProfitBillingScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitBillingScreen), { ssr: false });
+const ProfitExpenseScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitExpenseScreen), { ssr: false });
+const ProfitCompareScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitCompareScreen), { ssr: false });
+const ProfitGapsScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitGapsScreen), { ssr: false });
+const ProfitClientScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitClientScreen), { ssr: false });
 const FormHeroScreen = dynamic(() => import('./FormAppScreens').then((m) => m.FormHeroScreen), { ssr: false });
 const FormBuildScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormBuildScreen), { ssr: false });
 const FormFieldsScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormFieldsScreen), { ssr: false });
@@ -115,6 +121,12 @@ const FIXED: Record<string, ComponentType> = {
   teamHero: TeamHeroScreen,
   docHero: DocHeroScreen,
   profitHero: ProfitHeroScreen,
+  profitFinance: ProfitFinanceScreen,
+  profitBilling: ProfitBillingScreen,
+  profitExpense: ProfitExpenseScreen,
+  profitCompare: ProfitCompareScreen,
+  profitGaps: ProfitGapsScreen,
+  profitClient: ProfitClientScreen,
   formHero: FormHeroScreen,
   formBuild: FormBuildScreen,
   formFields: FormFieldsScreen,

@@ -271,13 +271,13 @@ const Photos = () => (
 );
 
 export const IMAGES = 'jpg, jpeg, png, gif, svg, webp, bmp';
-export const DropFiles = ({ x, y, w, h = 163, types = IMAGES, note, className = '' }: { x: number; y: number; w: number; h?: number; types?: string; note?: string; className?: string }) => (
+export const DropFiles = ({ x, y, w, h = 163, max = 300, types = IMAGES, note, className = '' }: { x: number; y: number; w: number; h?: number; max?: number; types?: string; note?: string; className?: string }) => (
   <At x={x} y={y} w={w} h={h} className={`flex flex-col items-center rounded-lg border-2 border-dashed px-6 pt-6 text-center text-[12px] leading-[18px] ${className}`} style={{ ...line, background: K.soft, ...muted }}>
     <Photos />
     <span className="text-[16px] leading-6 font-medium" style={{ color: 'rgba(49,46,43,.9)' }}>
       Drop your files or <span style={{ color: P }}>Browse</span>
     </span>
-    <span>Click to upload file &amp; should be under 300 MB</span>
+    <span>Click to upload file &amp; should be under {max} MB</span>
     {note && <span>{note}</span>}
     <span>Allowed File Types: {types}</span>
   </At>

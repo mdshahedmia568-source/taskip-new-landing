@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowDown, Calendar, Check, ChevronDown, ChevronsUpDown, Download, Filter, Plus } from 'lucide-react';
+import { ArrowDown, Calendar, Check, ChevronDown, ChevronsUpDown, Download, Filter, Pencil, Plus, Trash2 } from 'lucide-react';
 import { CURSOR_HIDDEN, at, clickOn, useScript } from '../../(homepage)/_mockups/kit';
 import { At, INPUT_SHADOW, K } from './ServiceAppScreens';
 import { Avatar, P, Stage, scrolled } from './PortalAppParts';
@@ -14,22 +14,24 @@ import { useCur, type Click } from './ProjectStepScreens';
  * then the Finance tab that a project in the table opens. Projects, people and figures are samples.
  */
 
-const muted: CSSProperties = { color: K.muted };
-const line: CSSProperties = { borderColor: K.line };
+export const muted: CSSProperties = { color: K.muted };
+export const line: CSSProperties = { borderColor: K.line };
 const UP = '#21C45D';
 const PANEL: CSSProperties = { ...line, background: K.bg, boxShadow: '0 1px 3px rgba(0,0,0,.08), 0 1px 2px -1px rgba(0,0,0,.08)' };
-const usd = (n: number) => `USD ${n.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+export const usd = (n: number) => `USD ${n.toFixed(2)}`;
+const LOSS = '#EF4444';
+const red = (n: number): CSSProperties | undefined => (n < 0 ? { color: LOSS } : undefined);
 const plus = (n: number) => `${n > 0 ? '+' : ''}${usd(n)}`;
-const pct = (profit: number, rev: number) => (rev ? `${Math.round((profit / rev) * 100)}%` : '-');
+const pct = (profit: number, rev: number) => (rev ? `${Math.round((profit / rev) * 1000) / 10}%` : '-');
 
 /* ── Sample figures ── */
 
 type Billing = 'Hourly' | 'Fixed price' | 'Retainer';
 type Sum = { rev: number; cost: number; inv: number };
 /** `up` is how much more profit the quarter made than the one before it. */
-type Item = { name: string; type: Billing; all: Sum; quarter: Sum; up: number };
-const APP = 'Mobile App MVP';
-const ITEMS: Item[] = [
+export type Item = { name: string; type: Billing; all: Sum; quarter: Sum; up: number; used?: number; planned?: number };
+export const APP = 'Mobile App MVP';
+export const ITEMS: Item[] = [
   { name: 'Website Redesign', type: 'Fixed price', all: { rev: 12000, cost: 6600, inv: 12000 }, quarter: { rev: 6000, cost: 3300, inv: 6000 }, up: 700 },
   { name: APP, type: 'Hourly', all: { rev: 18000, cost: 11700, inv: 16000 }, quarter: { rev: 9000, cost: 5850, inv: 8000 }, up: 850 },
   { name: 'SEO Retainer', type: 'Retainer', all: { rev: 12000, cost: 5400, inv: 12000 }, quarter: { rev: 3000, cost: 1320, inv: 3000 }, up: 0 },
@@ -39,14 +41,15 @@ const ITEMS: Item[] = [
 ];
 
 type Period = 'All time' | 'This quarter';
-type View = { period: Period; compare: boolean; type: Billing | null; sort: 'Profit' | 'Margin'; menu: 'period' | 'type' | null; hot: string | null; over: string | null; y: number };
+type Sort = 'Revenue' | 'Cost' | 'Profit' | 'Margin';
+export type View = { period: Period; compare: boolean; type: Billing | null; sort: Sort; menu: 'period' | 'type' | null; hot: string | null; over: string | null; y: number };
 
 /* ── Filters ── */
 
-const box = 'flex h-10 shrink-0 items-center rounded-md border px-3 text-[14px] leading-5 whitespace-nowrap';
-const white: CSSProperties = { ...line, background: '#fff' };
+export const box = 'flex h-10 shrink-0 items-center rounded-md border px-3 text-[14px] leading-5 whitespace-nowrap';
+export const white: CSSProperties = { ...line, background: '#fff' };
 
-function Menu({ items, value, hot, t }: { items: string[]; value: string; hot: string | null; t: string }) {
+export function Menu({ items, value, hot, t }: { items: string[]; value: string; hot: string | null; t: string }) {
   return (
     <span className="absolute z-20 block rounded-md border p-1" style={{ ...POP, left: 0, top: 44 }}>
       {items.map((l) => (
@@ -59,7 +62,7 @@ function Menu({ items, value, hot, t }: { items: string[]; value: string; hot: s
   );
 }
 
-const DateBox = ({ v }: { v: string }) => (
+export const DateBox = ({ v }: { v: string }) => (
   <span className={`${box} w-[150px] justify-between`} style={{ ...white, boxShadow: INPUT_SHADOW }}>
     {v}
     <Calendar size={14} strokeWidth={2.25} style={{ marginRight: 4 }} />
@@ -183,7 +186,7 @@ function Chart({ data, over }: { data: { name: string; s: Sum }[]; over: string 
 
 /* ── The page ── */
 
-const Panel = ({ title, right, tall, children, className = 'mt-4' }: { title: string; right?: ReactNode; tall?: boolean; children: ReactNode; className?: string }) => (
+export const Panel = ({ title, right, tall, children, className = 'mt-4' }: { title: string; right?: ReactNode; tall?: boolean; children: ReactNode; className?: string }) => (
   <div className={`rounded-[14px] border ${className}`} style={PANEL}>
     <div className="flex items-center justify-between border-b px-5 text-[14px] leading-5 font-semibold" style={{ ...line, height: tall ? 65 : 49 }}>
       {title}
@@ -204,13 +207,14 @@ const COLS: [string, number][] = [
   ['vs planned', 112],
 ];
 
-function ProfitPage({ v }: { v: View }) {
+export function ProfitPage({ v, items = ITEMS }: { v: View; items?: Item[] }) {
   const sum = (i: Item) => (v.period === 'All time' ? i.all : i.quarter);
-  const shown = ITEMS.filter((i) => !v.type || i.type === v.type);
+  const shown = items.filter((i) => !v.type || i.type === v.type);
   const total = (f: (i: Item) => number) => shown.reduce((a, i) => a + f(i), 0);
   const [rev, cost, inv, up] = [total((i) => sum(i).rev), total((i) => sum(i).cost), total((i) => sum(i).inv), total((i) => i.up)];
   const profit = (i: Item) => sum(i).rev - sum(i).cost;
-  const rows = [...shown].sort((a, b) => (v.sort === 'Profit' ? profit(b) - profit(a) : profit(b) / sum(b).rev - profit(a) / sum(a).rev));
+  const by: Record<Sort, (i: Item) => number> = { Revenue: (i) => sum(i).rev, Cost: (i) => sum(i).cost, Profit: profit, Margin: (i) => profit(i) / sum(i).rev };
+  const rows = [...shown].sort((a, b) => by[v.sort](b) - by[v.sort](a));
   const cards: [string, string, number?][] = [
     ['Revenue (USD)', usd(rev), up],
     ['Total cost', usd(cost)],
@@ -241,7 +245,9 @@ function ProfitPage({ v }: { v: View }) {
               <div className="text-[11px] leading-[16.5px] tracking-[.02em] uppercase" style={muted}>
                 {l}
               </div>
-              <div className="mt-0.5 text-[20px] leading-7 font-semibold">{n}</div>
+              <div className="mt-0.5 text-[20px] leading-7 font-semibold" style={l === 'Profit' || l === 'Margin' ? red(rev - cost) : undefined}>
+                {n}
+              </div>
               {v.compare && !!d && (
                 <div className="mt-0.5 text-[12px] leading-[18px]" style={{ color: UP, animation: 'svc-fade .25s ease-out' }}>
                   {plus(d)} vs previous period
@@ -282,7 +288,7 @@ function ProfitPage({ v }: { v: View }) {
                   usd(s.rev),
                   usd(s.cost),
                   <span key="p" className="block font-medium">
-                    {usd(profit(i))}
+                    <span style={red(profit(i))}>{usd(profit(i))}</span>
                     {v.compare && (
                       <span className="block text-[11px] leading-[16.5px] font-normal" style={{ color: UP }}>
                         {plus(i.up)}
@@ -290,8 +296,8 @@ function ProfitPage({ v }: { v: View }) {
                     )}
                   </span>,
                   pct(profit(i), s.rev),
-                  '-',
-                  '-',
+                  i.used === undefined ? '-' : `${i.used}%`,
+                  i.planned === undefined ? '-' : `-${usd(i.planned - s.rev)}`,
                 ];
                 return (
                   <div key={i.name} className="absolute right-0 left-0 flex items-center gap-3 border-t text-[13px] leading-[19.5px]" style={{ ...line, height: h, transform: `translateY(${rows.indexOf(i) * h}px)` }}>
@@ -313,42 +319,118 @@ function ProfitPage({ v }: { v: View }) {
 
 /* ── A project's Finance tab ── */
 
-const PROJECT: Proj = { name: APP, key: 'MAM', status: 'Working', prio: 'High', pct: 64, dates: '01 Sep 2026 – 29 Jan 2027', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 4 };
+export const PROJECT: Proj = { name: APP, key: 'MAM', status: 'Working', prio: 'High', pct: 64, dates: '01 Sep 2026 – 29 Jan 2027', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 4 };
 
-const Figures = ({ items, cols }: { items: [string, string][]; cols: number }) => (
-  <div className="grid gap-3 px-5 py-4" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
-    {items.map(([l, n]) => (
+export type Expense = { date: string; cat: string; desc: string; vendor: string; amt: number };
+/** `team` is name, hours, labor cost and the share of those hours that has a cost rate. */
+export type Finance = {
+  rev: number;
+  labor: number;
+  inv: number;
+  paid: number;
+  planned?: number;
+  expenses?: Expense[];
+  team: [name: string, hours: number, cost: number, costed: number][];
+  costed: number;
+  budget?: { hours: number; maxHours: number; max: number };
+};
+const APP_FINANCE: Finance = {
+  rev: 18000,
+  labor: 11700,
+  inv: 16000,
+  paid: 13000,
+  team: [
+    ['Noah Kim', 131, 6400, 98],
+    ['Lucas Hart', 109, 5300, 98],
+  ],
+  costed: 98,
+};
+
+const Figures = ({ items, cols }: { items: [label: string, value: string, tone?: CSSProperties][]; cols: number }) => (
+  <div className="grid gap-x-3 gap-y-4 px-5 py-4" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+    {items.map(([l, n, tone]) => (
       <div key={l}>
         <div className="text-[12.5px] leading-[18.75px]" style={muted}>
           {l}
         </div>
-        <div className="mt-1.5 text-[16px] leading-6 font-semibold">{n}</div>
+        <div className="mt-1.5 text-[16px] leading-6 font-semibold" style={tone}>
+          {n}
+        </div>
       </div>
     ))}
   </div>
 );
-const Btn = ({ children }: { children: ReactNode }) => (
-  <span className="flex h-9 items-center gap-4 rounded-md px-3 text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
+const Btn = ({ children, t }: { children: ReactNode; t?: string }) => (
+  <span data-t={t} className="flex h-9 items-center gap-4 rounded-md px-3 text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
     {children}
   </span>
 );
 
-function FinanceTab({ y }: { y: number }) {
-  const { rev, cost, inv } = ITEMS[1].all;
+function Budget({ d }: { d: Finance }) {
+  const { hours, maxHours, max } = d.budget!;
+  const bars: [string, number, string][] = [
+    ['Hours', hours / maxHours, `${hours}h of ${maxHours}h`],
+    ['Amount', d.rev / max, `${usd(d.rev)} of ${usd(max)}`],
+  ];
+  return (
+    <Panel
+      title="Budget"
+      className=""
+      right={
+        <span className="text-[12.5px] font-normal" style={muted}>
+          of {maxHours}h planned
+        </span>
+      }
+    >
+      <div className="px-5 py-4 text-[12.5px] leading-[18.75px]" style={muted}>
+        {bars.map(([l, v, of]) => (
+          <div key={l} className="mb-[18px]">
+            <div className="flex items-center justify-between">
+              {l}
+              <span className="text-[13.5px] leading-5 font-semibold" style={{ color: K.fg }}>
+                {Math.round(v * 100)}%
+              </span>
+            </div>
+            <div className="mt-2 h-[7px] overflow-hidden rounded-full" style={{ background: K.soft }}>
+              <div className="h-full origin-left rounded-full" style={{ width: `${v * 100}%`, background: P, animation: 'rp-x 1s cubic-bezier(.3,.9,.4,1)' }} />
+            </div>
+            <div className="mt-[7px] text-[12px] leading-[18px]">{of}</div>
+          </div>
+        ))}
+        <div className="flex h-[34px] items-end justify-between border-t" style={line}>
+          Remaining
+          <span className="text-[14px] leading-5 font-semibold" style={{ color: K.fg }}>
+            {usd(max - d.rev)}
+          </span>
+        </div>
+        <div className="mt-[18px] border-t pt-[13px] text-[12px] leading-[18px]" style={line}>
+          Time can no longer be tracked once the budget is reached.
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+export function FinanceTab({ y, p = PROJECT, d = APP_FINANCE, more }: { y: number; p?: Proj; d?: Finance; more?: boolean }) {
+  const spent = (d.expenses ?? []).reduce((a, e) => a + e.amt, 0);
+  const cost = d.labor + spent;
+  const profit = d.rev - cost;
+  const cols = d.budget ? 2 : 3;
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
       <At x={288} y={187} w={1312} h={769} className="overflow-hidden">
         <div className="absolute" style={{ left: 28, top: 24, width: 1252, ...scrolled(y) }}>
           <Panel title="Profit" className="">
-            <Figures cols={4} items={[['Revenue', usd(rev)], ['Total cost', usd(cost)], ['Profit', usd(rev - cost)], ['Margin', pct(rev - cost, rev)]]} />
+            <Figures cols={4} items={[['Revenue', usd(d.rev)], ['Total cost', usd(cost)], ['Profit', usd(profit), red(profit)], ['Margin', pct(profit, d.rev), red(profit)]]} />
           </Panel>
-          <div className="mt-3.5 grid grid-cols-2 gap-3.5">
+          <div className={`mt-3.5 grid gap-3.5 ${d.budget ? 'grid-cols-3' : 'grid-cols-2'}`}>
             <Panel title="Billing" className="">
-              <Figures cols={3} items={[['Planned', '-'], ['Invoiced', usd(inv)], ['Collected', usd(13000)]]} />
+              <Figures cols={cols} items={[['Planned', d.planned ? usd(d.planned) : '-'], ['Invoiced', usd(d.inv)], ['Collected', usd(d.paid)]]} />
             </Panel>
             <Panel title="Cost" className="">
-              <Figures cols={3} items={[['Labor', usd(cost)], ['Expenses', usd(0)], ['Total cost', usd(cost)]]} />
+              <Figures cols={cols} items={[['Labor', usd(d.labor)], ['Expenses', usd(spent)], ['Total cost', usd(cost)]]} />
             </Panel>
+            {d.budget && <Budget d={d} />}
           </div>
           <Panel title="Budget requests" tall right={<Btn>Request more budget</Btn>} className="mt-3.5">
             <div className="p-5 text-[14px] leading-5" style={muted}>
@@ -360,47 +442,71 @@ function FinanceTab({ y }: { y: number }) {
             tall
             className="mt-3.5"
             right={
-              <Btn>
+              <Btn t="add-expense">
                 <Plus size={16} strokeWidth={2} />
                 Add expense
               </Btn>
             }
           >
-            <div className="px-5 py-6 text-[14px] leading-5" style={muted}>
-              No expenses have been recorded on this project yet.
-            </div>
+            {d.expenses ? (
+              <div className="px-5 py-3">
+                {d.expenses.map((e, i) => (
+                  <div key={e.desc} className={`flex h-[60.5px] items-center gap-3 text-[13px] leading-[19.5px] ${i ? 'border-t' : ''}`} style={{ ...line, ...muted, animation: 'svc-fade .4s ease-out' }}>
+                    <span className="w-24 tabular-nums">{e.date}</span>
+                    <span className="w-28">{e.cat}</span>
+                    <span className="flex-1">
+                      <span style={{ color: K.fg }}>{e.desc}</span> · {e.vendor}
+                    </span>
+                    <span className="w-28 text-right font-medium" style={{ color: K.fg }}>
+                      {usd(e.amt)}
+                    </span>
+                    <span className="flex w-10 justify-center" style={{ color: K.fg }}>
+                      <Pencil size={14} strokeWidth={2} />
+                    </span>
+                    <span className="flex w-10 justify-center" style={{ color: K.danger }}>
+                      <Trash2 size={14} strokeWidth={2} />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="px-5 py-6 text-[14px] leading-5" style={muted}>
+                No expenses have been recorded on this project yet.
+              </div>
+            )}
           </Panel>
           <Panel title="Labor by member" className="mt-3.5">
             <div className="px-5 py-3">
-              {[
-                ['Noah Kim', '130h', 6400],
-                ['Lucas Hart', '108h', 5300],
-              ].map(([n, h, c], i) => (
+              {d.team.map(([n, h, c, share], i) => (
                 <div key={n} className={`flex h-[39.5px] items-center gap-3 text-[13px] leading-[19.5px] ${i ? 'border-t' : ''}`} style={line}>
                   <span className="flex-1">{n}</span>
-                  <span style={muted}>{h}</span>
-                  <span className="w-28 text-right font-medium">{usd(c as number)}</span>
-                  <span className="w-20 text-right text-[12px]" style={{ color: '#F59F0A' }}>
-                    98% costed
+                  <span style={muted}>{h}h</span>
+                  <span className="w-28 text-right font-medium">{usd(c)}</span>
+                  <span data-t={`costed-${n}`} className="w-20 text-right text-[12px]" style={{ color: '#F59F0A' }}>
+                    {share}% costed
                   </span>
                 </div>
               ))}
             </div>
           </Panel>
-          <div className="mt-3.5 rounded-[14px] border px-5 py-3 text-[12.5px] leading-[18.75px]" style={{ ...line, ...muted, background: 'rgba(242,241,237,.4)' }}>
-            Some tracked time has no cost rate, so labor cost is understated. (98% costed)
+          <div data-t="note" className="mt-3.5 rounded-[14px] border px-5 py-3 text-[12.5px] leading-[18.75px]" style={{ ...line, ...muted, background: 'rgba(242,241,237,.4)' }}>
+            Some tracked time has no cost rate, so labor cost is understated. ({d.costed}% costed)
           </div>
         </div>
       </At>
-      <Head p={PROJECT} tab="Finance" />
+      <Head p={p} tab="Finance" more={more} />
     </div>
   );
 }
 
+/** Chart bars and budget meters grow in. */
+export const GROW = '@keyframes rp-y{from{transform:scaleY(0)}to{transform:none}}@keyframes rp-x{from{transform:scaleX(0)}to{transform:none}}';
+
 /* ── The film ── */
 
+export const VIEW: View = { period: 'All time', compare: false, type: null, sort: 'Profit', menu: null, hot: null, over: null, y: 0 };
 type St = View & { finance: boolean };
-const START: St = { period: 'All time', compare: false, type: null, sort: 'Profit', menu: null, hot: null, over: null, y: 0, finance: false };
+const START: St = { ...VIEW, finance: false };
 const END: St = { ...START, period: 'This quarter', compare: true };
 
 export function ProfitHeroScreen() {
@@ -478,7 +584,7 @@ export function ProfitHeroScreen() {
   return (
     <div ref={ref}>
       <Stage shell="team" crumbs={s.finance ? ['Projects', APP] : ['Projects']} cur={cur}>
-        <style>{'@keyframes rp-y{from{transform:scaleY(0)}to{transform:none}}'}</style>
+        <style>{GROW}</style>
         {s.finance ? <FinanceTab y={s.y} /> : <ProfitPage v={s} />}
       </Stage>
     </div>
