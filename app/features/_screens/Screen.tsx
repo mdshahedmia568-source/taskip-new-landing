@@ -61,6 +61,11 @@ const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) =
 const TeamHeroScreen = dynamic(() => import('./TeamAppScreens').then((m) => m.TeamHeroScreen), { ssr: false });
 const DocHeroScreen = dynamic(() => import('./DocAppScreens').then((m) => m.DocHeroScreen), { ssr: false });
 const FormHeroScreen = dynamic(() => import('./FormAppScreens').then((m) => m.FormHeroScreen), { ssr: false });
+const FormBuildScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormBuildScreen), { ssr: false });
+const FormFieldsScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormFieldsScreen), { ssr: false });
+const FormListScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormListScreen), { ssr: false });
+const FormSubmissionsScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormSubmissionsScreen), { ssr: false });
+const FormShareScreen = dynamic(() => import('./FormStepScreens').then((m) => m.FormShareScreen), { ssr: false });
 const DocSignScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocSignScreen), { ssr: false });
 const DocLegalScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocLegalScreen), { ssr: false });
 const DocTemplateScreen = dynamic(() => import('./DocStepScreens').then((m) => m.DocTemplateScreen), { ssr: false });
@@ -109,6 +114,11 @@ const FIXED: Record<string, ComponentType> = {
   teamHero: TeamHeroScreen,
   docHero: DocHeroScreen,
   formHero: FormHeroScreen,
+  formBuild: FormBuildScreen,
+  formFields: FormFieldsScreen,
+  formList: FormListScreen,
+  formSubmissions: FormSubmissionsScreen,
+  formShare: FormShareScreen,
   docSign: DocSignScreen,
   docLegal: DocLegalScreen,
   docTemplate: DocTemplateScreen,

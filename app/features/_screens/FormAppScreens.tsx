@@ -17,13 +17,13 @@ import { BACK, FILE, Ico, MINUS, PLUS } from './DocAppScreens';
 
 const muted: CSSProperties = { color: K.muted };
 const line: CSSProperties = { borderColor: K.line };
-const SHADOW = '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)';
+export const SHADOW = '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)';
 const field: CSSProperties = { ...line, background: '#fff', boxShadow: INPUT_SHADOW };
 
 /* ── Icons (Tabler, as in the app) ── */
 
 const CHECK = ['M9 11l3 3l8 -8', 'M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9'];
-const SLIDERS = ['M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 6l8 0', 'M16 6l4 0', 'M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 12l2 0', 'M10 12l10 0', 'M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 18l11 0', 'M19 18l1 0'];
+export const SLIDERS = ['M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 6l8 0', 'M16 6l4 0', 'M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 12l2 0', 'M10 12l10 0', 'M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 18l11 0', 'M19 18l1 0'];
 const PALETTE: [string, string[]][] = [
   ['Phone', ['M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2']],
   ['Email', ['M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z', 'M3 7l9 6l9 -6']],
@@ -41,26 +41,26 @@ const PALETTE: [string, string[]][] = [
   ['Date Picker', ['M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4', 'M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M15 3v4', 'M7 3v4', 'M3 11h16', 'M18 16.496v1.504l1 1']],
   ['Recaptcha', ['M10 9a2 2 0 1 0 4 0a2 2 0 0 0 -4 0', 'M4 8v-2a2 2 0 0 1 2 -2h2', 'M4 16v2a2 2 0 0 0 2 2h2', 'M16 4h2a2 2 0 0 1 2 2v2', 'M16 20h2a2 2 0 0 0 2 -2v-2', 'M8 16a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2']],
 ];
-const GRIP = [9, 15].flatMap((x) => [5, 12, 19].map((y) => `M${x} ${y}m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`));
-const DOTS = [5, 12, 19].map((x) => `M${x} 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`);
-const FIND = ['M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'];
+export const GRIP = [9, 15].flatMap((x) => [5, 12, 19].map((y) => `M${x} ${y}m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`));
+export const DOTS = [5, 12, 19].map((x) => `M${x} 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`);
+export const FIND = ['M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'];
 const GRID = [
   [4, 4],
   [14, 4],
   [4, 14],
   [14, 14],
 ].map(([x, y]) => `M${x} ${y}m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z`);
-const DESKTOP = ['M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z', 'M7 20h10', 'M9 16v4', 'M15 16v4'];
+export const DESKTOP = ['M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z', 'M7 20h10', 'M9 16v4', 'M15 16v4'];
 const DOWN = ['M6 9l6 6l6 -6'];
-const OPEN = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
-const GEAR = [
+export const OPEN = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
+export const GEAR = [
   'M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z',
   'M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0',
 ];
-const TWO = ['M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z', 'M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'];
-const TRASH = ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'];
+export const TWO = ['M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z', 'M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'];
+export const TRASH = ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'];
 /** The description editor's buttons: x, y, icon. */
-const TEXT_TOOLS: [number, number, string[]][] = [
+export const TEXT_TOOLS: [number, number, string[]][] = [
   [64, 413, ['M7 5h6a3.5 3.5 0 0 1 0 7h-6z', 'M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7']],
   [100, 413, ['M7 20v-16h5.5a4 4 0 0 1 0 9h-5.5']],
   [136, 413, ['M11 5l6 0', 'M7 19l6 0', 'M14 5l-4 14']],
@@ -79,7 +79,8 @@ const TEXT_TOOLS: [number, number, string[]][] = [
 
 /* ── The form list ── */
 
-const ROWS: [string, number, string][] = [
+export type FormRow = [name: string, submissions: number, created: string];
+const ROWS: FormRow[] = [
   ['New Client Intake', 24, '18-Dec-2026, 10:24:16'],
   ['Website Project Brief', 17, '09-Dec-2026, 03:41:52'],
   ['Customer Feedback', 32, '27-Nov-2026, 11:08:30'],
@@ -88,16 +89,19 @@ const ROWS: [string, number, string][] = [
 ];
 const Box = () => <span className="block h-4 w-4 rounded border" style={line} />;
 
-function FormList() {
-  const end = 229 + ROWS.length * 44 + 28;
+export function FormList({ rows = ROWS, q = '', typing }: { rows?: FormRow[]; q?: string; typing?: boolean }) {
+  const end = 229 + rows.length * 44 + 28;
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
       <At x={308} y={93} className="text-[24px] leading-8 font-semibold">
         Forms
       </At>
-      <At x={308} y={147} w={236} h={32} className="flex items-center gap-2 rounded-[7px] border px-2 text-[13px]" style={{ ...line, ...muted }}>
+      <At x={308} y={147} w={236} h={32} t="search" className="flex items-center gap-2 rounded-[7px] border px-2 text-[13px]" style={{ ...line, ...muted }}>
         <Ico d={FIND} size={14} />
-        Search forms...
+        <span style={{ color: q ? K.fg : undefined }}>
+          {q || (typing ? '' : 'Search forms...')}
+          <Caret on={!!typing} />
+        </span>
       </At>
       <At x={1458.3} y={147} w={121.7} h={32} t="create" className="flex items-center justify-center gap-1.5 rounded-[7px] text-[13px] font-medium" style={{ background: P, color: K.onPri }}>
         <Ico d={PLUS} size={15} />
@@ -121,8 +125,8 @@ function FormList() {
           </At>
         ))}
       </At>
-      {ROWS.map(([n, c, d], i) => (
-        <At key={n} x={308} y={229 + i * 44} w={1272} h={44} className={`text-[14px] leading-5 ${i < ROWS.length - 1 ? 'border-b' : ''}`} style={line}>
+      {rows.map(([n, c, d], i) => (
+        <At key={n} x={308} y={229 + i * 44} w={1272} h={44} className={`text-[14px] leading-5 ${i < rows.length - 1 ? 'border-b' : ''}`} style={line}>
           <At x={12} y={12}>
             <Box />
           </At>
@@ -130,21 +134,21 @@ function FormList() {
             {n}
           </At>
           <At x={379} y={12}>{c}</At>
-          <At x={600} y={8} w={82} h={28} className="flex items-center justify-between rounded px-2 text-[12px] font-medium" style={{ background: K.okBg, color: K.ok }}>
+          <At x={600} y={8} w={82} h={28} t={`status-${i}`} className="flex items-center justify-between rounded px-2 text-[12px] font-medium" style={{ background: K.okBg, color: K.ok }}>
             Publish
             <Ico d={DOWN} />
           </At>
           <At x={828} y={12} className="whitespace-nowrap">
             {d}
           </At>
-          <At x={1220} y={14}>
+          <At x={1220} y={14} t={`more-${i}`}>
             <Ico d={DOTS} />
           </At>
         </At>
       ))}
       <At x={308} y={end} w={1272} h={48} className="border-t text-[12.5px]" style={{ ...line, ...muted }}>
         <At x={16} y={14}>
-          1–{ROWS.length} of {ROWS.length}
+          1–{rows.length} of {rows.length}
         </At>
         <At x={934} y={14} className="whitespace-nowrap">
           Rows per page
@@ -198,14 +202,14 @@ const StartDialog = ({ hot }: { hot: boolean }) => (
   </Dialog>
 );
 
-const Label = ({ x, y, children, req }: { x: number; y: number; children: ReactNode; req?: boolean }) => (
+export const Label = ({ x, y, children, req }: { x: number; y: number; children: ReactNode; req?: boolean }) => (
   <At x={x} y={y} className="text-[14px] leading-[17px] font-medium whitespace-nowrap">
     {children}
     {req && <span style={{ color: K.danger }}> *</span>}
   </At>
 );
 /** A text input: its value, or its placeholder. */
-function Input({ x, y, w, v, ph = '', on, t }: { x: number; y: number; w: number; v?: string; ph?: string; on?: boolean; t?: string }) {
+export function Input({ x, y, w, v, ph = '', on, t }: { x: number; y: number; w: number; v?: string; ph?: string; on?: boolean; t?: string }) {
   return (
     <At x={x} y={y} w={w} h={40} t={t} className="flex items-center overflow-hidden rounded-md border px-3 text-[14px] whitespace-nowrap" style={{ ...field, color: v ? K.fg : K.muted }}>
       {v || (on ? '' : ph)}
@@ -214,8 +218,8 @@ function Input({ x, y, w, v, ph = '', on, t }: { x: number; y: number; w: number
   );
 }
 
-const TITLE = 'Client Project Brief';
-const ABOUT = 'Tell us about your project.';
+export const TITLE = 'Client Project Brief';
+export const ABOUT = 'Tell us about your project.';
 
 const NewDialog = ({ title, about, on }: { title: string; about: string; on: string | null }) => (
   <Dialog title="Create New Form" h={564}>
@@ -266,18 +270,20 @@ const Photos = () => (
   </svg>
 );
 
-const DropFiles = ({ x, y, w }: { x: number; y: number; w: number }) => (
-  <At x={x} y={y} w={w} h={163} className="flex flex-col items-center rounded-lg border-2 border-dashed pt-6 text-[12px] leading-[18px]" style={{ ...line, background: K.soft, ...muted }}>
+export const IMAGES = 'jpg, jpeg, png, gif, svg, webp, bmp';
+export const DropFiles = ({ x, y, w, h = 163, types = IMAGES, note, className = '' }: { x: number; y: number; w: number; h?: number; types?: string; note?: string; className?: string }) => (
+  <At x={x} y={y} w={w} h={h} className={`flex flex-col items-center rounded-lg border-2 border-dashed px-6 pt-6 text-center text-[12px] leading-[18px] ${className}`} style={{ ...line, background: K.soft, ...muted }}>
     <Photos />
     <span className="text-[16px] leading-6 font-medium" style={{ color: 'rgba(49,46,43,.9)' }}>
       Drop your files or <span style={{ color: P }}>Browse</span>
     </span>
     <span>Click to upload file &amp; should be under 300 MB</span>
-    <span>Allowed File Types: jpg, jpeg, png, gif, svg, webp, bmp</span>
+    {note && <span>{note}</span>}
+    <span>Allowed File Types: {types}</span>
   </At>
 );
 
-function Select({ x, y, w, v, ph, focus, t }: { x: number; y: number; w: number; v?: string; ph: string; focus?: boolean; t?: string }) {
+export function Select({ x, y, w, v, ph, focus, t }: { x: number; y: number; w: number; v?: string; ph: string; focus?: boolean; t?: string }) {
   return (
     <At x={x} y={y} w={w} h={38} t={t} className="flex items-center rounded border bg-white pl-2.5 text-[16px]" style={{ borderColor: focus ? '#2684FF' : '#CCCCCC', boxShadow: focus ? '0 0 0 1px #2684FF' : undefined, color: v ? K.fg : '#808080' }}>
       <span className="flex-1">{v || ph}</span>
@@ -289,7 +295,7 @@ function Select({ x, y, w, v, ph, focus, t }: { x: number; y: number; w: number;
   );
 }
 
-function Palette({ hot, scroll }: { hot: string | null; scroll: number }) {
+export function Palette({ hot, scroll }: { hot: string | null; scroll: number }) {
   return (
     <div className="absolute inset-0" style={scrolled(scroll)}>
       <At x={8} y={24} w={264} h={796} className="rounded-lg text-[14px] leading-5 font-medium" style={{ background: K.soft }}>
@@ -310,7 +316,7 @@ function Palette({ hot, scroll }: { hot: string | null; scroll: number }) {
   );
 }
 
-const Switch = ({ x, y, on }: { x: number; y: number; on?: boolean }) => (
+export const Switch = ({ x, y, on }: { x: number; y: number; on?: boolean }) => (
   <At x={x} y={y} w={44} h={24} className="rounded-full" style={{ background: on ? P : K.line }}>
     <At x={on ? 22 : 2} y={2} w={20} h={20} className="rounded-full" style={{ background: K.bg, boxShadow: SHADOW }} />
   </At>
@@ -382,7 +388,7 @@ function FieldSettings({ f }: { f: Settings }) {
   );
 }
 
-const Zone = ({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: ReactNode }) => (
+export const Zone = ({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: ReactNode }) => (
   <At x={x} y={y} w={w} h={h} className="flex items-center justify-center rounded border-2 border-dashed text-[16px]" style={{ background: '#DFFFF8', borderColor: '#00F4BB', ...muted }}>
     {children}
   </At>
@@ -445,6 +451,45 @@ function Canvas({ fields, label, over, tools }: { fields: Kind[]; label: string;
   );
 }
 
+export const DEVICE = {
+  Desktop: DESKTOP,
+  Tablet: ['M5 4a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1v-16z', 'M11 17a1 1 0 1 0 2 0a1 1 0 0 0 -2 0'],
+  Mobile: ['M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z', 'M11 4h2', 'M12 17v.01'],
+};
+export type Device = keyof typeof DEVICE;
+const DEVICE_W: Record<Device, number> = { Desktop: 145.4, Tablet: 134, Mobile: 135 };
+
+/** The bar over the builder: back, the form's name, the preview size and save. */
+export function BuilderBar({ device = 'Desktop' }: { device?: Device }) {
+  return (
+    <At x={288} y={73} w={1312} h={73} className="border-b text-[14px] font-medium" style={{ ...line, background: K.bg }}>
+      <At x={50} y={16} w={95} h={40} className="flex items-center gap-2 rounded-md border px-4" style={line}>
+        <Ico d={BACK} size={20} />
+        Back
+      </At>
+      <At x={161} y={24} className="text-[16px] leading-6 font-normal whitespace-nowrap" style={{ color: '#008E6D' }}>
+        {TITLE}
+      </At>
+      <At x={1067.9 - DEVICE_W[device]} y={16} w={DEVICE_W[device]} h={40} t="device" className="flex items-center justify-between rounded-md border bg-white px-4" style={{ ...line, ...muted }}>
+        <span className="flex items-center gap-2">
+          <Ico d={DEVICE[device]} />
+          {device}
+        </span>
+        <Ico d={DOWN} />
+      </At>
+      <At x={1084} y={16} w={178} h={40} className="flex overflow-hidden rounded-md" style={{ background: P, color: K.onPri }}>
+        <span data-t="save" className="flex w-32 items-center justify-center">
+          Save Changes
+        </span>
+        <span className="w-0.5" style={{ background: '#00F4BB' }} />
+        <span data-t="more" className="flex w-12 items-center justify-center">
+          <Ico d={DOWN} />
+        </span>
+      </At>
+    </At>
+  );
+}
+
 function Builder({ s }: { s: S }) {
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
@@ -454,31 +499,7 @@ function Builder({ s }: { s: S }) {
         </At>
         <Canvas fields={s.fields} label={s.label} over={!!s.drag?.over} tools={s.tools} />
       </At>
-      <At x={288} y={73} w={1312} h={73} className="border-b text-[14px] font-medium" style={{ ...line, background: K.bg }}>
-        <At x={50} y={16} w={95} h={40} className="flex items-center gap-2 rounded-md border px-4" style={line}>
-          <Ico d={BACK} size={20} />
-          Back
-        </At>
-        <At x={161} y={24} className="text-[16px] leading-6 font-normal whitespace-nowrap" style={{ color: '#008E6D' }}>
-          {TITLE}
-        </At>
-        <At x={922.5} y={16} w={145.4} h={40} className="flex items-center justify-between rounded-md border bg-white px-4" style={{ ...line, ...muted }}>
-          <span className="flex items-center gap-2">
-            <Ico d={DESKTOP} />
-            Desktop
-          </span>
-          <Ico d={DOWN} />
-        </At>
-        <At x={1084} y={16} w={178} h={40} className="flex overflow-hidden rounded-md" style={{ background: P, color: K.onPri }}>
-          <span data-t="save" className="flex w-32 items-center justify-center">
-            Save Changes
-          </span>
-          <span className="w-0.5" style={{ background: '#00F4BB' }} />
-          <span data-t="more" className="flex w-12 items-center justify-center">
-            <Ico d={DOWN} />
-          </span>
-        </At>
-      </At>
+      <BuilderBar />
       {s.menu && (
         <At x={1408} y={133} w={142.4} h={90} className="z-20 rounded-md border p-2 text-[14px] font-medium" style={{ ...POP, ...muted }}>
           <span data-t="preview" className="flex h-9 items-center gap-2 rounded p-2 whitespace-nowrap" style={{ background: s.menu === 'hot' ? '#EEECE8' : undefined }}>
