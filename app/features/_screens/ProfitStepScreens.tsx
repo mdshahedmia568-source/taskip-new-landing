@@ -23,7 +23,7 @@ import { APP, DateBox, FinanceTab, GROW, ITEMS, Menu, Panel, ProfitPage, VIEW, b
 type Tools = { k: Script; click: Click; point: (id: string, wait: number, dx?: number) => Promise<void>; el: HTMLDivElement | null };
 
 /** State, pointer and loop for one film. */
-function useFilm<S extends object>(start: S, end: S, run: (t: Tools, set: (p: Partial<S>) => void) => Promise<void>) {
+export function useFilm<S extends object>(start: S, end: S, run: (t: Tools, set: (p: Partial<S>) => void) => Promise<void>) {
   const ref = useRef<HTMLDivElement>(null);
   const [s, setS] = useState(end);
   const [cur, setCur] = useCur();
@@ -56,7 +56,7 @@ function useFilm<S extends object>(start: S, end: S, run: (t: Tools, set: (p: Pa
 }
 
 /** Moves to an option in an open list, lights it and picks it. */
-async function choose({ k, click, point }: Tools, id: string, light: () => void) {
+export async function choose({ k, click, point }: Tools, id: string, light: () => void) {
   await point(id, 550);
   light();
   await k.wait(250);
@@ -200,8 +200,15 @@ function General({ p }: { p: Proj }) {
   );
 }
 
-type Bill = { type: string; rate: string; cost: string; contract: string; menu: boolean; hot: string | null; focus: 'cost' | 'contract' | null };
-const BILL: Bill = { type: 'Hourly', rate: '75', cost: '', contract: '', menu: false, hot: null, focus: null };
+/** What happens when the budget is reached, with the line shown under the choice. */
+export const LIMITS = {
+  'Hard limit': 'Time can no longer be tracked once the budget is reached.',
+  'Limited overrun': 'Time can go over the budget by the percent below, then stops.',
+  'Warn only': 'Time is never stopped. People are told as the budget is used up.',
+};
+export type Limit = keyof typeof LIMITS;
+export type Bill = { type: string; rate: string; cost: string; contract: string; menu: boolean; hot: string | null; focus: 'cost' | 'contract' | 'hours' | null; hours: string; limit: Limit; lMenu: boolean };
+export const BILL: Bill = { type: 'Hourly', rate: '75', cost: '', contract: '', menu: false, hot: null, focus: null, hours: '', limit: 'Hard limit', lMenu: false };
 const TYPES = ['Hourly', 'Fixed Price', 'Retainer', 'Non-billable', 'Internal'];
 const soft: CSSProperties = { background: 'rgba(242,241,237,.3)' };
 const cap = 'text-[11.5px] leading-[17.25px] font-semibold tracking-[.03em] uppercase';
@@ -236,11 +243,37 @@ function Billing({ b }: { b: Bill }) {
         Budget
       </At>
       <At x={20} y={627} w={962} h={301} className="rounded-lg" style={soft} />
-      <Field x={34} y={641} w={461} l="Maximum hours" ph="No limit" />
+      <Field x={34} y={641} w={461} l="Maximum hours" v={b.hours} ph="No limit" focus={b.focus === 'hours'} t="hours" />
       <Field x={507} y={641} w={461} l="Maximum billable amount" ph="No limit" />
       <At x={34} y={713} className={label}>
         Alert thresholds
       </At>
+      <At x={34} y={737} w={64} h={24} className="flex items-center rounded-full border bg-white px-3 text-[11.5px]" style={{ ...line, ...muted }}>
+        + Add
+      </At>
+      <At x={34} y={767} className="flex gap-3 text-[11.5px] leading-[17.25px] underline underline-offset-2" style={muted}>
+        <span>50%</span>
+        <span>80%</span>
+        <span>100%</span>
+      </At>
+      <Field x={34} y={796} w={461} l="When the budget is reached" v={b.limit} kind="select" t="limit" />
+      {b.limit === 'Limited overrun' && <Field x={507} y={796} w={461} l="Allowed overrun (%)" v="10" />}
+      <At x={34} y={864} className="text-[12px] leading-[18px] whitespace-nowrap" style={muted}>
+        {LIMITS[b.limit]}
+      </At>
+      <At x={884} y={894} t="save-budget" className="text-[14px] leading-5 font-medium whitespace-nowrap" style={{ color: P }}>
+        Save budget
+      </At>
+      {b.lMenu && (
+        <At x={34} y={860} w={463} className="z-20 rounded-md border p-1" style={POP}>
+          {(Object.keys(LIMITS) as Limit[]).map((l) => (
+            <div key={l} data-t={`l-${l}`} className="relative flex h-8 items-center rounded pl-8 text-[14px] leading-5" style={{ background: (b.hot ?? b.limit) === l ? '#EEECE8' : undefined }}>
+              {b.limit === l && <Check size={16} strokeWidth={2} className="absolute" style={{ left: 7 }} />}
+              {l}
+            </div>
+          ))}
+        </At>
+      )}
       {b.menu && (
         <At x={34} y={182} w={461} className="z-20 rounded-md border p-1" style={POP}>
           {TYPES.map((l) => (
@@ -322,7 +355,7 @@ function Access({ shared }: { shared: boolean }) {
   );
 }
 
-function SettingsTab({ p, at: section, y = 0, bill = BILL, shared = false }: { p: Proj; at: Section; y?: number; bill?: Bill; shared?: boolean }) {
+export function SettingsTab({ p, at: section, y = 0, bill = BILL, shared = false }: { p: Proj; at: Section; y?: number; bill?: Bill; shared?: boolean }) {
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
       {NAV.map(([l, I], i) => (
@@ -335,7 +368,17 @@ function SettingsTab({ p, at: section, y = 0, bill = BILL, shared = false }: { p
         <div key={section} className="absolute" style={{ left: 8, top: section === 'General' ? 24 : 0, animation: 'svc-fade .25s ease-out' }}>
           <div style={scrolled(y)}>
             {section === 'General' && <General p={p} />}
-            {section === 'Billing & budget' && <Billing b={bill} />}
+            {section === 'Billing & budget' && (
+              <>
+                <Billing b={bill} />
+                {/* Only the top of the next card is ever in view. */}
+                <At x={0} y={970}>
+                  <Card title="Time tracking" h={301}>
+                    {null}
+                  </Card>
+                </At>
+              </>
+            )}
             {section === 'Access & client portal' && <Access shared={shared} />}
           </div>
         </div>

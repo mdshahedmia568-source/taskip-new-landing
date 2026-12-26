@@ -53,8 +53,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'reporting-analytics': { hero: 'report:revenue', sections: ['report:revenue', 'report:projects', 'report:services', 'report:workload'] },
   // Hero: Profit → period → compare → chart → sort → billing type → a project's Finance tab · Finance tab, profit and loss · Billing type → revenue · Add expense → Expenses page · Profit page · Time with no cost rate · Show finances to client (all live app UI)
   'project-profitability': { hero: 'profitHero', sections: ['profitFinance', 'profitBilling', 'profitExpense', 'profitCompare', 'profitGaps', 'profitClient'] },
-  // At the budget · Alerts · Refused time · Client approves · Bill later · Policy
-  'project-budget-approval': { hero: 'list:profit', sections: ['report:projects', 'list:invoices', 'list:approvals', 'projectShared', 'list:invoices', 'time'] },
+  // Hero: Billing & budget → maximum hours → budget limit → Timesheet → refused timer → Request more → Finance tab, waiting for the client (live app UI) · At the budget · Alerts · Refused time · Client approves · Bill later · Policy
+  'project-budget-approval': { hero: 'budgetHero', sections: ['report:projects', 'list:invoices', 'list:approvals', 'projectShared', 'list:invoices', 'time'] },
 };
 
 export const DEFAULT_VISUALS = { hero: 'tour' as ScreenId, sections: ['projectClose', 'pipeline', 'invoicePaid', 'inbox:discussion'] as ScreenId[] };

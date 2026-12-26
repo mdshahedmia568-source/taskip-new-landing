@@ -699,7 +699,7 @@ export function Head({ view, p = NEW, tab = 'Tasks', more, x: X0 = 316, children
           </span>
         </div>
       </At>
-      {!more && tab !== 'Finance' && (
+      {!more && tab !== 'Finance' && tab !== 'Timesheet' && (
         <>
           <At x={1467} y={154} w={1} h={28} style={{ background: K.line }} />
           <At x={1480} y={154} w={91} h={28} className="flex items-center justify-between rounded-[7px] border px-2.5 text-[12.5px]" style={{ borderColor: K.line, color: K.muted }}>

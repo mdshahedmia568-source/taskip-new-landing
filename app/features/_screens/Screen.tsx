@@ -60,6 +60,7 @@ const QuoteBrandScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => 
 const QuoteConvertScreen = dynamic(() => import('./QuoteFlowScreens').then((m) => m.QuoteConvertScreen), { ssr: false });
 const TeamHeroScreen = dynamic(() => import('./TeamAppScreens').then((m) => m.TeamHeroScreen), { ssr: false });
 const DocHeroScreen = dynamic(() => import('./DocAppScreens').then((m) => m.DocHeroScreen), { ssr: false });
+const BudgetHeroScreen = dynamic(() => import('./BudgetAppScreens').then((m) => m.BudgetHeroScreen), { ssr: false });
 const ProfitHeroScreen = dynamic(() => import('./ProfitAppScreens').then((m) => m.ProfitHeroScreen), { ssr: false });
 const ProfitFinanceScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitFinanceScreen), { ssr: false });
 const ProfitBillingScreen = dynamic(() => import('./ProfitStepScreens').then((m) => m.ProfitBillingScreen), { ssr: false });
@@ -120,6 +121,7 @@ const FIXED: Record<string, ComponentType> = {
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
   docHero: DocHeroScreen,
+  budgetHero: BudgetHeroScreen,
   profitHero: ProfitHeroScreen,
   profitFinance: ProfitFinanceScreen,
   profitBilling: ProfitBillingScreen,

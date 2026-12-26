@@ -332,7 +332,9 @@ export type Finance = {
   expenses?: Expense[];
   team: [name: string, hours: number, cost: number, costed: number][];
   costed: number;
-  budget?: { hours: number; maxHours: number; max: number };
+  budget?: { hours: number; maxHours: number; max?: number };
+  /** A budget request that waits for the client. */
+  request?: { extra: string; why: string };
 };
 const APP_FINANCE: Finance = {
   rev: 18000,
@@ -370,7 +372,7 @@ function Budget({ d }: { d: Finance }) {
   const { hours, maxHours, max } = d.budget!;
   const bars: [string, number, string][] = [
     ['Hours', hours / maxHours, `${hours}h of ${maxHours}h`],
-    ['Amount', d.rev / max, `${usd(d.rev)} of ${usd(max)}`],
+    ...(max ? [['Amount', d.rev / max, `${usd(d.rev)} of ${usd(max)}`] as [string, number, string]] : []),
   ];
   return (
     <Panel
@@ -397,12 +399,14 @@ function Budget({ d }: { d: Finance }) {
             <div className="mt-[7px] text-[12px] leading-[18px]">{of}</div>
           </div>
         ))}
-        <div className="flex h-[34px] items-end justify-between border-t" style={line}>
-          Remaining
-          <span className="text-[14px] leading-5 font-semibold" style={{ color: K.fg }}>
-            {usd(max - d.rev)}
-          </span>
-        </div>
+        {!!max && (
+          <div className="flex h-[34px] items-end justify-between border-t" style={line}>
+            Remaining
+            <span className="text-[14px] leading-5 font-semibold" style={{ color: K.fg }}>
+              {usd(max - d.rev)}
+            </span>
+          </div>
+        )}
         <div className="mt-[18px] border-t pt-[13px] text-[12px] leading-[18px]" style={line}>
           Time can no longer be tracked once the budget is reached.
         </div>
@@ -433,9 +437,20 @@ export function FinanceTab({ y, p = PROJECT, d = APP_FINANCE, more }: { y: numbe
             {d.budget && <Budget d={d} />}
           </div>
           <Panel title="Budget requests" tall right={<Btn>Request more budget</Btn>} className="mt-3.5">
-            <div className="p-5 text-[14px] leading-5" style={muted}>
-              No request is waiting for the client.
-            </div>
+            {d.request ? (
+              <div className="flex h-20 items-center justify-between px-5 text-[13px] leading-[19.5px]" style={{ animation: 'svc-fade .4s ease-out' }}>
+                <span>
+                  Waiting for the client: <span className="font-medium">+{d.request.extra}h</span> <span style={muted}>· {d.request.why}</span>
+                </span>
+                <span className="flex h-9 items-center rounded-md border px-3 text-[14px] font-medium" style={white}>
+                  Cancel request
+                </span>
+              </div>
+            ) : (
+              <div className="p-5 text-[14px] leading-5" style={muted}>
+                No request is waiting for the client.
+              </div>
+            )}
           </Panel>
           <Panel
             title="Expenses"
