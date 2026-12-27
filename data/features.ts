@@ -1864,7 +1864,7 @@ export const FEATURES: Feature[] = [
     name: 'Support Tickets',
     category: 'Communication',
     related: ['email-management', 'whatsapp', 'client-portal', 'workflow-automation', 'reporting-analytics'],
-    updatedAt: '2026-10-15',
+    updatedAt: '2026-12-27',
     extraSections: [
       {
         heading: 'Taskip Support Tickets vs a Full Helpdesk (Zendesk, Freshdesk)',

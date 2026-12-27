@@ -39,8 +39,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'team-chat': { hero: 'inbox:discussion', sections: ['inbox:discussion', 'projectShared', 'taspi', 'list:team'] },
   // Hero: Bookings → Meeting types → New meeting type → Copy Link · Booking page → booked · Time zones · Reminders & reschedule · Booking form → answers · Layout & accent (live app UI)
   'meeting-scheduler': { hero: 'bookingHero', sections: ['bookingShare', 'bookingZones', 'bookingRemind', 'bookingForm', 'bookingBrand'] },
-  // Full context · Email replies · Private notes · To resolution · Email to ticket
-  'support-tickets': { hero: 'list:tickets', sections: ['list:tickets', 'inbox:email', 'inbox:discussion', 'list:tickets', 'inbox:email'] },
+  // Hero: Tickets → Create New Ticket → ticket page → priority & status → private note → Send and Close (live app UI) · Full context · Email replies · Private notes · To resolution · Email to ticket
+  'support-tickets': { hero: 'ticketHero', sections: ['list:tickets', 'inbox:email', 'inbox:discussion', 'list:tickets', 'inbox:email'] },
   // Build · Conditions & delays · Timeline · External services
   'workflow-automation': { hero: 'workflow', sections: ['workflow', 'pipeline', 'leadTimeline', 'integrations'] },
   // Every module · Moves work forward · Drafts & summaries · Cross-module answers
