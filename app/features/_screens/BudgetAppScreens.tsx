@@ -133,7 +133,7 @@ function Day({ d, y }: { d: (typeof DAYS)[number]; y: number }) {
   );
 }
 
-function Timesheet() {
+export function Timesheet() {
   const stats: [string, ReactNode, number][] = [
     ['Tracked', `${HOURS}h`, 316],
     [
@@ -226,7 +226,7 @@ const PROJECTS: [string, string][] = [
   ['Mobile App MVP', 'Northwind Co.'],
   ['Brand Identity', 'Lumen Studio'],
 ];
-type Pop = { track: boolean; pick: boolean; hot: string | null; project: string | null };
+export type Pop = { track: boolean; pick: boolean; hot: string | null; project: string | null };
 
 const Select = ({ y, t, v, ph }: { y: number; t?: string; v?: string | null; ph: string }) => (
   <At x={1012} y={y} w={326} h={40} t={t} className="flex items-center justify-between rounded-md border bg-white px-4 text-[14px]" style={{ ...line, color: v ? K.fg : K.muted }}>
@@ -235,7 +235,7 @@ const Select = ({ y, t, v, ph }: { y: number; t?: string; v?: string | null; ph:
   </At>
 );
 
-function TrackTime({ s }: { s: Pop }) {
+export function TrackTime({ s }: { s: Pop }) {
   const small = 'text-[12px] leading-[18px] whitespace-nowrap';
   const section = 'text-[11px] leading-[16.5px] font-semibold tracking-[.03em] uppercase whitespace-nowrap';
   const foot = s.project ? 417 : 337;
@@ -346,7 +346,7 @@ function TrackTime({ s }: { s: Pop }) {
 }
 
 /** The timer did not start. */
-function Refused() {
+export function Refused() {
   return (
     <At
       x={1276}
@@ -425,7 +425,7 @@ function AskClient({ s }: { s: Ask }) {
 /* ── The film ── */
 
 /** Finance counts the 30 approved hours; the drafts join once they are approved. */
-const FINANCE: Finance = {
+export const FINANCE: Finance = {
   rev: 30 * RATE,
   labor: 1470,
   inv: 1500,

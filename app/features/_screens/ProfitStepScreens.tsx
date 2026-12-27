@@ -207,7 +207,7 @@ export const LIMITS = {
   'Warn only': 'Time is never stopped. People are told as the budget is used up.',
 };
 export type Limit = keyof typeof LIMITS;
-export type Bill = { type: string; rate: string; cost: string; contract: string; menu: boolean; hot: string | null; focus: 'cost' | 'contract' | 'hours' | null; hours: string; limit: Limit; lMenu: boolean };
+export type Bill = { type: string; rate: string; cost: string; contract: string; menu: boolean; hot: string | null; focus: 'cost' | 'contract' | 'hours' | 'amount' | null; hours: string; amount?: string; limit: Limit; lMenu: boolean };
 export const BILL: Bill = { type: 'Hourly', rate: '75', cost: '', contract: '', menu: false, hot: null, focus: null, hours: '', limit: 'Hard limit', lMenu: false };
 const TYPES = ['Hourly', 'Fixed Price', 'Retainer', 'Non-billable', 'Internal'];
 const soft: CSSProperties = { background: 'rgba(242,241,237,.3)' };
@@ -244,7 +244,7 @@ function Billing({ b }: { b: Bill }) {
       </At>
       <At x={20} y={627} w={962} h={301} className="rounded-lg" style={soft} />
       <Field x={34} y={641} w={461} l="Maximum hours" v={b.hours} ph="No limit" focus={b.focus === 'hours'} t="hours" />
-      <Field x={507} y={641} w={461} l="Maximum billable amount" ph="No limit" />
+      <Field x={507} y={641} w={461} l="Maximum billable amount" v={b.amount} ph="No limit" focus={b.focus === 'amount'} t="amount" />
       <At x={34} y={713} className={label}>
         Alert thresholds
       </At>

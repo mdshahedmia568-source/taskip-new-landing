@@ -332,9 +332,14 @@ export type Finance = {
   expenses?: Expense[];
   team: [name: string, hours: number, cost: number, costed: number][];
   costed: number;
-  budget?: { hours: number; maxHours: number; max?: number };
+  /** `over` is the allowed overrun in percent, `note` the line on what happens at the budget. */
+  budget?: { hours: number; maxHours: number; max?: number; over?: number; note?: string };
   /** A budget request that waits for the client. */
-  request?: { extra: string; why: string };
+  request?: { extra: string; why: string; money?: boolean };
+  /** An approved request that waits for its invoice to be paid. */
+  paying?: { extra: string; invoice: string; status: string };
+  /** An approved request. */
+  done?: { extra: string; by: string; note?: string; invoice?: string };
 };
 const APP_FINANCE: Finance = {
   rev: 18000,
@@ -369,7 +374,8 @@ const Btn = ({ children, t }: { children: ReactNode; t?: string }) => (
 );
 
 function Budget({ d }: { d: Finance }) {
-  const { hours, maxHours, max } = d.budget!;
+  const { hours, maxHours, max, over = 0, note = 'Time can no longer be tracked once the budget is reached.' } = d.budget!;
+  const full = 1 + over / 100;
   const bars: [string, number, string][] = [
     ['Hours', hours / maxHours, `${hours}h of ${maxHours}h`],
     ...(max ? [['Amount', d.rev / max, `${usd(d.rev)} of ${usd(max)}`] as [string, number, string]] : []),
@@ -393,8 +399,9 @@ function Budget({ d }: { d: Finance }) {
                 {Math.round(v * 100)}%
               </span>
             </div>
-            <div className="mt-2 h-[7px] overflow-hidden rounded-full" style={{ background: K.soft }}>
-              <div className="h-full origin-left rounded-full" style={{ width: `${v * 100}%`, background: P, animation: 'rp-x 1s cubic-bezier(.3,.9,.4,1)' }} />
+            <div className="relative mt-2 h-[7px] overflow-hidden rounded-full" style={{ background: K.soft }}>
+              <div className="h-full origin-left rounded-full" style={{ width: `${Math.min(v / full, 1) * 100}%`, background: v >= 1 ? LOSS : v >= 0.8 ? '#F59F0A' : P, animation: 'rp-x 1s cubic-bezier(.3,.9,.4,1)' }} />
+              {over > 0 && <span className="absolute inset-y-0 w-px" style={{ left: `${100 / full}%`, background: 'rgba(49,46,43,.6)' }} />}
             </div>
             <div className="mt-[7px] text-[12px] leading-[18px]">{of}</div>
           </div>
@@ -403,12 +410,12 @@ function Budget({ d }: { d: Finance }) {
           <div className="flex h-[34px] items-end justify-between border-t" style={line}>
             Remaining
             <span className="text-[14px] leading-5 font-semibold" style={{ color: K.fg }}>
-              {usd(max - d.rev)}
+              {usd(Math.max(max - d.rev, 0))}
             </span>
           </div>
         )}
         <div className="mt-[18px] border-t pt-[13px] text-[12px] leading-[18px]" style={line}>
-          Time can no longer be tracked once the budget is reached.
+          {note}
         </div>
       </div>
     </Panel>
@@ -436,11 +443,11 @@ export function FinanceTab({ y, p = PROJECT, d = APP_FINANCE, more }: { y: numbe
             </Panel>
             {d.budget && <Budget d={d} />}
           </div>
-          <Panel title="Budget requests" tall right={<Btn>Request more budget</Btn>} className="mt-3.5">
+          <Panel title="Budget requests" tall right={<Btn t="ask">Request more budget</Btn>} className="mt-3.5">
             {d.request ? (
               <div className="flex h-20 items-center justify-between px-5 text-[13px] leading-[19.5px]" style={{ animation: 'svc-fade .4s ease-out' }}>
                 <span>
-                  Waiting for the client: <span className="font-medium">+{d.request.extra}h</span> <span style={muted}>· {d.request.why}</span>
+                  Waiting for the client: <span className="font-medium">+{d.request.money ? usd(+d.request.extra) : `${d.request.extra}h`}</span> <span style={muted}>· {d.request.why}</span>
                 </span>
                 <span className="flex h-9 items-center rounded-md border px-3 text-[14px] font-medium" style={white}>
                   Cancel request
@@ -449,6 +456,35 @@ export function FinanceTab({ y, p = PROJECT, d = APP_FINANCE, more }: { y: numbe
             ) : (
               <div className="p-5 text-[14px] leading-5" style={muted}>
                 No request is waiting for the client.
+              </div>
+            )}
+            {d.paying && (
+              <div className="border-t px-5 py-[22px] text-[13px] leading-[19.5px]" style={{ ...line, animation: 'svc-fade .4s ease-out' }}>
+                Waiting for payment: <span className="font-medium">+{d.paying.extra}h</span>{' '}
+                <span className="underline underline-offset-2" style={{ color: P }}>
+                  Invoice {d.paying.invoice}
+                </span>{' '}
+                <span style={muted}>· {d.paying.status}</span>
+              </div>
+            )}
+            {d.done && (
+              <div className="border-t px-5 py-[22px] text-[13px] leading-[19.5px]" style={{ ...line, ...muted, animation: 'svc-fade .4s ease-out' }}>
+                <div className="flex gap-2">
+                  <span className="font-medium" style={{ color: K.fg }}>
+                    +{d.done.extra}h
+                  </span>
+                  <span>Approved</span>
+                  <span>· {d.done.by}</span>
+                </div>
+                {d.done.note && <div className="mt-1">{d.done.note}</div>}
+                {d.done.invoice && (
+                  <div className="mt-1">
+                    <span className="underline underline-offset-2" style={{ color: P }}>
+                      Invoice {d.done.invoice}
+                    </span>{' '}
+                    · paid
+                  </div>
+                )}
               </div>
             )}
           </Panel>

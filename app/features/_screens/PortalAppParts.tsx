@@ -611,16 +611,19 @@ export const Label = ({ x, y, title, sub }: { x: number; y: number; title: strin
 
 export type Pay = 'idle' | 'busy' | 'paid';
 
+export type Bill = { amt: number; no: string; item: string; subject: string };
+const PHASE_1: Bill = { amt: 2450, no: 'Inv-Dec-2026-1018', item: 'Website design and build', subject: 'Website Redesign, Phase 1' };
+
 /** The invoice itself: 728px wide on the public page, 768px (`wide`) inside the app. */
-export function Paper({ x, y, paid, wide }: { x: number; y: number; paid: boolean; wide?: boolean }) {
+export function Paper({ x, y, paid, wide, bill = PHASE_1 }: { x: number; y: number; paid: boolean; wide?: boolean; bill?: Bill }) {
   const dx = wide ? 40 : 0;
   const pale = '#C6D8FF';
   const cols: [string, string, number][] = [
     ['Id', '1.', 46],
-    ['Item(s)', 'Website design and build', wide ? 213 : 236],
+    ['Item(s)', bill.item, wide ? 213 : 236],
     ['Qty.', '1', wide ? 117 : 80],
-    ['Price', '$2450', wide ? 143 : 128],
-    ['Amount', '$2450.00', wide ? 185 : 174],
+    ['Price', `$${bill.amt}`, wide ? 143 : 128],
+    ['Amount', `$${bill.amt}.00`, wide ? 185 : 174],
   ];
   const sum = (l: string, v: string, top: number) => (
     <div className="absolute flex justify-between text-[16px]" style={{ left: 396 + dx, width: 285, top }}>
@@ -653,12 +656,12 @@ export function Paper({ x, y, paid, wide }: { x: number; y: number; paid: boolea
         </div>
         <div className="absolute" style={{ left: 32, top: 285, color: pale }}>
           <div>Subject</div>
-          <div className="mt-1 font-medium text-white">Website Redesign, Phase 1</div>
+          <div className="mt-1 font-medium text-white">{bill.subject}</div>
         </div>
       </div>
       <div className="absolute text-[16px] leading-[26px]" style={{ left: 32, top: 404 }}>
         {[
-          ['Invoice', 'Inv-Dec-2026-1018'],
+          ['Invoice', bill.no],
           ['Issue Date', '10 Dec 2026'],
           ['Due Date', '28 Dec 2026'],
         ].map(([l, v]) => (
@@ -681,10 +684,10 @@ export function Paper({ x, y, paid, wide }: { x: number; y: number; paid: boolea
           </div>
         ))}
       </div>
-      {sum('Subtotal', '$2450.00', 685)}
+      {sum('Subtotal', `$${bill.amt}.00`, 685)}
       {sum('Total Tax', '$0.00', 733)}
       <div className="absolute rounded-md" style={{ left: 376 + dx, top: 777, width: 310, height: 54, background: K.soft }} />
-      {sum('Total', '$2450.00', 792)}
+      {sum('Total', `$${bill.amt}.00`, 792)}
       {paid && (
         <div className="absolute flex items-center justify-center" style={{ left: 272 + dx, top: 690, width: 250, height: 130, animation: 'svc-pop .35s ease-out' }}>
           <span className="flex items-center justify-center rounded-lg text-[62px] leading-none font-black tracking-[.04em]" style={{ width: 226, height: 104, transform: 'rotate(-20deg)', color: '#4CA64F', border: '9px solid #4CA64F', outline: '2px solid #4CA64F', outlineOffset: -16, opacity: 0.75 }}>
@@ -697,11 +700,11 @@ export function Paper({ x, y, paid, wide }: { x: number; y: number; paid: boolea
 }
 
 /** The invoice page a client opens: pay on the right, then the paid copy with its PDF. */
-export function PublicInvoice({ pay, gw, got }: { pay: Pay; gw: 'stripe' | 'mollie'; got?: boolean }) {
+export function PublicInvoice({ pay, gw, got, bill = PHASE_1 }: { pay: Pay; gw: 'stripe' | 'mollie'; got?: boolean; bill?: Bill }) {
   if (pay === 'paid')
     return (
       <div className="absolute inset-0" style={{ background: K.soft, animation: 'svc-fade .35s ease-out' }}>
-        <Paper x={434} y={86} paid />
+        <Paper x={434} y={86} paid bill={bill} />
         <At x={1016} y={40}>
           <PBtn t="pdf" h={34} w={146} style={{ background: got ? K.soft : K.bg, borderRadius: 8, fontSize: 14, fontWeight: 400 }}>
             <Download size={16} strokeWidth={1.75} />
@@ -713,14 +716,14 @@ export function PublicInvoice({ pay, gw, got }: { pay: Pay; gw: 'stripe' | 'moll
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .35s ease-out' }}>
       <div className="absolute top-0 bottom-0 left-0 border-r" style={{ width: 933, background: K.soft, borderColor: K.line }} />
-      <Paper x={99} y={52} paid={false} />
+      <Paper x={99} y={52} paid={false} bill={bill} />
       <At x={973} y={28} w={587} h={386} className="rounded-lg text-[14px]" style={{ background: K.soft }}>
         <div className="flex h-10 items-center rounded-t-lg px-4 font-semibold" style={{ background: '#EEECE8' }}>
           Invoice For Payment
         </div>
         {[
-          ['Total Amount', '$2450'],
-          ['Now Payable Amount', '$2450'],
+          ['Total Amount', `$${bill.amt}`],
+          ['Now Payable Amount', `$${bill.amt}`],
           ['Due Amount After Payment', '$0'],
         ].map(([l, v], i) => (
           <div key={l} className="absolute flex justify-between leading-5" style={{ left: 24, right: 24, top: 64 + i * 36 }}>
@@ -749,7 +752,7 @@ export function PublicInvoice({ pay, gw, got }: { pay: Pay; gw: 'stripe' | 'moll
               Processing...
             </>
           ) : (
-            'Confirm To Pay - $2450'
+            `Confirm To Pay - $${bill.amt}`
           )}
         </div>
       </At>

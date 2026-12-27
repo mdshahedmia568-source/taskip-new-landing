@@ -15,6 +15,12 @@ export type ScreenId =
   | 'dealRecord'
   | 'docHero'
   | 'budgetHero'
+  | 'budgetCaps'
+  | 'budgetAlerts'
+  | 'budgetRequest'
+  | 'budgetClient'
+  | 'budgetPay'
+  | 'budgetPolicy'
   | 'profitHero'
   | 'profitFinance'
   | 'profitBilling'
@@ -119,6 +125,12 @@ export function screenRatio(id: ScreenId): number {
     dealRecord: 1440 / 860,
     docHero: 1600 / 956,
     budgetHero: 1600 / 956,
+    budgetCaps: 1600 / 956,
+    budgetAlerts: 1600 / 956,
+    budgetRequest: 1600 / 956,
+    budgetClient: 1600 / 956,
+    budgetPay: 1600 / 956,
+    budgetPolicy: 1600 / 956,
     profitHero: 1600 / 956,
     profitFinance: 1600 / 956,
     profitBilling: 1600 / 956,
