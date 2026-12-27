@@ -467,7 +467,7 @@ export function Stats({ items, y, drawn, bg = '#fff' }: { items: Stat[]; y: numb
   );
 }
 
-export function PagerRow({ y, n, x = 308 }: { y: number; n: number; x?: number }) {
+export function PagerRow({ y, n, x = 308, per = 10 }: { y: number; n: number; x?: number; per?: number }) {
   const box = 'flex h-7 w-7 items-center justify-center rounded-md border';
   return (
     <At x={x} y={y + 10} w={1576 - x} className="flex items-center gap-1 px-3 text-[12.5px]" style={{ color: K.muted }}>
@@ -476,7 +476,7 @@ export function PagerRow({ y, n, x = 308 }: { y: number; n: number; x?: number }
       </span>
       Rows per page
       <span className="mx-2 flex h-7 items-center gap-2 rounded-md border bg-white px-2 font-medium" style={{ borderColor: K.line, color: K.fg }}>
-        10
+        {per}
         <ChevronDown size={14} />
       </span>
       <span className={box} style={{ borderColor: K.line }}>

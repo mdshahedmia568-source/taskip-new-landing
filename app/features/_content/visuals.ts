@@ -37,8 +37,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'email-management': { hero: 'inbox:email', sections: ['leadTimeline', 'inbox:email', 'integrations', 'list:tickets'] },
   // Rich discussions · Organized · AI · Channel control
   'team-chat': { hero: 'inbox:discussion', sections: ['inbox:discussion', 'projectShared', 'taspi', 'list:team'] },
-  // Booking · Time zones · No-shows · Intake · Branded pages
-  'meeting-scheduler': { hero: 'booking', sections: ['booking', 'leadTimeline', 'workflow', 'list:forms', 'booking'] },
+  // Hero: Bookings → Meeting types → New meeting type → Copy Link (live app UI) · Booking · Time zones · No-shows · Intake · Branded pages
+  'meeting-scheduler': { hero: 'bookingHero', sections: ['booking', 'leadTimeline', 'workflow', 'list:forms', 'booking'] },
   // Full context · Email replies · Private notes · To resolution · Email to ticket
   'support-tickets': { hero: 'list:tickets', sections: ['list:tickets', 'inbox:email', 'inbox:discussion', 'list:tickets', 'inbox:email'] },
   // Build · Conditions & delays · Timeline · External services

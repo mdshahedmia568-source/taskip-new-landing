@@ -115,6 +115,7 @@ const ListScreen = dynamic(() => import('./ListScreen'));
 const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
 const ReportsScreen = dynamic(() => import('./ReportsScreen'));
+const BookingHeroScreen = dynamic(() => import('./BookingAppScreens').then((m) => m.BookingHeroScreen), { ssr: false });
 const BookingScreen = dynamic(() => import('./BookingScreen'));
 
 import type { ScreenId } from './meta';
@@ -128,6 +129,7 @@ const FIXED: Record<string, ComponentType> = {
   dealDetail: DealDetailScreen,
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
+  bookingHero: BookingHeroScreen,
   docHero: DocHeroScreen,
   budgetHero: BudgetHeroScreen,
   budgetCaps: BudgetCapsScreen,
