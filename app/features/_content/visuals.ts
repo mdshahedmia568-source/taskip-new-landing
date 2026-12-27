@@ -35,8 +35,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   whatsapp: { hero: 'inbox:whatsapp', sections: ['inbox:whatsapp', 'list:team', 'taspi', 'leadCreate'] },
   // Full context · AI summary & reply · Connect any inbox · Never lose an interaction
   'email-management': { hero: 'inbox:email', sections: ['leadTimeline', 'inbox:email', 'integrations', 'list:tickets'] },
-  // Rich discussions · Organized · AI · Channel control
-  'team-chat': { hero: 'inbox:discussion', sections: ['inbox:discussion', 'projectShared', 'taspi', 'list:team'] },
+  // Hero: Discussions → Create A New Channel → mention → thread (live app UI) · Rich discussions · Organized · AI · Channel control
+  'team-chat': { hero: 'chatHero', sections: ['inbox:discussion', 'projectShared', 'taspi', 'list:team'] },
   // Hero: Bookings → Meeting types → New meeting type → Copy Link · Booking page → booked · Time zones · Reminders & reschedule · Booking form → answers · Layout & accent (live app UI)
   'meeting-scheduler': { hero: 'bookingHero', sections: ['bookingShare', 'bookingZones', 'bookingRemind', 'bookingForm', 'bookingBrand'] },
   // Hero: Tickets → Create New Ticket → ticket page → priority & status → private note → Send and Close · Counts, filters, fields · Email replies · AI reply, private notes, files · Activity to closed · Support address → ticket (all live app UI)
