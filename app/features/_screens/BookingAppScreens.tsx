@@ -52,7 +52,7 @@ const DURATIONS: [label: string, minutes: number][] = [
 
 /* ── Brand marks and icons the app uses ── */
 
-const Meet = ({ size }: { size: number }) => (
+export const Meet = ({ size }: { size: number }) => (
   <span className="flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/icons/apps/googlemeet.svg" alt="" style={{ width: size * 0.78 }} />
@@ -109,14 +109,14 @@ function PageHead({ tab }: { tab: Tab }) {
 
 /* ── Bookings ── */
 
-type Booking = { day: string; at: string; utc: string; title: string; who: string; host: string; mins: number };
-const BOOKED: Booking[] = [
+export type Booking = { day: string; at: string; utc: string; zone?: string; title: string; who: string; host: string; mins: number };
+export const BOOKED: Booking[] = [
   { day: 'Mon, Dec 28, 2026', at: '10:00 am - 10:30 am', utc: '03:00 PM - 03:30 PM', title: 'Website Review', who: 'Emma Davis', host: 'Noah Kim', mins: 30 },
   { day: 'Tue, Dec 29, 2026', at: '11:00 am - 11:30 am', utc: '04:00 PM - 04:30 PM', title: 'Monthly Check-in', who: 'Daniel Moore', host: 'Olivia Reed', mins: 30 },
   { day: 'Thu, Jan 7, 2027', at: '10:30 am - 11:00 am', utc: '03:30 PM - 04:00 PM', title: 'Website Review', who: 'Sofia Rossi', host: 'Noah Kim', mins: 30 },
 ];
 
-function Bookings() {
+export function Bookings({ rows = BOOKED }: { rows?: Booking[] }) {
   const small = 'text-[12px] leading-[15px] font-light whitespace-nowrap';
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
@@ -136,7 +136,7 @@ function Bookings() {
         <Plus size={16} strokeWidth={2} />
         Add booking
       </At>
-      {BOOKED.map((b, i) => (
+      {rows.map((b, i) => (
         <At key={b.day} x={312} y={239 + i * 164.8} w={1260} h={152.8} className="overflow-hidden rounded-[10px] border" style={{ ...line, background: K.bg }}>
           <div className="flex h-[36.5px] items-center border-b px-4 text-[13px] font-medium" style={{ ...line, background: 'rgba(242,241,237,.5)' }}>
             {b.day}
@@ -145,7 +145,7 @@ function Bookings() {
             {b.day}
           </At>
           <At x={20} y={74} className={small} style={muted}>
-            {b.at} (America/New_York)
+            {b.at} ({b.zone ?? 'America/New_York'})
           </At>
           <At x={20} y={93} className="text-[11px] leading-[13.8px] font-light whitespace-nowrap" style={muted}>
             {b.utc} (UTC workspace)
@@ -170,12 +170,14 @@ function Bookings() {
             <Meet size={16} />
             Join With Google Meet
           </At>
-          <Ellipsis size={15} strokeWidth={2} className="absolute" style={{ left: 1217, top: 86, ...muted }} />
+          <span data-t={`dots-${i}`} className="absolute" style={{ left: 1217, top: 86, ...muted }}>
+            <Ellipsis size={15} strokeWidth={2} />
+          </span>
         </At>
       ))}
       <At x={312} y={875} w={1264} h={1} style={{ background: K.line }} />
       <At x={312} y={884} w={1264} h={1} style={{ background: K.line }} />
-      <PagerRow y={884} n={BOOKED.length} x={312} per={20} />
+      <PagerRow y={884} n={rows.length} x={312} per={20} />
     </div>
   );
 }
@@ -196,7 +198,7 @@ const Dot = () => (
   </span>
 );
 
-function Types({ made, copied }: { made: boolean; copied: boolean }) {
+export function Types({ made, copied }: { made: boolean; copied: boolean }) {
   const rows = made ? [NEW, ...KINDS] : KINDS;
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>

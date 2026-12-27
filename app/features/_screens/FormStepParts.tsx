@@ -65,7 +65,7 @@ const IMAGE_UP = ['M15 8h.01', 'M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3
 
 export type Kind = 'Name' | 'Email' | 'Phone' | 'Address' | 'Dropdown' | 'Radio Group' | 'Checkbox' | 'Checkbox Multiple' | 'Single Line Text' | 'Multiple Line Text' | 'Number' | 'Date Picker' | 'File Upload' | 'Recaptcha';
 export type Field = { k: Kind; label?: string; optional?: boolean };
-const HEIGHT: Record<Kind, number> = { Name: 96, Email: 106, Phone: 104, Address: 354, Dropdown: 104, 'Radio Group': 106, Checkbox: 50, 'Checkbox Multiple': 104, 'Single Line Text': 106, 'Multiple Line Text': 146, Number: 106, 'Date Picker': 102, 'File Upload': 229, Recaptcha: 32 };
+export const HEIGHT: Record<Kind, number> = { Name: 96, Email: 106, Phone: 104, Address: 354, Dropdown: 104, 'Radio Group': 106, Checkbox: 50, 'Checkbox Multiple': 104, 'Single Line Text': 106, 'Multiple Line Text': 146, Number: 106, 'Date Picker': 102, 'File Upload': 229, Recaptcha: 32 };
 
 /** The phone input before a country is picked: a handset and a globe. */
 function PhoneInput({ x, y, w, divided = true }: { x: number; y: number; w: number; divided?: boolean }) {
@@ -103,7 +103,7 @@ const Tick = ({ y, on, round, children }: { y: number; on?: boolean; round?: boo
 );
 
 /** What is inside a field's frame. `w` is the frame's width. */
-function Inner({ f, w }: { f: Field; w: number }) {
+export function Inner({ f, w }: { f: Field; w: number }) {
   const { k } = f;
   const full = w - 34;
   const half = (full - 16) / 2;

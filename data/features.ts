@@ -1733,7 +1733,7 @@ export const FEATURES: Feature[] = [
     name: 'Meeting Scheduler',
     category: 'Communication',
     related: ['lead-management', 'team-chat', 'whatsapp', 'workflow-automation'],
-    updatedAt: '2026-07-19',
+    updatedAt: '2026-12-27',
     seoTitle: 'Client Meeting Scheduling Software for Agencies | Taskip',
     metaDescription: 'Let clients book meetings instantly with auto-generated Zoom/Meet links, timezone detection, and automated reminders. Cut no-shows by 85%.',
     definition: 'Taskip’s Meeting Scheduler (called "Booking Calendar" inside the app) creates shareable booking pages so clients can self-schedule meetings against your real-time availability, with auto-generated video links, automatic timezone conversion, custom drag-and-drop intake questions, branded booking pages, and reminders that cut no-shows by 85%.',

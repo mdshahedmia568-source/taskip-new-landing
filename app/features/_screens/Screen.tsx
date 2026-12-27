@@ -116,6 +116,11 @@ const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
 const ReportsScreen = dynamic(() => import('./ReportsScreen'));
 const BookingHeroScreen = dynamic(() => import('./BookingAppScreens').then((m) => m.BookingHeroScreen), { ssr: false });
+const BookingShareScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingShareScreen), { ssr: false });
+const BookingZonesScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingZonesScreen), { ssr: false });
+const BookingRemindScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingRemindScreen), { ssr: false });
+const BookingFormScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingFormScreen), { ssr: false });
+const BookingBrandScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingBrandScreen), { ssr: false });
 const BookingScreen = dynamic(() => import('./BookingScreen'));
 
 import type { ScreenId } from './meta';
@@ -130,6 +135,11 @@ const FIXED: Record<string, ComponentType> = {
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
   bookingHero: BookingHeroScreen,
+  bookingShare: BookingShareScreen,
+  bookingZones: BookingZonesScreen,
+  bookingRemind: BookingRemindScreen,
+  bookingForm: BookingFormScreen,
+  bookingBrand: BookingBrandScreen,
   docHero: DocHeroScreen,
   budgetHero: BudgetHeroScreen,
   budgetCaps: BudgetCapsScreen,
