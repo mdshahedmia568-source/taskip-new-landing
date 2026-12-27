@@ -116,6 +116,10 @@ const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
 const ReportsScreen = dynamic(() => import('./ReportsScreen'));
 const ChatHeroScreen = dynamic(() => import('./ChatAppScreens').then((m) => m.ChatHeroScreen), { ssr: false });
+const ChatRichScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatRichScreen), { ssr: false });
+const ChatTidyScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatTidyScreen), { ssr: false });
+const ChatTaspiScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatTaspiScreen), { ssr: false });
+const ChatControlScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatControlScreen), { ssr: false });
 const TicketHeroScreen = dynamic(() => import('./TicketAppScreens').then((m) => m.TicketHeroScreen), { ssr: false });
 const TicketListScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketListScreen), { ssr: false });
 const TicketEmailScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketEmailScreen), { ssr: false });
@@ -142,6 +146,10 @@ const FIXED: Record<string, ComponentType> = {
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
   chatHero: ChatHeroScreen,
+  chatRich: ChatRichScreen,
+  chatTidy: ChatTidyScreen,
+  chatTaspi: ChatTaspiScreen,
+  chatControl: ChatControlScreen,
   ticketHero: TicketHeroScreen,
   ticketList: TicketListScreen,
   ticketEmail: TicketEmailScreen,

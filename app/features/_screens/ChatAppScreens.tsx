@@ -18,22 +18,22 @@ import { choose, useFilm } from './ProfitStepScreens';
 
 /* ── Icons the app uses ── */
 
-const SEARCH = ['M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'];
+export const SEARCH = ['M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'];
 const COMPOSE = ['M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4', 'M16 19h6', 'M19 16v6'];
-const PENCIL = COMPOSE.slice(0, 2);
-const PLUS = ['M12 5l0 14', 'M5 12l14 0'];
+export const PENCIL = COMPOSE.slice(0, 2);
+export const PLUS = ['M12 5l0 14', 'M5 12l14 0'];
 const THREADS = ['M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10', 'M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2'];
 const CLOCK = ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 7v5l3 3'];
-const HASH = ['M5 9l14 0', 'M5 15l14 0', 'M11 4l-4 16', 'M17 4l-4 16'];
+export const HASH = ['M5 9l14 0', 'M5 15l14 0', 'M11 4l-4 16', 'M17 4l-4 16'];
 const INBOX = ['M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z', 'M4 13h3l3 3h4l3 -3h3'];
 const DENSITY = ['M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z', 'M4 14m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z'];
 const SOUND = ['M15 8a5 5 0 0 1 0 8', 'M17.7 5a9 9 0 0 1 0 14', 'M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5'];
 const INFO = ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'];
 const MESSAGES = ['M8 9h8', 'M8 13h6', 'M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z'];
 const CLIP = ['M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5'];
-const PIN = ['M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4', 'M9 15l-4.5 4.5', 'M14.5 4l5.5 5.5'];
+export const PIN = ['M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4', 'M9 15l-4.5 4.5', 'M14.5 4l5.5 5.5'];
 const SMILE = ['M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0', 'M9 10l.01 0', 'M15 10l.01 0', 'M9.5 15a3.5 3.5 0 0 0 5 0'];
-const REPLY = ['M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1'];
+export const REPLY = ['M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1'];
 const FORWARD = ['M15 14l4 -4l-4 -4', 'M19 10h-11a4 4 0 1 0 0 8h1'];
 const MORE = [5, 12, 19].map((x) => `M${x} 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0`);
 const FULL = ['M4 8v-2a2 2 0 0 1 2 -2h2', 'M4 16v2a2 2 0 0 0 2 2h2', 'M16 4h2a2 2 0 0 1 2 2v2', 'M16 20h2a2 2 0 0 0 2 -2v-2'];
@@ -41,21 +41,26 @@ const TEXT = ['M3 7v-2h13v2', 'M10 5v14', 'M12 19h-4', 'M15 13v-1h6v1', 'M18 12v
 const AT = ['M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28'];
 const MIC = ['M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z', 'M5 10a7 7 0 0 0 14 0', 'M8 21l8 0', 'M12 17l0 4'];
 const BELL = ['M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6', 'M9 17v1a3 3 0 0 0 6 0v-1'];
-const SEND = ['M10 14l11 -11', 'M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5'];
+export const SEND = ['M10 14l11 -11', 'M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5'];
+export const LOCK = ['M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z', 'M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0', 'M8 11v-4a4 4 0 1 1 8 0v4'];
+const COPY = ['M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z', 'M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'];
+const TRASH = ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'];
 const JOINED = ['M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2', 'M21 12h-13l3 -3', 'M11 15l-3 -3'];
 const PEOPLE = ['M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2', 'M16 3.13a4 4 0 0 1 0 7.75', 'M21 21v-2a4 4 0 0 0 -3 -3.85'];
 
 /* ── Samples ── */
 
-const ME = 'Noah Kim';
-const OLIVIA = 'Olivia Reed';
-const LUCAS = 'Lucas Hart';
-const EMMA = 'Emma Davis';
-const NAME = 'Northlane Website';
-const ABOUT = 'Design and build with the Northlane team.';
+export const ME = 'Noah Kim';
+export const OLIVIA = 'Olivia Reed';
+export const LUCAS = 'Lucas Hart';
+export const EMMA = 'Emma Davis';
+export const NAME = 'Northlane Website';
+export const ABOUT = 'Design and build with the Northlane team.';
 
-type Post = { who: string; at: string; text: ReactNode };
-type Room = { name: string; about: string; people: string[]; online: number; joined: [string, string][]; posts: Post[] };
+/** `more` is the extra height of a message that is taller than one line. */
+export type Post = { who: string; at: string; text: ReactNode; more?: number };
+/** `lock` marks a private project inbox, `dm` a direct message. */
+export type Room = { name: string; about: string; people: string[]; online: number; joined: [string, string][]; posts: Post[]; lock?: boolean; dm?: boolean };
 const GENERAL: Room = {
   name: 'General',
   about: 'No description set for this channel.',
@@ -79,13 +84,15 @@ const INK: Record<string, [string, string, string]> = {
   O: ['#FFF7ED', '#FFEDD5', '#9A5B13'],
   L: ['#F0FDF4', '#DCFCE7', '#15803D'],
   E: ['#FEFCE8', '#FEF9C3', '#8A6410'],
+  G: ['#EEFEEC', '#CEFAC6', '#21970C'],
+  D: ['#EEECFE', '#CEC6FA', '#210C97'],
 };
 
-function Face({ who, size, on, ring }: { who: string; size: number; on?: boolean; ring?: boolean }) {
+export function Face({ who, size, on, ring }: { who: string; size: number; on?: boolean; ring?: boolean }) {
   const [bg, edge, ink] = INK[who[0]];
   const dot = size > 30 ? 10 : 8;
   return (
-    <span className="relative flex shrink-0 items-center justify-center rounded-full border text-[8px] font-bold" style={{ width: size, height: size, background: bg, borderColor: ring ? '#fff' : edge, color: ink }}>
+    <span className="relative flex shrink-0 items-center justify-center rounded-full border font-bold" style={{ fontSize: size < 24 ? 6 : 8, width: size, height: size, background: bg, borderColor: ring ? '#fff' : edge, color: ink }}>
       {who[0]}
       {on && <span className="absolute -right-px -bottom-px rounded-full" style={{ width: dot, height: dot, background: '#21C45D', border: `${size > 30 ? 2 : 1}px solid ${size > 30 ? '#fff' : K.bg}` }} />}
     </span>
@@ -106,7 +113,7 @@ const Radio = ({ on, edge }: { on?: boolean; edge?: boolean }) => (
 
 /* ── The list of conversations ── */
 
-function Rooms({ made, active, draft }: { made: boolean; active: string; draft: boolean }) {
+export function Rooms({ made, active, draft }: { made: boolean; active: string; draft: boolean }) {
   const channels = ['General', ...(made ? [NAME] : []), 'Design team'];
   const inboxes = ['Website Redesign', 'Brand Identity'];
   const y1 = 267 + channels.length * 31 + 6;
@@ -122,7 +129,7 @@ function Rooms({ made, active, draft }: { made: boolean; active: string; draft: 
   const row = (y: number, l: string, d: string[], ink: string) => {
     const on = l === active;
     return (
-      <At key={l} x={92} y={y} w={268} h={25} className={`flex items-center gap-2 rounded-md px-1.5 text-[14px] ${on ? 'font-semibold shadow-sm' : ''}`} style={{ background: on ? '#fff' : undefined, color: on ? K.fg : 'rgba(49,46,43,.9)', animation: l === NAME ? 'svc-in .35s ease-out' : undefined }}>
+      <At key={l} x={92} y={y} t={`room-${l}`} w={268} h={25} className={`flex items-center gap-2 rounded-md px-1.5 text-[14px] ${on ? 'font-semibold shadow-sm' : ''}`} style={{ background: on ? '#fff' : undefined, color: on ? K.fg : 'rgba(49,46,43,.9)', animation: l === NAME ? 'svc-in .35s ease-out' : undefined }}>
         <span className="flex h-5 w-5 items-center justify-center rounded-md" style={{ background: on ? pa(10) : undefined, color: on ? P : ink }}>
           <Ico d={d} size={14} />
         </span>
@@ -177,7 +184,7 @@ function Rooms({ made, active, draft }: { made: boolean; active: string; draft: 
       {inboxes.map((l, i) => row(y1 + 26 + i * 31, l, INBOX, K.warn))}
       {head(y2, 'Direct Messages', 4)}
       {[OLIVIA, LUCAS, EMMA, ME].map((who, i) => (
-        <At key={who} x={98} y={y2 + 28 + i * 34} className="flex items-center gap-2 text-[14px] leading-[21px]" style={{ color: 'rgba(49,46,43,.9)' }}>
+        <At key={who} x={92} y={y2 + 26 + i * 34} t={`dm-${who}`} w={268} h={28} className={`flex items-center gap-2 rounded-md pl-1.5 text-[14px] leading-[21px] ${who === active ? 'font-semibold shadow-sm' : ''}`} style={{ background: who === active ? '#fff' : undefined, color: who === active ? K.fg : 'rgba(49,46,43,.9)' }}>
           <Face who={who} size={24} on />
           {who === ME ? 'Noah (You)' : who}
         </At>
@@ -186,9 +193,13 @@ function Rooms({ made, active, draft }: { made: boolean; active: string; draft: 
   );
 }
 
+export const MOTION = '@keyframes ch-sheet{from{transform:translateX(100%)}}@keyframes ch-side{from{opacity:0;transform:translateX(24px)}}';
+
 /* ── A conversation ── */
 
-const Quick = ({ t }: { t?: string }) => (
+export type Menu = { open: boolean; hot: string | null };
+
+const Quick = ({ t, menu }: { t?: string; menu?: Menu }) => (
   <span className="absolute z-10 flex items-center rounded-lg border bg-white p-0.5 pl-1 shadow-md" style={{ ...line, right: 8, top: -28, height: 34, animation: 'svc-fade .15s ease-out', ...muted }}>
     {['👍', '❤️', '😄'].map((e) => (
       <span key={e} className="mr-0.5 flex h-7 w-7 items-center justify-center text-[16px]">
@@ -197,11 +208,28 @@ const Quick = ({ t }: { t?: string }) => (
     ))}
     <span className="mx-1 h-4 w-px" style={{ background: K.line }} />
     {[SMILE, REPLY, FORWARD, CLOCK, MORE].map((d, i) => (
-      <span key={i} data-t={i === 1 ? t : undefined} className="relative mr-0.5 flex h-7 w-7 items-center justify-center">
+      <span key={i} data-t={i === 1 ? t : i === 4 && t ? `${t}-more` : undefined} className="relative mr-0.5 flex h-7 w-7 items-center justify-center rounded" style={{ background: i === 4 && menu?.open ? '#EEECE8' : undefined }}>
         <Ico d={d} />
         {!i && <span className="absolute top-0 right-0.5 text-[11px] leading-[11px] font-bold">+</span>}
       </span>
     ))}
+    {menu?.open && (
+      <span className="absolute rounded-md border bg-white p-1 text-[12px] leading-[18px] shadow-md" style={{ ...line, right: 4, top: 34, width: 160, height: 139, animation: 'svc-pop .15s ease-out' }}>
+        {(
+          [
+            ['Copy Message', COPY],
+            ['Pin Message', PIN],
+            ['Edit', PENCIL],
+            ['Delete', TRASH],
+          ] as [string, string[]][]
+        ).map(([l, d], i) => (
+          <span key={l} data-t={`menu-${l}`} className="flex h-[30px] items-center gap-2 rounded px-2" style={{ marginTop: i === 1 ? 9 : 0, boxShadow: i === 1 ? `0 -5px 0 -4px ${K.soft}` : undefined, background: menu.hot === l ? '#EEECE8' : undefined, color: i === 3 ? K.danger : undefined }}>
+            <Ico d={d} />
+            {l}
+          </span>
+        ))}
+      </span>
+    )}
   </span>
 );
 
@@ -215,32 +243,72 @@ const Day = ({ children }: { children: string }) => (
   </div>
 );
 
-function Composer({ x, y = 817, w, hint, focus, value, t, send }: { x: number; y?: number; w: number; hint: string; focus: boolean; value: ReactNode; t: string; send: string }) {
-  const wide = w > 500;
+type Bar = { open: boolean; on: string[]; more?: number };
+
+const TOOLS: (string | string[])[][] = [
+  ['bold', ['M7 5h6a3.5 3.5 0 0 1 0 7h-6z', 'M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7']],
+  ['italic', ['M11 5l6 0', 'M7 19l6 0', 'M14 5l-4 14']],
+  ['strike', ['M5 12l14 0', 'M16 6.5a4 2 0 0 0 -4 -1.5h-1a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-1.5a4 2 0 0 1 -4 -1.5']],
+  ['underline', ['M7 5v5a5 5 0 0 0 10 0v-5', 'M5 19h14']],
+  ['code', ['M7 8l-4 4l4 4', 'M17 8l4 4l-4 4', 'M14 4l-4 16']],
+  ['link', ['M9 15l6 -6', 'M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464', 'M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463']],
+  ['list', ['M9 6l11 0', 'M9 12l11 0', 'M9 18l11 0', 'M5 6l0 .01', 'M5 12l0 .01', 'M5 18l0 .01']],
+  ['numbers', ['M11 6h9', 'M11 12h9', 'M12 18h8', 'M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4', 'M6 10v-6l-2 2']],
+  ['text', ['M7 20v-16h5.5a4 4 0 0 1 0 9h-5.5']],
+  ['h1', ['M19 18v-8l-2 2', 'M4 6v12', 'M12 6v12', 'M11 18h2', 'M3 18h2', 'M4 12h8', 'M3 6h2', 'M11 6h2']],
+  ['h2', ['M17 12a2 2 0 1 1 4 0c0 .591 -.417 1.318 -.816 1.858l-3.184 4.143l4 0', 'M4 6v12', 'M12 6v12', 'M11 18h2', 'M3 18h2', 'M4 12h8', 'M3 6h2', 'M11 6h2']],
+  ['h3', ['M19 14a2 2 0 1 0 -2 -2', 'M17 16a2 2 0 1 0 2 -2', 'M4 6v12', 'M12 6v12', 'M11 18h2', 'M3 18h2', 'M4 12h8', 'M3 6h2', 'M11 6h2']],
+  ['left', ['M4 6l16 0', 'M4 12l10 0', 'M4 18l14 0']],
+  ['center', ['M4 6l16 0', 'M8 12l8 0', 'M6 18l12 0']],
+  ['right', ['M4 6l16 0', 'M10 12l10 0', 'M6 18l14 0']],
+];
+/** Left edge of each formatting icon; the gaps hold the three dividers. */
+const TOOL_X = [21, 55, 89, 123, 157, 202, 236, 270, 315, 349, 383, 417, 462, 496, 530];
+
+function Toolbar({ on }: { on: string[] }) {
   return (
-    <At x={x} y={y} w={w} h={111} t={t} className="rounded-[24px] border bg-white" style={{ borderColor: focus ? pa(30) : 'rgba(228,226,221,.6)', boxShadow: `${focus ? `0 0 0 2px ${pa(12)}, ` : ''}0 8px 20px rgba(0,0,0,.07)`, transition: 'box-shadow .2s' }}>
-      <div className="absolute text-[14px] leading-[21px]" style={{ left: 26, right: 50, top: 20 }}>
+    <span className="absolute border-b" style={{ left: 12, right: 12, top: 10, height: 39, borderColor: 'rgba(228,226,221,.6)' }}>
+      {TOOLS.map(([l, d], i) => (
+        <span key={l as string} data-t={`tool-${l}`} className="absolute flex h-8 w-8 items-center justify-center rounded-lg" style={{ left: TOOL_X[i] - 21, top: 0, background: on.includes(l as string) ? K.soft : undefined, color: on.includes(l as string) ? K.fg : K.muted }}>
+          <Ico d={d as string[]} />
+        </span>
+      ))}
+      {[174, 287, 434].map((x) => (
+        <span key={x} className="absolute h-4 w-px" style={{ left: x, top: 8, background: K.line }} />
+      ))}
+    </span>
+  );
+}
+
+function Composer({ x, y = 817, w, hint, focus, value, t, send, bar }: { x: number; y?: number; w: number; hint: string; focus: boolean; value: ReactNode; t: string; send: string; bar?: Bar }) {
+  const wide = w > 500;
+  const top = bar?.open ? 49 : 0;
+  const grow = top + (bar?.more ?? 0);
+  return (
+    <At x={x} y={y - grow} w={w} h={111 + grow} t={t} className="rounded-[24px] border bg-white" style={{ borderColor: focus ? pa(30) : 'rgba(228,226,221,.6)', boxShadow: `${focus ? `0 0 0 2px ${pa(12)}, ` : ''}0 8px 20px rgba(0,0,0,.07)`, transition: 'box-shadow .2s' }}>
+      {bar?.open && <Toolbar on={bar.on} />}
+      <div className="absolute text-[14px] leading-[21px]" style={{ left: 26, right: 50, top: 20 + top }}>
         {value}
-        {focus && <Caret />}
+        {focus && !bar?.more && <Caret />}
         {!value && <span style={muted}>{hint}</span>}
       </div>
-      <span className="absolute" style={{ right: 14, top: 14, ...muted }}>
+      <span className="absolute" style={{ right: 14, top: 14 + top, ...muted }}>
         <Ico d={FULL} />
       </span>
-      <span className="absolute flex h-8 w-8 items-center justify-center rounded-full" style={{ left: 8, top: 69, background: K.soft, ...muted }}>
+      <span data-t={`${t}-plus`} className="absolute flex h-8 w-8 items-center justify-center rounded-full" style={{ left: 8, bottom: 8, background: K.soft, ...muted }}>
         <Ico d={PLUS} size={18} />
       </span>
       {[TEXT, SMILE, AT, MIC].map((d, i) => (
-        <span key={i} data-t={i === 2 ? `${t}-at` : undefined} className="absolute" style={{ left: 51 + i * 34, top: 76, ...muted }}>
+        <span key={i} data-t={i === 2 ? `${t}-at` : i ? undefined : `${t}-text`} className="absolute flex h-8 w-8 items-center justify-center rounded-lg" style={{ left: 44 + i * 34, bottom: 8, background: !i && bar?.open ? K.soft : undefined, color: !i && bar?.open ? K.fg : K.muted }}>
           <Ico d={d} size={18} />
         </span>
       ))}
       {wide && (
-        <span className="absolute text-[11px] leading-[16.5px] whitespace-nowrap" style={{ right: 60, top: 77, ...muted }}>
+        <span className="absolute text-[11px] leading-[16.5px] whitespace-nowrap" style={{ right: 60, bottom: 16, ...muted }}>
           Enter to send · Shift+Enter for new line · Max 2 GB per file
         </span>
       )}
-      <span data-t={send} className="absolute flex h-9 w-9 items-center justify-center rounded-full shadow-sm" style={{ right: 11, top: 66, background: P, color: K.onPri }}>
+      <span data-t={send} className="absolute flex h-9 w-9 items-center justify-center rounded-full shadow-sm" style={{ right: 11, bottom: 7, background: P, color: K.onPri }}>
         <Ico d={SEND} />
       </span>
     </At>
@@ -277,22 +345,28 @@ function Mentions({ hot }: { hot: string | null }) {
   );
 }
 
-function Conversation({ r, s }: { r: Room; s: St }) {
+/** What the conversation needs to know; `hover` is the message under the pointer, `on` the open tab. */
+export type View = { thread: boolean; hover: number | null; focus: string | null; at?: boolean; hot?: string | null; menu?: Menu; bar?: Bar; tab?: string };
+
+export function Conversation({ r, s, value, children }: { r: Room; s: View; value?: ReactNode; children?: ReactNode }) {
+  const tab = s.tab ?? 'Messages';
+  const about = r.lock ? LOCK : HASH;
   const right = s.thread ? 1204 : 1588;
   const w = right - 368;
   return (
     <div style={{ animation: 'svc-fade .3s ease-out' }}>
       <At x={368} y={85} w={w} h={859} className={`bg-white ${s.thread ? 'rounded-tl-xl' : 'rounded-t-xl'}`} />
-      <At x={384} y={91} style={muted}>
-        <Ico d={HASH} size={24} />
+      <At x={384} y={r.dm ? 94 : 91} style={muted}>
+        {r.dm ? <Face who={r.name} size={36} on /> : <Ico d={about} size={24} />}
       </At>
-      <At x={414} y={96} className="text-[14px] leading-4 font-semibold whitespace-nowrap">
+      <At x={r.dm ? 432 : 414} y={r.dm ? 98 : 96} className="text-[14px] leading-4 font-semibold whitespace-nowrap">
         {r.name}
       </At>
-      <At x={384} y={117} className="text-[11px] leading-[17px] whitespace-nowrap" style={muted}>
-        {r.about}
+      <At x={r.dm ? 432 : 384} y={r.dm ? 115 : 117} className="text-[11px] leading-[17px] whitespace-nowrap" style={muted}>
+        {r.dm ? 'Active now' : r.about}
       </At>
-      <At x={right - 592} y={101} w={400} className="flex items-center justify-end text-[10px] whitespace-nowrap" style={muted}>
+      {!r.dm && (
+      <At x={right - (r.lock ? 636 : 592)} y={101} w={400} className="flex items-center justify-end text-[10px] whitespace-nowrap" style={muted}>
         {r.people.map((p, i) => (
           <span key={p} style={{ marginLeft: i ? -8 : 0 }}>
             <Face who={p} size={24} ring />
@@ -302,8 +376,9 @@ function Conversation({ r, s }: { r: Room; s: St }) {
           {r.people.length} members · {r.online} online
         </span>
       </At>
-      {[SEARCH, DENSITY, SOUND, INFO].map((d, i) => (
-        <At key={i} x={right - 172 + i * 44} y={105} style={muted}>
+      )}
+      {[INFO, ...(r.lock ? [PLUS] : []), SOUND, DENSITY, SEARCH].map((d, i) => (
+        <At key={i} x={right - 40 - i * (r.dm ? 40 : 44)} y={105} t={i ? undefined : 'info'} style={muted}>
           <Ico d={d} />
         </At>
       ))}
@@ -315,7 +390,7 @@ function Conversation({ r, s }: { r: Room; s: St }) {
             ['Pins', PIN],
           ] as [string, string[]][]
         ).map(([l, d], i) => (
-          <span key={l} className="flex h-[37px] items-center gap-2 border-b-2 px-4" style={{ borderColor: i ? 'transparent' : P, color: i ? K.muted : '#008E6D' }}>
+          <span key={l} data-t={`tab-${l}`} className="flex h-[37px] items-center gap-2 border-b-2 px-4" style={{ borderColor: l === tab ? P : 'transparent', color: l === tab ? '#008E6D' : K.muted }}>
             <span className={i === 2 ? 'rotate-45' : ''}>
               <Ico d={d} size={14} />
             </span>
@@ -323,15 +398,33 @@ function Conversation({ r, s }: { r: Room; s: St }) {
           </span>
         ))}
       </At>
+      {children}
+      {tab === 'Messages' && (
       <At x={368} y={178} w={w} h={629}>
-        <div className="flex flex-col items-center text-[12px] leading-[18px] font-medium" style={{ height: 150, paddingTop: 36, ...muted }}>
-          <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full" style={{ background: K.soft }}>
-            <Ico d={HASH} />
+        <div className="flex flex-col items-center text-[12px] leading-[18px] font-medium" style={{ height: r.dm ? 128 : 175, paddingTop: r.dm ? 25 : 49, ...muted }}>
+          <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full" style={{ background: r.dm ? undefined : K.soft }}>
+            {r.dm ? <Face who={r.name} size={40} /> : <Ico d={about} />}
           </span>
-          You&apos;ve reached the beginning of #{r.name}
+          {r.dm ? `This is the beginning of your conversation with ${r.name}` : `You've reached the beginning of #${r.name}`}
         </div>
         <Day>Today</Day>
-        <div className="h-[18px]" />
+        <div style={{ height: r.dm ? 16 : 18 }} />
+        {r.lock && (
+          <div className="flex h-[25.8px] items-start justify-center gap-1.5 text-[11px] leading-[18px]" style={{ color: 'rgba(112,107,102,.6)' }}>
+            <span className="pt-[3px]">
+              <Ico d={HASH} size={12} />
+            </span>
+            <span>
+              Channel created for the project{' '}
+              <span className="font-medium" style={muted}>
+                {r.name}
+              </span>
+            </span>
+            <span className="text-[10px]" style={{ opacity: 0.85 }}>
+              09:00 AM
+            </span>
+          </div>
+        )}
         {r.joined.map(([who, at]) => (
           <div key={who} className="flex h-[25.8px] items-start justify-center gap-1.5 text-[11px] leading-[18px]" style={{ color: 'rgba(112,107,102,.6)', animation: r.name === NAME ? 'svc-in .35s ease-out' : undefined }}>
             <span className="pt-[3px]">
@@ -348,12 +441,12 @@ function Conversation({ r, s }: { r: Room; s: St }) {
             </span>
           </div>
         ))}
-        <div className="h-3" />
+        {!r.dm && <div className="h-3" />}
         {r.posts.map((m, i) => {
-          const last = i === r.posts.length - 1;
-          const picked = last && s.thread;
+          const hover = i === s.hover;
+          const picked = hover && s.thread;
           return (
-            <div key={m.at} data-t={`post-${i}`} className="relative" style={{ height: 50.3, marginBottom: 8, background: picked ? pa(10) : last && s.hover ? 'rgba(238,236,232,.3)' : undefined, boxShadow: picked ? `inset 0 0 0 1px ${pa(30)}` : undefined, animation: r.name === NAME ? 'svc-in .35s ease-out' : undefined }}>
+            <div key={m.at} data-t={`post-${i}`} className="relative" style={{ height: 50.3 + (m.more ?? 0), marginBottom: 8, background: picked ? pa(10) : hover ? 'rgba(238,236,232,.3)' : undefined, boxShadow: picked ? `inset 0 0 0 1px ${pa(30)}` : undefined, animation: r.name === NAME ? 'svc-in .35s ease-out' : undefined }}>
               <span className="absolute" style={{ left: 16, top: 6 }}>
                 <Face who={m.who} size={36} />
               </span>
@@ -366,18 +459,19 @@ function Conversation({ r, s }: { r: Room; s: St }) {
               <span className="absolute text-[14px] leading-[21px] whitespace-nowrap" style={{ left: 64, top: 25 }}>
                 {m.text}
               </span>
-              {last && s.hover && <Quick t="thread" />}
+              {hover && !s.thread && <Quick t="thread" menu={s.menu} />}
             </div>
           );
         })}
       </At>
-      <Composer x={384} w={w - 32} hint={`Message #${r.name}`} focus={s.focus === 'msg'} value={draft(s)} t="msg" send="send" />
-      {s.at && <Mentions hot={s.hot} />}
+      )}
+      {tab === 'Messages' && <Composer x={384} w={w - 32} hint={`Message ${r.dm ? '' : '#'}${r.name}`} focus={s.focus === 'msg'} value={value} t="msg" send="send" bar={s.bar} />}
+      {s.at && <Mentions hot={s.hot ?? null} />}
     </div>
   );
 }
 
-function Thread({ of, s, room }: { of: Post; s: St; room: string }) {
+export function Thread({ of, s, room, answers }: { of: Post; s: { focus: string | null; reply: string }; room: string; answers: Post[] }) {
   const post = (m: Post) => (
     <>
       <div className="flex items-center gap-2 text-[12px] leading-6 font-semibold">
@@ -404,14 +498,20 @@ function Thread({ of, s, room }: { of: Post; s: St; room: string }) {
       <At x={315} y={19} style={muted}>
         <Ico d={BELL} />
       </At>
-      <X size={16} strokeWidth={2} className="absolute" style={{ left: 345, top: 19, ...muted }} />
+      <At x={345} y={19} t="thread-close" style={muted}>
+        <X size={16} strokeWidth={2} />
+      </At>
       <At x={0} y={55} w={383} h={87} className="border-y px-4 pt-4" style={{ ...line, background: 'rgba(242,241,237,.4)' }}>
         <span className="absolute top-0 bottom-0 left-0 w-0.5" style={{ background: '#00F4BB' }} />
         {post(of)}
       </At>
-      {s.answered ? (
+      {answers.length ? (
         <At x={0} y={142} w={383} className="px-4 pt-4" style={{ animation: 'svc-in .35s ease-out' }}>
-          {post({ who: ME, at: '10:19 AM', text: ANSWER })}
+          {answers.map((m) => (
+            <div key={m.at} className="mb-4">
+              {post(m)}
+            </div>
+          ))}
         </At>
       ) : (
         <At x={0} y={167} w={383} className="flex flex-col items-center gap-2 text-[13px] leading-[19.5px] font-semibold">
@@ -547,13 +647,13 @@ type St = {
   tagged: boolean;
   rest: string;
   posts: number;
-  hover: boolean;
+  hover: number | null;
   thread: boolean;
   reply: string;
   answered: boolean;
 };
-const START: St = { sheet: false, name: '', about: '', access: 'Members', focus: null, made: false, joined: 1, lead: '', at: false, hot: null, tagged: false, rest: '', posts: 0, hover: false, thread: false, reply: '', answered: false };
-const END: St = { ...START, made: true, joined: 4, posts: 2, thread: true, answered: true };
+const START: St = { sheet: false, name: '', about: '', access: 'Members', focus: null, made: false, joined: 1, lead: '', at: false, hot: null, tagged: false, rest: '', posts: 0, hover: null, thread: false, reply: '', answered: false };
+const END: St = { ...START, made: true, joined: 4, posts: 2, hover: 1, thread: true, answered: true };
 
 /** What is in the message box, or nothing. */
 function draft(s: St): ReactNode {
@@ -616,10 +716,10 @@ export function ChatHeroScreen() {
     await k.wait(1500);
     // The answer stays with the question, in a thread.
     await point('post-1', 500);
-    set({ hover: true });
+    set({ hover: 1 });
     await k.wait(700);
     await click('thread', { travel: 700 });
-    set({ hover: false, thread: true });
+    set({ thread: true });
     await k.wait(900);
     await click('reply', { travel: 700, dx: -60, dy: -20 });
     set({ focus: 'reply' });
@@ -639,12 +739,12 @@ export function ChatHeroScreen() {
   const room: Room = s.made ? { name: NAME, about: ABOUT, people: mine.map(([w]) => w), online: mine.length, joined: mine, posts: POSTS.slice(0, s.posts) } : GENERAL;
   return (
     <div ref={ref}>
-      <style>{'@keyframes ch-sheet{from{transform:translateX(100%)}}@keyframes ch-side{from{opacity:0;transform:translateX(24px)}}'}</style>
+      <style>{MOTION}</style>
       <Stage shell="settings" crumbs={['Discussions']} cur={cur}>
         <div className="absolute inset-0" style={{ background: K.bg } as CSSProperties}>
           <Rooms made={s.made} active={room.name} draft={!!s.lead} />
-          <Conversation key={room.name} r={room} s={s} />
-          {s.thread && <Thread of={POSTS[1]} s={s} room={NAME} />}
+          <Conversation key={room.name} r={room} s={s} value={draft(s)} />
+          {s.thread && <Thread of={POSTS[1]} s={s} room={NAME} answers={s.answered ? [{ who: ME, at: '10:19 AM', text: ANSWER }] : []} />}
         </div>
         {s.sheet && <NewChannel s={s} />}
       </Stage>
