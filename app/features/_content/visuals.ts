@@ -3,9 +3,10 @@ import type { ScreenId } from '../_screens/meta';
 /*
  * Which screens of the new app each feature page shows: `hero` under the headline, then one
  * per feature section, in order, picked to match each section's title. Every screen is a page
- * of the live app (app.taskip.net); none is the old UI.
+ * of the live app (app.taskip.net); none is the old UI. `pairs` lists the sections, by index, that
+ * start a pair of cards side by side, which keeps a long page shorter.
  */
-export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> = {
+export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pairs?: number[] }> = {
   // Add a deal · Deal panel with temperature · Full deal record (priority, custom fields, AI description) · Timeline & activities
   'sales-pipeline': { hero: 'deals', sections: ['dealAdd', 'dealDetail', 'dealRecord', 'leadTimeline'] },
   // Publish & send · Branded email · Partial & recurring · Any gateway · Templates
@@ -20,10 +21,11 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[] }> =
   'client-portal': { hero: 'portalHero', sections: ['portalProgress', 'portalChat', 'portalPay', 'portalBrand'] },
   // Create & edit teams · Members & permissions · Activity log · Team & member details · Invoice member time (live app UI)
   'team-management': { hero: 'teamHero', sections: ['teamCreate', 'teamMembers', 'teamActivity', 'teamDetail', 'teamBilling'] },
-  // Dashboard · Tasks · Project inbox · Views · Files · Time · Activity log · Team performance (live app UI)
+  // Dashboard · Tasks · Backlog + Milestones · Project inbox · Views · Files + Activity log · Time · Team performance (live app UI)
   'project-management': {
     hero: 'projectHero',
-    sections: ['projectNav', 'projectTasks', 'projectInbox', 'projectViews', 'projectFiles', 'projectTime', 'projectActivity', 'projectReports'],
+    sections: ['projectNav', 'projectTasks', 'projectBacklog', 'projectMilestones', 'projectInbox', 'projectViews', 'projectFiles', 'projectActivity', 'projectTime', 'projectReports'],
+    pairs: [2, 6],
   },
   // Hero: Documents → Create Document → editor → Share → Save (live app UI) · Signed in minutes · Legally binding · Templates · Sign in 2 minutes · Never chase
   'e-signatures': { hero: 'docHero', sections: ['docSign', 'docLegal', 'docTemplate', 'docClient', 'docTrack'] },

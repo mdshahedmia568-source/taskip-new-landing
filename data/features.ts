@@ -957,7 +957,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: 'project-management',
-    updatedAt: '2026-08-31',
+    updatedAt: '2026-12-27',
     name: 'Project Management',
     category: 'Client Delivery',
     related: ['team-management', 'form-builder', 'reporting-analytics', 'workflow-automation', 'time-tracking', 'project-profitability', 'project-budget-approval'],
@@ -1008,6 +1008,26 @@ export const FEATURES: Feature[] = [
         ],
       },
       {
+        title: 'Plan What Comes Next With the Backlog',
+        desc: 'Keep ideas and requests off the board until they are ready. Rank them by importance, then start each one when your team has room.',
+        bullets: [
+          'Quick add with a type and priority',
+          'Drag to rank, or sort by priority, newest or estimate',
+          'AI can suggest an order for you to approve',
+          'Start an item in any stage, with assignees and an estimate',
+        ],
+      },
+      {
+        title: 'Hit Every Deadline With Milestones',
+        desc: 'Split a project into dated checkpoints. Each milestone shows when it is due, how many tasks it holds and how far along they are.',
+        bullets: [
+          'Due dates, with overdue milestones marked in red',
+          'Progress counted from the milestone’s tasks',
+          'Drag to reorder, then complete or reopen',
+          'Choose whether clients can see each milestone',
+        ],
+      },
+      {
         title: 'Communicate in Context With the Project Inbox',
         desc: 'Stop switching between apps. Use the built-in inbox for project-specific discussions, file sharing, and real-time updates, all attached to relevant tasks.',
         bullets: [
@@ -1038,16 +1058,6 @@ export const FEATURES: Feature[] = [
         ],
       },
       {
-        title: 'Track Time and Bill Accurately',
-        desc: 'Know exactly where every hour goes. Automatic or manual time tracking on every task feeds straight into client invoices, no spreadsheets, no guesswork.',
-        bullets: [
-          'Automatic and manual time tracking per task',
-          'Start time, end time, and duration logged per entry',
-          'Time entries tied to the team member who tracked them',
-          'Tracked time connects directly to invoicing',
-        ],
-      },
-      {
         title: 'Full Audit Trail With the Activity Log',
         desc: 'Every task created, edited, or moved is logged automatically, so you always know what changed, who changed it, and when, without micromanaging your team.',
         bullets: [
@@ -1055,6 +1065,16 @@ export const FEATURES: Feature[] = [
           'Task creation, edits, and status changes tracked',
           'Team accountability without micromanaging',
           'Filter activity by type or team member',
+        ],
+      },
+      {
+        title: 'Track Time and Bill Accurately',
+        desc: 'Know exactly where every hour goes. Automatic or manual time tracking on every task feeds straight into client invoices, no spreadsheets, no guesswork.',
+        bullets: [
+          'Automatic and manual time tracking per task',
+          'Start time, end time, and duration logged per entry',
+          'Time entries tied to the team member who tracked them',
+          'Tracked time connects directly to invoicing',
         ],
       },
       {

@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { BellRing, Calendar, CalendarClock, Check, ChevronDown, ChevronsUpDown, Clock, Columns3, CreditCard, Download, Filter, Headset, Info, TriangleAlert, X } from 'lucide-react';
-import { CURSOR_HIDDEN, Caret, at, clickOn, useScript, type Script } from '../../(homepage)/_mockups/kit';
+import { CURSOR_HIDDEN, Caret, at, clickOn, useScript, type Script, type CursorState } from '../../(homepage)/_mockups/kit';
 import { At, INPUT_SHADOW, K, type IconT } from './ServiceAppScreens';
 import { P, Stage, scrolled } from './PortalAppParts';
 import { Board, ProjectHead } from './PortalAppScreens';
@@ -20,7 +20,7 @@ import { APP, DateBox, FinanceTab, GROW, ITEMS, Menu, Panel, ProfitPage, VIEW, b
 
 /* ── Shared ── */
 
-type Tools = { k: Script; click: Click; point: (id: string, wait: number, dx?: number) => Promise<void>; el: HTMLDivElement | null };
+type Tools = { k: Script; click: Click; point: (id: string, wait: number, dx?: number) => Promise<void>; el: HTMLDivElement | null; setCur: (c: CursorState) => void };
 
 /** State, pointer and loop for one film. */
 export function useFilm<S extends object>(start: S, end: S, run: (t: Tools, set: (p: Partial<S>) => void) => Promise<void>) {
@@ -35,6 +35,7 @@ export function useFilm<S extends object>(start: S, end: S, run: (t: Tools, set:
         {
           k,
           el: ref.current,
+          setCur,
           click: (id, o) => clickOn(k, ref.current, setCur, id, o),
           point: async (id, wait, dx = 0) => {
             setCur({ ...at(ref.current, id, dx), down: false, shown: true });

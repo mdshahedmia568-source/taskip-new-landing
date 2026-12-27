@@ -48,6 +48,8 @@ export type ScreenId =
   | 'projectHero'
   | 'projectNav'
   | 'projectTasks'
+  | 'projectBacklog'
+  | 'projectMilestones'
   | 'projectInbox'
   | 'projectViews'
   | 'projectFiles'
@@ -158,6 +160,8 @@ export function screenRatio(id: ScreenId): number {
     projectHero: 1600 / 956,
     projectNav: 1600 / 956,
     projectTasks: 1600 / 956,
+    projectBacklog: 1600 / 956,
+    projectMilestones: 1600 / 956,
     projectInbox: 1600 / 956,
     projectViews: 1600 / 956,
     projectFiles: 1600 / 956,

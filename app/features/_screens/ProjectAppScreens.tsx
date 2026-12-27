@@ -372,10 +372,11 @@ const Hint = ({ children }: { children: ReactNode }) => <span style={{ color: K.
 const Up = () => <ChevronsUpDown size={16} strokeWidth={1.75} style={{ opacity: 0.6 }} />;
 const Down = () => <ChevronDown size={16} strokeWidth={1.75} style={{ opacity: 0.6 }} />;
 
-function Days() {
+/** December 2026; `pick` is the day a film chooses. */
+export function Days({ x = 239, y = 344, pick = 31 }: { x?: number; y?: number; pick?: number }) {
   const cells = [29, 30, ...Array.from({ length: 31 }, (_, i) => i + 1), 1, 2];
   return (
-    <At x={239} y={344} w={250} h={295} className="z-10 rounded-md border" style={POP}>
+    <At x={x} y={y} w={250} h={295} className="z-10 rounded-md border" style={POP}>
       <ChevronLeft size={16} className="absolute" style={{ left: 20, top: 20 }} />
       <ChevronRight size={16} className="absolute" style={{ right: 20, top: 20 }} />
       <div className="absolute right-0 left-0 text-center text-[14px] leading-5 font-medium" style={{ top: 18 }}>
@@ -389,7 +390,7 @@ function Days() {
       {cells.map((d, i) => {
         const out = i < 2 || i > 32;
         return (
-          <span key={i} data-t={d === 31 ? 'day' : undefined} className="absolute flex h-8 w-8 items-center justify-center rounded-md text-[14px]" style={{ left: 12 + (i % 7) * 32, top: 89 + Math.floor(i / 7) * 40, color: out ? K.muted : K.fg, background: d === 23 && !out ? '#EEECE8' : undefined }}>
+          <span key={i} data-t={d === pick && !out ? 'day' : undefined} className="absolute flex h-8 w-8 items-center justify-center rounded-md text-[14px]" style={{ left: 12 + (i % 7) * 32, top: 89 + Math.floor(i / 7) * 40, color: out ? K.muted : K.fg, background: d === 23 && !out ? '#EEECE8' : undefined }}>
             {d}
           </span>
         );
@@ -699,7 +700,7 @@ export function Head({ view, p = NEW, tab = 'Tasks', more, x: X0 = 316, children
           </span>
         </div>
       </At>
-      {!more && tab !== 'Finance' && tab !== 'Timesheet' && (
+      {!more && !['Finance', 'Timesheet', 'Backlog', 'Milestones'].includes(tab) && (
         <>
           <At x={1467} y={154} w={1} h={28} style={{ background: K.line }} />
           <At x={1480} y={154} w={91} h={28} className="flex items-center justify-between rounded-[7px] border px-2.5 text-[12.5px]" style={{ borderColor: K.line, color: K.muted }}>

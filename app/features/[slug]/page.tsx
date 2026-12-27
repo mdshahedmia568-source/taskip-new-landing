@@ -25,7 +25,8 @@ import { DEFAULT_VISUALS, VISUALS } from '@/app/features/_content/visuals';
 import { HeroVisual, SectionVisual } from '@/app/features/_sections/ScreenCard';
 import FeatureFaq from '@/app/features/_sections/FeatureFaq';
 import ScreenShowcase from '@/app/features/_sections/ScreenShowcase';
-import type { ScreenId } from '@/app/features/_screens/meta';
+import Screen from '@/app/features/_screens/Screen';
+import { screenRatio, type ScreenId } from '@/app/features/_screens/meta';
 
 /* Homepage-style building blocks for the feature pages. */
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -36,6 +37,35 @@ function Eyebrow({ children }: { children: ReactNode }) {
     </span>
   );
 }
+
+/** One of two feature sections side by side, as in the homepage's leads section: text, then the screen, on a tinted card. */
+function PairCard({ title, desc, bullets, n, id, peach, delay }: { title: string; desc?: string; bullets: string[]; n: number; id: ScreenId; peach: boolean; delay: number }) {
+  return (
+    // The rows are shared by both cards, so their screens and lists line up.
+    <Reveal delay={delay} className={`row-span-3 grid grid-rows-subgrid rounded-xl p-5 sm:p-8 ${peach ? PEACH : TEAL}`}>
+      <div>
+        <span className="font-home-mono text-[13px] font-bold text-home-primary">{String(n).padStart(2, '0')}</span>
+        <h3 className="mt-3 text-[22px] leading-[1.25] font-medium tracking-[-0.01em] text-home-900 sm:text-[24px]">{title}</h3>
+        {desc && <p className="mt-3 text-[16px] leading-[1.7] text-home-600">{desc}</p>}
+      </div>
+      <div className="self-start overflow-hidden rounded-xl bg-[#F9F8F6] shadow-[0_4px_22px_rgba(0,0,0,0.1)]" style={{ aspectRatio: String(screenRatio(id)) }}>
+        <Screen id={id} />
+      </div>
+      <ul className="flex flex-col gap-2.5">
+        {bullets.map((b) => (
+          <li key={b} className="flex gap-3 text-[15px] leading-[1.6] text-home-600">
+            <span className="mt-[2px] flex size-5 shrink-0 items-center justify-center rounded-full bg-white/70 text-home-primary">
+              <Check className="size-3" strokeWidth={2.5} />
+            </span>
+            {b}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
+const TEAL = 'bg-[linear-gradient(179.28deg,rgba(241,241,241,0.58)_0.84%,rgba(0,178,137,0.58)_112.04%)]';
+const PEACH = 'bg-linear-to-b from-[rgba(241,241,241,0.58)] to-[rgba(240,201,168,0.58)]';
 
 const H2_CLASS = 'text-[30px] leading-[1.15] font-medium tracking-[-0.01em] text-home-800 sm:text-[38px] lg:text-[44px]';
 const H2_SMALL = 'text-[24px] leading-[1.2] font-medium tracking-[-0.01em] text-home-800 sm:text-[30px]';
@@ -446,7 +476,18 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           </Reveal>
           <div className="mt-14 flex flex-col gap-16 lg:mt-20 lg:gap-[110px]">
             {feature.featureSections.map(({ title, desc, bullets }, i) => {
-              const flip = i % 2 === 1;
+              if (vis.pairs?.includes(i - 1)) return null;
+              if (vis.pairs?.includes(i)) {
+                return (
+                  <div key={title} className="grid gap-6 lg:grid-cols-2">
+                    {feature.featureSections.slice(i, i + 2).map((s, j) => (
+                      <PairCard key={s.title} {...s} n={i + j + 1} id={vis.sections[i + j]} peach={(vis.pairs!.indexOf(i) + j) % 2 === 1} delay={j * 100} />
+                    ))}
+                  </div>
+                );
+              }
+              // Full rows keep alternating sides, whatever pairs come between them.
+              const flip = (i - 2 * (vis.pairs ?? []).filter((p) => p < i).length) % 2 === 1;
               const visual =
                 feature.slug === 'mcp-server' ? (
                   <div className="overflow-hidden rounded-xl bg-home-shade p-4 sm:p-6 lg:p-8">
