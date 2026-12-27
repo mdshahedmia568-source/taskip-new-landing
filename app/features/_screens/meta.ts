@@ -14,6 +14,11 @@ export type ScreenId =
   | 'dealDetail'
   | 'dealRecord'
   | 'ticketHero'
+  | 'ticketList'
+  | 'ticketEmail'
+  | 'ticketTalk'
+  | 'ticketTrack'
+  | 'ticketIntake'
   | 'bookingHero'
   | 'bookingShare'
   | 'bookingZones'
@@ -133,6 +138,11 @@ export function screenRatio(id: ScreenId): number {
     dealDetail: 1440 / 860,
     dealRecord: 1440 / 860,
     ticketHero: 1600 / 956,
+    ticketList: 1600 / 956,
+    ticketEmail: 1600 / 956,
+    ticketTalk: 1600 / 956,
+    ticketTrack: 1600 / 956,
+    ticketIntake: 1600 / 956,
     bookingHero: 1600 / 956,
     bookingShare: 1600 / 956,
     bookingZones: 1600 / 956,

@@ -116,6 +116,11 @@ const InboxScreen = dynamic(() => import('./InboxScreen'));
 const TimeScreen = dynamic(() => import('./TimeScreen'));
 const ReportsScreen = dynamic(() => import('./ReportsScreen'));
 const TicketHeroScreen = dynamic(() => import('./TicketAppScreens').then((m) => m.TicketHeroScreen), { ssr: false });
+const TicketListScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketListScreen), { ssr: false });
+const TicketEmailScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketEmailScreen), { ssr: false });
+const TicketTalkScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketTalkScreen), { ssr: false });
+const TicketTrackScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketTrackScreen), { ssr: false });
+const TicketIntakeScreen = dynamic(() => import('./TicketStepScreens').then((m) => m.TicketIntakeScreen), { ssr: false });
 const BookingHeroScreen = dynamic(() => import('./BookingAppScreens').then((m) => m.BookingHeroScreen), { ssr: false });
 const BookingShareScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingShareScreen), { ssr: false });
 const BookingZonesScreen = dynamic(() => import('./BookingStepScreens').then((m) => m.BookingZonesScreen), { ssr: false });
@@ -136,6 +141,11 @@ const FIXED: Record<string, ComponentType> = {
   dealRecord: DealRecordScreen,
   teamHero: TeamHeroScreen,
   ticketHero: TicketHeroScreen,
+  ticketList: TicketListScreen,
+  ticketEmail: TicketEmailScreen,
+  ticketTalk: TicketTalkScreen,
+  ticketTrack: TicketTrackScreen,
+  ticketIntake: TicketIntakeScreen,
   bookingHero: BookingHeroScreen,
   bookingShare: BookingShareScreen,
   bookingZones: BookingZonesScreen,

@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { Bold, Check, ChevronDown, ChevronRight, ChevronsUpDown, Code, ImagePlus, Italic, Link, List, ListOrdered, Plus, Search, Smile, Strikethrough, Underline, X } from 'lucide-react';
+import { Bold, Check, ChevronDown, ChevronRight, ChevronsUpDown, CircleAlert, Code, FileText, ImagePlus, Italic, Link, List, ListOrdered, MessageSquare, Plus, Search, Smile, Strikethrough, Underline, X } from 'lucide-react';
 import { Caret } from '../../(homepage)/_mockups/kit';
 import { At, Box, K, type IconT } from './ServiceAppScreens';
 import { Avatar, CARD, EASE, P, PagerRow, Stage } from './PortalAppParts';
@@ -17,7 +17,7 @@ import { choose, useFilm } from './ProfitStepScreens';
  * messages are samples.
  */
 
-const SUBJECT = 'Checkout button not working on mobile';
+export const SUBJECT = 'Checkout button not working on mobile';
 const ABOUT = 'Clients tap Pay now on a phone and nothing happens.';
 const NOTE = 'Script error on iOS Safari. Fix is live.';
 const REPLY = 'Hi Emma, this is fixed now. The Pay now button works on every phone. Thanks for letting us know!';
@@ -44,6 +44,9 @@ const SEND = ['M10 14l11 -11', 'M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5
 const EDIT = ['M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1', 'M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z', 'M16 5l3 3'];
 const PLUG = ['M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054z', 'M4 20l3.5 -3.5', 'M15 4l-3.5 3.5', 'M20 9l-3.5 3.5'];
 const NOTES = ['M13 20l7 -7', 'M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7'];
+const FOLDER = ['M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2'];
+const CLOCK = ['M12 8l0 4l2 2', 'M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'];
+const EYE = ['M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0', 'M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6'];
 const LOCK = ['M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z', 'M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0', 'M8 11v-4a4 4 0 1 1 8 0v4'];
 /** The reply box's tools: x on the page and the icon. */
 const TOOLS: [number, string[]][] = [
@@ -62,8 +65,8 @@ const TOOLS: [number, string[]][] = [
 
 /* ── Priority and status ── */
 
-type Prio = 'Low' | 'Medium' | 'High' | 'Urgent';
-type Status = 'Open' | 'In Progress' | 'Closed' | 'Replied' | 'Waiting' | 'Queue';
+export type Prio = 'Low' | 'Medium' | 'High' | 'Urgent';
+export type Status = 'Open' | 'In Progress' | 'Closed' | 'Replied' | 'Waiting' | 'Queue';
 type Tone = { dot: string; bg: string; ink: string };
 const AMBER: Tone = { dot: '#F59F0A', bg: K.warnBg, ink: K.warn };
 const TEAL: Tone = { dot: K.pri, bg: K.pri10, ink: K.pri };
@@ -110,14 +113,15 @@ function Tones({ x, y, items, value, t }: { x: number; y: number; items: Record<
 
 /* ── The list ── */
 
-type Ticket = { no: string; subject: string; n: number; who: string; mail: string; agent: string; prio: Prio; status: Status; made: string; last: string };
-const ROWS: Ticket[] = [
+export type Ticket = { no: string; subject: string; n: number; who: string; mail: string; agent: string; prio: Prio; status: Status; made: string; last: string };
+export const ROWS: Ticket[] = [
   { no: '#0014', subject: 'Update invoice address', n: 3, who: 'Daniel Moore', mail: 'daniel@harbour.example', agent: 'Olivia Reed', prio: 'Medium', status: 'In Progress', made: '1 day ago', last: '3 hours ago' },
   { no: '#0013', subject: 'Add two users to the portal', n: 5, who: 'Sofia Rossi', mail: 'sofia@lumen.example', agent: 'Noah Kim', prio: 'Low', status: 'Waiting', made: '2 days ago', last: '1 day ago' },
   { no: '#0012', subject: 'Contact form sends twice', n: 4, who: 'Emma Davis', mail: 'emma@northlane.example', agent: 'Lucas Hart', prio: 'High', status: 'In Progress', made: '3 days ago', last: '1 day ago' },
   { no: '#0011', subject: 'New logo files needed', n: 2, who: 'Ella Brooks', mail: 'ella@fernway.example', agent: 'Olivia Reed', prio: 'Medium', status: 'Closed', made: '5 days ago', last: '4 days ago' },
   { no: '#0010', subject: 'Domain renewal question', n: 6, who: 'Daniel Moore', mail: 'daniel@harbour.example', agent: 'Noah Kim', prio: 'Low', status: 'Closed', made: '1 week ago', last: '6 days ago' },
 ];
+export const CHECKOUT: Ticket = { no: NO, subject: SUBJECT, n: 1, who: 'Emma Davis', mail: 'emma@northlane.example', agent: 'Noah Kim', prio: 'High', status: 'Open', made: '1 second ago', last: '1 second ago' };
 const COLS: [string, number][] = [
   ['Id', 336],
   ['Subject', 421],
@@ -130,17 +134,95 @@ const COLS: [string, number][] = [
   ['Last Activity', 1392],
 ];
 
-function TicketList({ made, prio, status, n }: { made: boolean; prio: Prio; status: Status; n: number }) {
-  const mine: Ticket = { no: NO, subject: SUBJECT, n, who: 'Emma Davis', mail: 'emma@northlane.example', agent: 'Noah Kim', prio, status, made: n > 1 ? '1 minute ago' : '1 second ago', last: '1 second ago' };
-  const rows = made ? [mine, ...ROWS] : ROWS;
-  const closed = rows.filter((r) => r.status === 'Closed').length;
+/** The Filters and Fields panels over the list. */
+export type ListView = { panel: 'filters' | 'fields' | null; pick: boolean; hot: string | null; prio: Prio | null; sla: boolean };
+export const LIST: ListView = { panel: null, pick: false, hot: null, prio: null, sla: true };
+
+const PanelTitle = ({ children }: { children: string }) => (
+  <div className="text-[12px] leading-[18px] font-semibold uppercase" style={muted}>
+    {children}
+  </div>
+);
+
+function Filters({ v }: { v: ListView }) {
+  const head = (l: string, open?: boolean) => (
+    <div className="flex h-[18px] items-center gap-1 text-[12px] font-medium" style={muted}>
+      {open ? <ChevronDown size={14} strokeWidth={2} /> : <ChevronRight size={14} strokeWidth={2} />}
+      {l}
+    </div>
+  );
+  const select = (l: string, t?: string) => (
+    <div data-t={t} className="mt-1.5 mb-3 flex h-9 items-center justify-between rounded-md border px-3 text-[14px]" style={{ ...line, background: K.bg }}>
+      {l}
+      <ChevronDown size={16} strokeWidth={2} style={{ opacity: 0.5 }} />
+    </div>
+  );
+  const all = 'All Priorities';
+  return (
+    <div className="absolute z-20 rounded-md border p-4 text-left font-normal" style={{ ...POP, left: -1, top: 43, width: 340 }}>
+      <PanelTitle>Filter Tickets</PanelTitle>
+      <div className="h-3" />
+      {head('Priority', true)}
+      {select(v.prio ?? all, 'f-prio')}
+      {head('Status', true)}
+      {select('All Statuses')}
+      <div className="flex flex-col gap-3">
+        {head('Category')}
+        {head('Client')}
+        {head('Agent')}
+      </div>
+      {v.prio && (
+        <div data-t="f-clear" className="mt-3 flex h-9 items-center justify-center text-[12px] font-medium" style={muted}>
+          Clear all filters
+        </div>
+      )}
+      {v.pick && (
+        <div className="absolute z-10 rounded-md border p-1 text-[14px]" style={{ ...POP, left: 16, top: 110, width: 308 }}>
+          {[all, 'Urgent', 'High', 'Medium', 'Low'].map((l) => (
+            <div key={l} data-t={`f-${l}`} className="relative flex h-8 items-center rounded pl-8" style={{ background: l === (v.hot ?? v.prio ?? all) ? '#EEECE8' : undefined }}>
+              {l === (v.prio ?? all) && <Check size={16} strokeWidth={2} className="absolute left-2" />}
+              {l}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Fields({ v }: { v: ListView }) {
+  return (
+    <div className="absolute z-20 rounded-md border p-3 text-left font-normal" style={{ ...POP, left: -1, top: 43, width: 208 }}>
+      <PanelTitle>Show/Hide Columns</PanelTitle>
+      <div className="mt-2 flex flex-col gap-1">
+        {[...COLS.map(([l]) => l), 'Actions'].map((l) => {
+          const on = l !== 'SLA' || v.sla;
+          return (
+            <span key={l} data-t={`col-${l}`} className="flex h-8 items-center gap-2 px-1 text-[14px]">
+              <span className="flex h-4 w-4 items-center justify-center rounded border" style={{ borderColor: on ? P : K.line, background: on ? P : undefined, color: K.onPri }}>
+                {on && <Check size={14} strokeWidth={2} />}
+              </span>
+              {l}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** `fresh`: the top row has just come in. */
+export function TicketList({ rows: all, fresh, v = LIST }: { rows: Ticket[]; fresh?: boolean; v?: ListView }) {
+  const rows = v.prio ? all.filter((r) => r.prio === v.prio) : all;
+  const closed = all.filter((r) => r.status === 'Closed').length;
   const stats: [string, number, string[], string, string][] = [
-    ['Total Tickets', rows.length, TICKET, K.pri10, K.pri],
-    ['Pending', rows.length - closed, LOADER, 'rgba(245,159,10,.1)', K.warn],
+    ['Total Tickets', all.length, TICKET, K.pri10, K.pri],
+    ['Pending', all.length - closed, LOADER, 'rgba(245,159,10,.1)', K.warn],
     ['Solved', closed, SOLVED, 'rgba(33,196,93,.1)', K.ok],
-    ['Non Replied', rows.filter((r) => r.n < 2).length, UNREAD, 'rgba(239,68,68,.1)', K.danger],
+    ['Non Replied', all.filter((r) => r.n < 2).length, UNREAD, 'rgba(239,68,68,.1)', K.danger],
   ];
-  const btn = 'flex items-center justify-center gap-2 rounded-md border text-[14px] font-medium whitespace-nowrap';
+  const btn = 'relative flex h-10 items-center gap-2 rounded-md border px-4 text-[14px] font-medium whitespace-nowrap';
+  const lit = (p: ListView['panel']): CSSProperties => ({ ...line, background: v.panel === p ? '#EEECE8' : undefined });
   const end = 345 + rows.length * 57;
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
@@ -151,23 +233,42 @@ function TicketList({ made, prio, status, n }: { made: boolean; prio: Prio; stat
         <Search size={20} strokeWidth={2} style={{ opacity: 0.8 }} />
         Search Tickets
       </At>
-      <At x={1070.1} y={153} w={137.7} h={40} className={btn} style={line}>
-        Assigned to me
-      </At>
-      <At x={1215.8} y={153} w={99.3} h={40} className={btn} style={line}>
-        <Ico d={FUNNEL} />
-        Filters
-      </At>
-      <At x={1323.1} y={153} w={97.7} h={40} className={btn} style={line}>
-        <Ico d={COLUMNS} />
-        Fields
+      <At x={800} y={153} w={620.8} className="z-20 flex items-center justify-end gap-2">
+        <span className={btn} style={line}>
+          Assigned to me
+        </span>
+        <span className={btn} style={lit('filters')}>
+          <span data-t="filters" className="flex items-center gap-2">
+            <Ico d={FUNNEL} />
+            Filters
+          </span>
+          {v.prio && (
+            <span className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-semibold" style={{ background: P, color: K.onPri }}>
+              1
+            </span>
+          )}
+          {v.panel === 'filters' && <Filters v={v} />}
+        </span>
+        <span className={btn} style={lit('fields')}>
+          <span data-t="fields" className="flex items-center gap-2">
+            <Ico d={COLUMNS} />
+            Fields
+          </span>
+          {v.panel === 'fields' && <Fields v={v} />}
+        </span>
+        {v.prio && (
+          <span className="flex h-7 items-center gap-2 rounded-full px-2.5 text-[12px]" style={{ background: K.soft }}>
+            {v.prio}
+            <X size={12} strokeWidth={2} />
+          </span>
+        )}
       </At>
       <At x={1428.8} y={153} w={151.2} h={40} t="new" className="flex items-center justify-center gap-1 rounded-md text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
         <Plus size={16} strokeWidth={2} />
         New Ticket
       </At>
-      {stats.map(([l, v, d, bg, ink], i) => (
-        <At key={l} x={308 + i * 321} y={209} w={309} h={84} className="flex items-center gap-3 rounded-lg border pl-4" style={line}>
+      {stats.map(([l, n, d, bg, ink], i) => (
+        <At key={l} x={308 + i * 321} y={209} w={309} h={84} t={`stat-${l}`} className="flex items-center gap-3 rounded-lg border pl-4" style={line}>
           <span className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: bg, color: ink }}>
             <Ico d={d} size={18} />
           </span>
@@ -175,12 +276,12 @@ function TicketList({ made, prio, status, n }: { made: boolean; prio: Prio; stat
             <span className="block text-[12px] leading-[18px] font-medium" style={muted}>
               {l}
             </span>
-            <span className="block text-[24px] leading-8 font-semibold">{v}</span>
+            <span className="block text-[24px] leading-8 font-semibold">{n}</span>
           </span>
         </At>
       ))}
       <Box x={320} y={317} />
-      {COLS.map(([l, x]) => (
+      {COLS.filter(([l]) => l !== 'SLA' || v.sla).map(([l, x]) => (
         <At key={l} x={x + 26} y={317} className="text-[10.5px] leading-5 font-medium tracking-[.04em] whitespace-nowrap uppercase" style={muted}>
           {l}
         </At>
@@ -196,7 +297,7 @@ function TicketList({ made, prio, status, n }: { made: boolean; prio: Prio; stat
           </At>
         );
         return (
-          <At key={r.no} x={308} y={y} w={1272} h={57} className="border-t" style={{ borderColor: 'rgba(228,226,221,.6)', animation: made && !i && n < 2 ? 'svc-in .35s ease-out' : undefined }}>
+          <At key={r.no} x={308} y={y} w={1272} h={57} className="border-t" style={{ borderColor: 'rgba(228,226,221,.6)', animation: fresh && !i ? 'svc-in .35s ease-out' : undefined }}>
             <Box x={12} y={20} />
             {cell(348, 16, r.no, 'flex h-6 items-center rounded-full border px-2.5 text-[12px] font-semibold', { ...line, color: '#7A7771' })}
             {cell(433, 6, <span data-t={i ? undefined : 'row'}>[{r.no}] {r.subject.length > 34 ? `${r.subject.slice(0, 31)}...` : r.subject}</span>, 'text-[14px] leading-5 font-medium')}
@@ -249,8 +350,7 @@ const AGENTS = ['Noah Kim', 'Olivia Reed', 'Lucas Hart'];
 const FORMAT: IconT[] = [Bold, Italic, Underline, Strikethrough, Code, List, ListOrdered, Link, Smile, ImagePlus];
 const TYPES = 'jpg, jpeg, png, gif, svg, webp, bmp, csv, txt, pdf, doc, docx, xlsx, xls, zip, rar, mp4, mp3';
 
-type Form = { subject: string; client: boolean; agent: boolean; prio: Prio | null; about: string; focus: 'subject' | 'about' | 'note' | 'reply' | null; menu: 'client' | 'agent' | 'prio' | 'setPrio' | 'setStatus' | 'send' | null; hot: string | null };
-const FORM: Form = { subject: '', client: false, agent: false, prio: null, about: '', focus: null, menu: null, hot: null };
+type Form = { subject: string; client: boolean; agent: boolean; prio: Prio | null; about: string; focus: Desk['focus']; menu: Desk['menu']; hot: string | null };
 
 const Name = ({ y, children, star }: { y: number; children: string; star?: boolean }) => (
   <At x={16} y={y} className="text-[14px] leading-[17px] font-medium whitespace-nowrap">
@@ -418,31 +518,118 @@ function NewTicket({ f }: { f: Form }) {
 
 /* ── A ticket ── */
 
-type Open = { status: Status; now: Prio; note: string; noted: boolean; reply: string; sent: boolean };
+export type Msg = { who: string; ago: string; at: string; text: string; shot?: boolean };
+/** A line of the ticket's history, newest first. */
+export type Log = { at: string; what: 'Reply added' | 'Note updated' | 'Created'; by: string };
+export type Desk = {
+  msgs: Msg[];
+  tab: 'notes' | 'files' | 'activity';
+  log: Log[];
+  files: string[];
+  note: string;
+  notes: string[];
+  noted: string;
+  reply: string;
+  focus: 'subject' | 'about' | 'note' | 'reply' | null;
+  menu: 'setPrio' | 'setStatus' | 'send' | 'ai' | 'client' | 'agent' | 'prio' | null;
+  hot: string | null;
+  /** What the agent asks the AI to write. */
+  ask: string;
+};
+export const DESK: Desk = { msgs: [], tab: 'notes', log: [], files: [], note: '', notes: [], noted: '1 second ago', reply: '', focus: null, menu: null, hot: null, ask: '' };
 
-function Message({ y, who, ago, at, text }: { y: number; who: string; ago: string; at: string; text: string }) {
-  return (
-    <>
-      <At x={325} y={y}>
-        <Avatar name={who} size={36} />
-      </At>
-      <At x={373} y={y + 4} className="flex h-5 items-center gap-2 text-[14px] font-semibold whitespace-nowrap">
-        {who}
-        <span className="text-[12px] font-normal" style={muted}>
-          {ago} ( {TODAY} . {at} )
-        </span>
-      </At>
-      <span className="absolute" style={{ left: 1215, top: y + 6, ...muted }}>
+/** A client's phone screenshot, as attached to a message. */
+const Shot = () => (
+  <svg width={119} height={150} viewBox="0 0 119 150" className="rounded-lg border" style={{ borderColor: '#E5E7EB', background: '#fff' }}>
+    <rect width={119} height={22} fill="#1F2937" />
+    <rect x={10} y={8} width={34} height={6} rx={3} fill="#fff" opacity={0.85} />
+    <rect x={10} y={34} width={56} height={7} rx={3} fill="#374151" />
+    {[52, 66, 80].map((y) => (
+      <g key={y}>
+        <rect x={10} y={y} width={48} height={5} rx={2.5} fill="#D1D5DB" />
+        <rect x={86} y={y} width={23} height={5} rx={2.5} fill="#D1D5DB" />
+      </g>
+    ))}
+    <rect x={10} y={94} width={99} height={1} fill="#E5E7EB" />
+    <rect x={10} y={112} width={99} height={22} rx={5} fill="#9CA3AF" />
+    <rect x={43} y={120} width={33} height={6} rx={3} fill="#fff" />
+  </svg>
+);
+
+function Thread({ msgs }: { msgs: Msg[] }) {
+  const tops = msgs.map((_, i) => 233.5 + msgs.slice(0, i).reduce((y, m) => y + (m.shot ? 306.8 : 92.8), 0));
+  return msgs.map((m, i) => {
+    const y = tops[i];
+    const when = `${m.ago} ( ${TODAY} . ${m.at} )`;
+    const bubble = { background: 'rgba(242,241,237,.7)' };
+    const dot = (top: number) => (
+      <span className="absolute" style={{ left: 1215, top, ...muted }}>
         <Ico d={KEBAB} />
       </span>
-      <At x={373} y={y + 30} w={866} h={43.8} className="flex items-center rounded-md px-3.5 text-[14px]" style={{ background: 'rgba(242,241,237,.7)' }}>
-        {text}
-      </At>
-    </>
+    );
+    return (
+      <div key={m.at + m.who} style={{ animation: i ? 'svc-in .35s ease-out' : undefined }}>
+        <At x={325} y={y}>
+          <Avatar name={m.who} size={36} />
+        </At>
+        <At x={373} y={y + 4} className="flex h-5 items-center gap-2 text-[14px] font-semibold whitespace-nowrap">
+          {m.who}
+          <span className="text-[12px] font-normal" style={muted}>
+            {when}
+          </span>
+        </At>
+        {dot(y + 6)}
+        <At x={373} y={y + 30} w={866} h={43.8} className="flex items-center rounded-md px-3.5 text-[14px]" style={bubble}>
+          {m.text}
+        </At>
+        {m.shot && (
+          <>
+            <At x={373} y={y + 92.8} className="text-[12px] leading-[18px]" style={muted}>
+              {when}
+            </At>
+            {dot(y + 93.8)}
+            <At x={373} y={y + 117.8} w={866} h={170} className="rounded-md px-3.5 py-2.5" style={bubble}>
+              <Shot />
+            </At>
+          </>
+        )}
+      </div>
+    );
+  });
+}
+
+function History({ log }: { log: Log[] }) {
+  return (
+    <At x={1297} y={416} w={262} h={500} className="overflow-hidden">
+      <div className="flex h-9 text-[14px] leading-5">
+        <span className="w-24">History</span>
+        Dec 27, 2026
+      </div>
+      {log.map((e, i) => (
+        <div key={e.at + e.what} className="relative pb-[22px] pl-[122px]" style={{ animation: 'svc-in .35s ease-out' }}>
+          {i < log.length - 1 && <span className="absolute w-px" style={{ left: 71, top: 18, bottom: -6, background: K.line }} />}
+          <span className="absolute left-0 text-[12px] leading-6" style={muted}>
+            {e.at}
+          </span>
+          <span className="absolute h-3 w-3 rounded-full border shadow-sm" style={{ ...line, left: 66, top: 6, background: K.bg }} />
+          <span className="absolute" style={{ left: 96, top: 6, ...muted }}>
+            {e.what === 'Reply added' ? <MessageSquare size={16} strokeWidth={2} /> : e.what === 'Created' ? <CircleAlert size={16} strokeWidth={2} /> : <FileText size={16} strokeWidth={2} />}
+          </span>
+          <div className="text-[14px] leading-[22.75px]" style={muted}>
+            {e.what} by <span className="font-medium" style={{ color: K.fg }}>{e.by}</span>
+          </div>
+          {e.what === 'Note updated' && (
+            <div className="mt-2 text-[12px] leading-[19.5px]" style={muted}>
+              This note was documented by {e.by} to highlight key insights, updates.
+            </div>
+          )}
+        </div>
+      ))}
+    </At>
   );
 }
 
-function TicketPage({ f, s }: { f: Form; s: Open }) {
+export function TicketPage({ t, s }: { t: Ticket; s: Desk }) {
   const card = 'rounded-md border shadow-sm';
   const row = (y: number, l: string) => (
     <At x={1297} y={y} className="text-[14px] leading-5 whitespace-nowrap" style={muted}>
@@ -454,12 +641,20 @@ function TicketPage({ f, s }: { f: Form; s: Open }) {
       <Ico d={d} />
     </span>
   );
-  const tab = (x: number, l: string, d: string[], on?: boolean) => (
-    <At x={x} y={0} h={42} className="flex items-center gap-2 border-b-2 px-3 text-[14px] font-medium whitespace-nowrap" style={{ borderColor: on ? K.pri : 'transparent', color: on ? K.pri : K.muted }}>
-      <Ico d={d} />
-      {l}
-    </At>
-  );
+  const tab = (id: Desk['tab'] | null, l: string, d: string[], n = 0) => {
+    const on = id === s.tab;
+    return (
+      <span data-t={id ? `tab-${id}` : undefined} className="flex h-[42px] shrink-0 items-center gap-2 border-b-2 px-3 text-[14px] font-medium whitespace-nowrap" style={{ borderColor: on ? K.pri : 'transparent', color: on ? K.pri : K.muted }}>
+        <Ico d={d} />
+        {l}
+        {n > 0 && (
+          <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[11px] font-semibold" style={{ background: K.soft, ...muted }}>
+            {n}
+          </span>
+        )}
+      </span>
+    );
+  };
   return (
     <div className="absolute inset-0" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
       <At x={308} y={93} w={948} h={846} className={card} style={{ ...line, background: CARD }} />
@@ -467,11 +662,11 @@ function TicketPage({ f, s }: { f: Form; s: Open }) {
         <span data-t="back">Tickets</span>
         <ChevronRight size={12} strokeWidth={2} />
         <span className="font-medium" style={{ color: K.fg }}>
-          {NO}
+          {t.no}
         </span>
       </At>
       <At x={325} y={134} className="text-[20px] leading-7 font-semibold whitespace-nowrap">
-        [{NO}] {SUBJECT}
+        [{t.no}] {t.subject}
       </At>
       <At x={1006} y={110} w={137} h={36} className="flex items-center justify-center gap-2 rounded-md border text-[14px] font-medium whitespace-nowrap" style={{ borderColor: 'rgba(0,179,137,.3)', background: K.pri10, color: K.pri }}>
         <Ico d={BRAIN} />
@@ -487,12 +682,7 @@ function TicketPage({ f, s }: { f: Form; s: Open }) {
         Sun, Dec 27
         <span className="h-px flex-1" style={{ background: K.line }} />
       </At>
-      <Message y={233.5} who="Emma Davis" ago="1 minute ago" at="10:12AM" text={ABOUT} />
-      {s.sent && (
-        <div style={{ animation: 'svc-in .35s ease-out' }}>
-          <Message y={326.3} who="Noah Kim" ago="1 second ago" at="10:13AM" text={REPLY} />
-        </div>
-      )}
+      <Thread msgs={s.msgs} />
       <At x={325} y={729} w={914} h={34} className="flex items-center gap-2 rounded-md border px-2.5 text-[12px]" style={{ borderColor: K.soft, background: 'rgba(242,241,237,.4)', ...muted }}>
         <span className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-medium" style={{ background: K.pri10 }}>
           O
@@ -502,32 +692,54 @@ function TicketPage({ f, s }: { f: Form; s: Open }) {
       <At x={325} y={771} w={914} h={151} t="reply" className={card} style={{ ...line, background: K.bg }}>
         <div className="h-[55px] border-b" style={{ ...line, background: 'rgba(242,241,237,.5)' }} />
         <div className="px-[21px] pt-[22px] text-[14px] leading-5">
-          {s.reply || (f.focus !== 'reply' && <span style={muted}>Type a message...</span>)}
-          {f.focus === 'reply' && <Caret />}
+          {s.reply || (s.focus !== 'reply' && <span style={muted}>Type a message...</span>)}
+          {s.focus === 'reply' && <Caret />}
         </div>
       </At>
       {TOOLS.map(([x, d]) => (
-        <span key={x} className="absolute" style={{ left: x, top: 784, color: x === 591 ? K.info : K.muted }}>
+        <span key={x} data-t={x === 591 ? 'ai' : undefined} className="absolute" style={{ left: x, top: 784, color: x === 591 ? K.info : K.muted }}>
           <Ico d={d} />
         </span>
       ))}
       {[458, 619].map((x) => (
         <At key={x} x={x} y={782} w={1} h={20} style={{ background: K.line }} />
       ))}
-      <At x={1104.7} y={778} w={92.3} h={42} className="flex items-center justify-center gap-2 rounded-l-lg text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
+      <At x={1104.7} y={778} w={92.3} h={42} t="send" className="flex items-center justify-center gap-2 rounded-l-lg text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
         <Ico d={SEND} />
         Send
       </At>
       <At x={1197} y={778} w={33} h={42} t="more" className="flex items-center justify-center rounded-r-lg border-l" style={{ borderColor: 'rgba(248,250,252,.2)', background: P, color: K.onPri }}>
         <ChevronDown size={16} strokeWidth={2} />
       </At>
-      {f.menu === 'send' && (
+      {s.menu === 'send' && (
         <At x={1006} y={824} w={224} className="z-20 rounded-md border p-1 text-[14px]" style={POP}>
           {['Send', 'Send and Close', 'Send and Waiting'].map((l) => (
-            <div key={l} data-t={`s-${l}`} className="flex h-8 items-center rounded px-2" style={{ background: l === f.hot ? '#EEECE8' : undefined }}>
+            <div key={l} data-t={`s-${l}`} className="flex h-8 items-center rounded px-2" style={{ background: l === s.hot ? '#EEECE8' : undefined }}>
               {l}
             </div>
           ))}
+        </At>
+      )}
+      {s.menu === 'ai' && (
+        <At x={585} y={588} w={320} h={186} className="z-20 rounded-md border" style={POP}>
+          <At x={12} y={12} className="flex h-5 items-center gap-2 text-[14px] font-medium">
+            <span className="flex" style={{ color: K.info }}>
+              <Ico d={TOOLS[8][1]} />
+            </span>
+            Write with AI
+          </At>
+          <At x={12} y={44} w={294} h={80} className="rounded-md border px-3 py-2 text-[14px] leading-5" style={{ borderColor: P, boxShadow: `0 0 0 1px ${P}` }}>
+            {s.ask}
+            <Caret />
+            {!s.ask && <span style={muted}>Ask AI...</span>}
+          </At>
+          <At x={12} y={145} className="text-[12px] leading-[18px] whitespace-nowrap" style={muted}>
+            Press Cmd+Enter to generate
+          </At>
+          <At x={192.5} y={136} w={113.5} h={36} t="generate" className="flex items-center justify-center gap-2 rounded-md text-[14px] font-medium" style={{ background: P, color: K.onPri, opacity: s.ask ? 1 : 0.5 }}>
+            <Ico d={TOOLS[8][1]} />
+            Generate
+          </At>
         </At>
       )}
 
@@ -537,86 +749,115 @@ function TicketPage({ f, s }: { f: Form; s: Open }) {
       </At>
       {row(148, 'Client Name :')}
       <At x={1414} y={146} className="flex h-6 items-center gap-2 text-[14px] whitespace-nowrap">
-        <Avatar name="Emma Davis" size={24} />
-        Emma...
+        <Avatar name={t.who} size={24} />
+        {t.who.split(' ')[0]}...
       </At>
       {icon(1509, 150, TWO)}
       {icon(1541, 150, EDIT)}
       {row(190, 'Email :')}
       <At x={1409} y={190} w={122} className="truncate text-[14px] leading-5">
-        emma@northlane.example
+        {t.mail}
       </At>
       {icon(1541, 192, TWO)}
       {row(230, 'Priority :')}
       <At x={1409} y={228}>
-        <Badge prio={s.now} t="setPrio" />
+        <Badge prio={t.prio} t="setPrio" />
       </At>
       {row(268, 'Status :')}
       <At x={1409} y={266}>
-        <Badge status={s.status} t="setStatus" />
+        <Badge status={t.status} t="setStatus" />
       </At>
       {row(307, 'Assigned to')}
       <At x={1409} y={304} w={170} h={36} className="flex items-center gap-1.5 rounded-l border border-r-0 px-2.5 text-[14px]" style={{ ...line, ...muted }}>
-        <Avatar name="Noah Kim" size={20} />
-        Noah Kim
+        <Avatar name={t.agent} size={20} />
+        {t.agent}
       </At>
-      <At x={1281} y={357} w={298} h={43} className="overflow-hidden border-y" style={line}>
-        {/* Scrolled along to the open tab, as the live row is wider than the panel. */}
-        {tab(-86, 'Integrations', PLUG)}
-        {tab(42, 'Recent Tickets', TICKET)}
-        {tab(189, 'Notes', NOTES, true)}
+      {/* Scrolled to its end, as the live row of tabs is wider than the panel. */}
+      <At x={1281} y={357} w={298} h={43} className="flex justify-end gap-0.5 overflow-hidden border-y" style={line}>
+        {tab(null, 'Integrations', PLUG)}
+        {tab(null, 'Recent Tickets', TICKET)}
+        {tab('notes', 'Notes', NOTES, s.notes.length)}
+        {tab('files', 'Files', FOLDER, s.files.length)}
+        {tab('activity', 'Activity', CLOCK)}
       </At>
-      {s.noted && (
-        <At x={1297} y={416} w={266} className="rounded-md border border-l-[3px] px-3 pt-3 pb-3 shadow-sm" style={{ borderColor: 'rgba(245,159,10,.3)', borderLeftColor: '#F59F0A', background: 'rgba(245,159,10,.1)', animation: 'svc-in .35s ease-out' }}>
-          <div className="flex h-[45px] items-center gap-2 border-b pb-2 text-[12px]" style={{ borderColor: 'rgba(245,159,10,.2)', ...muted }}>
-            <Avatar name="Noah Kim" size={24} />
-            <span className="flex-1 leading-[18px]">
-              <span className="block font-semibold">Noah Kim</span>
-              1 second ago
-            </span>
-            <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2 shadow-sm" style={{ ...line, background: K.bg }}>
-              <Ico d={EDIT} />
-              <span className="h-3.5 w-px" style={{ background: K.line }} />
-              <Ico d={TRASH} />
-            </span>
-          </div>
-          <div className="pt-2 text-[14px] leading-[22.75px]" style={muted}>
-            {NOTE}
-          </div>
-          <div className="mt-1.5 flex justify-end">
-            <span className="flex h-[19px] items-center gap-1 rounded px-1.5 text-[10px] font-medium" style={{ background: K.soft, ...muted }}>
-              <Ico d={LOCK} size={12} />
-              Private
-            </span>
-          </div>
-        </At>
+      {s.tab === 'notes' && (
+        <>
+          {s.notes.map((n) => (
+            <At key={n} x={1297} y={416} w={266} className="rounded-md border border-l-[3px] px-3 pt-3 pb-3 shadow-sm" style={{ borderColor: 'rgba(245,159,10,.3)', borderLeftColor: '#F59F0A', background: 'rgba(245,159,10,.1)', animation: 'svc-in .35s ease-out' }}>
+              <div className="flex h-[45px] items-center gap-2 border-b pb-2 text-[12px]" style={{ borderColor: 'rgba(245,159,10,.2)', ...muted }}>
+                <Avatar name={t.agent} size={24} />
+                <span className="flex-1 leading-[18px]">
+                  <span className="block font-semibold">{t.agent}</span>
+                  {s.noted}
+                </span>
+                <span className="flex h-[30px] items-center gap-1.5 rounded-md border px-2 shadow-sm" style={{ ...line, background: K.bg }}>
+                  <Ico d={EDIT} />
+                  <span className="h-3.5 w-px" style={{ background: K.line }} />
+                  <Ico d={TRASH} />
+                </span>
+              </div>
+              <div className="pt-2 text-[14px] leading-[22.75px]" style={muted}>
+                {n}
+              </div>
+              <div className="mt-1.5 flex justify-end">
+                <span className="flex h-[19px] items-center gap-1 rounded px-1.5 text-[10px] font-medium" style={{ background: K.soft, ...muted }}>
+                  <Ico d={LOCK} size={12} />
+                  Private
+                </span>
+              </div>
+            </At>
+          ))}
+          <At x={1297} y={786} w={266} h={136} className="rounded-lg border" style={line}>
+            <At x={8} y={8} w={248} h={80} t="note" className="rounded-md bg-white px-3 py-2 text-[14px] leading-5">
+              {s.note || (s.focus !== 'note' && <span style={{ ...muted, opacity: 0.7 }}>Write note...</span>)}
+              {s.focus === 'note' && <Caret />}
+            </At>
+            <At x={12} y={103} className="text-[12px] leading-[18px]" style={muted}>
+              {s.note.length} / 1000
+            </At>
+            <At x={174} y={98} w={36} h={28} className="flex items-center justify-center rounded-md border bg-white" style={line}>
+              <Ico d={LOCK} />
+            </At>
+            <At x={216} y={98} w={36} h={28} t="addNote" className="flex items-center justify-center rounded-md" style={{ background: P, color: K.onPri, opacity: s.note ? 1 : 0.5 }}>
+              <Ico d={SEND} />
+            </At>
+          </At>
+        </>
       )}
-      <At x={1297} y={786} w={266} h={136} className="rounded-lg border" style={line}>
-        <At x={8} y={8} w={248} h={80} t="note" className="rounded-md bg-white px-3 py-2 text-[14px] leading-5">
-          {s.note || (f.focus !== 'note' && <span style={{ ...muted, opacity: 0.7 }}>Write note...</span>)}
-          {f.focus === 'note' && <Caret />}
-        </At>
-        <At x={12} y={103} className="text-[12px] leading-[18px]" style={muted}>
-          {s.note.length} / 1000
-        </At>
-        <At x={174} y={98} w={36} h={28} className="flex items-center justify-center rounded-md border bg-white" style={line}>
-          <Ico d={LOCK} />
-        </At>
-        <At x={216} y={98} w={36} h={28} t="addNote" className="flex items-center justify-center rounded-md" style={{ background: P, color: K.onPri, opacity: s.note ? 1 : 0.5 }}>
-          <Ico d={SEND} />
-        </At>
-      </At>
-      {f.menu === 'setPrio' && <Tones x={1376} y={268} items={PRIOS} value={s.now} t="sp" />}
-      {f.menu === 'setStatus' && <Tones x={1393} y={306} items={STATES} value={s.status} t="st" />}
+      {s.tab === 'files' &&
+        s.files.map((n) => (
+          <At key={n} x={1323} y={440} w={216} h={42} className="flex items-center" style={{ animation: 'svc-fade .3s ease-out' }}>
+            <svg width={28} height={36} viewBox="0 0 28 36" className="shrink-0">
+              <path d="M4 0h15l9 9v23a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#12C15B" />
+              <path d="M19 0l9 9h-6a3 3 0 0 1-3-3z" fill="#fff" opacity={0.45} />
+              <rect x={7} y={17} width={14} height={11} rx={2} fill="#fff" />
+              <path d="M9 26l3.5-4 2.5 2.5 1.5-1.5 2.5 3z" fill="#12C15B" />
+            </svg>
+            <span className="ml-3.5 min-w-0 flex-1">
+              <span className="block truncate text-[16px] leading-6 font-medium">{n}</span>
+              <span className="block text-[12px] leading-[18px]" style={muted}>
+                84.20 KB ·
+              </span>
+            </span>
+            <span className="flex h-7 w-8 items-center justify-center rounded-md" style={{ background: K.soft }}>
+              <Ico d={EYE} />
+            </span>
+          </At>
+        ))}
+      {s.tab === 'activity' && <History log={s.log} />}
+      {s.menu === 'setPrio' && <Tones x={1376} y={268} items={PRIOS} value={t.prio} t="sp" />}
+      {s.menu === 'setStatus' && <Tones x={1393} y={306} items={STATES} value={t.status} t="st" />}
     </div>
   );
 }
 
 /* ── The film ── */
 
-type St = Form & Open & { page: 'list' | 'ticket'; open: boolean; made: boolean };
-const START: St = { ...FORM, page: 'list', open: false, made: false, status: 'Open', now: 'High', note: '', noted: false, reply: '', sent: false };
-const END: St = { ...START, made: true, status: 'Closed', now: 'Urgent', noted: true, sent: true };
+export const FIRST: Msg = { who: 'Emma Davis', ago: '1 minute ago', at: '10:12AM', text: ABOUT };
+type St = Omit<Form, 'focus' | 'menu' | 'hot' | 'prio'> & Desk & { pick: Prio | null; now: Prio; status: Status; page: 'list' | 'ticket'; open: boolean; made: boolean };
+const START: St = { ...DESK, subject: '', client: false, agent: false, about: '', pick: null, now: 'High', status: 'Open', page: 'list', open: false, made: false, msgs: [FIRST] };
+const ANSWER: Msg = { who: 'Noah Kim', ago: '1 second ago', at: '10:13AM', text: REPLY };
+const END: St = { ...START, made: true, now: 'Urgent', status: 'Closed', notes: [NOTE], msgs: [FIRST, ANSWER] };
 
 export function TicketHeroScreen() {
   const { ref, s, cur } = useFilm<St>(START, END, async (t, set) => {
@@ -649,7 +890,7 @@ export function TicketHeroScreen() {
     set({ menu: 'prio' });
     await k.wait(400);
     await choose(t, 'p-High', () => set({ hot: 'High' }));
-    set({ menu: null, hot: null, prio: 'High' });
+    set({ menu: null, hot: null, pick: 'High' });
     await k.wait(400);
     await click('about', { travel: 500, dy: -30 });
     set({ focus: 'about' });
@@ -683,7 +924,7 @@ export function TicketHeroScreen() {
     set({ focus: null });
     await k.wait(300);
     await click('addNote', { travel: 450 });
-    set({ note: '', noted: true });
+    set({ note: '', notes: [NOTE] });
     await k.wait(1300);
     await click('reply', { travel: 800, dy: 30 });
     set({ focus: 'reply' });
@@ -694,18 +935,20 @@ export function TicketHeroScreen() {
     set({ menu: 'send' });
     await k.wait(600);
     await choose(t, 's-Send and Close', () => set({ hot: 'Send and Close' }));
-    set({ menu: null, hot: null, reply: '', sent: true, status: 'Closed' });
+    set({ menu: null, hot: null, reply: '', msgs: [FIRST, ANSWER], status: 'Closed' });
     await k.wait(2200);
     await click('back', { travel: 900 });
     set({ page: 'list' });
     await k.wait(2600);
   });
+  const sent = s.msgs.length > 1;
+  const mine: Ticket = { ...CHECKOUT, prio: s.now, status: s.status, n: s.msgs.length, made: sent ? '1 minute ago' : '1 second ago' };
   return (
     <div ref={ref}>
       <Stage shell="team" crumbs={s.page === 'list' ? ['Tickets'] : ['Tickets', SUBJECT]} cur={cur}>
         <style>{'@keyframes tk-sheet{from{transform:translateX(100%)}to{transform:none}}'}</style>
-        {s.page === 'list' ? <TicketList made={s.made} prio={s.now} status={s.status} n={s.sent ? 2 : 1} /> : <TicketPage f={s} s={s} />}
-        {s.open && <NewTicket f={s} />}
+        {s.page === 'list' ? <TicketList rows={s.made ? [mine, ...ROWS] : ROWS} fresh={!sent} /> : <TicketPage t={mine} s={s} />}
+        {s.open && <NewTicket f={{ ...s, prio: s.pick }} />}
       </Stage>
     </div>
   );
