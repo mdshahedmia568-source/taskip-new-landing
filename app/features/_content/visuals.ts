@@ -33,8 +33,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'form-builder': { hero: 'formHero', sections: ['formBuild', 'formFields', 'formList', 'formSubmissions', 'formShare'] },
   // One dashboard · Assign, tag, notes · AI replies & summaries · Chat to lead
   whatsapp: { hero: 'inbox:whatsapp', sections: ['inbox:whatsapp', 'list:team', 'taspi', 'leadCreate'] },
-  // Hero: Emails → open an email → Summary → Reply → Rewrite → Send → Link to task (live app UI) · Full context · AI summary & reply · Connect any inbox · Never lose an interaction
-  'email-management': { hero: 'emailHero', sections: ['leadTimeline', 'inbox:email', 'integrations', 'list:tickets'] },
+  // Hero: Emails → open an email → Summary → Reply → Rewrite → Send → Link to task · Filter by client & full thread · Summary, Taspi draft & quick reply · Gmail & IMAP mailboxes · Tags & contact timeline (live app UI)
+  'email-management': { hero: 'emailHero', sections: ['emailContext', 'emailSmart', 'emailConnect', 'emailTimeline'] },
   // Hero: Discussions → Create A New Channel → mention → thread · Formatting, code & files · Thread, pin & DM · Taspi · Channel info & members (live app UI)
   'team-chat': { hero: 'chatHero', sections: ['chatRich', 'chatTidy', 'chatTaspi', 'chatControl'] },
   // Hero: Bookings → Meeting types → New meeting type → Copy Link · Booking page → booked · Time zones · Reminders & reschedule · Booking form → answers · Layout & accent (live app UI)

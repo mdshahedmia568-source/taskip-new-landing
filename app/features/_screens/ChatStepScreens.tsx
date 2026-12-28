@@ -273,8 +273,8 @@ const REPLY_1 = 'Friday at 10 AM works for us. Please send the logo file before 
 const ASK_2 = 'Make it shorter and more friendly';
 const REPLY_2 = 'Friday at 10 AM is perfect! Could you send us the logo before then?';
 
-type Talk = { open: boolean; typed: string; focus: string | null; step: number; draft: string; sent: boolean };
-const TALK: Talk = { open: false, typed: '', focus: null, step: 0, draft: '', sent: false };
+export type Talk = { open: boolean; typed: string; focus: string | null; step: number; draft: string; sent: boolean };
+export const TALK: Talk = { open: false, typed: '', focus: null, step: 0, draft: '', sent: false };
 
 const SUGGEST: [string, string[], string, string][] = [
   ['Send WhatsApp', WHATSAPP, '#DCFCE7', '#16A34A'],
@@ -283,7 +283,7 @@ const SUGGEST: [string, string[], string, string][] = [
   ['Pipeline report', BARS, '#E0E7FF', '#4F46E5'],
 ];
 
-function Said({ children }: { children: string }) {
+export function Said({ children }: { children: string }) {
   return (
     <div className="flex justify-end" style={{ animation: 'svc-in .3s ease-out' }}>
       <p className="max-w-[290px] rounded-2xl rounded-br-md px-3.5 py-2 text-[13px] leading-[19.5px]" style={{ background: '#3B82F6', color: '#fff' }}>
@@ -293,7 +293,7 @@ function Said({ children }: { children: string }) {
   );
 }
 
-function Answer({ busy, doing, children }: { busy: boolean; doing: string; children: ReactNode }) {
+export function Answer({ busy, doing, children }: { busy: boolean; doing: string; children: ReactNode }) {
   return (
     <div className="flex items-start gap-2" style={{ animation: 'svc-in .3s ease-out' }}>
       <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full" style={{ background: K.infoBg, color: K.info }}>
@@ -312,7 +312,8 @@ function Answer({ busy, doing, children }: { busy: boolean; doing: string; child
   );
 }
 
-function Taspi({ s }: { s: Talk }) {
+/** `talk` replaces the messages, for another page's question. */
+export function Taspi({ s, talk }: { s: Talk; talk?: ReactNode }) {
   return (
     <>
       <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.2)', animation: 'svc-fade .25s ease-out' }} />
@@ -363,19 +364,23 @@ function Taspi({ s }: { s: Talk }) {
         )}
         {!!s.step && (
           <div className="absolute flex flex-col gap-4" style={{ left: 16, right: 16, bottom: 165 }}>
-            <Said>{ASK_1}</Said>
-            <Answer busy={s.step === 1} doing="Reading the channel…">
-              {SUM.map((l) => (
-                <span key={l} className="flex gap-2">
-                  <span>•</span>
-                  {l}
-                </span>
-              ))}
-              <span className="mt-2 block font-semibold">Reply to Emma</span>
-              {REPLY_1}
-            </Answer>
-            {s.step > 2 && <Said>{ASK_2}</Said>}
-            {s.step > 2 && <Answer busy={s.step === 3} doing="Rewriting the reply…">{REPLY_2}</Answer>}
+            {talk ?? (
+              <>
+                <Said>{ASK_1}</Said>
+                <Answer busy={s.step === 1} doing="Reading the channel…">
+                  {SUM.map((l) => (
+                    <span key={l} className="flex gap-2">
+                      <span>•</span>
+                      {l}
+                    </span>
+                  ))}
+                  <span className="mt-2 block font-semibold">Reply to Emma</span>
+                  {REPLY_1}
+                </Answer>
+                {s.step > 2 && <Said>{ASK_2}</Said>}
+                {s.step > 2 && <Answer busy={s.step === 3} doing="Rewriting the reply…">{REPLY_2}</Answer>}
+              </>
+            )}
           </div>
         )}
         <At x={0} y={807} w={419} h={149} className="border-t" style={line}>

@@ -19,7 +19,7 @@ import { PENCIL, PLUS, SEARCH, SEND } from './ChatAppScreens';
 
 /* ── Icons the app uses ── */
 
-const MAIL = ['M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z', 'M3 7l9 6l9 -6'];
+export const MAIL = ['M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z', 'M3 7l9 6l9 -6'];
 const OPENED = ['M3 9l9 6l9 -6l-9 -6l-9 6', 'M21 9v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10', 'M3 19l6 -6', 'M15 13l6 6'];
 const INBOX = ['M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z', 'M4 13h3l3 3h4l3 -3h3'];
 const STAR = ['M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z'];
@@ -27,19 +27,20 @@ const CLOCK = ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 7v5l3 3'];
 const ARCHIVE = ['M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z', 'M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10', 'M10 12l4 0'];
 const TRASH = ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'];
 const SPAM = ['M13.5 19h-8.5a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v6', 'M3 7l9 6l9 -6', 'M22 22l-5 -5', 'M17 22l5 -5'];
-const DOWN = ['M6 9l6 6l6 -6'];
-const RIGHT = ['M9 6l6 6l-6 6'];
+export const DOWN = ['M6 9l6 6l6 -6'];
+export const RIGHT = ['M9 6l6 6l-6 6'];
 const FILTER = ['M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z'];
+const UNFILTER = ['M8 4h12v2.172a2 2 0 0 1 -.586 1.414l-3.914 3.914m-.5 3.5v4l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227', 'M3 3l18 18'];
 const REFRESH = ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'];
 const SORT = ['M3 9l4 -4l4 4m-4 -4v14', 'M21 15l-4 4l-4 -4m4 4v-14'];
-const BRAIN = ['M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8', 'M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8', 'M17.5 16a3.5 3.5 0 0 0 0 -7h-.5', 'M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0', 'M6.5 16a3.5 3.5 0 0 1 0 -7h.5', 'M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10'];
+export const BRAIN = ['M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8', 'M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8', 'M17.5 16a3.5 3.5 0 0 0 0 -7h-.5', 'M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0', 'M6.5 16a3.5 3.5 0 0 1 0 -7h.5', 'M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10'];
 const SPARK = ['M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z'];
 const TAGS = ['M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2z', 'M18 19l1.592 -1.592a4.82 4.82 0 0 0 0 -6.816l-4.592 -4.592', 'M7 10h-.01'];
 const REPLY = ['M9 14l-4 -4l4 -4', 'M5 10h11a4 4 0 1 1 0 8h-1'];
 const FORWARD = ['M15 14l4 -4l-4 -4', 'M19 10h-11a4 4 0 1 0 0 8h1'];
 const FOLDER = ['M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2'];
 const TASK = ['M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8', 'M14 19l2 2l4 -4', 'M9 8h4', 'M9 12h2'];
-const CLOSE = ['M18 6l-12 12', 'M6 6l12 12'];
+export const CLOSE = ['M18 6l-12 12', 'M6 6l12 12'];
 const SPIN = ['M12 3a9 9 0 1 0 9 9'];
 const BOLT = ['M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11'];
 const WAND = ['M6 21l15 -15l-3 -3l-15 15l3 3', 'M15 6l3 3', 'M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2', 'M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2'];
@@ -76,10 +77,10 @@ const TOOLS: ([number, string[], string?] | number)[] = [
 /* ── Samples ── */
 
 export const BOX = 'hello@brightline.studio';
-export type Mail = { who: string; from: string; at: string; subject: string; unread?: boolean };
+export type Mail = { who: string; from: string; at: string; subject: string; unread?: boolean; to?: string };
 export const EMMA: Mail = { who: 'Emma Davis', from: 'emma@northlane.com', at: '2 minutes ago', subject: 'Homepage approved, launch on January 12', unread: true };
-const LUCAS: Mail = { who: 'Lucas Hart', from: 'lucas@brightline.studio', at: '40 minutes ago', subject: 'Test site is ready to check' };
-const MAILS: Mail[] = [
+export const LUCAS: Mail = { who: 'Lucas Hart', from: 'lucas@brightline.studio', at: '40 minutes ago', subject: 'Test site is ready to check' };
+export const MAILS: Mail[] = [
   EMMA,
   LUCAS,
   { who: 'Harbor Coffee', from: 'team@harborcoffee.co', at: '1 hour ago', subject: 'Can we add two more menu pages?', unread: true },
@@ -104,7 +105,7 @@ const Face = ({ who, size = 32 }: { who: string; size?: number }) => (
     {who[0]}
   </span>
 );
-const Spinning = ({ size }: { size: number }) => (
+export const Spinning = ({ size }: { size: number }) => (
   <span className="flex animate-spin">
     <Ico d={SPIN} size={size} />
   </span>
@@ -124,23 +125,25 @@ const RAIL: [number, string[]][] = [
   [453, ['M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 6l8 0', 'M16 6l4 0', 'M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 12l2 0', 'M10 12l10 0', 'M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M4 18l11 0', 'M19 18l1 0']],
 ];
 
-/** The collapsed menu as the Emails page shows it, laid over the shared one. */
-const Rail = () => (
+const EMAILS = 2;
+export const CONTACTS = 6;
+/** The collapsed menu as the live page shows it, laid over the shared one; `on` is the lit row. */
+export const Rail = ({ on = EMAILS }: { on?: number | 'settings' }) => (
   <At x={0} y={0} w={72} h={956} className="z-[5]" style={{ background: K.side, color: K.sideText }}>
     <At x={20} y={20}>
       <WorkspaceMark size={32} />
     </At>
     {RAIL.map(([y, d], i) => (
-      <At key={y} x={8} y={y - 18} w={56} h={36} className="flex items-center justify-center rounded-lg" style={{ background: i === 2 ? '#fff' : undefined, color: i ? undefined : K.muted }}>
+      <At key={y} x={8} y={y - 18} w={56} h={36} t={`rail-${i}`} className="flex items-center justify-center rounded-lg" style={{ background: i === on ? '#fff' : undefined, color: i ? undefined : K.muted }}>
         <Ico d={d} size={i ? 20 : 18} sw={1.8} />
-        {i === 2 && <span className="absolute h-1.5 w-1.5 rounded-full" style={{ right: 6, top: 6, background: '#EF4444' }} />}
+        {i === EMAILS && <span className="absolute h-1.5 w-1.5 rounded-full" style={{ right: 6, top: 6, background: '#EF4444' }} />}
       </At>
     ))}
     <At x={31} y={252} style={muted}>
       <Ico d={PLUS} size={11} />
     </At>
     <At x={0} y={819} w={72} h={1} style={{ background: 'rgba(0,0,0,.07)' }} />
-    <At x={26} y={838}>
+    <At x={8} y={828} w={56} h={40} className="flex items-center justify-center rounded-lg" style={{ background: on === 'settings' ? '#fff' : undefined }}>
       <Settings size={20} strokeWidth={1.8} />
     </At>
     <At x={27} y={881} style={{ color: P }}>
@@ -163,7 +166,8 @@ const FOLDERS: [string, string[]][] = [
   ['Spam', SPAM],
 ];
 
-function Folders({ unread }: { unread: number }) {
+/** `boxes` are the connected mailboxes; the one named by `open` shows its own folders. */
+export function Folders({ unread, boxes = [BOX], open }: { unread: number; boxes?: string[]; open?: string | null }) {
   return (
     <At x={72} y={73} w={254.7} h={883} style={{ background: K.soft }}>
       <At x={8} y={12} w={238} h={36} className="flex items-center justify-center gap-2 rounded-md text-[14px] leading-5 font-medium" style={{ background: P, color: K.onPri }}>
@@ -188,18 +192,38 @@ function Folders({ unread }: { unread: number }) {
       <At x={16} y={374} className="text-[12px] leading-[18px] font-semibold tracking-[.05em] uppercase" style={muted}>
         Mailboxes
       </At>
-      <At x={16} y={402} className="flex items-center gap-1.5 text-[13px] leading-[19.5px] font-medium">
-        <Ico d={RIGHT} size={14} style={{ color: K.muted }} />
-        {BOX}
+      <At x={16} y={396} w={230}>
+        {boxes.map((b) => (
+          <div key={b}>
+            <div data-t={`box-${b}`} className="flex h-[31.5px] items-center gap-1.5 text-[13px] leading-[19.5px] font-medium whitespace-nowrap">
+              <Ico d={b === open ? DOWN : RIGHT} size={14} style={{ color: K.muted }} />
+              {b}
+            </div>
+            {b === open &&
+              FOLDERS.map(([l, d], i) => (
+                <div key={l} className="flex h-[31.5px] items-center gap-2 pl-5 text-[13px] leading-[19.5px]" style={{ animation: 'svc-fade .25s ease-out' }}>
+                  <Ico d={d} style={{ color: K.muted }} />
+                  <span className="flex-1">{l}</span>
+                  {!i && (
+                    <span className="mr-2 rounded-full px-[7px] text-[11px] leading-[17px] font-semibold" style={{ background: 'rgba(0,179,137,.12)', color: P }}>
+                      1
+                    </span>
+                  )}
+                </div>
+              ))}
+          </div>
+        ))}
       </At>
     </At>
   );
 }
 
-function List({ open, seen, unread }: { open: string; seen: boolean; unread: number }) {
+/** `open` and `read` name emails by subject; `chip` is the filter in use. */
+export function List({ open, read = [], unread, total = 20, mails = MAILS, chip }: { open: string; read?: string[]; unread: number; total?: number; mails?: Mail[]; chip?: { l: string; dot?: string } | null }) {
+  const down = chip ? 44.5 : 0;
   const tabs: [string, number, string[] | null][] = [
-    ['All', 20, null],
-    ['Read', 20 - unread, OPENED],
+    ['All', total, null],
+    ['Read', total - unread, OPENED],
     ['Unread', unread, MAIL],
   ];
   return (
@@ -209,11 +233,24 @@ function List({ open, seen, unread }: { open: string; seen: boolean; unread: num
         Search emails...
       </At>
       {[FILTER, REFRESH, SORT].map((d, i) => (
-        <At key={i} x={249 + i * 42} y={12} w={36} h={36} className="flex items-center justify-center rounded-md border shadow-sm" style={{ ...line, background: K.bg }}>
+        <At key={i} x={249 + i * 42} y={12} w={36} h={36} t={i ? undefined : 'filter'} className="flex items-center justify-center rounded-md border shadow-sm" style={{ borderColor: chip && !i ? P : K.line, color: chip && !i ? P : undefined, background: K.bg }}>
           <Ico d={d} />
         </At>
       ))}
-      <At x={8} y={72} w={365} h={32} className="flex gap-4 border-b text-[12px] leading-[18px]" style={line}>
+      {chip && (
+        <At x={12} y={48} w={357} h={36.5} className="flex items-center justify-between rounded-md border px-3 text-[11px] leading-[16.5px]" style={{ ...line, animation: 'svc-fade .25s ease-out' }}>
+          <span className="flex h-[22.5px] items-center gap-1.5 rounded-full border px-2 font-medium" style={{ ...line, background: K.bg }}>
+            {chip.dot && <span className="h-2 w-2 rounded-full" style={{ background: chip.dot }} />}
+            {chip.l}
+            <Ico d={CLOSE} size={10} style={{ color: K.muted }} />
+          </span>
+          <span className="flex items-center gap-1" style={muted}>
+            <Ico d={UNFILTER} size={12} />
+            Reset
+          </span>
+        </At>
+      )}
+      <At x={8} y={72 + down} w={365} h={32} className="flex gap-4 border-b text-[12px] leading-[18px]" style={line}>
         {tabs.map(([l, n, d], i) => (
           <span key={l} className={`flex h-8 items-center gap-1.5 border-b-2 ${i ? '' : 'font-semibold'}`} style={{ borderColor: i ? 'transparent' : P, color: i ? K.muted : P }}>
             {d && <Ico d={d} size={14} />}
@@ -224,11 +261,11 @@ function List({ open, seen, unread }: { open: string; seen: boolean; unread: num
           </span>
         ))}
       </At>
-      {MAILS.map((m, i) => {
-        const on = m.who === open;
-        const bold = m.unread && !(m === EMMA && seen);
+      {mails.map((m, i) => {
+        const on = m.subject === open;
+        const bold = m.unread && !read.includes(m.subject);
         return (
-          <At key={m.who} x={0} y={104 + i * 50.25} t={`mail-${i}`} w={377} h={50.25} className="border-b" style={{ ...line, background: on ? K.bg : undefined, boxShadow: on ? `inset 2px 0 0 ${P}` : undefined }}>
+          <At key={m.subject} x={0} y={104 + down + i * 50.25} t={`mail-${i}`} w={377} h={50.25} className="border-b" style={{ ...line, background: on ? K.bg : undefined, boxShadow: on ? `inset 2px 0 0 ${P}` : undefined }}>
             <At x={on ? 14 : 12} y={7}>
               <Face who={m.who} />
             </At>
@@ -237,12 +274,11 @@ function List({ open, seen, unread }: { open: string; seen: boolean; unread: num
                 {m.who}
               </span>
               <span className="ml-1 min-w-0 flex-1 truncate text-[10px] leading-[15px]" style={muted}>
-                {BOX}
+                {m.to ?? BOX}
               </span>
-              <span className="mr-1.5 ml-2 shrink-0 text-[12px] leading-[18px]" style={muted}>
+              <span className="mr-5 ml-2 shrink-0 text-[12px] leading-[18px]" style={muted}>
                 {m.at}
               </span>
-              <Ico d={STAR} size={14} style={{ color: K.muted }} />
             </At>
             <At x={on ? 54 : 52} y={26} w={311} className={`truncate text-[13px] leading-[16.25px] ${bold ? 'font-semibold' : ''}`} style={bold ? undefined : muted}>
               {m.subject}
@@ -256,10 +292,18 @@ function List({ open, seen, unread }: { open: string; seen: boolean; unread: num
 
 /* ── The open email ── */
 
+const ASKED: [ReactNode, string, string] = [
+  <span key="top">
+    <strong className="font-semibold">Emma Davis</strong> approved the homepage design and wants to launch on <strong className="font-semibold">January 12</strong>.
+  </span>,
+  'Add the pricing table before the launch',
+  'Send the final invoice this week',
+];
 const SUMMARY_H = 135.5;
 const LOADING_H = 109;
 
-function Summary({ ready }: { ready: boolean }) {
+function Summary({ ready, lines }: { ready: boolean; lines?: [ReactNode, string, string] }) {
+  const [top, one, two] = lines ?? ASKED;
   return (
     <At x={24} y={60} w={843.3} h={ready ? SUMMARY_H : LOADING_H} className="overflow-hidden rounded-lg border p-3 shadow-sm" style={{ background: K.infoBg, borderColor: 'rgba(60,131,246,.3)', color: K.info, transition: `height .25s ${EASE}`, animation: 'svc-in .25s ease-out' }}>
       <div className="flex items-center gap-1.5 text-[14px] leading-[21px] font-semibold" style={{ height: ready ? 24.5 : 21 }}>
@@ -268,7 +312,7 @@ function Summary({ ready }: { ready: boolean }) {
         <Ico d={DOWN} size={14} />
         <span className="flex-1" />
         {ready && (
-          <span className="flex items-center gap-1 px-2 text-[11px] leading-[16.5px] font-medium">
+          <span data-t="draft" className="flex items-center gap-1 px-2 text-[11px] leading-[16.5px] font-medium">
             <Ico d={PENCIL} size={12} />
             Draft reply
           </span>
@@ -279,9 +323,9 @@ function Summary({ ready }: { ready: boolean }) {
       </div>
       {ready ? (
         <div className="mt-2.5 text-[14px] leading-[21px]" style={{ ...muted, animation: 'svc-fade .4s ease-out' }}>
-          <strong className="font-semibold">Emma Davis</strong> approved the homepage design and wants to launch on <strong className="font-semibold">January 12</strong>.
-          <div className="mt-2 pl-2">•&ensp;Add the pricing table before the launch</div>
-          <div className="mt-1 pl-2">•&ensp;Send the final invoice this week</div>
+          {top}
+          <div className="mt-2 pl-2">•&ensp;{one}</div>
+          <div className="mt-1 pl-2">•&ensp;{two}</div>
         </div>
       ) : (
         ['100%', '80%', '60%'].map((w, i) => <div key={w} className="h-3 animate-pulse rounded" style={{ width: w, marginTop: i ? 8 : 10, background: K.infoBg }} />)
@@ -311,11 +355,11 @@ const Actions = ({ y }: { y: number }) => (
   </At>
 );
 
-/** One message of the thread; `h` is its height. */
-function Letter({ who, from, to, at, h, fresh, children }: { who: string; from: string; to: string; at: string; h: number; fresh?: boolean; children: ReactNode }) {
+/** One message of the thread; `h` is its height. A closed one is a row with its first words. */
+export function Letter({ who, from, to, at, h, fresh, closed, t, children }: { who: string; from: string; to: string; at: string; h: number; fresh?: boolean; closed?: boolean; t?: string; children: ReactNode }) {
   return (
-    <div className="relative mb-[13px] rounded-lg border" style={{ ...line, height: h, background: K.bg, animation: fresh ? 'svc-in .35s ease-out' : undefined }}>
-      <At x={14} y={13}>
+    <div data-t={t} className="relative mb-[13px] rounded-lg border" style={{ ...line, height: closed ? 80 : h, background: K.bg, transition: `height .3s ${EASE}`, animation: fresh ? 'svc-in .35s ease-out' : undefined }}>
+      <At x={14} y={closed ? 23 : 13}>
         <Face who={who} />
       </At>
       <At x={56} y={10} className="text-[14px] leading-5 font-medium whitespace-nowrap">
@@ -324,20 +368,26 @@ function Letter({ who, from, to, at, h, fresh, children }: { who: string; from: 
       <At x={56} y={30} className="text-[12px] leading-[18px] whitespace-nowrap" style={muted}>
         {from} → {to}
       </At>
-      <At x={600} y={21} w={197} className="text-right text-[11px] leading-[16.5px]" style={muted}>
+      <At x={600} y={closed ? 31 : 21} w={197} className="text-right text-[11px] leading-[16.5px]" style={muted}>
         {at}
       </At>
-      <At x={807} y={21} className="rotate-180" style={muted}>
+      <At x={807} y={closed ? 31 : 21} className={closed ? '' : 'rotate-180'} style={muted}>
         <Ico d={DOWN} />
       </At>
-      <At x={14} y={62} w={809} h={h - 78} className="rounded-sm bg-white px-6 py-4 text-[14px] leading-[21px] whitespace-pre-wrap">
-        {children}
-      </At>
+      {closed ? (
+        <At x={56} y={50} w={681} className="truncate text-[12px] leading-[18px]" style={muted}>
+          {children}
+        </At>
+      ) : (
+        <At x={14} y={62} w={809} h={h - 78} className="rounded-sm bg-white px-6 py-4 text-[14px] leading-[21px] whitespace-pre-wrap" style={{ animation: 'svc-fade .3s ease-out' }}>
+          {children}
+        </At>
+      )}
     </div>
   );
 }
 
-const ASK = `Hi Noah,
+export const ASK = `Hi Noah,
 
 The new homepage looks great and our team has approved it. We want to launch on January 12.
 
@@ -350,7 +400,7 @@ Can you confirm the date?
 Thanks,
 Emma Davis
 Northlane`;
-const READY = `Hi Noah,
+export const READY = `Hi Noah,
 
 The test site is ready. Please check the pages on your phone too.
 
@@ -365,7 +415,9 @@ Noah`;
 
 const TONES = ['Professional', 'Friendly', 'Formal', 'Casual', 'Concise'];
 
-function ReplyBox({ s }: { s: St }) {
+export type Reply = Pick<St, 'focus' | 'text' | 'nice' | 'busy' | 'tones' | 'tone' | 'hot'>;
+/** `extra` is a list that opens over the box. */
+export function ReplyBox({ s, to = EMMA, extra }: { s: Reply; to?: Mail; extra?: ReactNode }) {
   const row = (y: number, h: number, l: string, children: ReactNode) => (
     <At x={0} y={y} w={837.3} h={h} className="flex items-center gap-2 border-b px-4 text-[14px] leading-5" style={line}>
       <span className="font-medium" style={muted}>
@@ -396,11 +448,11 @@ function ReplyBox({ s }: { s: St }) {
         'To:',
         <>
           <span className="flex h-7 items-center gap-2 rounded-full px-2" style={{ background: K.soft }}>
-            <Face who={EMMA.who} size={20} />
-            {EMMA.who}
+            <Face who={to.who} size={20} />
+            {to.who}
           </span>
           <span className="flex-1" />
-          <span className="-mt-4 flex items-center gap-1.5" style={muted}>
+          <span data-t="quick" className="-mt-4 flex items-center gap-1.5" style={muted}>
             <Ico d={BOLT} size={14} />
             Quick Reply
           </span>
@@ -411,7 +463,7 @@ function ReplyBox({ s }: { s: St }) {
           ))}
         </>,
       )}
-      {row(123, 57, 'Subject:', `Re: ${EMMA.subject}`)}
+      {row(123, 57, 'Subject:', `Re: ${to.subject}`)}
       <At x={16} y={192} w={805.3} h={167} t="editor" className="rounded-md border" style={line}>
         <At x={0} y={0} w={803.3} h={45} className="rounded-t-md border-b" style={{ ...line, background: K.soft }}>
           {TOOLS.map((t) =>
@@ -465,33 +517,42 @@ function ReplyBox({ s }: { s: St }) {
           ))}
         </At>
       )}
+      {extra}
     </div>
   );
 }
 
-const ASK_H = 388;
+export const ASK_H = 388;
 const SENT_H = 230;
 
 function Reader({ s }: { s: St }) {
   const mail = s.open ? EMMA : LUCAS;
-  const sum = s.sum ? (s.sum === 'ready' ? SUMMARY_H : LOADING_H) + 16 : 0;
+  return (
+    // The page keeps the reply box, then the sent reply, at the bottom of the window.
+    <Pane mail={mail} sum={s.sum} full={24 + (s.open ? ASK_H : 206) + (s.reply ? 13 + 455 : 0) + (s.sent ? 13 + SENT_H : 0) + 24}>
+      <Letter who={mail.who} from={mail.from} to={BOX} at={mail.at} h={s.open ? ASK_H : 206}>
+        {s.open ? ASK : READY}
+      </Letter>
+      {s.sent && (
+        <Letter who="Noah Kim" from={BOX} to={EMMA.from} at="Just now" h={SENT_H} fresh>
+          {POLISHED}
+        </Letter>
+      )}
+      {s.reply && <ReplyBox s={s} />}
+    </Pane>
+  );
+}
+
+/** The open email: its header over the thread. `full` is the thread's height, kept scrolled to its end. */
+export function Pane({ mail, sum: state = null, lines, full, children }: { mail: Mail; sum?: St['sum']; lines?: [ReactNode, string, string]; full: number; children: ReactNode }) {
+  const sum = state ? (state === 'ready' ? SUMMARY_H : LOADING_H) + 16 : 0;
   const head = 116.5 + sum;
-  // The page keeps the reply box, then the sent reply, at the bottom of the window.
-  const full = 24 + (s.open ? ASK_H : 206) + (s.reply ? 13 + 455 : 0) + (s.sent ? 13 + SENT_H : 0) + 24;
   const y = Math.max(0, full - (883 - head));
   return (
     <At x={708.7} y={73} w={891.3} h={883} className="overflow-hidden" style={{ background: K.bg }}>
-      <At key={mail.who} x={24} y={head} w={839.3} className="pt-6" style={{ transition: `top .25s ${EASE}`, animation: 'svc-fade .25s ease-out' }}>
+      <At key={mail.subject} x={24} y={head} w={839.3} className="pt-6" style={{ transition: `top .25s ${EASE}`, animation: 'svc-fade .25s ease-out' }}>
         <div style={{ transform: `translateY(${-y}px)`, transition: `transform .55s ${EASE}` }}>
-          <Letter who={mail.who} from={mail.from} to={BOX} at={mail.at} h={s.open ? ASK_H : 206}>
-            {s.open ? ASK : READY}
-          </Letter>
-          {s.sent && (
-            <Letter who="Noah Kim" from={BOX} to={EMMA.from} at="Just now" h={SENT_H} fresh>
-              {POLISHED}
-            </Letter>
-          )}
-          {s.reply && <ReplyBox s={s} />}
+          {children}
         </div>
       </At>
       <At x={0} y={0} w={891.3} h={head} className="border-b" style={{ ...line, background: K.bg, transition: `height .25s ${EASE}` }}>
@@ -501,16 +562,16 @@ function Reader({ s }: { s: St }) {
         <At x={624.3} y={12} w={32} h={32} className="flex items-center justify-center rounded-full border" style={{ background: K.infoBg, borderColor: 'rgba(60,131,246,.2)', color: K.info }}>
           <Ico d={BRAIN} />
         </At>
-        <At x={668.3} y={14} w={111} h={28} t="summary" className="flex items-center justify-center gap-2 rounded-lg border text-[14px] leading-[14px]" style={{ borderColor: P, color: P, opacity: s.sum === 'loading' ? 0.5 : 1 }}>
-          {s.sum === 'loading' ? <Spinning size={14} /> : <Ico d={SPARK} size={14} />}
+        <At x={668.3} y={14} w={111} h={28} t="summary" className="flex items-center justify-center gap-2 rounded-lg border text-[14px] leading-[14px]" style={{ borderColor: P, color: P, opacity: state === 'loading' ? 0.5 : 1 }}>
+          {state === 'loading' ? <Spinning size={14} /> : <Ico d={SPARK} size={14} />}
           Summary
         </At>
         {[STAR, TAGS].map((d, i) => (
-          <At key={i} x={797.3 + i * 44} y={18}>
+          <At key={i} x={797.3 + i * 44} y={18} t={i ? 'tags' : undefined}>
             <Ico d={d} size={20} />
           </At>
         ))}
-        {s.sum && <Summary ready={s.sum === 'ready'} />}
+        {state && <Summary ready={state === 'ready'} lines={lines} />}
         <Actions y={60 + sum} />
       </At>
     </At>
@@ -726,7 +787,7 @@ export function EmailHeroScreen() {
       <Stage shell="settings" active="Emails" crumbs={['Emails']} toast={s.toast} cur={cur}>
         <Rail />
         <Folders unread={unread} />
-        <List open={s.open ? EMMA.who : LUCAS.who} seen={s.open} unread={unread} />
+        <List open={(s.open ? EMMA : LUCAS).subject} read={s.open ? [EMMA.subject] : []} unread={unread} />
         <Reader s={s} />
         {s.dialog && <LinkTask s={s} />}
       </Stage>

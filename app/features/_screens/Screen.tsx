@@ -117,6 +117,10 @@ const TimeScreen = dynamic(() => import('./TimeScreen'));
 const ReportsScreen = dynamic(() => import('./ReportsScreen'));
 const ChatHeroScreen = dynamic(() => import('./ChatAppScreens').then((m) => m.ChatHeroScreen), { ssr: false });
 const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.EmailHeroScreen), { ssr: false });
+const EmailContextScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailContextScreen), { ssr: false });
+const EmailSmartScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailSmartScreen), { ssr: false });
+const EmailConnectScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailConnectScreen), { ssr: false });
+const EmailTimelineScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailTimelineScreen), { ssr: false });
 const ChatRichScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatRichScreen), { ssr: false });
 const ChatTidyScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatTidyScreen), { ssr: false });
 const ChatTaspiScreen = dynamic(() => import('./ChatStepScreens').then((m) => m.ChatTaspiScreen), { ssr: false });
@@ -148,6 +152,10 @@ const FIXED: Record<string, ComponentType> = {
   teamHero: TeamHeroScreen,
   chatHero: ChatHeroScreen,
   emailHero: EmailHeroScreen,
+  emailContext: EmailContextScreen,
+  emailSmart: EmailSmartScreen,
+  emailConnect: EmailConnectScreen,
+  emailTimeline: EmailTimelineScreen,
   chatRich: ChatRichScreen,
   chatTidy: ChatTidyScreen,
   chatTaspi: ChatTaspiScreen,

@@ -1292,7 +1292,7 @@ function TimelineRow({ it }: { it: Item }) {
   );
 }
 
-type Profile = { name: string; initials: string; title: string; company: string; email: string; phone: string; location: string; owner: string; pager: string };
+export type Profile = { name: string; initials: string; title: string; company: string; email: string; phone: string; location: string; owner: string; pager: string };
 
 const SOFIA_P: Profile = {
   name: 'Sofia Bennett',
@@ -1739,7 +1739,7 @@ function CatchUp({ p, brief }: { p: Profile; brief: Brief }) {
   );
 }
 
-function ContactPage({
+export function ContactPage({
   st,
   extraTop,
   p = SOFIA_P,
@@ -1747,8 +1747,11 @@ function ContactPage({
   today = TODAY,
   earlier = EARLIER,
   brief = 'idle',
+  wrap,
 }: {
   st: PageState;
+  /** The chips take a second row, as beside the collapsed menu. */
+  wrap?: boolean;
   extraTop?: Item | null;
   p?: Profile;
   tab?: 'Catch-up' | 'Activities';
@@ -1798,7 +1801,7 @@ function ContactPage({
           </div>
           {tab === 'Catch-up' && <CatchUp p={p} brief={brief} />}
           <div className="px-6 pt-[22px]" style={{ display: tab === 'Activities' ? undefined : 'none' }}>
-            <div className="flex gap-1.5 overflow-hidden">
+            <div className={`flex gap-1.5 overflow-hidden ${wrap ? 'flex-wrap' : ''}`}>
               {CHIPS.map(([l, k]) => {
                 const on = k === st.filter;
                 return (
@@ -1877,7 +1880,7 @@ const ALL_TODAY = new Set(TODAY.map((t) => t.id));
 
 /* ── Step 2: every interaction in the timeline ── */
 
-const ACT_START: PageState = { type: 'Lead', typeOpen: false, typeHot: null, filter: 'all', shown: new Set(), panel: 'activity', booking: false };
+export const ACT_START: PageState = { type: 'Lead', typeOpen: false, typeHot: null, filter: 'all', shown: new Set(), panel: 'activity', booking: false };
 
 export function LeadActivityScreen() {
   const ref = useRef<HTMLDivElement>(null);
