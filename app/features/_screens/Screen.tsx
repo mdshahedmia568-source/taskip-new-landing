@@ -119,6 +119,10 @@ const ChatHeroScreen = dynamic(() => import('./ChatAppScreens').then((m) => m.Ch
 const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.EmailHeroScreen), { ssr: false });
 const WhatsAppHeroScreen = dynamic(() => import('./WhatsAppScreens').then((m) => m.WhatsAppHeroScreen), { ssr: false });
 const WorkflowHeroScreen = dynamic(() => import('./WorkflowAppScreens').then((m) => m.WorkflowHeroScreen), { ssr: false });
+const WorkflowBuildScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBuildScreen), { ssr: false });
+const WorkflowBranchScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBranchScreen), { ssr: false });
+const WorkflowTimelineScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowTimelineScreen), { ssr: false });
+const WorkflowConnectScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowConnectScreen), { ssr: false });
 const WhatsAppConnectScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppConnectScreen), { ssr: false });
 const WhatsAppAssignScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppAssignScreen), { ssr: false });
 const WhatsAppAiScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppAiScreen), { ssr: false });
@@ -161,6 +165,10 @@ const FIXED: Record<string, ComponentType> = {
   emailHero: EmailHeroScreen,
   whatsappHero: WhatsAppHeroScreen,
   workflowHero: WorkflowHeroScreen,
+  workflowBuild: WorkflowBuildScreen,
+  workflowBranch: WorkflowBranchScreen,
+  workflowTimeline: WorkflowTimelineScreen,
+  workflowConnect: WorkflowConnectScreen,
   whatsappConnect: WhatsAppConnectScreen,
   whatsappAssign: WhatsAppAssignScreen,
   whatsappAi: WhatsAppAiScreen,

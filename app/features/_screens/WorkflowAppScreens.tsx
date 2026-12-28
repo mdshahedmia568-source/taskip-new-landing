@@ -1,7 +1,7 @@
 'use client';
 
 import { type CSSProperties, type ReactNode } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis, Plus, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis, Plus, Search, X } from 'lucide-react';
 import { Caret } from '../../(homepage)/_mockups/kit';
 import { At, INPUT_SHADOW, K } from './ServiceAppScreens';
 import { EASE, P, Stage, pa } from './PortalAppParts';
@@ -17,19 +17,19 @@ import { Overlay, POP, cap } from './ProjectAppScreens';
  * canvas and step settings, and the execution logs. Workflows, people and figures are samples.
  */
 
-const RED = '#EF4444';
+export const RED = '#EF4444';
 const AMBER = '#F59F0A';
 const GREEN = '#21C45D';
-const ADMIN = 8;
+export const ADMIN = 8;
 const FUNNEL = ['M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z'];
 const PENCIL = ['M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4'];
-const head = 'text-[11px] leading-[16.5px] font-semibold tracking-[.04em] uppercase whitespace-nowrap';
-const btn = 'absolute flex h-9 items-center justify-center gap-2 rounded-md border text-[14px] font-medium whitespace-nowrap';
+export const head = 'text-[11px] leading-[16.5px] font-semibold tracking-[.04em] uppercase whitespace-nowrap';
+export const btn = 'absolute flex h-9 items-center justify-center gap-2 rounded-md border text-[14px] font-medium whitespace-nowrap';
 
 /* ── The list ── */
 
-type Row = { name: string; cat: string; trigger: string; on: boolean; enrolled: string; last: string; total: number; errors: number };
-const ROWS: Row[] = [
+export type Row = { name: string; cat: string; trigger: string; on: boolean; enrolled: string; last: string; total: number; errors: number };
+export const ROWS: Row[] = [
   { name: 'Quotation accepted, start the project', cat: 'Deals', trigger: 'Quotation accepted', on: true, enrolled: '2 / 31', last: '28-Dec-2026 09:12:40', total: 33, errors: 0 },
   { name: 'Invoice paid, thank the client', cat: 'Invoices', trigger: 'Invoice paid', on: true, enrolled: '0 / 64', last: '27-Dec-2026 16:45:08', total: 64, errors: 0 },
   { name: 'Overdue invoice reminder', cat: 'Invoices', trigger: 'Invoice overdue', on: true, enrolled: '4 / 18', last: '27-Dec-2026 08:00:02', total: 22, errors: 1 },
@@ -48,22 +48,27 @@ const COLS: [string, number][] = [
 ];
 
 const Tick = ({ y }: { y: number }) => <At x={104} y={y} w={16} h={16} className="rounded border" style={line} />;
-const Filter = ({ x, w, children }: { x: number; w: number; children: ReactNode }) => (
-  <At x={x} y={134} w={w} h={40} className="flex items-center gap-3 rounded-md border bg-white px-3 text-[14px] whitespace-nowrap" style={line}>
+const Filter = ({ x, w, t, children }: { x: number; w: number; t?: string; children: ReactNode }) => (
+  <At x={x} y={134} w={w} h={40} t={t} className="flex items-center gap-3 rounded-md border bg-white px-3 text-[14px] whitespace-nowrap" style={line}>
     <Ico d={FUNNEL} />
     <span className="flex-1">{children}</span>
     <ChevronDown size={16} strokeWidth={1.75} style={muted} />
   </At>
 );
 
-function List() {
-  const foot = 215 + ROWS.length * 44 + 43;
+/** Trigger groups in the "All triggers" filter. */
+const GROUPS = ['All triggers', 'Contact', 'Company', 'Opportunity', 'Task', 'Conversation', 'Call', 'Appointment', 'Form', 'Invoice', 'Payment', 'Subscription', 'Ai', 'Manual', 'Date_reminder'];
+
+export function List({ rows = ROWS, total = rows.length, group = 'All triggers', menu, hot }: { rows?: Row[]; total?: number; group?: string; menu?: boolean; hot?: string | null }) {
+  const foot = 215 + rows.length * 44 + 43;
+  const pages = Math.ceil(total / 10);
+  const back = (pages - 1) * 32;
   return (
     <>
       <At x={92} y={93} className="text-[20px] leading-7 font-bold">
         Workflows
         <span className="ml-2 text-[14px] font-normal" style={muted}>
-          {ROWS.length}
+          {total}
         </span>
       </At>
       <At x={92} y={135} w={237} h={38} className="flex items-center gap-2 rounded-md border px-2 text-[14px]" style={{ ...line, ...muted, boxShadow: INPUT_SHADOW }}>
@@ -76,9 +81,20 @@ function List() {
       <Filter x={1067} w={175}>
         All Categories
       </Filter>
-      <Filter x={1250} w={154}>
-        All triggers
+      <Filter x={1250} w={154} t="group">
+        {group}
       </Filter>
+      {menu && (
+        <At x={1250} y={178} w={200} h={522} className="z-20 rounded-md border p-1 text-[14px]" style={POP}>
+          <div className="flex h-8 items-center pl-8 font-semibold">Trigger group</div>
+          {GROUPS.map((g) => (
+            <div key={g} data-t={`g-${g}`} className="relative flex h-8 items-center rounded pl-8" style={{ background: (hot ?? group) === g ? '#EEECE8' : undefined }}>
+              {g === group && <Check size={16} strokeWidth={1.75} className="absolute left-2" />}
+              {g}
+            </div>
+          ))}
+        </At>
+      )}
       <At x={1412} y={133} w={168} h={42} t="create" className="flex items-center justify-center gap-2 rounded-lg text-[14px] font-medium whitespace-nowrap" style={{ background: P, color: K.onPri }}>
         <Plus size={16} strokeWidth={2} />
         Create Workflow
@@ -92,10 +108,10 @@ function List() {
       <At x={1518} y={189} className={cap} style={muted}>
         Actions
       </At>
-      {ROWS.map((r, i) => {
+      {rows.map((r, i) => {
         const y = 215 + i * 44;
         const cells: [string, ReactNode][] = [
-          ['Name', <span key="n" className="font-medium">{r.name}</span>],
+          ['Name', <span key="n" data-t={`row-${r.name}`} className="font-medium">{r.name}</span>],
           ['Category', r.cat],
           ['Trigger type', r.trigger],
           [
@@ -127,21 +143,21 @@ function List() {
       })}
       <At x={92} y={foot} w={1488} h={48} className="border-t text-[12.5px]" style={{ ...line, ...muted }}>
         <span className="absolute" style={{ left: 16, top: 14 }}>
-          1–{ROWS.length} of {ROWS.length}
+          1–{rows.length} of {total}
         </span>
-        <span className="absolute" style={{ left: 1150, top: 14 }}>
+        <span className="absolute" style={{ left: 1150 - back, top: 14 }}>
           Rows per page
         </span>
-        <span className="absolute flex h-7 items-center gap-2 rounded-md border bg-white pl-2 font-medium" style={{ ...line, left: 1247, top: 10, width: 53, color: K.fg }}>
+        <span className="absolute flex h-7 items-center gap-2 rounded-md border bg-white pl-2 font-medium" style={{ ...line, left: 1247 - back, top: 10, width: 53, color: K.fg }}>
           10 <ChevronDown size={16} strokeWidth={1.75} />
         </span>
-        {[ChevronsLeft, ChevronLeft, null, ChevronRight, ChevronsRight].map((I, i) => (
-          <span key={i} className="absolute flex h-7 w-7 items-center justify-center rounded-md border" style={{ left: 1316 + i * 32, top: 10, borderColor: I ? K.line : 'transparent', background: I ? undefined : K.soft }}>
-            {I ? (
+        {[ChevronsLeft, ChevronLeft, ...Array.from({ length: pages }, (_, i) => i + 1), ChevronRight, ChevronsRight].map((I, i) => (
+          <span key={i} className="absolute flex h-7 w-7 items-center justify-center rounded-md border" style={{ left: 1316 - back + i * 32, top: 10, borderColor: typeof I === 'number' ? 'transparent' : K.line, background: I === 1 ? K.soft : undefined }}>
+            {typeof I !== 'number' ? (
               <I size={14} strokeWidth={1.75} />
             ) : (
               <b className="font-semibold" style={{ color: K.fg }}>
-                1
+                {I}
               </b>
             )}
           </span>
@@ -151,7 +167,7 @@ function List() {
   );
 }
 
-function Start() {
+export function Start() {
   const card = (x: number, t: string, d: string[], title: string, sub: string, ai?: boolean) => (
     <div data-t={t} className="absolute flex flex-col items-center rounded-lg border text-center" style={{ left: x, top: 86, width: 175, height: 142, padding: '20px 20px 0', background: ai ? K.infoBg : K.bg, borderColor: ai ? 'rgba(60,131,246,.3)' : K.line }}>
       <span style={{ color: ai ? K.info : K.muted }}>
@@ -227,7 +243,7 @@ const STEPS: [string, string[]][] = [
   ['Inbox', ['Tag the email', 'Mark the email read or unread', 'Delete the email']],
 ];
 
-function Palette({ q, y, focus }: { q: string; y: number; focus: boolean }) {
+export function Palette({ q, y, focus }: { q: string; y: number; focus: boolean }) {
   const groups = STEPS.map(([g, items]) => [g, items.filter((i) => i.toLowerCase().includes(q.toLowerCase()))] as const).filter(([, i]) => i.length);
   return (
     <At x={72} y={129} w={220} h={827} className="overflow-hidden border-r" style={{ ...line, background: K.bg }}>
@@ -259,20 +275,32 @@ function Palette({ q, y, focus }: { q: string; y: number; focus: boolean }) {
 
 /* ── The canvas ── */
 
-type Id = 'start' | 'email' | 'wait' | 'split' | 'deal' | 'task' | 'end1' | 'end2';
-const KIND: Record<Id, { kind: string; x: number; y: number; bar: string; after?: { id: Id; out: number }; outs: number }> = {
-  start: { kind: 'Trigger', x: 0, y: 0, bar: GREEN, outs: 1 },
-  email: { kind: 'Action', x: 0, y: 140, bar: P, outs: 1, after: { id: 'start', out: 0 } },
-  wait: { kind: 'Wait', x: 0, y: 280, bar: K.muted, outs: 1, after: { id: 'email', out: 0 } },
-  split: { kind: 'If else', x: 0, y: 420, bar: AMBER, outs: 2, after: { id: 'wait', out: 0 } },
-  deal: { kind: 'Action', x: -180, y: 560, bar: P, outs: 1, after: { id: 'split', out: 0 } },
-  task: { kind: 'Action', x: 180, y: 560, bar: P, outs: 1, after: { id: 'split', out: 1 } },
-  end1: { kind: 'End', x: -180, y: 700, bar: K.muted, outs: 0, after: { id: 'deal', out: 0 } },
-  end2: { kind: 'End', x: 180, y: 700, bar: K.muted, outs: 0, after: { id: 'task', out: 0 } },
-};
+type Kind = 'Trigger' | 'Action' | 'Wait' | 'If else' | 'End';
+/** One step on the canvas. `outs` holds the label of each way out: none for End, one per branch for If / else. */
+export type Step = { id: string; kind: Kind; name: string; sum?: string; x: number; y: number; after?: { id: string; out: number }; outs: string[]; ok: boolean };
+const BAR: Record<Kind, string> = { Trigger: GREEN, Action: P, Wait: K.muted, 'If else': AMBER, End: K.muted };
 const NODE_W = 240;
 /** Where the two outputs of the If / else step sit under their labels. */
 const SPLIT_X = [61, 185];
+
+const free = (n: Step, flow: Step[]) => n.outs.map((_, i) => i).filter((i) => !flow.some((o) => o.after?.id === n.id && o.after.out === i));
+const level = (n: Step, flow: Step[]) => (!n.ok ? 'error' : free(n, flow).length ? 'warning' : null);
+const height = (n: Step, flow: Step[]) => {
+  if (!n.outs.length) return 53.75;
+  return 61.75 + (n.sum ? 18 : 0) + (level(n, flow) ? 24 : 0) + (n.outs.length > 1 ? 15 : 0) + (free(n, flow).length ? 20 : 0);
+};
+
+type Id = 'start' | 'email' | 'wait' | 'split' | 'deal' | 'task' | 'end1' | 'end2';
+const KIND: Record<Id, { kind: Kind; x: number; y: number; after?: { id: Id; out: number }; outs: number }> = {
+  start: { kind: 'Trigger', x: 0, y: 0, outs: 1 },
+  email: { kind: 'Action', x: 0, y: 140, outs: 1, after: { id: 'start', out: 0 } },
+  wait: { kind: 'Wait', x: 0, y: 280, outs: 1, after: { id: 'email', out: 0 } },
+  split: { kind: 'If else', x: 0, y: 420, outs: 2, after: { id: 'wait', out: 0 } },
+  deal: { kind: 'Action', x: -180, y: 560, outs: 1, after: { id: 'split', out: 0 } },
+  task: { kind: 'Action', x: 180, y: 560, outs: 1, after: { id: 'split', out: 1 } },
+  end1: { kind: 'End', x: -180, y: 700, outs: 0, after: { id: 'deal', out: 0 } },
+  end2: { kind: 'End', x: 180, y: 700, outs: 0, after: { id: 'task', out: 0 } },
+};
 
 type View = 'list' | 'build';
 type Logs = 'all' | 'one' | null;
@@ -308,40 +336,36 @@ type S = {
   toast: string | null;
 };
 
-const free = (id: Id, ids: Id[]) => {
-  const used = ids.filter((i) => KIND[i].after?.id === id).map((i) => KIND[i].after!.out);
-  return Array.from({ length: KIND[id].outs }, (_, i) => i).filter((i) => !used.includes(i));
-};
-const level = (id: Id, s: S) => (!s.ok.includes(id) ? 'error' : free(id, s.ids).length ? 'warning' : null);
-const height = (id: Id, s: S) => {
-  if (KIND[id].outs === 0) return 53.75;
-  return 61.75 + (id === 'wait' || id === 'split' ? 18 : 0) + (level(id, s) ? 24 : 0) + (id === 'split' ? 15 : 0) + (free(id, s.ids).length ? 20 : 0);
+/** The hero's steps as the canvas draws them. */
+const flowOf = (s: S): Step[] => {
+  const names: Record<Id, string> = { start: s.trigger || 'Choose a trigger', email: 'Send email', wait: 'Wait', split: 'If / else', deal: 'Create deal', task: 'Create task', end1: 'End', end2: 'End' };
+  return s.ids.map((id) => {
+    const { outs, ...n } = KIND[id];
+    const sum = id === 'wait' ? `${s.amount || 0} days` : id === 'split' ? '1' : undefined;
+    return { ...n, id, name: names[id], sum, outs: outs === 2 ? [s.branch, 'Else'] : outs ? [''] : [], ok: s.ok.includes(id) };
+  });
 };
 
-const names = (s: S): Record<Id, string> => ({ start: s.trigger || 'Choose a trigger', email: 'Send email', wait: 'Wait', split: 'If / else', deal: 'Create deal', task: 'Create task', end1: 'End', end2: 'End' });
-
-function Node({ id, s }: { id: Id; s: S }) {
-  const n = KIND[id];
-  const lv = level(id, s);
-  const open = free(id, s.ids);
-  const on = s.sel === id;
+function Node({ n, flow, on }: { n: Step; flow: Step[]; on: boolean }) {
+  const lv = level(n, flow);
+  const open = free(n, flow);
   const edge = lv === 'error' ? RED : lv === 'warning' && !on ? AMBER : null;
-  const sum = id === 'wait' ? `${s.amount || 0} days` : id === 'split' ? '1' : null;
+  const two = n.outs.length > 1;
   const dot = (style: CSSProperties) => <span className="absolute h-1.5 w-1.5 rounded-full border border-white" style={{ background: P, ...style }} />;
   return (
     <div
-      data-t={`node-${id}`}
+      data-t={`node-${n.id}`}
       className="absolute rounded-lg border"
-      style={{ left: n.x - NODE_W / 2, top: n.y, width: NODE_W, height: height(id, s), padding: '8px 12px', borderTopWidth: 3, borderTopColor: edge ?? n.bar, borderRightColor: edge ?? K.line, borderBottomColor: edge ?? K.line, borderLeftColor: edge ?? K.line, background: K.bg, boxShadow: on ? `0 0 0 2px ${K.fg}` : '0 1px 2px rgba(0,0,0,.06)', animation: 'svc-pop .25s ease-out' }}
+      style={{ left: n.x - NODE_W / 2, top: n.y, width: NODE_W, height: height(n, flow), padding: '8px 12px', borderTopWidth: 3, borderTopColor: edge ?? BAR[n.kind], borderRightColor: edge ?? K.line, borderBottomColor: edge ?? K.line, borderLeftColor: edge ?? K.line, background: K.bg, boxShadow: on ? `0 0 0 2px ${K.fg}` : '0 1px 2px rgba(0,0,0,.06)', animation: 'svc-pop .25s ease-out' }}
     >
       {n.after && dot({ left: NODE_W / 2 - 4, top: -6 })}
       <div className="text-[10.5px] leading-[15.75px] tracking-[.05em] uppercase" style={muted}>
         {n.kind}
       </div>
-      <div className="truncate text-[12px] leading-[18px] font-semibold">{names(s)[id]}</div>
-      {sum && (
+      <div className="truncate text-[12px] leading-[18px] font-semibold">{n.name}</div>
+      {n.sum && (
         <div className="text-[12px] leading-[18px]" style={muted}>
-          {sum}
+          {n.sum}
         </div>
       )}
       {lv && (
@@ -349,45 +373,43 @@ function Node({ id, s }: { id: Id; s: S }) {
           {lv === 'error' ? 'Needs attention' : 'Check this step'}
         </span>
       )}
-      {id === 'split' &&
-        [s.branch, 'Else'].map((l, i) => (
+      {two &&
+        n.outs.map((l, i) => (
           <span key={i} className="absolute text-[10px] leading-[15px] whitespace-nowrap" style={{ left: i ? 170 : 71, bottom: 8 + (open.length ? 20 : 0), transform: i ? undefined : 'translateX(-50%)', ...muted }}>
             {l}
           </span>
         ))}
       {open.map((i) => (
-        <span key={i} className="absolute flex h-5 w-[26px] items-center justify-center rounded-full border text-[12px]" style={{ ...line, bottom: 8, left: (n.outs > 1 ? [71, 180][i] : NODE_W / 2 - 1) - 13, color: P }}>
+        <span key={i} className="absolute flex h-5 w-[26px] items-center justify-center rounded-full border text-[12px]" style={{ ...line, bottom: 8, left: (two ? [71, 180][i] : NODE_W / 2 - 1) - 13, color: P }}>
           +
         </span>
       ))}
-      {n.outs === 1 && dot({ left: NODE_W / 2 - 4, bottom: 5 })}
-      {n.outs === 2 && SPLIT_X.map((x) => <span key={x}>{dot({ left: x - 4, bottom: 5 })}</span>)}
+      {n.outs.length === 1 && dot({ left: NODE_W / 2 - 4, bottom: 5 })}
+      {two && SPLIT_X.map((x) => <span key={x}>{dot({ left: x - 4, bottom: 5 })}</span>)}
     </div>
   );
 }
 
-function Canvas({ s, w, h }: { s: S; w: number; h: number }) {
-  const left = Math.min(...s.ids.map((i) => KIND[i].x)) - NODE_W / 2;
-  const right = Math.max(...s.ids.map((i) => KIND[i].x)) + NODE_W / 2;
-  const bottom = Math.max(...s.ids.map((i) => KIND[i].y + height(i, s)));
-  const z = Math.min(2, (h - 60) / bottom, (w - 60) / (right - left));
+export function Canvas({ flow, sel, w, h }: { flow: Step[]; sel: string | null; w: number; h: number }) {
+  const wide = 2 * Math.max(...flow.map((n) => Math.abs(n.x))) + NODE_W;
+  const bottom = Math.max(...flow.map((n) => n.y + height(n, flow)));
+  const z = Math.min(2, (h - 60) / bottom, (w - 60) / wide);
   const move = `transform 550ms ${EASE}`;
   return (
     <At x={292} y={129} w={w} h={h} className="overflow-hidden" style={{ background: `radial-gradient(circle, rgba(112,107,102,.14) .7px, transparent 1px) 0 0/20px 20px, ${K.soft}`, transition: `width 200ms ${EASE}` }}>
       <div className="absolute top-0 left-0" style={{ transform: `translate(${w / 2}px, ${(h - bottom * z) / 2}px) scale(${z})`, transformOrigin: '0 0', transition: move }}>
         <svg className="absolute overflow-visible" width={1} height={1} fill="none" stroke={K.muted}>
-          {s.ids.map((id) => {
-            const { after: a, x, y } = KIND[id];
-            if (!a) return null;
-            const from = KIND[a.id];
-            const x0 = from.outs === 2 ? from.x - NODE_W / 2 + SPLIT_X[a.out] : from.x;
-            const y0 = from.y + height(a.id, s) - 9;
+          {flow.map(({ id, after: a, x, y }) => {
+            const from = flow.find((n) => n.id === a?.id);
+            if (!a || !from) return null;
+            const x0 = from.outs.length > 1 ? from.x - NODE_W / 2 + SPLIT_X[a.out] : from.x;
+            const y0 = from.y + height(from, flow) - 9;
             const c = (y - y0) / 2;
             return <path key={id} d={`M${x0} ${y0}C${x0} ${y0 + c} ${x} ${y - c} ${x} ${y}`} style={{ animation: 'svc-fade .4s ease-out' }} />;
           })}
         </svg>
-        {s.ids.map((id) => (
-          <Node key={id} id={id} s={s} />
+        {flow.map((n) => (
+          <Node key={n.id} n={n} flow={flow} on={sel === n.id} />
         ))}
       </div>
       <div className="absolute" style={{ left: 15, bottom: 15, boxShadow: '0 0 2px 1px rgba(0,0,0,.08)' }}>
@@ -406,30 +428,30 @@ function Canvas({ s, w, h }: { s: S; w: number; h: number }) {
 
 /* ── The right side ── */
 
-const Lab = ({ children, must }: { children: ReactNode; must?: boolean }) => (
+export const Lab = ({ children, must }: { children: ReactNode; must?: boolean }) => (
   <div className="text-[14px] leading-[17px] font-medium">
     {children}
     {must && <span style={{ color: RED }}> *</span>}
   </div>
 );
-function Field({ v, t, on, sel, h = 36, w, ph }: { v: string; t?: string; on?: boolean; sel?: boolean; h?: number; w?: number; ph?: string }) {
+export function Field({ v, t, on, sel, h = 36, w, ph }: { v: string; t?: string; on?: boolean; sel?: boolean; h?: number; w?: number; ph?: string }) {
   return (
     <div data-t={t} className="flex rounded-md border px-3 text-[14px] leading-5" style={{ height: h, width: w, paddingTop: 7, borderColor: on ? K.fg : K.line, background: K.bg }}>
       <span className="min-w-0 flex-1">
         {v || <span style={{ color: 'rgba(112,107,102,.7)' }}>{!on && ph}</span>}
-        {on && <Caret />}
+        {on && !sel && <Caret />}
       </span>
       {sel && <ChevronDown size={14} strokeWidth={2.4} className="mt-[3px] -mr-1" />}
     </div>
   );
 }
-const Sec = ({ children }: { children: ReactNode }) => (
+export const Sec = ({ children }: { children: ReactNode }) => (
   <div className={`${head} border-b pb-1`} style={{ ...line, ...muted }}>
     {children}
   </div>
 );
-const Merge = () => (
-  <div className="mt-2 text-[12px] leading-[18px]" style={{ color: P }}>
+export const Merge = ({ t }: { t?: string }) => (
+  <div data-t={t} className="mt-2 text-[12px] leading-[18px]" style={{ color: P }}>
     Insert merge field
   </div>
 );
@@ -439,7 +461,7 @@ const Drop = ({ t, children, w }: { t: string; children: ReactNode; w: number })
     <ChevronDown size={16} strokeWidth={1.75} className="-mr-1" style={muted} />
   </span>
 );
-function Menu({ items, hot, on, top, left, id }: { items: string[]; hot: string | null; on: string; top: number; left: number; id: string }) {
+export function Menu({ items, hot, on, top, left, id }: { items: string[]; hot: string | null; on: string; top: number; left: number; id: string }) {
   return (
     <div className="absolute z-20 rounded-md border p-1" style={{ ...POP, left, top, width: 190 }}>
       {items.map((i) => (
@@ -451,7 +473,10 @@ function Menu({ items, hot, on, top, left, id }: { items: string[]; hot: string 
   );
 }
 
-function Rules({ s }: { s: S }) {
+export type RuleState = Pick<S, 'branch' | 'focus' | 'rules' | 'field' | 'value' | 'hot'> & { pop: string | null; op?: string };
+const FIELDS = ['First name', 'Email', 'Job title', 'Website', 'Contact type', 'Lead status', 'Assigned to'];
+/** With `op` the rule compares a number, so the operator opens and the value is typed. */
+export function Rules({ s }: { s: RuleState }) {
   const open = s.rules === 'none' || s.rules === 'rule';
   return (
     <div className="relative rounded-md border" style={{ ...line, padding: '37px 12px 12px' }}>
@@ -480,15 +505,20 @@ function Rules({ s }: { s: S }) {
                   {s.field}
                 </Drop>
                 <Drop t="op" w={119}>
-                  is
+                  {s.op ?? 'is'}
                 </Drop>
                 <X size={16} strokeWidth={1.75} className="ml-2.5" style={muted} />
-                {s.pop === 'field' && <Menu id="f" items={['First name', 'Email', 'Job title', 'Website', 'Contact type', 'Lead status', 'Assigned to']} hot={s.hot} on={s.field} top={40} left={0} />}
+                {s.pop === 'field' && <Menu id="f" items={s.op ? [...FIELDS, 'Value'] : FIELDS} hot={s.hot} on={s.field} top={40} left={0} />}
+                {s.pop === 'op' && <Menu id="o" items={['is', 'is not', 'is empty', 'is not empty', 'is greater than', 'is at least', 'is less than', 'is at most', 'is between']} hot={s.hot} on={s.op ?? 'is'} top={40} left={55} />}
               </div>
               <div className="relative mt-2">
-                <Drop t="value" w={245}>
-                  {s.value || <span style={muted}>Select…</span>}
-                </Drop>
+                {s.op ? (
+                  <Field v={s.value} t="value" on={s.focus === 'value'} w={245} />
+                ) : (
+                  <Drop t="value" w={245}>
+                    {s.value || <span style={muted}>Select…</span>}
+                  </Drop>
+                )}
                 {s.pop === 'value' && <Menu id="v" items={['New', 'Contacted', 'Qualified', 'Unqualified']} hot={s.hot} on={s.value} top={40} left={0} />}
               </div>
             </>
@@ -514,6 +544,29 @@ function Rules({ s }: { s: S }) {
   );
 }
 
+export function Panel({ id, h, fixed, y = 0, children }: { id: string; h: number; fixed?: boolean; y?: number; children: ReactNode }) {
+  return (
+    <At x={1256} y={129} w={344} h={h} className="overflow-hidden border-l" style={{ ...line, background: K.bg }}>
+      <div className="relative z-10 flex h-[45px] items-center justify-between border-b pr-4 pl-3" style={{ ...line, background: K.bg }}>
+        <span className={head} style={muted}>
+          Step settings
+        </span>
+        <span data-t="shut" className="text-[14px]" style={muted}>
+          ×
+        </span>
+      </div>
+      <div key={id} className="px-3 pt-3" style={{ width: 340, animation: 'svc-fade .2s ease-out' }}>
+        <div style={{ transform: `translateY(${-y}px)`, transition: `transform 400ms ${EASE}` }}>{children}</div>
+      </div>
+      {!fixed && (
+        <div className="absolute inset-x-0 bottom-0 z-30 border-t px-3 pt-[15px] text-[14px] leading-5" style={{ ...line, height: 49, background: K.bg, color: RED }}>
+          Delete step
+        </div>
+      )}
+    </At>
+  );
+}
+
 function StepPanel({ s, id, h }: { s: S; id: Id; h: number }) {
   const row = 'mt-5';
   const F = s.focus;
@@ -534,16 +587,7 @@ function StepPanel({ s, id, h }: { s: S; id: Id; h: number }) {
     </div>
   );
   return (
-    <At x={1256} y={129} w={344} h={h} className="overflow-hidden border-l" style={{ ...line, background: K.bg }}>
-      <div className="flex h-[45px] items-center justify-between border-b pr-4 pl-3" style={line}>
-        <span className={head} style={muted}>
-          Step settings
-        </span>
-        <span data-t="shut" className="text-[14px]" style={muted}>
-          ×
-        </span>
-      </div>
-      <div key={id} className="px-3 pt-3" style={{ width: 340, animation: 'svc-fade .2s ease-out' }}>
+    <Panel id={id} h={h} fixed={id === 'start'}>
         {id === 'start' && (
           <>
             {pick('Trigger', s.trigger || 'Choose a trigger')}
@@ -625,24 +669,18 @@ function StepPanel({ s, id, h }: { s: S; id: Id; h: number }) {
             This step has no settings.
           </div>
         )}
-      </div>
-      {id !== 'start' && (
-        <div className="absolute inset-x-0 bottom-0 border-t px-3 pt-[15px] text-[14px] leading-5" style={{ ...line, height: 49, background: K.bg, color: RED }}>
-          Delete step
-        </div>
-      )}
-    </At>
+    </Panel>
   );
 }
 
-function Rest({ s, h }: { s: S; h: number }) {
+export function Rest({ h, active, done = 0, errors = 0 }: { h: number; active: number; done?: number; errors?: number }) {
   const rows = [
     ['Re-entry', 'Never, a contact enters once'],
     ['Goal', 'Not set'],
     ['Respect DND', 'Yes'],
     ['Sending window', 'Anytime'],
-    ['Enrolled', `${s.ran ? 1 : 0} active · 0 completed`],
-    ['Errors', '0'],
+    ['Enrolled', `${active} active · ${done} completed`],
+    ['Errors', `${errors}`],
   ];
   return (
     <At x={1336} y={129} w={264} h={h} className="border-l" style={{ ...line, background: K.bg }}>
@@ -657,27 +695,34 @@ function Rest({ s, h }: { s: S; h: number }) {
           <div className="text-[11px] leading-[16.5px]" style={muted}>
             {l}
           </div>
-          <div className="mt-[5px] text-[12px] leading-[18px]">{v}</div>
+          <div className="mt-[5px] text-[12px] leading-[18px]" style={{ color: l === 'Errors' && v !== '0' ? RED : undefined }}>
+            {v}
+          </div>
         </div>
       ))}
     </At>
   );
 }
 
-function Problems({ s, h }: { s: S; h: number }) {
+/** Height of the Problems bar for these steps; 0 when nothing is wrong. */
+const trouble = (flow: Step[]) => {
+  const bad = flow.filter((n) => level(n, flow)).length;
+  return bad ? Math.min(160, 36 + bad * 24) : 0;
+};
+function Problems({ flow, h }: { flow: Step[]; h: number }) {
   return (
     <At x={72} y={956 - h} w={1528} h={h} className="overflow-hidden border-t px-4 pt-2" style={{ ...line, background: K.bg }}>
       {h > 0 && (
         <>
           <div className="text-[12px] leading-[18px] font-semibold uppercase" style={muted}>
-            Problems ({s.ids.filter((i) => level(i, s)).length})
+            Problems ({flow.filter((n) => level(n, flow)).length})
           </div>
-          {s.ids.map((i) => {
-            const lv = level(i, s);
+          {flow.map((n) => {
+            const lv = level(n, flow);
             if (!lv) return null;
-            const text = lv === 'warning' ? 'Warning: This step has an output that leads nowhere.' : i === 'split' ? 'Error: Every branch needs at least one condition.' : i === 'start' && !s.trigger ? 'Error: Choose a trigger.' : 'Error: Fill in the required settings.';
+            const text = lv === 'warning' ? 'Warning: This step has an output that leads nowhere.' : n.kind === 'If else' ? 'Error: Every branch needs at least one condition.' : n.name === 'Choose a trigger' ? 'Error: Choose a trigger.' : 'Error: Fill in the required settings.';
             return (
-              <div key={i} className="mt-1 text-[14px] leading-5" style={{ color: lv === 'error' ? RED : AMBER }}>
+              <div key={n.id} className="mt-1 text-[14px] leading-5" style={{ color: lv === 'error' ? RED : AMBER }}>
                 {text}
               </div>
             );
@@ -690,7 +735,8 @@ function Problems({ s, h }: { s: S; h: number }) {
 
 /* ── The page ── */
 
-function Head({ s }: { s: S }) {
+type Top = Pick<S, 'title' | 'focus' | 'live' | 'dirty'>;
+function Head({ s }: { s: Top }) {
   const b = (r: number, w: number, l: ReactNode, o: { t?: string; plain?: boolean; style?: CSSProperties } = {}) => (
     <span data-t={o.t} className={btn} style={{ right: r, top: 9.5, width: w, borderColor: o.plain ? 'transparent' : K.line, background: o.plain ? undefined : '#fff', ...o.style }}>
       {l}
@@ -699,7 +745,7 @@ function Head({ s }: { s: S }) {
   const d = s.live ? 145 : 0;
   return (
     <At x={72} y={73} w={1528} h={56} className="border-b" style={{ ...line, background: K.bg }}>
-      <span className="absolute text-[14px] leading-5" style={{ left: 16, top: 17.5, ...muted }}>
+      <span data-t="home" className="absolute text-[14px] leading-5" style={{ left: 16, top: 17.5, ...muted }}>
         Workflows
       </span>
       <span data-t="title" className="absolute flex h-9 items-center rounded-md border px-2 text-[16px] font-medium whitespace-nowrap" style={{ left: 98, top: 9.5, width: 233, borderColor: s.focus === 'title' ? K.fg : 'transparent' }}>
@@ -716,7 +762,7 @@ function Head({ s }: { s: S }) {
         </span>
       )}
       {b(625 + d, 154, <><Ico d={BRAIN} />Build with Taspi</>, { style: { background: K.infoBg, borderColor: 'rgba(60,131,246,.3)', color: K.info, fontWeight: 600 } })}
-      {b(464 + d, 153, 'Test with a contact')}
+      {b(464 + d, 153, 'Test with a contact', { t: 'test' })}
       {b(332 + d, 124, 'Execution logs', { t: 'logs' })}
       {b(245 + d, 79, 'Settings', { plain: true })}
       {b(163 + d, 74, 'Tidy up', { plain: true })}
@@ -727,119 +773,164 @@ function Head({ s }: { s: S }) {
   );
 }
 
-const AT = '12/28/2026, 10:03:';
-function Drawer({ mode }: { mode: 'all' | 'one' }) {
-  const row = (l: string, v: string, top: number) => (
-    <div key={l} className="absolute flex justify-between text-[14px] leading-5" style={{ left: 24, right: 24, top }}>
-      <span style={muted}>{l}</span>
-      {v}
-    </div>
-  );
+export function Drawer({ title, sub, w = 576, children }: { title: string; sub: string; w?: number; children: ReactNode }) {
   return (
     <>
       <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.6)', animation: 'svc-fade .2s ease-out' }} />
-      <At x={1024} y={0} w={576} h={956} className="z-30 border-l" style={{ ...line, background: K.bg, animation: 'svc-fade .25s ease-out' }}>
+      <At x={1600 - w} y={0} w={w} h={956} className="z-30 border-l" style={{ ...line, background: K.bg, animation: 'svc-fade .25s ease-out' }}>
         <span data-t="close" className="absolute" style={{ right: 16, top: 16 }}>
           <X size={16} strokeWidth={1.75} />
         </span>
         <div className="absolute text-[20px] leading-7 font-semibold" style={{ left: 24, top: 24 }}>
-          Execution logs
+          {title}
         </div>
-        <div className="absolute text-[14px] leading-5" style={{ left: 24, top: 60, ...muted }}>
-          Every contact that entered this workflow.
+        <div className="absolute text-[14px] leading-5" style={{ left: 24, right: 24, top: 60, ...muted }}>
+          {sub}
         </div>
-        {mode === 'all' ? (
-          <>
-            {(['Entered', 'Active', 'Waiting', 'Completed', 'Exited', 'Failed'] as const).map((l, i) => (
-              <div key={l} className="absolute flex flex-col items-center rounded-lg border pt-2" style={{ ...line, left: 24 + i * 89.2, top: 96, width: 81, height: 60 }}>
-                <span className="text-[11px] leading-[18px] uppercase" style={muted}>
-                  {l}
-                </span>
-                <span className="text-[16px] leading-6 font-semibold">{l === 'Entered' || l === 'Active' ? 1 : 0}</span>
-              </div>
-            ))}
-            <span className={`${btn} bg-white`} style={{ ...line, left: 24, top: 168, width: 115 }}>
-              Enrol records
-            </span>
-            <div className="absolute flex gap-2 text-[12px]" style={{ left: 24, top: 216 }}>
-              {['All', 'Active', 'Waiting', 'Completed', 'Exited', 'Failed'].map((l, i) => (
-                <span key={l} className="flex h-7 items-center rounded-full border px-3" style={{ borderColor: i ? K.line : P, color: i ? K.muted : P, background: i ? undefined : pa(10) }}>
-                  {l}
-                </span>
-              ))}
-            </div>
-            {[
-              ['Contact', 'Hannah Cole', 24],
-              ['Status', 'Active', 135],
-              ['Current step', 'Wait', 229],
-              ['Entered', `${AT}12 AM`, 345],
-            ].map(([l, v, x], i) => (
-              <div key={l} className="absolute whitespace-nowrap" style={{ left: x, top: 256 }}>
-                <div className="text-[11px] leading-7 font-medium uppercase" style={muted}>
-                  {l}
-                </div>
-                <div data-t={i ? undefined : 'hannah'} className="mt-[9px] text-[14px] leading-5" style={{ color: i === 0 ? P : i === 1 ? K.fg : K.muted }}>
-                  {v}
-                </div>
-              </div>
-            ))}
-            <span className="absolute h-px" style={{ left: 24, right: 24, top: 284, background: K.line }} />
-            <span className="absolute h-px" style={{ left: 24, right: 24, top: 321, background: K.line }} />
-          </>
-        ) : (
-          <div className="absolute inset-0" style={{ animation: 'svc-fade .25s ease-out', pointerEvents: 'none' }}>
-            <div className="absolute text-[14px] leading-5" style={{ left: 24, top: 99, color: P }}>
-              Back to contacts
-            </div>
-            <div className="absolute text-[14px] leading-5 font-medium" style={{ left: 24, top: 132 }}>
-              Hannah Cole
-            </div>
-            {row('Status', 'Active', 164)}
-            {row('Steps run', '3', 188)}
-            {row('Entered', `${AT}12 AM`, 212)}
-            <div className="absolute border-t pt-3 text-[14px] leading-5 font-semibold" style={{ ...line, left: 24, right: 24, top: 244 }}>
-              Steps
-            </div>
-            <div className="absolute border-l" style={{ ...line, left: 32, right: 24, top: 285 }}>
-              {[
-                ['Form submitted', 'Done', 12],
-                ['Send email', 'Done', 14],
-                ['Wait', 'Waiting', 14],
-              ].map(([l, st, sec], i) => (
-                <div key={l} className="relative pb-4 pl-5" style={{ animation: `svc-in .3s ease-out ${i * 350}ms both` }}>
-                  <span className="absolute h-2.5 w-2.5 rounded-full" style={{ left: -5.5, top: 6, background: K.muted }} />
-                  <div className="flex justify-between">
-                    <span className="text-[14px] leading-5 font-medium">{l}</span>
-                    <span className="text-[12px] leading-5" style={muted}>
-                      {st}
-                    </span>
-                  </div>
-                  <div className="text-[12px] leading-[18px]" style={muted}>
-                    {AT}
-                    {sec} AM
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {children}
       </At>
     </>
   );
 }
 
-function Builder({ s }: { s: S }) {
-  const bad = s.ids.filter((i) => level(i, s)).length;
-  const foot = bad ? Math.min(160, 36 + bad * 24) : 0;
+const TILES = ['Entered', 'Active', 'Waiting', 'Completed', 'Exited', 'Failed'] as const;
+type Tile = (typeof TILES)[number];
+export type Log = { l: string; st: 'Done' | 'Waiting' | 'Failed' | 'Skipped'; at: string; err?: string };
+/** One contact's way through a workflow. `rows` are the lines above its steps. */
+export type Run = { name: string; status: string; step: string; at: string; rows: [string, string][]; err?: string; log: Log[] };
+
+export function Logs({ n, runs, chip = 'All', one, cols = [24, 135, 229, 345] }: { n: Partial<Record<Tile, number>>; runs: Run[]; chip?: string; one?: Run | null; cols?: number[] }) {
+  const failed = one?.status === 'Failed';
+  const top = failed ? 180 : 164;
+  const end = top + (one?.rows.length ?? 0) * 24 + (one?.err ? 40 : 8);
+  return (
+    <Drawer title="Execution logs" sub="Every contact that entered this workflow.">
+      {!one ? (
+        <>
+          {TILES.map((l, i) => (
+            <div key={l} className="absolute flex flex-col items-center rounded-lg border pt-2" style={{ ...line, left: 24 + i * 89.2, top: 96, width: 81, height: 60 }}>
+              <span className="text-[11px] leading-[18px] uppercase" style={muted}>
+                {l}
+              </span>
+              <span className="text-[16px] leading-6 font-semibold" style={{ color: l === 'Failed' && n[l] ? RED : undefined }}>
+                {n[l] ?? 0}
+              </span>
+            </div>
+          ))}
+          <span className={`${btn} bg-white`} style={{ ...line, left: 24, top: 168, width: 115 }}>
+            Enrol records
+          </span>
+          <div className="absolute flex gap-2 text-[12px]" style={{ left: 24, top: 216 }}>
+            {['All', ...TILES.slice(1)].map((l) => (
+              <span key={l} data-t={`chip-${l}`} className="flex h-7 items-center rounded-full border px-3" style={{ borderColor: l === chip ? P : K.line, color: l === chip ? P : K.muted, background: l === chip ? pa(10) : undefined }}>
+                {l}
+              </span>
+            ))}
+          </div>
+          {['Contact', 'Status', 'Current step', 'Entered'].map((l, c) => (
+            <span key={l} className="absolute text-[11px] leading-7 font-medium whitespace-nowrap uppercase" style={{ left: cols[c], top: 256, ...muted }}>
+              {l}
+            </span>
+          ))}
+          {runs.map((r, i) => (
+            <div key={r.name} className="absolute border-t text-[14px] leading-5 whitespace-nowrap" style={{ ...line, left: 24, right: 24, top: 284 + i * 37, height: 37 }}>
+              {[r.name, r.status, r.step, r.at].map((v, c) => (
+                <span key={c} data-t={c ? undefined : `run-${r.name}`} className="absolute top-2" style={{ left: cols[c] - 24, color: c === 0 ? P : c > 1 ? K.muted : v === 'Failed' ? RED : K.fg }}>
+                  {v}
+                </span>
+              ))}
+            </div>
+          ))}
+          <span className="absolute h-px" style={{ left: 24, right: 24, top: 284 + runs.length * 37, background: K.line }} />
+        </>
+      ) : (
+        <div className="absolute inset-0 text-[14px] leading-5" style={{ animation: 'svc-fade .25s ease-out' }}>
+          <div data-t="back" className="absolute" style={{ left: 24, top: 99, color: P }}>
+            Back to contacts
+          </div>
+          <div className="absolute font-medium" style={{ left: 24, top: failed ? 140 : 132 }}>
+            {one.name}
+          </div>
+          {failed && (
+            <span data-t="retry" className="absolute flex h-9 w-[60px] items-center justify-center rounded-md font-medium" style={{ right: 24, top: 132, background: P, color: K.onPri }}>
+              Retry
+            </span>
+          )}
+          {one.rows.map(([l, v], i) => (
+            <div key={l} className="absolute flex justify-between" style={{ left: 24, right: 24, top: top + i * 24 }}>
+              <span style={muted}>{l}</span>
+              {v}
+            </div>
+          ))}
+          {one.err && (
+            <div className="absolute" style={{ left: 24, top: end - 32, color: RED }}>
+              {one.err}
+            </div>
+          )}
+          <div className="absolute border-t pt-3 font-semibold" style={{ ...line, left: 24, right: 24, top: end }}>
+            Steps
+          </div>
+          <div className="absolute border-l" style={{ ...line, left: 32, right: 24, top: end + 41 }}>
+            {one.log.map(({ l, st, at, err }, i) => (
+              <div key={l} className="relative pb-4 pl-5" style={{ animation: `svc-in .3s ease-out ${i * 350}ms both` }}>
+                <span className="absolute h-2.5 w-2.5 rounded-full" style={{ left: -5.5, top: 6, background: st === 'Failed' ? RED : st === 'Waiting' ? AMBER : K.muted }} />
+                <div className="flex justify-between">
+                  <span className="font-medium">{l}</span>
+                  <span className={`text-[12px] ${st === 'Failed' ? 'font-semibold' : ''}`} style={{ color: st === 'Failed' ? RED : K.muted }}>
+                    {st}
+                  </span>
+                </div>
+                <div className="text-[12px] leading-[18px]" style={muted}>
+                  {at}
+                </div>
+                {err && <div style={{ color: st === 'Failed' ? RED : K.muted }}>{err}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </Drawer>
+  );
+}
+
+/** The builder page. `panel` replaces the workflow's own settings on the right. */
+export function Build({ top, flow, sel, q, pal, panel, rest }: { top: Top; flow: Step[]; sel: string | null; q: string; pal: number; panel: (h: number) => ReactNode; rest: Omit<Parameters<typeof Rest>[0], 'h'> }) {
+  const foot = trouble(flow);
   const h = 827 - foot;
   return (
     <>
-      <Canvas s={s} w={s.sel ? 964 : 1044} h={h} />
-      <Palette q={s.q} y={s.pal} focus={s.focus === 'q'} />
-      {s.sel ? <StepPanel s={s} id={s.sel} h={h} /> : <Rest s={s} h={h} />}
-      <Problems s={s} h={foot} />
-      <Head s={s} />
-      {s.logs && <Drawer mode={s.logs} />}
+      <Canvas flow={flow} sel={sel} w={sel ? 964 : 1044} h={h} />
+      <Palette q={q} y={pal} focus={top.focus === 'q'} />
+      {sel ? panel(h) : <Rest h={h} {...rest} />}
+      <Problems flow={flow} h={foot} />
+      <Head s={top} />
+    </>
+  );
+}
+
+const AT = '12/28/2026, 10:03:';
+const HANNAH: Run = {
+  name: 'Hannah Cole',
+  status: 'Active',
+  step: 'Wait',
+  at: `${AT}12 AM`,
+  rows: [
+    ['Status', 'Active'],
+    ['Steps run', '3'],
+    ['Entered', `${AT}12 AM`],
+  ],
+  log: [
+    { l: 'Form submitted', st: 'Done', at: `${AT}12 AM` },
+    { l: 'Send email', st: 'Done', at: `${AT}14 AM` },
+    { l: 'Wait', st: 'Waiting', at: `${AT}14 AM` },
+  ],
+};
+
+function Builder({ s }: { s: S }) {
+  return (
+    <>
+      <Build top={s} flow={flowOf(s)} sel={s.sel} q={s.q} pal={s.pal} rest={{ active: s.ran ? 1 : 0 }} panel={(h) => <StepPanel s={s} id={s.sel!} h={h} />} />
+      {s.logs && <Logs n={{ Entered: 1, Active: 1 }} runs={[HANNAH]} one={s.logs === 'one' ? HANNAH : null} />}
     </>
   );
 }
@@ -1022,7 +1113,7 @@ export function WorkflowHeroScreen() {
     await click('logs', { travel: 700 });
     set({ logs: 'all' });
     await k.wait(1100);
-    await click('hannah', { travel: 600 });
+    await click('run-Hannah Cole', { travel: 600 });
     set({ logs: 'one' });
     await k.wait(2600);
     await click('close', { travel: 600 });

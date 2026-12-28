@@ -17,6 +17,10 @@ export type ScreenId =
   | 'emailHero'
   | 'whatsappHero'
   | 'workflowHero'
+  | 'workflowBuild'
+  | 'workflowBranch'
+  | 'workflowTimeline'
+  | 'workflowConnect'
   | 'whatsappConnect'
   | 'whatsappAssign'
   | 'whatsappAi'
@@ -158,6 +162,10 @@ export function screenRatio(id: ScreenId): number {
     emailHero: 1600 / 956,
     whatsappHero: 1600 / 956,
     workflowHero: 1600 / 956,
+    workflowBuild: 1600 / 956,
+    workflowBranch: 1600 / 956,
+    workflowTimeline: 1600 / 956,
+    workflowConnect: 1600 / 956,
     whatsappConnect: 1600 / 956,
     whatsappAssign: 1600 / 956,
     whatsappAi: 1600 / 956,
