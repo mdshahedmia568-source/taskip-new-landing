@@ -119,6 +119,7 @@ const ChatHeroScreen = dynamic(() => import('./ChatAppScreens').then((m) => m.Ch
 const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.EmailHeroScreen), { ssr: false });
 const WhatsAppHeroScreen = dynamic(() => import('./WhatsAppScreens').then((m) => m.WhatsAppHeroScreen), { ssr: false });
 const WorkflowHeroScreen = dynamic(() => import('./WorkflowAppScreens').then((m) => m.WorkflowHeroScreen), { ssr: false });
+const ReportsHeroScreen = dynamic(() => import('./ReportAppScreens').then((m) => m.ReportsHeroScreen), { ssr: false });
 const WorkflowBuildScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBuildScreen), { ssr: false });
 const WorkflowBranchScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBranchScreen), { ssr: false });
 const WorkflowTimelineScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowTimelineScreen), { ssr: false });
@@ -165,6 +166,7 @@ const FIXED: Record<string, ComponentType> = {
   emailHero: EmailHeroScreen,
   whatsappHero: WhatsAppHeroScreen,
   workflowHero: WorkflowHeroScreen,
+  reportsHero: ReportsHeroScreen,
   workflowBuild: WorkflowBuildScreen,
   workflowBranch: WorkflowBranchScreen,
   workflowTimeline: WorkflowTimelineScreen,

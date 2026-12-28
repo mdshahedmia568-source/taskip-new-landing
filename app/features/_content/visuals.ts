@@ -51,8 +51,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'time-tracking': { hero: 'timeAppHero', sections: ['timeAppTask', 'timeAppApprove', 'timeAppLedger'] },
   // Figma · Google Doc · Notion & Loom · Share without access
   'embed-widgets': { hero: 'projectShared', sections: ['projectShared', 'list:documents', 'inbox:discussion', 'list:team'] },
-  // Revenue · Project health · Services · Workload
-  'reporting-analytics': { hero: 'report:revenue', sections: ['report:revenue', 'report:projects', 'report:services', 'report:workload'] },
+  // Hero: Revenue Summary → date range → Project Health → Service Revenue Breakdown → Team Workload (live app UI) · Revenue · Project health · Services · Workload
+  'reporting-analytics': { hero: 'reportsHero', sections: ['report:revenue', 'report:projects', 'report:services', 'report:workload'] },
   // Hero: Profit → period → compare → chart → sort → billing type → a project's Finance tab · Finance tab, profit and loss · Billing type → revenue · Add expense → Expenses page · Profit page · Time with no cost rate · Show finances to client (all live app UI)
   'project-profitability': { hero: 'profitHero', sections: ['profitFinance', 'profitBilling', 'profitExpense', 'profitCompare', 'profitGaps', 'profitClient'] },
   // Hero: Billing & budget → maximum hours → budget limit → Timesheet → refused timer → Request more → Finance tab, waiting for the client · At the budget · Alerts · Refused time · Client approves · Bill later or invoice first · Policy (all live app UI)
