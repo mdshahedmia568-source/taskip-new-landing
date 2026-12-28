@@ -545,9 +545,9 @@ const SET_ICON: Record<string, IconT> = {
   Billing: CreditCard,
 };
 
-export function SettingsNav({ active }: { active: string }) {
+export function SettingsNav({ active, w = 253 }: { active: string; w?: number }) {
   return (
-    <div className="absolute border-r bg-white" style={{ left: 73, top: TOP, bottom: 0, width: 253, borderColor: K.line }}>
+    <div className="absolute border-r bg-white" style={{ left: 73, top: TOP, bottom: 0, width: w, borderColor: K.line }}>
       <div className="border-b text-[16px] font-semibold" style={{ height: 56, padding: '16px 20px', borderColor: K.line }}>
         Settings
       </div>
