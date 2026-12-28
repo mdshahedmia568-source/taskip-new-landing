@@ -241,9 +241,9 @@ function Rail({ logo, client, active }: { logo: boolean; client?: boolean; activ
         <Mark size={32} own={logo} />
       </span>
       {ICO.map(([I, y]) => {
-        const on = active === 'Emails' && I === Mail;
+        const on = (active === 'Emails' && I === Mail) || (active === 'WhatsApp' && I === Wa);
         return (
-          <span key={y} className="absolute flex h-9 w-14 items-center justify-center rounded-lg" style={{ left: 8, top: y - 18, background: on ? CARD : undefined, color: on ? P : undefined }}>
+          <span key={y} data-t={I === Wa ? 'rail-WhatsApp' : undefined} className="absolute flex h-9 w-14 items-center justify-center rounded-lg" style={{ left: 8, top: y - 18, background: on ? CARD : undefined, color: on ? P : undefined }}>
             <I size={17} strokeWidth={1.75} />
           </span>
         );
@@ -565,7 +565,7 @@ export function SettingsNav({ active }: { active: string }) {
         const I = SET_ICON[s] ?? FileText;
         const on = s === active;
         return (
-          <div key={s} className="mx-3 mb-px flex h-8 items-center gap-2.5 rounded-md px-2 text-[14px]" style={{ background: on ? '#EEECE8' : undefined, color: on ? K.fg : K.muted, fontWeight: on ? 500 : 400 }}>
+          <div key={s} data-t={`nav-${s}`} className="mx-3 mb-px flex h-8 items-center gap-2.5 rounded-md px-2 text-[14px]" style={{ background: on ? '#EEECE8' : undefined, color: on ? K.fg : K.muted, fontWeight: on ? 500 : 400 }}>
             <I size={16} strokeWidth={1.75} />
             {s}
           </div>

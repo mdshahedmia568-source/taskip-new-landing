@@ -118,6 +118,11 @@ const ReportsScreen = dynamic(() => import('./ReportsScreen'));
 const ChatHeroScreen = dynamic(() => import('./ChatAppScreens').then((m) => m.ChatHeroScreen), { ssr: false });
 const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.EmailHeroScreen), { ssr: false });
 const WhatsAppHeroScreen = dynamic(() => import('./WhatsAppScreens').then((m) => m.WhatsAppHeroScreen), { ssr: false });
+const WhatsAppConnectScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppConnectScreen), { ssr: false });
+const WhatsAppAssignScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppAssignScreen), { ssr: false });
+const WhatsAppAiScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppAiScreen), { ssr: false });
+const WhatsAppLeadScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppLeadScreen), { ssr: false });
+const WhatsAppAccessScreen = dynamic(() => import('./WhatsAppStepScreens').then((m) => m.WhatsAppAccessScreen), { ssr: false });
 const EmailContextScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailContextScreen), { ssr: false });
 const EmailSmartScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailSmartScreen), { ssr: false });
 const EmailConnectScreen = dynamic(() => import('./EmailStepScreens').then((m) => m.EmailConnectScreen), { ssr: false });
@@ -154,6 +159,11 @@ const FIXED: Record<string, ComponentType> = {
   chatHero: ChatHeroScreen,
   emailHero: EmailHeroScreen,
   whatsappHero: WhatsAppHeroScreen,
+  whatsappConnect: WhatsAppConnectScreen,
+  whatsappAssign: WhatsAppAssignScreen,
+  whatsappAi: WhatsAppAiScreen,
+  whatsappLead: WhatsAppLeadScreen,
+  whatsappAccess: WhatsAppAccessScreen,
   emailContext: EmailContextScreen,
   emailSmart: EmailSmartScreen,
   emailConnect: EmailConnectScreen,

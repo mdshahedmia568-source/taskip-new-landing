@@ -31,8 +31,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'e-signatures': { hero: 'docHero', sections: ['docSign', 'docLegal', 'docTemplate', 'docClient', 'docTrack'] },
   // Hero: Forms → Create Form → add & drag fields → field settings → Save → public form (live app UI) · Builder · Field types · Dashboard · Submissions · Share & brand
   'form-builder': { hero: 'formHero', sections: ['formBuild', 'formFields', 'formList', 'formSubmissions', 'formShare'] },
-  // Hero: Chats → open a chat → AI Write → Send → tag → Convert to Lead (live app UI) · One dashboard · Assign, tag, notes · AI replies & summaries · Chat to lead
-  whatsapp: { hero: 'whatsappHero', sections: ['inbox:whatsapp', 'list:team', 'taspi', 'leadCreate'] },
+  // Hero: Chats → open a chat → AI Write → Send → tag → Convert to Lead · Number & QR code, then Open/Pending/Closed · Assignee, tags, internal note · AI Summary & AI Write in a tone · Convert to Lead & the lead's page · Teammates reply, access removed (live app UI)
+  whatsapp: { hero: 'whatsappHero', sections: ['whatsappConnect', 'whatsappAssign', 'whatsappAi', 'whatsappLead', 'whatsappAccess'] },
   // Hero: Emails → open an email → Summary → Reply → Rewrite → Send → Link to task · Filter by client & full thread · Summary, Taspi draft & quick reply · Gmail & IMAP mailboxes · Tags & contact timeline (live app UI)
   'email-management': { hero: 'emailHero', sections: ['emailContext', 'emailSmart', 'emailConnect', 'emailTimeline'] },
   // Hero: Discussions → Create A New Channel → mention → thread · Formatting, code & files · Thread, pin & DM · Taspi · Channel info & members (live app UI)

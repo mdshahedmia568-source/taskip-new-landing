@@ -13,12 +13,15 @@ import {
   Info,
   LayoutGrid,
   ListChecks,
+  Palmtree,
   Plus,
   Search,
   Shield,
   ShieldCheck,
   SlidersHorizontal,
   SquarePen,
+  Trash2,
+  UserX,
   X,
 } from 'lucide-react';
 import { CURSOR_HIDDEN, Caret, Cursor, ScaleFrame, Spinner, clickOn, useScript } from '../../(homepage)/_mockups/kit';
@@ -169,11 +172,11 @@ export function TeamCreateScreen() {
 
 /* ── Step 2: members and permissions ── */
 
-type Badge = 'accepted' | 'pending' | null;
+type Badge = 'accepted' | 'pending' | 'inactive' | null;
 type Row = { name: string; team: string; role: string; badge: Badge };
 const row = (name: string, team: string, role: string, badge: Badge = null): Row => ({ name, team, role, badge });
 const AVA = row('Ava Brooks', 'Web Development', 'Manager', 'pending');
-const ROWS: Row[] = [
+export const ROWS: Row[] = [
   row('Sofia Lane', 'Design Studio', 'Member', 'accepted'),
   row('Olivia Reed', 'Design Studio', 'Manager', 'accepted'),
   row('Ethan Cole', 'Web Development', 'Member', 'accepted'),
@@ -181,8 +184,9 @@ const ROWS: Row[] = [
   row('Mia Torres', 'Web Development', 'Manager', 'accepted'),
   row('Noah Kim', 'Web Development', 'Administrator'),
 ];
-const BADGE: Record<'accepted' | 'pending', [string, CSSProperties]> = {
+const BADGE: Record<'accepted' | 'pending' | 'inactive', [string, CSSProperties]> = {
   accepted: ['Invitation accepted', { color: K.ok, borderColor: GREEN, background: 'rgba(33,196,93,.1)' }],
+  inactive: ['Inactive', { color: K.muted, borderColor: K.line, background: K.soft }],
   pending: ['Invitation Pending', { color: K.warn, borderColor: AMBER, background: 'rgba(245,159,10,.1)' }],
 };
 
@@ -199,7 +203,8 @@ const AddBtn = ({ x, w, t, children }: { x: number; w: number; t: string; childr
   </At>
 );
 
-function MembersPage({ rows }: { rows: Row[] }) {
+/** `menu` is the member whose Actions menu is open, `hot` its lit option. */
+export function MembersPage({ rows, menu, hot }: { rows: Row[]; menu?: string | null; hot?: string | null }) {
   const end = 334 + rows.length * 44;
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
@@ -257,9 +262,28 @@ function MembersPage({ rows }: { rows: Row[] }) {
             {mail(r.name)}
           </At>
           <At x={914} y={12}>{r.role}</At>
-          <Ellipsis size={16} className="absolute" style={{ left: 1116, top: 14, ...muted }} />
+          <At x={1110} y={8} w={28} h={28} t={`act-${r.name}`} className="flex items-center justify-center">
+            <Ellipsis size={16} style={muted} />
+          </At>
         </At>
       ))}
+      {menu && (
+        <At x={1367} y={374 + rows.findIndex((r) => r.name === menu) * 44} w={160} h={142} className="z-10 rounded-lg border p-1.5 text-[14px]" style={POP}>
+          {(
+            [
+              [SquarePen, 'Edit'],
+              [Palmtree, 'Set On Vacation'],
+              [UserX, 'Deactivate'],
+              [Trash2, 'Delete'],
+            ] as [IconT, string][]
+          ).map(([I, l]) => (
+            <div key={l} data-t={`mem-${l}`} className="flex h-8 items-center gap-2 rounded px-2 whitespace-nowrap" style={{ background: l === hot ? '#EEECE8' : undefined, color: l === 'Delete' ? '#B42318' : undefined }}>
+              <I size={16} strokeWidth={1.75} />
+              {l}
+            </div>
+          ))}
+        </At>
+      )}
       <Pager y={end} n={rows.length} />
     </div>
   );
