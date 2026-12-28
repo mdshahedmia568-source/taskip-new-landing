@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, type ReactNode } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, Ellipsis, Plus, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronsUpDown, Ellipsis, Plus, Search, SquarePen, Trash2, X } from 'lucide-react';
 import { Caret } from '../../(homepage)/_mockups/kit';
 import { At, INPUT_SHADOW, K } from './ServiceAppScreens';
 import { Avatar, P, SettingsNav, Stage } from './PortalAppParts';
@@ -16,9 +16,9 @@ import { POP } from './ProjectAppScreens';
  * its frame. The Figma file, the Google Doc, people and links are samples.
  */
 
-const FIELD = '#C7C3BD';
-const TEAM = { recent: ['Olivia Reed', 'Lucas Hart'], rest: ['Ethan Cole', 'Mia Torres', 'Sofia Lane'] };
-const CLIENTS = { recent: ['Emma Davis'], rest: ['Hannah Cole', 'Theo Marsh', 'Grace Lin', 'Owen Price'] };
+export const FIELD = '#C7C3BD';
+export const TEAM = { recent: ['Olivia Reed', 'Lucas Hart'], rest: ['Ethan Cole', 'Mia Torres', 'Sofia Lane'] };
+export const CLIENTS = { recent: ['Emma Davis'], rest: ['Hannah Cole', 'Theo Marsh', 'Grace Lin', 'Owen Price'] };
 
 /* ── What the frames show ── */
 
@@ -32,12 +32,12 @@ const FigmaMark = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const Bar = ({ w, h = 8, c = '#D5D9E2', className = '' }: { w: number | string; h?: number; c?: string; className?: string }) => <div className={`rounded-full ${className}`} style={{ width: w, height: h, background: c }} />;
+export const Bar = ({ w, h = 8, c = '#D5D9E2', className = '' }: { w: number | string; h?: number; c?: string; className?: string }) => <div className={`rounded-full ${className}`} style={{ width: w, height: h, background: c }} />;
 const NAVY = '#1B2A49';
 const CORAL = '#F0765A';
 
 /** A soft landscape that stands in for a photo. */
-const Photo = ({ w, h, r = 10 }: { w: number | string; h: number; r?: number }) => (
+export const Photo = ({ w, h, r = 10 }: { w: number | string; h: number; r?: number }) => (
   <svg width={w} height={h} viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" style={{ borderRadius: r, display: 'block' }}>
     <rect width={240} height={160} fill="#FBE3D6" />
     <circle cx={172} cy={52} r={22} fill="#F7B79E" />
@@ -47,11 +47,11 @@ const Photo = ({ w, h, r = 10 }: { w: number | string; h: number; r?: number }) 
 );
 
 /** The design file inside the frame: a desktop page and its phone version on the canvas. */
-function Figma({ w, h, zoom }: { w: number; h: number; zoom: number }) {
+export function Figma({ w, h, zoom, pan = [0, 0] }: { w: number; h: number; zoom: number; pan?: [number, number] }) {
   const tag = 'absolute text-[12px] leading-4 whitespace-nowrap';
   return (
     <div className="relative overflow-hidden rounded-md" style={{ width: w, height: h, background: '#E9E9E9', animation: 'svc-fade .4s ease-out' }}>
-      <div className="absolute" style={{ left: w / 2 - 500, top: 0, width: 1000, height: 700, transformOrigin: '430px 0', transform: `scale(${zoom})`, transition: 'transform 1.1s cubic-bezier(.45,.05,.25,1)' }}>
+      <div className="absolute" style={{ left: w / 2 - 500, top: 0, width: 1000, height: 700, transformOrigin: '430px 0', transform: `translate(${pan[0]}px, ${pan[1]}px) scale(${zoom})`, transition: 'transform 1.1s cubic-bezier(.45,.05,.25,1)' }}>
         <span className={tag} style={{ left: 60, top: 26, color: '#757575' }}>
           Homepage / Desktop
         </span>
@@ -127,9 +127,9 @@ function Figma({ w, h, zoom }: { w: number; h: number; zoom: number }) {
 }
 
 /** The Google Doc inside the frame, in its read-only preview. */
-const Doc = ({ w, h }: { w: number; h: number }) => (
+export const Doc = ({ w, h, launch = 'January 12' }: { w: number; h: number; launch?: string }) => (
   <div className="relative overflow-hidden rounded-md" style={{ width: w, height: h, background: '#F8F9FA', animation: 'svc-fade .4s ease-out' }}>
-    <div className="absolute top-5 bg-white px-[88px] pt-[72px] text-[15px] leading-[25px]" style={{ left: (w - 794) / 2, width: 794, height: 1000, color: '#202124', fontFamily: 'Arial, sans-serif', boxShadow: '0 1px 3px rgba(60,64,67,.25)' }}>
+    <div className="absolute top-5 bg-white px-[88px] pt-[72px] text-[15px] leading-[25px]" style={{ left: Math.max(0, (w - 794) / 2), width: 794, height: 1000, color: '#202124', fontFamily: 'Arial, sans-serif', boxShadow: '0 1px 3px rgba(60,64,67,.25)' }}>
       <div className="text-[34px] leading-10">Project brief</div>
       <div className="mt-1.5 text-[17px]" style={{ color: '#5F6368' }}>
         Northlane website, January 2027
@@ -149,11 +149,11 @@ const Doc = ({ w, h }: { w: number; h: number }) => (
             ['Step', 'Owner', 'Due'],
             ['Design sign-off', 'Emma Davis', 'January 5'],
             ['Build and test', 'Lucas Hart', 'January 9'],
-            ['Launch', 'Olivia Reed', 'January 12'],
+            ['Launch', 'Olivia Reed', launch],
           ].map((r, i) => (
             <tr key={r[0]} className={i ? '' : 'font-bold'}>
               {r.map((c) => (
-                <td key={c} className="border px-3 py-1.5" style={{ borderColor: '#BDC1C6' }}>
+                <td key={c} data-t={c === launch ? 'due' : undefined} className="border px-3 py-1.5" style={{ borderColor: '#BDC1C6' }}>
                   {c}
                 </td>
               ))}
@@ -167,11 +167,11 @@ const Doc = ({ w, h }: { w: number; h: number }) => (
 
 /* ── The list ── */
 
-type Embed = { title: string; by: string; team: string[]; clients: string[] };
+export type Embed = { title: string; by: string; team: string[]; clients: string[] };
 const NEW = 'Homepage design review';
 const BRIEF = 'Project brief';
-const URL = 'https://www.figma.com/design/Nl27HomeRev/Northlane-homepage';
-const ROWS: Embed[] = [
+export const URL = 'https://www.figma.com/design/Nl27HomeRev/Northlane-homepage';
+export const ROWS: Embed[] = [
   { title: BRIEF, by: 'Olivia Reed', team: ['Olivia Reed', 'Lucas Hart'], clients: ['Emma Davis'] },
   { title: 'Brand guidelines in Notion', by: 'Noah Kim', team: ['Mia Torres', 'Sofia Lane'], clients: ['Hannah Cole', 'Theo Marsh'] },
   { title: 'Loom walkthrough for new clients', by: 'Lucas Hart', team: ['Olivia Reed'], clients: ['Grace Lin', 'Owen Price'] },
@@ -188,8 +188,10 @@ const Faces = ({ who }: { who: string[] }) => (
 );
 const Tick = ({ y }: { y: number }) => <At x={401} y={y} w={16} h={16} className="rounded border" style={line} />;
 
-function List({ rows, hot }: { rows: Embed[]; hot: string | null }) {
+/** The embed table. Clients get the same table without "Add Embed" and the row menu. */
+export function List({ rows, hot, client, menu }: { rows: Embed[]; hot: string | null; client?: boolean; menu?: string | null }) {
   const end = 281 + rows.length * 44;
+  const [by, team, cl] = client ? [806, 980.5, 1128.2] : [863.3, 1065.3, 1236.4];
   return (
     <>
       <At x={364} y={93} w={1200} h={69} className="border-b" style={line}>
@@ -203,18 +205,20 @@ function List({ rows, hot }: { rows: Embed[]; hot: string | null }) {
         <Search size={14} strokeWidth={2} />
         Search embeds
       </At>
-      <At x={1413.7} y={204} w={125.3} h={36} t="add" className="flex items-center justify-center gap-2 rounded-md text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
-        <Plus size={16} strokeWidth={2} />
-        Add Embed
-      </At>
+      {!client && (
+        <At x={1413.7} y={204} w={125.3} h={36} t="add" className="flex items-center justify-center gap-2 rounded-md text-[14px] font-medium" style={{ background: P, color: K.onPri }}>
+          <Plus size={16} strokeWidth={2} />
+          Add Embed
+        </At>
+      )}
       <At x={389} y={245} w={1150} h={36} className="border-b" style={line} />
       <Tick y={252.8} />
       {(
         [
           ['Title', 445],
-          ['Created By', 863.3],
-          ['Members', 1065.3],
-          ['Clients', 1236.4],
+          ['Created By', by],
+          ['Members', team],
+          ['Clients', cl],
           ['Actions', 1476],
         ] as const
       ).map(([l, x]) => (
@@ -231,18 +235,37 @@ function List({ rows, hot }: { rows: Embed[]; hot: string | null }) {
             <At x={445} y={y + 11.5} t={`open-${r.title}`} className="text-[14px] leading-5 font-semibold whitespace-nowrap" style={{ textDecoration: hot === r.title ? 'underline' : undefined }}>
               {r.title}
             </At>
-            <At x={863.3} y={y + 12} className="text-[14px] leading-5 whitespace-nowrap">
+            <At x={by} y={y + 12} className="text-[14px] leading-5 whitespace-nowrap">
               {r.by}
             </At>
-            <At x={1065.3} y={y + 10}>
+            <At x={team} y={y + 10}>
               <Faces who={r.team} />
             </At>
-            <At x={1236.4} y={y + 10}>
+            <At x={cl} y={y + 10}>
               <Faces who={r.clients} />
             </At>
-            <At x={1390.6} y={y + 10} w={24} h={24} className="flex items-center justify-center rounded border" style={{ ...line, boxShadow: INPUT_SHADOW }}>
-              <Ellipsis size={12} strokeWidth={2} />
-            </At>
+            {client ? (
+              <At x={1394.2} y={y + 12} className="text-[14px] leading-5 whitespace-nowrap" style={muted}>
+                No actions available
+              </At>
+            ) : (
+              <At x={1390.6} y={y + 10} w={24} h={24} t={`more-${r.title}`} className="flex items-center justify-center rounded border bg-white" style={{ ...line, boxShadow: INPUT_SHADOW }}>
+                <Ellipsis size={12} strokeWidth={2} />
+              </At>
+            )}
+            {menu === r.title && (
+              <At x={1315} y={y + 38} w={128} h={91} className="z-20 rounded-md border px-2 py-2 text-[14px]" style={POP}>
+                <div data-t="edit" className="flex h-8 items-center gap-2 rounded px-2" style={{ background: hot === 'edit' ? '#EEECE8' : undefined }}>
+                  <SquarePen size={16} strokeWidth={1.75} />
+                  Edit
+                </div>
+                <div className="-mx-1 my-1 h-px" style={{ background: K.soft }} />
+                <div className="flex h-8 items-center gap-2 rounded px-2" style={{ color: K.danger }}>
+                  <Trash2 size={16} strokeWidth={1.75} />
+                  Delete
+                </div>
+              </At>
+            )}
           </Fragment>
         );
       })}
@@ -267,10 +290,9 @@ function List({ rows, hot }: { rows: Embed[]; hot: string | null }) {
 
 /* ── The form ── */
 
-type Box = 'team' | 'clients';
-type S = {
-  page: 'list' | 'add' | 'figma' | 'doc';
-  added: boolean;
+export type Box = 'team' | 'clients';
+/** What is filled in on the form. */
+export type Form = {
   title: string;
   url: string;
   focus: 'title' | 'url' | null;
@@ -280,11 +302,10 @@ type S = {
   clients: string[];
   open: Box | null;
   saving: boolean;
-  zoom: number;
   hot: string | null;
-  toast: string | null;
 };
-const EMPTY = { title: '', url: '', focus: null, live: false, team: [], clients: [], open: null, saving: false, hot: null };
+type S = Form & { page: 'list' | 'add' | 'figma' | 'doc'; added: boolean; zoom: number; toast: string | null };
+export const EMPTY: Form = { title: '', url: '', focus: null, live: false, team: [], clients: [], open: null, saving: false, hot: null };
 const START: S = { ...EMPTY, page: 'list', added: false, zoom: 0.72, toast: null };
 const END: S = { ...START, page: 'add', title: NEW, url: URL, live: true, team: TEAM.recent, clients: CLIENTS.recent };
 
@@ -318,7 +339,9 @@ function People({ y, id, ph, list, picked, open, hot }: { y: number; id: Box; ph
               <Avatar name={n} size={14} />
             </span>
             {n}
-            <X size={12} strokeWidth={2} />
+            <span data-t={`x-${n}`}>
+              <X size={12} strokeWidth={2} />
+            </span>
           </span>
         ))}
         {!picked.length && (
@@ -351,8 +374,8 @@ function People({ y, id, ph, list, picked, open, hot }: { y: number; id: Box; ph
   );
 }
 
-function Details({ s }: { s: S }) {
-  const dirty = !!(s.title || s.url || s.team.length || s.clients.length);
+/** The form and, beside it, the frame with the link in it. `dirty` brings the save bar. */
+export function Details({ s, dirty = !!(s.title || s.url || s.team.length || s.clients.length), children }: { s: Form; dirty?: boolean; children: (w: number, h: number) => ReactNode }) {
   const h = dirty ? 503 : 438;
   return (
     <>
@@ -385,7 +408,7 @@ function Details({ s }: { s: S }) {
         </At>
       )}
       <At x={769.3} y={149} w={794.7} h={h} className="rounded-md border bg-white p-4" style={line}>
-        {s.live && <Figma w={761} h={469} zoom={0.68} />}
+        {s.live && children(761, h - 34)}
       </At>
     </>
   );
@@ -393,7 +416,7 @@ function Details({ s }: { s: S }) {
 
 /* ── An embed in its frame ── */
 
-const Opened = ({ e, children }: { e: Embed; children: ReactNode }) => (
+export const Opened = ({ e, children }: { e: Embed; children: ReactNode }) => (
   <At x={362} y={149} w={1200} h={1047} className="rounded-md border bg-white" style={line}>
     <div className="flex h-[57px] items-center gap-2 border-b px-6 text-[14px] font-medium" style={line}>
       <span className="flex-1 text-[16px] font-semibold">{e.title}</span>
@@ -406,7 +429,7 @@ const Opened = ({ e, children }: { e: Embed; children: ReactNode }) => (
   </At>
 );
 
-const Trail = () => (
+export const Trail = () => (
   <At x={329} y={73} w={1271} h={56} className="flex items-center gap-1.5 border-b px-5 text-[14px]" style={{ ...line, ...muted }}>
     {['Settings', 'Embed', 'Embed'].map((l, i) => (
       <Fragment key={i}>
@@ -493,7 +516,7 @@ export function EmbedHeroScreen() {
     <div ref={ref}>
       <Stage shell="settings" crumbs={['Settings', 'Embeds']} toast={s.toast} cur={cur}>
         {s.page === 'list' && <List rows={s.added ? [ADDED, ...ROWS] : ROWS} hot={s.hot} />}
-        {s.page === 'add' && <Details s={s} />}
+        {s.page === 'add' && <Details s={s}>{(w, h) => <Figma w={w} h={h} zoom={0.68} />}</Details>}
         {s.page === 'figma' && (
           <Opened e={ADDED}>
             <Figma w={1166} h={717} zoom={s.zoom} />

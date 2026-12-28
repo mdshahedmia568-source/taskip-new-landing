@@ -34,6 +34,7 @@ import {
   Mail,
   Megaphone,
   MessageCircle,
+  Monitor,
   Package,
   Play,
   Plus,
@@ -543,9 +544,10 @@ const SET_ICON: Record<string, IconT> = {
   'Service Catalog': ShoppingBag,
   'Client Portal': Globe,
   Billing: CreditCard,
+  Embed: Monitor,
 };
 
-export function SettingsNav({ active, w = 253 }: { active: string; w?: number }) {
+export function SettingsNav({ active, w = 253, items = SETTINGS }: { active: string; w?: number; items?: (string | [string])[] }) {
   return (
     <div className="absolute border-r bg-white" style={{ left: 73, top: TOP, bottom: 0, width: w, borderColor: K.line }}>
       <div className="border-b text-[16px] font-semibold" style={{ height: 56, padding: '16px 20px', borderColor: K.line }}>
@@ -555,7 +557,7 @@ export function SettingsNav({ active, w = 253 }: { active: string; w?: number })
         <Search size={16} strokeWidth={1.75} />
         Search settings
       </div>
-      {SETTINGS.map((s) => {
+      {items.map((s) => {
         if (Array.isArray(s))
           return (
             <div key={s[0]} className="px-5 text-[12px] font-semibold tracking-[.02em] uppercase" style={{ height: 37, paddingTop: 15, color: 'rgba(49,46,43,.8)' }}>

@@ -49,8 +49,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'mcp-server': { hero: 'taspi', sections: ['integrations', 'tour', 'integrations', 'workflow'] },
   // My week · Approve · Approved hours to invoices
   'time-tracking': { hero: 'timeAppHero', sections: ['timeAppTask', 'timeAppApprove', 'timeAppLedger'] },
-  // Hero: Embeds list → Add Embed → preview → people → an embed in its frame (live app UI) · Figma · Google Doc · Notion & Loom · Share without access
-  'embed-widgets': { hero: 'embedHero', sections: ['projectShared', 'list:documents', 'inbox:discussion', 'list:team'] },
+  // Hero: Embeds list → Add Embed → preview → people → an embed in its frame · Figma, client portal, zoom · Google Doc, Sheet, live edits · Notion, Loom · Remove a client on the edit page (all live app UI)
+  'embed-widgets': { hero: 'embedHero', sections: ['embedFigma', 'embedDoc', 'embedNotion', 'embedAccess'] },
   // Hero: Revenue Summary → date range → Project Health → Service Revenue Breakdown → Team Workload · Revenue, custom dates → quotation funnel → outstanding · Project Health → tasks → one client · Orders → revenue by service · Utilization → hours → members → workflow runs (all live app UI)
   'reporting-analytics': { hero: 'reportsHero', sections: ['reportRevenue', 'reportProjects', 'reportServices', 'reportWorkload'] },
   // Hero: Profit → period → compare → chart → sort → billing type → a project's Finance tab · Finance tab, profit and loss · Billing type → revenue · Add expense → Expenses page · Profit page · Time with no cost rate · Show finances to client (all live app UI)
