@@ -41,8 +41,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'meeting-scheduler': { hero: 'bookingHero', sections: ['bookingShare', 'bookingZones', 'bookingRemind', 'bookingForm', 'bookingBrand'] },
   // Hero: Tickets → Create New Ticket → ticket page → priority & status → private note → Send and Close · Counts, filters, fields · Email replies · AI reply, private notes, files · Activity to closed · Support address → ticket (all live app UI)
   'support-tickets': { hero: 'ticketHero', sections: ['ticketList', 'ticketEmail', 'ticketTalk', 'ticketTrack', 'ticketIntake'] },
-  // Build · Conditions & delays · Timeline · External services
-  'workflow-automation': { hero: 'workflow', sections: ['workflow', 'pipeline', 'leadTimeline', 'integrations'] },
+  // Hero: a workflow built, published and run (live app UI) · Build · Conditions & delays · Timeline · External services
+  'workflow-automation': { hero: 'workflowHero', sections: ['workflow', 'pipeline', 'leadTimeline', 'integrations'] },
   // Every module · Moves work forward · Drafts & summaries · Cross-module answers
   'taspi-ai-agent': { hero: 'taspi', sections: ['tour', 'pipeline', 'inbox:email', 'report:revenue'] },
   // AI reads your workspace · Takes action · Secure connection · For agencies using AI
