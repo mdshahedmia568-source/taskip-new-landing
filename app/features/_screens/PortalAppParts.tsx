@@ -145,7 +145,7 @@ export function Mark({ size = 28, own = true }: { size?: number; own?: boolean }
 function Menu({ client, open, active, main, logo }: { client?: boolean; open: string[]; active?: string; main: string[]; logo: boolean }) {
   const quick = client ? [{ l: 'Dashboard', I: LayoutGrid as IconT }] : TEAM[0].items.filter((i) => ['Tasks', 'Emails', 'WhatsApp'].includes(i.l));
   const groups = client ? clientGroups(main) : TEAM;
-  const inQuick = client && active === 'Dashboard' && !open.includes('Main menu');
+  const inQuick = client ? active === 'Dashboard' && !open.includes('Main menu') : active === 'WhatsApp';
   return (
     <div className="absolute top-0 bottom-0 left-0 overflow-hidden" style={{ width: SIDE, background: K.side, color: K.sideText }}>
       <div className="absolute flex items-center gap-2 rounded-lg bg-white px-2.5" style={{ left: 28, top: 14, width: 220, height: 44, boxShadow: '0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04)' }}>
