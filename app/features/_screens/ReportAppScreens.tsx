@@ -2,7 +2,7 @@
 
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { Bookmark, Calendar, ChevronDown, ChevronRight, ChevronsUpDown, Download, PanelLeftClose, Search, X } from 'lucide-react';
-import { Caret } from '../../(homepage)/_mockups/kit';
+import { Caret, type CursorState } from '../../(homepage)/_mockups/kit';
 import { At, INPUT_SHADOW, K } from './ServiceAppScreens';
 import { CARD, P, Stage, pa, scrolled } from './PortalAppParts';
 import { Rail } from './EmailAppScreens';
@@ -18,25 +18,46 @@ import { ADMIN } from './WorkflowAppScreens';
  * live page's own colours, scales and spacing. Clients, people and figures are samples.
  */
 
-const INDIGO = '#6366F1';
-const GREEN = '#22C55E';
-const AMBER = '#F59E0B';
-const RED = '#EF4444';
-const SLATE = '#94A3B8';
+export const INDIGO = '#6366F1';
+export const GREEN = '#22C55E';
+export const AMBER = '#F59E0B';
+export const RED = '#EF4444';
+export const SLATE = '#94A3B8';
 const SERIES = [INDIGO, GREEN, AMBER, RED, '#8B5CF6', '#06B6D4'];
 /** Width of the report body with the main menu collapsed, and of one of its two columns. */
-const FULL = 1232;
-const HALF = 604;
-const RIGHT = 648;
-const DRAW = 'cubic-bezier(.3,.1,.25,1)';
-const CHART = `${GROW}@keyframes rp-pie{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}@keyframes rp-pulse{50%{opacity:.5}}`;
+export const FULL = 1232;
+export const HALF = 604;
+export const RIGHT = 648;
+export const DRAW = 'cubic-bezier(.3,.1,.25,1)';
+export const CHART = `${GROW}@keyframes rp-pie{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}@keyframes rp-pulse{50%{opacity:.5}}`;
 
 /* ── The list of reports ── */
 
-type Slug = 'revenue' | 'health' | 'services' | 'workload';
-const NAMES: Record<Slug, string> = { revenue: 'Revenue Summary', health: 'Project Health', services: 'Service Revenue Breakdown', workload: 'Team Workload Distribution' };
-const FINANCE = ['Revenue Summary', 'Invoice Summary', 'Recurring Revenue (MRR/ARR)', 'Payment Gateway Performance', 'Tax Report', 'Discount & Coupon Impact', 'Quotation / Estimate Funnel', 'Outstanding Invoices', 'Cash Flow'];
-const SHUT = ['Invoice', 'Projects', 'Leads', 'Deals', 'Clients', 'Service Catalog', 'Support', 'Meetings', 'Emails Inbox', 'WhatsApp', 'Forms', 'Documents', 'Automation', 'Team'];
+export type Slug = 'revenue' | 'health' | 'services' | 'workload' | 'funnel' | 'owed' | 'tasks' | 'overview' | 'orders' | 'capacity' | 'hours' | 'members' | 'runs';
+export const NAMES: Record<Slug, string> = {
+  revenue: 'Revenue Summary',
+  health: 'Project Health',
+  services: 'Service Revenue Breakdown',
+  workload: 'Team Workload Distribution',
+  funnel: 'Quotation / Estimate Funnel',
+  owed: 'Outstanding Invoices',
+  tasks: 'Task Completion',
+  overview: 'Project Overview',
+  orders: 'Service Order Summary',
+  capacity: 'Resource Utilization',
+  hours: 'Time Tracking',
+  members: 'Member Performance',
+  runs: 'Workflow Execution',
+};
+const GROUPS = ['Finance', 'Invoice', 'Projects', 'Leads', 'Deals', 'Clients', 'Service Catalog', 'Support', 'Meetings', 'Emails Inbox', 'WhatsApp', 'Forms', 'Documents', 'Automation', 'Team'] as const;
+export type Group = (typeof GROUPS)[number];
+/** The reports inside each group that a film opens. */
+const LISTS: Partial<Record<Group, string[]>> = {
+  Finance: ['Revenue Summary', 'Invoice Summary', 'Recurring Revenue (MRR/ARR)', 'Payment Gateway Performance', 'Tax Report', 'Discount & Coupon Impact', 'Quotation / Estimate Funnel', 'Outstanding Invoices', 'Cash Flow'],
+  Projects: ['Project Health', 'Task Completion', 'Time Tracking', 'Resource Utilization', 'Project–Client Summary', 'Milestone Tracker', 'Member Performance', 'Client Project Summary', 'Project Overview'],
+  'Service Catalog': ['Service Order Summary', 'Service Revenue Breakdown', 'Coupon & Discount Usage', 'Recurring Service Revenue'],
+  Automation: ['Workflow Execution', 'Workflow Category Breakdown'],
+};
 /** What each search finds, by group. */
 const FOUND: Record<string, [string, string[]][]> = {
   health: [['Projects', ['Project Health', 'Project Overview']]],
@@ -50,43 +71,38 @@ const FOUND: Record<string, [string, string[]][]> = {
   ],
 };
 
-function Groups({ q, active, hot }: { q: string; active: Slug; hot: string | null }) {
+function Groups({ q, active, hot, open }: { q: string; active: Slug; hot: string | null; open: Group[] }) {
   const hit = q ? (Object.entries(FOUND).find(([k]) => q.length > 2 && k.startsWith(q))?.[1] ?? null) : null;
-  const open: [string, string[]][] = hit ?? [['Finance', FINANCE]];
+  const all: [string, string[] | null][] = hit ?? GROUPS.map((g) => [g, open.includes(g) ? (LISTS[g] ?? null) : null]);
   return (
     <div className="absolute top-[97px] left-0 w-[255px]">
-      {open.map(([g, items]) => (
+      {all.map(([g, items]) => (
         <div key={g}>
-          <div className="flex h-[30px] items-center justify-between px-4 text-[12px] font-semibold tracking-[.05em] uppercase" style={muted}>
+          <div data-t={`g-${g}`} className="flex h-[30px] items-center justify-between px-4 text-[12px] font-semibold tracking-[.05em] uppercase" style={{ color: hot === g ? K.fg : K.muted }}>
             {g}
-            {!hit && <ChevronDown size={12} strokeWidth={2} />}
+            {!hit && (items ? <ChevronDown size={12} strokeWidth={2} /> : <ChevronRight size={12} strokeWidth={2} />)}
           </div>
-          <div className="space-y-0.5 px-2 pb-1">
-            {items.map((n) => {
-              const on = n === NAMES[active];
-              return (
-                <div key={n} data-t={`r-${n}`} className="flex h-[31.5px] items-center rounded-md px-2 text-[13px] whitespace-nowrap" style={{ background: on ? pa(10) : hot === n ? K.soft : undefined, color: on ? P : undefined, fontWeight: on ? 500 : 400 }}>
-                  {n}
-                </div>
-              );
-            })}
-          </div>
+          {items && (
+            <div className="space-y-0.5 px-2 pb-1">
+              {items.map((n) => {
+                const on = n === NAMES[active];
+                return (
+                  <div key={n} data-t={`r-${n}`} className="flex h-[31.5px] items-center rounded-md px-2 text-[13px] whitespace-nowrap" style={{ background: on ? pa(10) : hot === n ? K.soft : undefined, color: on ? P : undefined, fontWeight: on ? 500 : 400 }}>
+                    {n}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       ))}
-      {!hit &&
-        SHUT.map((g) => (
-          <div key={g} className="flex h-[30px] items-center justify-between px-4 text-[12px] font-semibold tracking-[.05em] uppercase" style={muted}>
-            {g}
-            <ChevronRight size={12} strokeWidth={2} />
-          </div>
-        ))}
     </div>
   );
 }
 
-const Side = ({ q, typing, active, hot }: { q: string; typing: boolean; active: Slug; hot: string | null }) => (
+const Side = ({ q, typing, active, hot, open }: { q: string; typing: boolean; active: Slug; hot: string | null; open: Group[] }) => (
   <At x={72} y={73} w={256} h={883} className="overflow-hidden border-r" style={{ ...line, background: K.bg }}>
-    <Groups q={q} active={active} hot={hot} />
+    <Groups q={q} active={active} hot={hot} open={open} />
     <At x={0} y={0} w={255} h={89} className="border-b" style={{ ...line, background: K.bg }}>
       <At x={16} y={14} className="text-[14px] leading-5 font-semibold">
         Reports
@@ -112,19 +128,22 @@ const Side = ({ q, typing, active, hot }: { q: string; typing: boolean; active: 
 
 /* ── The bar above a report ── */
 
-type Period = 'This Month' | 'This Year';
-const DATES: Record<Period, string> = { 'This Month': '2026-12-01 → 2026-12-31', 'This Year': '2026-01-01 → 2026-12-31' };
+export type Period = 'This Month' | 'This Year' | 'Custom';
+const QUARTER = '2026-10-01 → 2026-12-31';
+const DATES: Record<Period, string> = { 'This Month': '2026-12-01 → 2026-12-31', 'This Year': '2026-01-01 → 2026-12-31', Custom: QUARTER };
 const RANGES = ['Always', 'Today', 'This Week', 'This Month', 'This Year'];
 const tool = 'flex h-8 items-center gap-1.5 rounded-md border bg-white px-3 text-[14px] font-medium whitespace-nowrap';
 
-const DateField = () => (
-  <div className="mx-1 mb-1.5 flex h-8 items-center gap-6 rounded-md border bg-white px-3 text-[14px]" style={{ ...line, boxShadow: INPUT_SHADOW }}>
-    mm/dd/yyyy
+/** The custom range: what each date box holds, and the box being typed in. */
+export type Range = { from: string; to: string; on: 'from' | 'to' | null };
+const DateField = ({ v, on, t }: { v: string; on: boolean; t: string }) => (
+  <div data-t={t} className="mx-1 mb-1.5 flex h-8 items-center gap-6 rounded-md border bg-white px-3 text-[14px] tabular-nums" style={{ borderColor: on ? P : K.line, boxShadow: INPUT_SHADOW }}>
+    {v + 'mm/dd/yyyy'.slice(v.length)}
     <Calendar size={13} strokeWidth={2} />
   </div>
 );
 
-const Head = ({ shown, dates, period, menu, hot }: { shown: Slug; dates: Period; period: Period; menu: boolean; hot: string | null }) => (
+const Head = ({ shown, dates, period, menu, hot, range }: { shown: Slug; dates: Period; period: Period; menu: boolean; hot: string | null; range: Range }) => (
   <At x={328} y={73} w={1272} h={65} className="z-[4] border-b" style={{ ...line, background: K.bg }}>
     <At x={20} y={12} className="text-[14px] leading-5 font-semibold whitespace-nowrap">
       {NAMES[shown]}
@@ -135,7 +154,7 @@ const Head = ({ shown, dates, period, menu, hot }: { shown: Slug; dates: Period;
     <div className="absolute top-4 right-5 flex gap-2">
       <span data-t="period" className={`relative ${tool}`} style={line}>
         <Calendar size={16} strokeWidth={2} />
-        {period}
+        {period === 'Custom' ? QUARTER : period}
         <ChevronDown size={16} strokeWidth={2} />
         {menu && (
           <div className="absolute top-9 right-0 h-[357px] w-64 rounded-md border p-2 font-normal" style={POP}>
@@ -150,9 +169,9 @@ const Head = ({ shown, dates, period, menu, hot }: { shown: Slug; dates: Period;
               <div className="mb-2 px-3 text-[12px] leading-[18px] font-medium" style={muted}>
                 Custom Range
               </div>
-              <DateField />
-              <DateField />
-              <div className="mx-1 flex h-8 items-center justify-center rounded-md font-medium opacity-50" style={{ background: P, color: K.onPri }}>
+              <DateField t="from" v={range.from} on={range.on === 'from'} />
+              <DateField t="to" v={range.to} on={range.on === 'to'} />
+              <div data-t="apply" className="mx-1 flex h-8 items-center justify-center rounded-md font-medium" style={{ background: P, color: K.onPri, opacity: range.to.length === 10 ? 1 : 0.5 }}>
                 Apply
               </div>
             </div>
@@ -207,214 +226,330 @@ function smooth(pts: [number, number][]) {
     .join('');
 }
 
-const TIP = 8;
-function Trend({ data, ticks, tip }: { data: [string, number][]; ticks: number[]; tip: boolean }) {
+/** The box that follows the pointer over a chart. */
+export const Tip = ({ x, y = 5, head, rows }: { x: number; y?: number; head?: string; rows: [string, string | number][] }) => (
+  <At x={x} y={y} className="z-10 rounded-lg border p-2.5 text-[16px] leading-6 whitespace-nowrap" style={{ ...line, background: CARD, animation: 'svc-fade .2s ease-out' }}>
+    {head && <div className="font-semibold">{head}</div>}
+    {rows.map(([l, v]) => (
+      <div key={l} className="py-1">
+        {l} : {v}
+      </div>
+    ))}
+  </At>
+);
+
+/** Names under or over a chart's colours. */
+export const Legend = ({ w, y, items, shape = 'box' }: { w: number; y: number; items: [string, string][]; shape?: 'box' | 'dot' | 'line' }) => (
+  <At x={0} y={y} w={w} className="flex justify-center gap-2.5 text-[12px] leading-[15px]">
+    {items.map(([l, c]) => (
+      <span key={l} className="flex items-center gap-1" style={{ color: c }}>
+        {shape === 'line' ? (
+          <svg width={14} height={14} fill="none" stroke={c} strokeWidth={1.75}>
+            <path d="M0,7h4.7M9.3,7h4.7" />
+            <circle cx={7} cy={7} r={2.3} />
+          </svg>
+        ) : (
+          <i className={shape === 'dot' ? 'h-3.5 w-3.5 rounded-full' : 'h-[10.5px] w-3.5'} style={{ background: c }} />
+        )}
+        {l}
+      </span>
+    ))}
+  </At>
+);
+
+/** One or more filled curves. `tip` marks a day on the first of them. */
+export function Trend({ w = FULL, days, lines, ticks, pre = '', post = '', dots, foot = 0, tip }: { w?: number; days: string[]; lines: [string, number[]][]; ticks: number[]; pre?: string; post?: string; dots?: boolean; foot?: number; tip?: { i: number; l: string } | null }) {
   const id = useId().replace(/\W/g, '');
   const top = ticks[ticks.length - 1];
-  const step = (FULL - 70) / (data.length - 1);
-  const pts = data.map(([, v], i): [number, number] => [65 + i * step, 165 - (v / top) * 160]);
-  const d = `M${pts[0]}${smooth(pts)}`;
-  const at = pts[Math.min(TIP, pts.length - 1)];
-  const [day, amount] = data[Math.min(TIP, data.length - 1)];
+  const base = 165 - foot;
+  const step = (w - 70) / (days.length - 1);
+  const yOf = (v: number) => base - (v / top) * (base - 5);
+  const curves = lines.map(([c, vals]) => {
+    const pts = vals.map((v, i): [number, number] => [65 + i * step, yOf(v)]);
+    return { c, pts, d: `M${pts[0]}${smooth(pts)}` };
+  });
+  const at = tip && curves[0].pts[tip.i];
   return (
     <>
-      <Svg w={FULL} h={200}>
+      <Svg w={w} h={200}>
         <defs>
-          <linearGradient id={`g${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor={INDIGO} stopOpacity={0.15} />
-            <stop offset="95%" stopColor={INDIGO} stopOpacity={0} />
-          </linearGradient>
+          {curves.map(({ c }, i) => (
+            <linearGradient key={c} id={`g${i}${id}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={c} stopOpacity={0.15} />
+              <stop offset="95%" stopColor={c} stopOpacity={0} />
+            </linearGradient>
+          ))}
           <clipPath id={`c${id}`}>
-            <rect x={63} y={0} width={FULL - 63} height={170} style={{ transformOrigin: '63px 0', animation: `rp-x 1.3s ${DRAW}` }} />
+            <rect x={60} y={0} width={w - 60} height={base + 5} style={{ transformOrigin: '60px 0', animation: `rp-x 1.3s ${DRAW}` }} />
           </clipPath>
         </defs>
-        {ticks.map((v) => {
-          const y = 165 - (v / top) * 160;
+        {ticks.map((v) => (
+          <g key={v}>
+            <Grid x1={65} y1={yOf(v)} x2={w - 5} y2={yOf(v)} />
+            <Axis x1={59} y1={yOf(v)} x2={65} y2={yOf(v)} />
+            <Text x={57} y={Math.max(yOf(v), 8)} end side>
+              {pre}
+              {v}
+            </Text>
+          </g>
+        ))}
+        {days.map((day, i) => {
+          const x = 65 + i * step;
+          const last = i === days.length - 1;
           return (
-            <g key={v}>
-              <Grid x1={65} y1={y} x2={FULL - 5} y2={y} />
-              <Axis x1={59} y1={y} x2={65} y2={y} />
-              <Text x={57} y={Math.max(y, 8)} end side>
-                ${v}
+            <g key={day}>
+              <Grid x1={x} y1={5} x2={x} y2={base} />
+              <Axis x1={x} y1={base} x2={x} y2={base + 6} />
+              <Text x={last ? w : x} y={base + 8} end={last}>
+                {day}
               </Text>
             </g>
           );
         })}
-        {pts.map(([x], i) => (
-          <g key={x}>
-            <Grid x1={x} y1={5} x2={x} y2={165} />
-            <Axis x1={x} y1={165} x2={x} y2={171} />
-            <Text x={i === pts.length - 1 ? FULL : x} y={173} end={i === pts.length - 1}>
-              {data[i][0]}
-            </Text>
-          </g>
-        ))}
-        <Axis x1={65} y1={5} x2={65} y2={165} />
-        <Axis x1={65} y1={165} x2={FULL - 5} y2={165} />
+        <Axis x1={65} y1={5} x2={65} y2={base} />
+        <Axis x1={65} y1={base} x2={w - 5} y2={base} />
         <g clipPath={`url(#c${id})`}>
-          <path d={`${d}L${FULL - 5},165L65,165Z`} fill={`url(#g${id})`} />
-          <path d={d} fill="none" stroke={INDIGO} strokeWidth={2} />
+          {curves.map(({ c, pts, d }, i) => (
+            <g key={c}>
+              <path d={`${d}L${w - 5},${base}L65,${base}Z`} fill={`url(#g${i}${id})`} />
+              <path d={d} fill="none" stroke={c} strokeWidth={2} />
+              {dots && pts.map(([x, y]) => <circle key={x} cx={x} cy={y} r={3} fill={K.bg} stroke={c} strokeWidth={2} />)}
+            </g>
+          ))}
         </g>
-        {tip && (
+        {at && (
           <>
-            <line x1={at[0]} y1={5} x2={at[0]} y2={165} stroke="#ccc" />
-            <circle cx={at[0]} cy={at[1]} r={4} fill={INDIGO} stroke="#fff" strokeWidth={2} />
+            <line x1={at[0]} y1={5} x2={at[0]} y2={base} stroke="#ccc" />
+            <circle cx={at[0]} cy={at[1]} r={4} fill={curves[0].c} stroke="#fff" strokeWidth={2} />
           </>
         )}
       </Svg>
-      <At x={at[0] - 4} y={at[1] + 20} w={8} h={8} t="spot" />
-      {tip && (
-        <At x={at[0] + 10} y={5} h={78} className="z-10 rounded-lg border p-2.5 text-[16px] leading-6 whitespace-nowrap" style={{ ...line, background: CARD, animation: 'svc-fade .2s ease-out' }}>
-          <div className="font-semibold">{day}</div>
-          <div className="mt-1">Revenue : ${amount.toLocaleString('en-US')}</div>
-        </At>
-      )}
+      {curves[0].pts.map(([x, y], i) => (
+        <At key={x} x={x - 4} y={y + 20} w={8} h={8} t={`day-${i}`} />
+      ))}
+      {tip && at && <Tip x={at[0] + 10} head={days[tip.i]} rows={[[tip.l, `${pre}${lines[0][1][tip.i].toLocaleString('en-US')}${post}`]]} />}
     </>
   );
 }
 
-type Slice = { l: string; n: number; c: string };
-function Pie({ data, r }: { data: Slice[]; r: number }) {
+export type Slice = { l: string; n: number; c: string };
+/** A pie, or a ring when `inner` is set. Names sit beside the slices, or below them with `legend`. */
+export function Pie({ w = HALF, h = 200, data, r, inner = 0, gap = 0, legend, plain, tip }: { w?: number; h?: number; data: Slice[]; r: number; inner?: number; gap?: number; legend?: boolean; plain?: boolean; tip?: string | null }) {
   const id = useId().replace(/\W/g, '');
-  const [cx, cy] = [HALF / 2, 100];
-  const all = data.reduce((a, d) => a + d.n, 0);
+  const cx = w / 2;
+  const cy = legend ? h / 2 - 9 : h / 2;
+  const some = data.filter((d) => d.n > 0);
+  const all = some.reduce((a, d) => a + d.n, 0);
+  const spare = 360 - some.length * gap;
   const on = (deg: number, rad: number): [number, number] => [cx + rad * Math.cos((deg * Math.PI) / 180), cy - rad * Math.sin((deg * Math.PI) / 180)];
-  const len = Math.PI * r;
-  const parts = data.map((d, i) => {
-    const from = (data.slice(0, i).reduce((a, x) => a + x.n, 0) / all) * 360;
-    return { ...d, from, to: from + (d.n / all) * 360 };
+  const ring = r - inner;
+  const len = 2 * Math.PI * (inner + ring / 2);
+  const parts = some.map((d, i) => {
+    const from = (some.slice(0, i).reduce((a, x) => a + x.n, 0) / all) * spare + i * gap;
+    return { ...d, from, to: from + (d.n / all) * spare };
   });
+  const mid = (p: { from: number; to: number }) => (p.from + p.to) / 2;
+  const over = parts.find((p) => p.l === tip);
   return (
-    <Svg w={HALF} h={200}>
-      <mask id={`m${id}`}>
-        <circle cx={cx} cy={cy} r={r / 2} fill="none" stroke="#fff" strokeWidth={r + 2} strokeDasharray={len} transform={`translate(0 ${2 * cy}) scale(1 -1)`} style={{ '--len': len, animation: `rp-pie .9s ${DRAW}` } as CSSProperties} />
-      </mask>
-      <g mask={`url(#m${id})`}>
-        {parts.map((p) => (
-          <path key={p.l} d={`M${on(p.from, r)}A${r},${r},0,${p.to - p.from > 180 ? 1 : 0},0,${on(p.to, r)}L${cx},${cy}Z`} fill={p.c} stroke="#fff" />
-        ))}
-      </g>
-      <g style={{ fontSize: 16, animation: 'svc-fade .3s ease-out .8s backwards' }}>
-        {parts.map((p) => {
-          const [x, y] = on((p.from + p.to) / 2, r + 20);
-          return (
-            <text key={p.l} x={x} y={y} textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="middle" fill={p.c}>
-              {p.l} ({p.n})
-            </text>
-          );
-        })}
-      </g>
-    </Svg>
+    <>
+      <Svg w={w} h={h}>
+        <mask id={`m${id}`}>
+          <circle cx={cx} cy={cy} r={inner + ring / 2} fill="none" stroke="#fff" strokeWidth={ring + 2} strokeDasharray={len} transform={`translate(0 ${2 * cy}) scale(1 -1)`} style={{ '--len': len, animation: `rp-pie .9s ${DRAW}` } as CSSProperties} />
+        </mask>
+        <g mask={`url(#m${id})`}>
+          {parts.map((p) => {
+            const big = p.to - p.from > 180 ? 1 : 0;
+            return <path key={p.l} d={`M${on(p.from, r)}A${r},${r},0,${big},0,${on(p.to, r)}L${on(p.to, inner)}${inner ? `A${inner},${inner},0,${big},1,${on(p.from, inner)}` : ''}Z`} fill={p.c} stroke={plain ? 'none' : '#fff'} />;
+          })}
+        </g>
+        {!legend && (
+          <g style={{ fontSize: 16, animation: 'svc-fade .3s ease-out .8s backwards' }}>
+            {parts.map((p) => {
+              const [x, y] = on(mid(p), r + 20);
+              return (
+                <text key={p.l} x={x} y={y} textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="middle" fill={p.c}>
+                  {p.l} ({p.n})
+                </text>
+              );
+            })}
+          </g>
+        )}
+      </Svg>
+      {legend && <Legend w={w} y={h - 22} shape="dot" items={data.map((d) => [d.l, d.c])} />}
+      {parts.map((p) => {
+        const [x, y] = on(mid(p), inner + ring / 2);
+        return <At key={p.l} x={x - 4} y={y - 4} w={8} h={8} t={`pie-${p.l}`} />;
+      })}
+      {over && <Tip x={on(mid(over), inner + ring / 2)[0] + 10} y={on(mid(over), inner + ring / 2)[1] + 10} rows={[[over.l, over.n]]} />}
+    </>
   );
 }
 
-/** Upright bars, one per payment gateway. */
-function Columns({ data, ticks }: { data: [string, number][]; ticks: number[] }) {
+/** Upright bars. Several values per name stand side by side in `colors` order; `each` colours single bars one by one. */
+export function Columns({ w = HALF, h = 200, foot = 0, data, ticks, colors = [INDIGO], each, max = 999, r = 3, over, unit = '' }: { w?: number; h?: number; foot?: number; data: [string, ...number[]][]; ticks: number[]; colors?: string[]; each?: string[]; max?: number; r?: number; over?: number | null; unit?: string }) {
   const top = ticks[ticks.length - 1];
-  const band = (HALF - 70) / data.length;
+  const base = h - 35 - foot;
+  const band = (w - 70) / data.length;
+  const n = data[0].length - 1;
+  const size = Math.min(max, n > 1 ? Math.floor((band * 0.8 - 4 * (n - 1)) / n) : band * 0.8);
+  const side = size === max ? (band - size) / 2 : band * 0.1;
+  const yOf = (v: number) => base - (v / top) * (base - 5);
   return (
-    <Svg w={HALF} h={200}>
-      {ticks.map((v) => {
-        const y = 165 - (v / top) * 160;
-        return (
+    <>
+      <Svg w={w} h={h}>
+        {ticks.map((v) => (
           <g key={v}>
-            <Grid x1={65} y1={y} x2={HALF - 5} y2={y} />
-            <Axis x1={59} y1={y} x2={65} y2={y} />
-            <Text x={57} y={Math.max(y, 8)} end side>
+            <Grid x1={65} y1={yOf(v)} x2={w - 5} y2={yOf(v)} />
+            <Axis x1={59} y1={yOf(v)} x2={65} y2={yOf(v)} />
+            <Text x={57} y={Math.max(yOf(v), 8)} end side>
               {v}
             </Text>
           </g>
-        );
-      })}
-      {data.map(([l, v], i) => {
-        const x = 65 + i * band;
-        const h = (v / top) * 160;
-        const w = band * 0.8;
-        return (
-          <g key={l}>
-            <Grid x1={x + band / 2} y1={5} x2={x + band / 2} y2={165} />
-            <Axis x1={x + band / 2} y1={165} x2={x + band / 2} y2={171} />
-            <path
-              d={`M${x + band * 0.1},165v${3 - h}q0,-3,3,-3h${w - 6}q3,0,3,3v${h - 3}Z`}
-              fill={INDIGO}
-              style={{ transformOrigin: '0 165px', animation: `rp-y .8s ${DRAW} ${i * 70}ms backwards` }}
-            />
-            <Text x={x + band / 2} y={173}>
-              {l}
-            </Text>
-          </g>
-        );
-      })}
-      <Grid x1={HALF - 5} y1={5} x2={HALF - 5} y2={165} />
-      <Axis x1={65} y1={5} x2={65} y2={165} />
-      <Axis x1={65} y1={165} x2={HALF - 5} y2={165} />
-    </Svg>
+        ))}
+        {over != null && <rect x={65 + over * band} y={5} width={band} height={base - 5} fill="#ccc" />}
+        {data.map(([l, ...vals], i) => {
+          const x = 65 + i * band;
+          return (
+            <g key={l}>
+              <Grid x1={x + band / 2} y1={5} x2={x + band / 2} y2={base} />
+              <Axis x1={x + band / 2} y1={base} x2={x + band / 2} y2={base + 6} />
+              {vals.map((v, j) =>
+                v ? (
+                  <path
+                    key={j}
+                    d={`M${x + side + j * (size + 4)},${base}V${yOf(v) + r}q0,${-r},${r},${-r}h${size - 2 * r}q${r},0,${r},${r}V${base}Z`}
+                    fill={each ? each[i] : colors[j]}
+                    style={{ transformOrigin: `0 ${base}px`, animation: `rp-y .8s ${DRAW} ${i * 70}ms backwards` }}
+                  />
+                ) : null,
+              )}
+              <Text x={x + band / 2} y={base + 8}>
+                {l}
+              </Text>
+            </g>
+          );
+        })}
+        <Grid x1={w - 5} y1={5} x2={w - 5} y2={base} />
+        <Axis x1={65} y1={5} x2={65} y2={base} />
+        <Axis x1={65} y1={base} x2={w - 5} y2={base} />
+      </Svg>
+      {data.map(([l], i) => (
+        <At key={l} x={61 + (i + 0.5) * band} y={base / 2 + 24} w={8} h={8} t={`col-${l}`} />
+      ))}
+      {over != null && <Tip x={75 + (over + 0.5) * band} y={12} head={data[over][0]} rows={[[unit, data[over][1]]]} />}
+    </>
   );
 }
 
-/** Bars lying down. One value per row takes the row's own colour; several are stacked in `colors` order. */
-function Bars({ w, h, left, rows, ticks, colors, max = 26, foot = 0, flat, pre = '', post = '' }: { w: number; h: number; left: number; rows: [string, ...number[]][]; ticks: number[]; colors?: string[]; max?: number; foot?: number; flat?: boolean; pre?: string; post?: string }) {
+/** Bars lying down. Single values take the row's own colour from `each`; several are stacked in `colors` order, or stand apart with `apart`. */
+export function Bars({
+  w,
+  h,
+  left,
+  rows,
+  ticks,
+  colors,
+  each = SERIES,
+  apart,
+  names = [],
+  over,
+  at = 300,
+  max = 26,
+  foot = 0,
+  flat,
+  pre = '',
+  post = '',
+  say = (v) => `${v}`,
+}: {
+  w: number;
+  h: number;
+  left: number;
+  rows: [string, ...number[]][];
+  ticks: number[];
+  colors?: string[];
+  each?: string[];
+  apart?: boolean;
+  names?: string[];
+  over?: number | null;
+  at?: number;
+  max?: number;
+  foot?: number;
+  flat?: boolean;
+  pre?: string;
+  post?: string;
+  say?: (v: number) => string;
+}) {
   const base = h - 35 - foot;
   const top = ticks[ticks.length - 1];
   const x = (v: number) => left + (v / top) * (w - 5 - left);
   const band = (base - 5) / rows.length;
-  const size = Math.min(max, Math.floor(band * 0.8));
-  const gap = size === max ? (band - size) / 2 : band * 0.1;
+  const n = apart ? rows[0].length - 1 : 1;
+  const size = Math.min(max, Math.floor((band * 0.8 - 4 * (n - 1)) / n));
+  const gap = size === max && n === 1 ? (band - size) / 2 : band * 0.1;
+  const r = apart ? 3 : 4;
   return (
-    <Svg w={w} h={h}>
-      {ticks.map((v, i) => {
-        const last = i === ticks.length - 1;
-        return (
-          <g key={v}>
-            <Grid x1={x(v)} y1={5} x2={x(v)} y2={base} />
-            <Axis x1={x(v)} y1={base} x2={x(v)} y2={base + 6} />
-            <Text x={last ? w : x(v)} y={base + 8} end={last}>
-              {pre}
-              {v}
-              {post}
-            </Text>
-          </g>
-        );
-      })}
-      {rows.map(([l, ...vals], i) => {
-        const y = 5 + i * band + gap;
-        const mid = 5 + (i + 0.5) * band;
-        let from = 0;
-        return (
-          <g key={l}>
-            <g style={{ transformOrigin: `${left}px 0`, animation: `rp-x .9s ${DRAW} ${i * 60}ms backwards` }}>
-              {vals.map((v, j) => {
-                const a = x(from);
-                from += v;
-                const b = x(from);
-                const round = j === vals.length - 1 && !flat ? 4 : 0;
-                if (!v) return null;
-                return <path key={j} d={`M${a},${y}H${b - round}q${round},0,${round},${round}v${size - 2 * round}q0,${round},${-round},${round}H${a}Z`} fill={colors ? colors[j] : SERIES[i]} />;
-              })}
+    <>
+      <Svg w={w} h={h}>
+        {ticks.map((v, i) => {
+          const last = i === ticks.length - 1;
+          return (
+            <g key={v}>
+              <Grid x1={x(v)} y1={5} x2={x(v)} y2={base} />
+              <Axis x1={x(v)} y1={base} x2={x(v)} y2={base + 6} />
+              <Text x={last ? w : x(v)} y={base + 8} end={last}>
+                {pre}
+                {v}
+                {post}
+              </Text>
             </g>
-            <Axis x1={left - 6} y1={mid} x2={left} y2={mid} />
-            <Text x={left - 8} y={mid} end side>
-              {l}
-            </Text>
-          </g>
-        );
-      })}
-      <Axis x1={left} y1={5} x2={left} y2={base} />
-      <Axis x1={left} y1={base} x2={w - 5} y2={base} />
-    </Svg>
+          );
+        })}
+        {over != null && <rect x={left} y={5 + over * band} width={w - 5 - left} height={band} fill="#ccc" />}
+        {rows.map(([l, ...vals], i) => {
+          const y = 5 + i * band + gap;
+          const mid = 5 + (i + 0.5) * band;
+          const end = vals.reduce((a, v, j) => (v ? j : a), 0);
+          return (
+            <g key={l}>
+              <g style={{ transformOrigin: `${left}px 0`, animation: `rp-x .9s ${DRAW} ${i * 60}ms backwards` }}>
+                {vals.map((v, j) => {
+                  if (!v) return null;
+                  const from = apart ? 0 : vals.slice(0, j).reduce((a, b) => a + b, 0);
+                  const a = x(from);
+                  const b = x(from + v);
+                  const c = (apart || j === end) && !flat ? Math.min(r, size / 2) : 0;
+                  const Y = apart ? y + j * (size + 4) : y;
+                  return <path key={j} d={`M${a},${Y}H${b - c}q${c},0,${c},${c}v${size - 2 * c}q0,${c},${-c},${c}H${a}Z`} fill={colors ? colors[j] : each[i % each.length]} />;
+                })}
+              </g>
+              <Axis x1={left - 6} y1={mid} x2={left} y2={mid} />
+              <Text x={left - 8} y={mid} end side>
+                {l}
+              </Text>
+            </g>
+          );
+        })}
+        <Axis x1={left} y1={5} x2={left} y2={base} />
+        <Axis x1={left} y1={base} x2={w - 5} y2={base} />
+      </Svg>
+      {rows.map(([l], i) => (
+        <At key={l} x={at - 4} y={1 + (i + 0.5) * band} w={8} h={8} t={`row-${l}`} />
+      ))}
+      {over != null && <Tip x={at + 10} head={rows[over][0]} rows={names.map((l, j) => [l, say(rows[over][j + 1] as number)])} />}
+    </>
   );
 }
 
 /* ── Pieces of a report ── */
 
-const Title = ({ x = 20, y, children }: { x?: number; y: number; children: ReactNode }) => (
+export const Title = ({ x = 20, y, children }: { x?: number; y: number; children: ReactNode }) => (
   <At x={x} y={y} className="text-[14px] leading-5 font-semibold whitespace-nowrap">
     {children}
   </At>
 );
 
-const Tiles = ({ y, items }: { y: number; items: [string, string | number][] }) => (
-  <At x={20} y={y} w={FULL} className="grid grid-cols-4 gap-3">
+export const Tiles = ({ y, items, cols = 4 }: { y: number; items: [string, string | number][]; cols?: number }) => (
+  <At x={20} y={y} w={FULL} className="grid gap-3" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
     {items.map(([l, v]) => (
       <div key={l} className="h-[74.5px] rounded-lg border px-4 py-3" style={{ ...line, background: CARD }}>
         <div className="mb-1 text-[11px] leading-[16.5px] tracking-[.025em] uppercase" style={muted}>
@@ -426,7 +561,7 @@ const Tiles = ({ y, items }: { y: number; items: [string, string | number][] }) 
   </At>
 );
 
-function Table({ y, cols, rows, right }: { y: number; cols: [string, string][]; rows: string[][]; right?: boolean }) {
+export function Table({ y, cols, rows, right, tone = [], hot }: { y: number; cols: [string, string][]; rows: string[][]; right?: boolean; tone?: (string | undefined)[]; hot?: string | null }) {
   const grid: CSSProperties = { ...line, gridTemplateColumns: cols.map((c) => c[1]).join(' ') };
   return (
     <At x={20} y={y} w={FULL} className="overflow-hidden rounded-lg border" style={{ ...line, background: CARD }}>
@@ -438,9 +573,9 @@ function Table({ y, cols, rows, right }: { y: number; cols: [string, string][]; 
         ))}
       </div>
       {rows.map((r) => (
-        <div key={r[0]} className="grid h-[37px] items-center border-b px-3 text-[14px] last:h-[36px] last:border-b-0" style={grid}>
+        <div key={r[0]} data-t={`line-${r[0]}`} className="grid h-[37px] items-center border-b px-3 text-[14px] last:h-[36px] last:border-b-0" style={{ ...grid, background: hot === r[0] ? 'rgba(242,241,237,.5)' : undefined }}>
           {r.map((c, i) => (
-            <span key={i} className={right ? (i ? 'text-right font-medium' : '') : i ? '' : 'font-medium'}>
+            <span key={i} className={right ? (i ? 'text-right font-medium' : '') : i ? '' : 'font-medium'} style={{ color: tone[i] }}>
               {c}
             </span>
           ))}
@@ -542,19 +677,64 @@ const MONEY: Record<Period, Money> = {
       ['90plus', 0, '$0.00'],
     ],
   },
+  Custom: {
+    sums: [
+      ['Total Revenue', '$58500'],
+      ['Invoice Revenue', '$22300'],
+      ['Service Revenue', '$36200'],
+      ['Outstanding', '$12450'],
+    ],
+    trend: [
+      ['10-05', 5200],
+      ['10-12', 3800],
+      ['10-19', 4400],
+      ['10-28', 4200],
+      ['11-04', 4900],
+      ['11-13', 4100],
+      ['11-20', 5200],
+      ['11-27', 4600],
+      ['12-04', 4200],
+      ['12-11', 4800],
+      ['12-18', 6400],
+      ['12-26', 6700],
+    ],
+    ticks: [0, 2000, 4000, 6000, 8000],
+    status: slices(24, 3, 4, 2),
+    paid: [
+      ['stripe', 14],
+      ['paypal', 7],
+      ['bank', 3],
+    ],
+    count: [0, 4, 8, 12, 16],
+    clients: [
+      ['Northlane', '$15,400.00'],
+      ['Harbor & Pine', '$12,800.00'],
+      ['Lumen Labs', '$10,900.00'],
+      ['Oakfield Dental', '$7,600.00'],
+      ['Brightside Cafe', '$5,200.00'],
+    ],
+    aging: [
+      ['0–30', 2, '$4,200.00'],
+      ['30–60', 1, '$1,800.00'],
+      ['60–90', 1, '$950.00'],
+      ['90plus', 0, '$0.00'],
+    ],
+  },
 };
 
-function Revenue({ d, tip }: { d: Money; tip: boolean }) {
+export function Revenue({ period, tip }: { period: Period; tip: string | null }) {
+  const d = MONEY[period];
+  const day = d.trend.findIndex((x) => x[0] === tip);
   return (
     <>
       <Tiles y={20} items={d.sums} />
       <Title y={118.5}>Revenue Trend</Title>
       <At x={20} y={150.5}>
-        <Trend data={d.trend} ticks={d.ticks} tip={tip} />
+        <Trend days={d.trend.map((x) => x[0])} lines={[[INDIGO, d.trend.map((x) => x[1])]]} ticks={d.ticks} pre="$" tip={day < 0 ? null : { i: day, l: 'Revenue' }} />
       </At>
       <Title y={374.5}>Invoice by Status</Title>
       <At x={20} y={406.5}>
-        <Pie data={d.status} r={70} />
+        <Pie data={d.status} r={70} tip={tip} />
       </At>
       <Title x={RIGHT} y={374.5}>
         Payment Gateways
@@ -590,10 +770,10 @@ function Revenue({ d, tip }: { d: Money; tip: boolean }) {
   );
 }
 
-const Filter = ({ x, l, v, up }: { x: number; l: string; v: string; up?: boolean }) => {
+const Filter = ({ x, y = 20, l, v, up }: { x: number; y?: number; l: string; v: string; up?: boolean }) => {
   const Arrow = up ? ChevronsUpDown : ChevronDown;
   return (
-    <At x={x} y={20} className="flex h-10 items-center gap-2 text-[12px] font-medium whitespace-nowrap" style={muted}>
+    <At x={x} y={y} className="flex h-10 items-center gap-2 text-[12px] font-medium whitespace-nowrap" style={muted}>
       {l}
       <span className="flex h-10 w-[200px] items-center justify-between rounded-md border bg-white px-3 text-[14px] font-normal" style={{ ...line, color: up ? K.muted : K.fg, paddingLeft: up ? 16 : 12 }}>
         {v}
@@ -602,6 +782,14 @@ const Filter = ({ x, l, v, up }: { x: number; l: string; v: string; up?: boolean
     </At>
   );
 };
+
+/** The two filters every project report carries. */
+export const Filters = ({ y = 20 }: { y?: number }) => (
+  <>
+    <Filter x={20} y={y} l="Filter by Program" v="All Programs" up />
+    <Filter x={338} y={y} l="Filter by Category" v="All Categories" />
+  </>
+);
 
 const Rate = ({ l, v, c }: { l: string; v: number; c: string }) => (
   <div>
@@ -617,10 +805,9 @@ const Rate = ({ l, v, c }: { l: string; v: number; c: string }) => (
   </div>
 );
 
-const Health = () => (
+export const Health = ({ tip = null }: { tip?: string | null }) => (
   <>
-    <Filter x={20} l="Filter by Program" v="All Programs" up />
-    <Filter x={338} l="Filter by Category" v="All Categories" />
+    <Filters />
     <Tiles
       y={76}
       items={[
@@ -634,6 +821,7 @@ const Health = () => (
     <At x={20} y={206.5}>
       <Pie
         r={75}
+        tip={tip}
         data={[
           { l: 'Completed', n: 9, c: GREEN },
           { l: 'In Progress', n: 12, c: INDIGO },
@@ -684,72 +872,97 @@ const Health = () => (
   </>
 );
 
-const SOLD: [string, number, number][] = [
-  ['Website Design', 21, 1600],
-  ['Mobile App MVP', 6, 4800],
-  ['Brand Identity', 17, 1200],
-  ['SEO Retainer', 24, 600],
-  ['Landing Page', 19, 500],
-];
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+type Sales = { sold: [string, number, number][]; k: number[]; n: number[]; orders: [string, number][]; on: number[]; paid: [string, number][]; pk: number[] };
+/** Name, orders and price of each service, best seller first by revenue. */
+export const SALES: Record<'This Month' | 'This Year', Sales> = {
+  'This Year': {
+    sold: [
+      ['Website Design', 21, 1600],
+      ['Mobile App MVP', 6, 4800],
+      ['Brand Identity', 17, 1200],
+      ['SEO Retainer', 24, 600],
+      ['Landing Page', 19, 500],
+    ],
+    k: [0, 9, 18, 27, 36],
+    n: [0, 6, 12, 18, 24],
+    orders: [
+      ['Stripe', 52],
+      ['PayPal', 23],
+      ['Bank transfer', 12],
+    ],
+    on: [0, 15, 30, 45, 60],
+    paid: [
+      ['Stripe', 64.2],
+      ['PayPal', 29.1],
+      ['Bank transfer', 13.4],
+    ],
+    pk: [0, 20, 40, 60, 80],
+  },
+  'This Month': {
+    sold: [
+      ['Mobile App MVP', 1, 4800],
+      ['Brand Identity', 3, 1200],
+      ['Website Design', 2, 1600],
+      ['SEO Retainer', 3, 600],
+      ['Landing Page', 1, 500],
+    ],
+    k: [0, 2, 4, 6, 8],
+    n: [0, 1, 2, 3, 4],
+    orders: [
+      ['Stripe', 6],
+      ['PayPal', 3],
+      ['Bank transfer', 1],
+    ],
+    on: [0, 2, 4, 6, 8],
+    paid: [
+      ['Stripe', 8.4],
+      ['PayPal', 4],
+      ['Bank transfer', 1.5],
+    ],
+    pk: [0, 3, 6, 9, 12],
+  },
+};
+export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-const Services = () => (
-  <>
-    <Title y={20}>Revenue by Service</Title>
-    <At x={20} y={52}>
-      <Bars w={HALF} h={180} left={145} ticks={[0, 9, 18, 27, 36]} pre="$" post="k" rows={SOLD.map(([l, n, p]) => [l, (n * p) / 1000])} />
-    </At>
-    <Title x={RIGHT} y={20}>
-      Orders
-    </Title>
-    <At x={RIGHT} y={52}>
-      <Bars w={HALF} h={180} left={145} ticks={[0, 6, 12, 18, 24]} rows={SOLD.map(([l, n]) => [l, n])} />
-    </At>
-    <Title y={256}>Orders by Payment Gateway</Title>
-    <At x={20} y={288}>
-      <Bars
-        w={HALF}
-        h={160}
-        left={145}
-        ticks={[0, 15, 30, 45, 60]}
-        rows={[
-          ['Stripe', 52],
-          ['PayPal', 23],
-          ['Bank transfer', 12],
+export function Services({ over = null, hot = null }: { over?: number | null; hot?: string | null }) {
+  const { sold, k, n: many, orders, on, paid, pk } = SALES['This Year'];
+  return (
+    <>
+      <Title y={20}>Revenue by Service</Title>
+      <At x={20} y={52} className="z-10">
+        <Bars w={HALF} h={180} left={145} ticks={k} pre="$" post="k" rows={sold.map(([l, n, p]) => [l, (n * p) / 1000])} names={['Revenue']} say={(v) => usd(v * 1000)} over={over} />
+      </At>
+      <Title x={RIGHT} y={20}>
+        Orders
+      </Title>
+      <At x={RIGHT} y={52}>
+        <Bars w={HALF} h={180} left={145} ticks={many} rows={sold.map(([l, n]) => [l, n])} />
+      </At>
+      <Title y={256}>Orders by Payment Gateway</Title>
+      <At x={20} y={288}>
+        <Bars w={HALF} h={160} left={145} ticks={on} rows={orders} />
+      </At>
+      <Title x={RIGHT} y={256}>
+        Revenue by Payment Gateway
+      </Title>
+      <At x={RIGHT} y={288}>
+        <Bars w={HALF} h={160} left={105} ticks={pk} pre="$" post="k" rows={paid} />
+      </At>
+      <Title y={472}>Service Details</Title>
+      <Table
+        y={504}
+        hot={hot}
+        cols={[
+          ['Service', '371fr'],
+          ['Orders', '192fr'],
+          ['Revenue', '221fr'],
+          ['Avg Price', '218fr'],
         ]}
+        rows={sold.map(([l, n, p]) => [l, `${n}`, usd(n * p), usd(p)])}
       />
-    </At>
-    <Title x={RIGHT} y={256}>
-      Revenue by Payment Gateway
-    </Title>
-    <At x={RIGHT} y={288}>
-      <Bars
-        w={HALF}
-        h={160}
-        left={105}
-        ticks={[0, 20, 40, 60, 80]}
-        pre="$"
-        post="k"
-        rows={[
-          ['Stripe', 64.2],
-          ['PayPal', 29.1],
-          ['Bank transfer', 13.4],
-        ]}
-      />
-    </At>
-    <Title y={472}>Service Details</Title>
-    <Table
-      y={504}
-      cols={[
-        ['Service', '371fr'],
-        ['Orders', '192fr'],
-        ['Revenue', '221fr'],
-        ['Avg Price', '218fr'],
-      ]}
-      rows={SOLD.map(([l, n, p]) => [l, `${n}`, usd(n * p), usd(p)])}
-    />
-  </>
-);
+    </>
+  );
+}
 
 /** Tasks, tickets and leads each teammate holds. */
 const LOAD: [string, number, number, number][] = [
@@ -765,18 +978,15 @@ const Workload = () => (
     <Title y={20}>Workload Distribution per Member</Title>
     <At x={20} y={52}>
       <Bars w={FULL} h={300} foot={18} left={125} ticks={[0, 5, 10, 15, 20]} max={99} colors={[INDIGO, AMBER, GREEN]} rows={LOAD} />
-      <At x={0} y={278} w={FULL} className="flex justify-center gap-2.5 text-[12px] leading-[15px]">
-        {[
+      <Legend
+        w={FULL}
+        y={278}
+        items={[
           ['Tasks', INDIGO],
           ['Tickets', AMBER],
           ['Leads', GREEN],
-        ].map(([l, c]) => (
-          <span key={l} className="flex items-center gap-1" style={{ color: c }}>
-            <i className="h-[10.5px] w-3.5" style={{ background: c }} />
-            {l}
-          </span>
-        ))}
-      </At>
+        ]}
+      />
     </At>
     <Title y={376}>Total Workload per Member</Title>
     <At x={20} y={408}>
@@ -800,7 +1010,7 @@ const Loading = () => (
 
 /* ── The film ── */
 
-type S = {
+export type View = {
   /** The report picked in the list, and the one on the page. */
   active: Slug;
   shown: Slug;
@@ -811,14 +1021,38 @@ type S = {
   hot: string | null;
   q: string;
   typing: boolean;
-  tip: boolean;
+  /** What the pointer rests on in a chart. */
+  tip: string | null;
   y: number;
+  open: Group[];
+  range: Range;
 };
-const END: S = { active: 'revenue', shown: 'revenue', period: 'This Year', dates: 'This Year', busy: false, menu: false, hot: null, q: '', typing: false, tip: false, y: 0 };
-const START: S = { ...END, period: 'This Month', dates: 'This Month' };
+export const END: View = { active: 'revenue', shown: 'revenue', period: 'This Year', dates: 'This Year', busy: false, menu: false, hot: null, q: '', typing: false, tip: null, y: 0, open: ['Finance'], range: { from: '', to: '', on: null } };
+const START: View = { ...END, period: 'This Month', dates: 'This Month' };
+
+/** The Reports page around whichever report `children` draws. */
+export function ReportsPage({ s, cur, children }: { s: View; cur: CursorState; children: ReactNode }) {
+  return (
+    <Stage shell="settings" crumbs={['Reports']} cur={cur}>
+      <style>{CHART}</style>
+      <At x={328} y={138} w={1272} h={818} className="overflow-hidden">
+        {s.busy ? (
+          <Loading />
+        ) : (
+          <div key={`${s.shown}-${s.dates}`} className="absolute inset-0" style={scrolled(s.y)}>
+            {children}
+          </div>
+        )}
+      </At>
+      <Head shown={s.shown} dates={s.dates} period={s.period} menu={s.menu} hot={s.hot} range={s.range} />
+      <Side q={s.q} typing={s.typing} active={s.active} hot={s.hot} open={s.open} />
+      <Rail on={ADMIN} />
+    </Stage>
+  );
+}
 
 export function ReportsHeroScreen() {
-  const { ref, s, cur } = useFilm<S>(START, END, async (t, set) => {
+  const { ref, s, cur } = useFilm<View>(START, END, async (t, set) => {
     const { k, click, point } = t;
     const find = async (q: string, slug: Slug) => {
       await click('search', { travel: 650 });
@@ -841,10 +1075,10 @@ export function ReportsHeroScreen() {
     await k.wait(550);
     set({ dates: 'This Year', busy: false });
     await k.wait(1500);
-    await point('spot', 700);
-    set({ tip: true });
+    await point('day-8', 700);
+    set({ tip: '09-15' });
     await k.wait(1500);
-    set({ tip: false, y: 232 });
+    set({ tip: null, y: 232 });
     await k.wait(2200);
     set({ y: 0 });
     await k.wait(700);
@@ -867,24 +1101,12 @@ export function ReportsHeroScreen() {
   });
   return (
     <div ref={ref}>
-      <Stage shell="settings" crumbs={['Reports']} cur={cur}>
-        <style>{CHART}</style>
-        <At x={328} y={138} w={1272} h={818} className="overflow-hidden">
-          {s.busy ? (
-            <Loading />
-          ) : (
-            <div key={`${s.shown}-${s.dates}`} className="absolute inset-0" style={scrolled(s.y)}>
-              {s.shown === 'revenue' && <Revenue d={MONEY[s.dates]} tip={s.tip} />}
-              {s.shown === 'health' && <Health />}
-              {s.shown === 'services' && <Services />}
-              {s.shown === 'workload' && <Workload />}
-            </div>
-          )}
-        </At>
-        <Head shown={s.shown} dates={s.dates} period={s.period} menu={s.menu} hot={s.hot} />
-        <Side q={s.q} typing={s.typing} active={s.active} hot={s.hot} />
-        <Rail on={ADMIN} />
-      </Stage>
+      <ReportsPage s={s} cur={cur}>
+        {s.shown === 'revenue' && <Revenue period={s.dates} tip={s.tip} />}
+        {s.shown === 'health' && <Health />}
+        {s.shown === 'services' && <Services />}
+        {s.shown === 'workload' && <Workload />}
+      </ReportsPage>
     </div>
   );
 }

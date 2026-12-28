@@ -120,6 +120,10 @@ const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.
 const WhatsAppHeroScreen = dynamic(() => import('./WhatsAppScreens').then((m) => m.WhatsAppHeroScreen), { ssr: false });
 const WorkflowHeroScreen = dynamic(() => import('./WorkflowAppScreens').then((m) => m.WorkflowHeroScreen), { ssr: false });
 const ReportsHeroScreen = dynamic(() => import('./ReportAppScreens').then((m) => m.ReportsHeroScreen), { ssr: false });
+const ReportRevenueScreen = dynamic(() => import('./ReportStepScreens').then((m) => m.ReportRevenueScreen), { ssr: false });
+const ReportProjectsScreen = dynamic(() => import('./ReportStepScreens').then((m) => m.ReportProjectsScreen), { ssr: false });
+const ReportServicesScreen = dynamic(() => import('./ReportStepScreens').then((m) => m.ReportServicesScreen), { ssr: false });
+const ReportWorkloadScreen = dynamic(() => import('./ReportStepScreens').then((m) => m.ReportWorkloadScreen), { ssr: false });
 const WorkflowBuildScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBuildScreen), { ssr: false });
 const WorkflowBranchScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowBranchScreen), { ssr: false });
 const WorkflowTimelineScreen = dynamic(() => import('./WorkflowStepScreens').then((m) => m.WorkflowTimelineScreen), { ssr: false });
@@ -167,6 +171,10 @@ const FIXED: Record<string, ComponentType> = {
   whatsappHero: WhatsAppHeroScreen,
   workflowHero: WorkflowHeroScreen,
   reportsHero: ReportsHeroScreen,
+  reportRevenue: ReportRevenueScreen,
+  reportProjects: ReportProjectsScreen,
+  reportServices: ReportServicesScreen,
+  reportWorkload: ReportWorkloadScreen,
   workflowBuild: WorkflowBuildScreen,
   workflowBranch: WorkflowBranchScreen,
   workflowTimeline: WorkflowTimelineScreen,
