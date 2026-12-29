@@ -156,6 +156,7 @@ export const ASSETS = {
       linkedin: '/images/home/footer/linkedin.svg',
       youtube: '/images/home/footer/youtube.svg',
       github: '/images/home/footer/github.svg',
+      facebook: '/images/home/footer/facebook.svg',
     },
     arrow: '/images/home/footer/arrow.svg',
   },

@@ -607,5 +607,6 @@ export const FOOTER = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/taskipapp', icon: 'linkedin' },
     { label: 'YouTube', href: 'https://www.youtube.com/@taskipapp', icon: 'youtube' },
     { label: 'GitHub', href: 'https://github.com/Taskip-CRM', icon: 'github' },
+    { label: 'Facebook', href: 'https://www.facebook.com/taskipapp', icon: 'facebook' },
   ],
 };
