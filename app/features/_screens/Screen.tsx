@@ -120,6 +120,7 @@ const EmailHeroScreen = dynamic(() => import('./EmailAppScreens').then((m) => m.
 const WhatsAppHeroScreen = dynamic(() => import('./WhatsAppScreens').then((m) => m.WhatsAppHeroScreen), { ssr: false });
 const WorkflowHeroScreen = dynamic(() => import('./WorkflowAppScreens').then((m) => m.WorkflowHeroScreen), { ssr: false });
 const EmbedHeroScreen = dynamic(() => import('./EmbedAppScreens').then((m) => m.EmbedHeroScreen), { ssr: false });
+const TaspiHeroScreen = dynamic(() => import('./TaspiAppScreens').then((m) => m.TaspiHeroScreen), { ssr: false });
 const EmbedFigmaScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedFigmaScreen), { ssr: false });
 const EmbedDocScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedDocScreen), { ssr: false });
 const EmbedNotionScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedNotionScreen), { ssr: false });
@@ -176,6 +177,7 @@ const FIXED: Record<string, ComponentType> = {
   whatsappHero: WhatsAppHeroScreen,
   workflowHero: WorkflowHeroScreen,
   embedHero: EmbedHeroScreen,
+  taspiHero: TaspiHeroScreen,
   embedFigma: EmbedFigmaScreen,
   embedDoc: EmbedDocScreen,
   embedNotion: EmbedNotionScreen,

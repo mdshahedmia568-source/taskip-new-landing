@@ -43,8 +43,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'support-tickets': { hero: 'ticketHero', sections: ['ticketList', 'ticketEmail', 'ticketTalk', 'ticketTrack', 'ticketIntake'] },
   // Live app UI. Hero: a workflow built, published and run · Build from a template · Conditions & delays · Timeline · External services
   'workflow-automation': { hero: 'workflowHero', sections: ['workflowBuild', 'workflowBranch', 'workflowTimeline', 'workflowConnect'] },
-  // Every module · Moves work forward · Drafts & summaries · Cross-module answers
-  'taspi-ai-agent': { hero: 'taspi', sections: ['tour', 'pipeline', 'inbox:email', 'report:revenue'] },
+  // Hero: Dashboard → Taspi → create an invoice → confirm → send it & add a task → Invoices page (live app UI) · Every module · Moves work forward · Drafts & summaries · Cross-module answers
+  'taspi-ai-agent': { hero: 'taspiHero', sections: ['tour', 'pipeline', 'inbox:email', 'report:revenue'] },
   // AI reads your workspace · Takes action · Secure connection · For agencies using AI
   'mcp-server': { hero: 'taspi', sections: ['integrations', 'tour', 'integrations', 'workflow'] },
   // My week · Approve · Approved hours to invoices
