@@ -125,6 +125,7 @@ const TaspiModulesScreen = dynamic(() => import('./TaspiStepScreens').then((m) =
 const TaspiMovesScreen = dynamic(() => import('./TaspiStepScreens').then((m) => m.TaspiMovesScreen), { ssr: false });
 const TaspiDraftsScreen = dynamic(() => import('./TaspiStepScreens').then((m) => m.TaspiDraftsScreen), { ssr: false });
 const TaspiAskScreen = dynamic(() => import('./TaspiStepScreens').then((m) => m.TaspiAskScreen), { ssr: false });
+const McpHeroScreen = dynamic(() => import('./McpAppScreens').then((m) => m.McpHeroScreen), { ssr: false });
 const EmbedFigmaScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedFigmaScreen), { ssr: false });
 const EmbedDocScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedDocScreen), { ssr: false });
 const EmbedNotionScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedNotionScreen), { ssr: false });
@@ -186,6 +187,7 @@ const FIXED: Record<string, ComponentType> = {
   taspiMoves: TaspiMovesScreen,
   taspiDrafts: TaspiDraftsScreen,
   taspiAsk: TaspiAskScreen,
+  mcpHero: McpHeroScreen,
   embedFigma: EmbedFigmaScreen,
   embedDoc: EmbedDocScreen,
   embedNotion: EmbedNotionScreen,

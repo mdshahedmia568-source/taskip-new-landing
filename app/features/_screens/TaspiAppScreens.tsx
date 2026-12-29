@@ -372,7 +372,7 @@ const Note = ({ x, y, w, c, title, sub, children }: { x: number; y: number; w: n
   </At>
 );
 
-function Invoices() {
+export function Invoices() {
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
       <At x={92} y={93} className="text-[24px] leading-8 font-semibold">
