@@ -20,8 +20,8 @@ import { Dots, Invoices } from './TaspiAppScreens';
  * Claude's own window in between is a drawing. People, the invoice and the chat are samples.
  */
 
-const LINK = ['M9 15l6 -6', 'M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464', 'M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463'];
-const INFO = ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'];
+export const LINK = ['M9 15l6 -6', 'M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464', 'M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463'];
+export const INFO = ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 9h.01', 'M11 12h1v4h1'];
 const CLICK = ['M3 12l3 0', 'M12 3l0 3', 'M7.8 7.8l-2.2 -2.2', 'M16.2 7.8l2.2 -2.2', 'M7.8 16.2l-2.2 2.2', 'M12 12l9 3l-4 2l-2 4l-3 -9'];
 const SPARKLES = [
   'M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z',
@@ -29,8 +29,8 @@ const SPARKLES = [
 const ROBOT = ['M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z', 'M12 2v2', 'M9 12v9', 'M15 12v9', 'M5 16l4 -2', 'M15 14l4 2', 'M9 18h6', 'M10 8v.01', 'M14 8v.01'];
 const REFRESH = ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'];
 const TRASH = ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'];
-const EXTERNAL = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
-const COPY = [
+export const EXTERNAL = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
+export const COPY = [
   'M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z',
   'M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1',
 ];
@@ -42,14 +42,25 @@ const WARN = ['M12 9v4', 'M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.
 
 const BLUE_BG = 'rgba(60,131,246,.1)';
 const BLUE = '#175DCF';
-const AMBER = '#9B5208';
-const MCP_URL = 'https://mcp.taskip.net/mcp';
-const solid = { background: P, color: K.onPri };
-const outline = { borderColor: FIELD, background: '#fff' };
+export const AMBER = '#9B5208';
+export const MCP_URL = 'https://mcp.taskip.net/mcp';
+export const solid = { background: P, color: K.onPri };
+export const outline = { borderColor: FIELD, background: '#fff' };
 
 /* ── Settings: AI & MCP ── */
 
-const Header = ({ tab }: { tab: 'keys' | 'mcp' }) => (
+/** The mark of an app in the table and the client list. */
+const icon = (app: string, size: number) => {
+  const c = size === 16 ? 'h-4 w-4' : 'h-5 w-5';
+  if (app === 'ChatGPT') return <OpenAIIcon className={c} />;
+  if (app === 'Claude' || app === 'Claude Desktop') return <ClaudeIcon className={c} />;
+  if (app === 'Claude Code (CLI)') return <ClaudeCodeIcon className={c} />;
+  if (app === 'VS Code') return <VSCodeIcon className={c} />;
+  if (app === 'Cursor IDE') return <CursorIcon className={c} />;
+  return <Ico d={GEAR} size={size} />;
+};
+
+export const Header = ({ tab }: { tab: 'keys' | 'mcp' }) => (
   <>
     <At x={484} y={93} className="text-[24px] leading-7 font-semibold">
       AI &amp; MCP
@@ -120,9 +131,15 @@ const Th = ({ x, children }: { x: number; children: string }) => (
   </At>
 );
 
-const Server = ({ linked }: { linked: boolean }) => (
+export type App = { app: string; on: string; last: string; secret?: string };
+
+/** The MCP Server tab. The table's columns move with its widest row, as on the live page. */
+export const Server = ({ rows }: { rows: App[] }) => {
+  const tall = 40 + rows.reduce((n, r) => n + (r.secret ? 91 : 44), 0);
+  const cols = rows.some((r) => r.secret) ? [919.9, 1115.5] : rows.some((r) => r.app.length > 12) ? [706.7, 985] : rows.length > 1 ? [672, 963.8] : [690.2, 975];
+  return (
   <>
-    <At x={484} y={221} w={960} h={linked ? 470 : 638} className="rounded-md border bg-white" style={line} />
+    <At x={484} y={221} w={960} h={rows.length ? 386 + tall : 638} className="rounded-md border bg-white" style={line} />
     <At x={509} y={242} className="text-[16px] leading-6 font-semibold">
       AI assistants
     </At>
@@ -171,29 +188,48 @@ const Server = ({ linked }: { linked: boolean }) => (
       </div>
     </At>
 
-    {linked ? (
+    {rows.length ? (
       <>
-        <At x={509} y={586} w={910} h={84} className="rounded-md border" style={line} />
+        <At x={509} y={586} w={910} h={tall} className="rounded-md border" style={line} />
         <At x={510} y={591} w={908} h={34} className="border-b" style={{ borderColor: 'rgba(228,226,221,.6)' }} />
         <Th x={522}>Connected Apps</Th>
-        <Th x={690.2}>Connected On</Th>
-        <Th x={975}>Last Activity</Th>
+        <Th x={cols[0]}>Connected On</Th>
+        <Th x={cols[1]}>Last Activity</Th>
         <Th x={1356}>Actions</Th>
-        <At x={522} y={632} t="linked" className="flex items-center gap-2 text-[14px] font-medium" style={{ animation: 'svc-fade .4s ease-out' }}>
-          <span className="flex h-[30px] w-[30px] items-center justify-center rounded-md border" style={{ ...line, background: 'rgba(242,241,237,.4)' }}>
-            <ClaudeIcon className="h-4 w-4" />
-          </span>
-          Claude
-        </At>
-        <At x={690.2} y={637} className="text-[14px] leading-5" style={muted}>
-          29-12-2026
-        </At>
-        <At x={975} y={637} className="text-[14px] leading-5" style={muted}>
-          Never
-        </At>
-        <At x={1362} y={639} className="flex gap-3" style={muted}>
-          <Ico d={REFRESH} />
-          <Ico d={TRASH} style={{ color: K.danger }} />
+        <At x={510} y={625} w={908}>
+          {rows.map((r, i) => {
+            const h = r.secret ? 91 : 44;
+            return (
+              <div key={r.app} className={`relative ${i < rows.length - 1 ? 'border-b' : ''}`} style={{ height: h, borderColor: 'rgba(228,226,221,.6)', animation: 'svc-fade .4s ease-out' }}>
+                <At x={12} y={7} t={`row-${r.app}`} className="flex items-center gap-2 text-[14px] font-medium whitespace-nowrap">
+                  <span className="flex h-[30px] w-[30px] items-center justify-center rounded-md border" style={{ ...line, background: 'rgba(242,241,237,.4)' }}>
+                    {icon(r.app, 16)}
+                  </span>
+                  {r.app}
+                </At>
+                {r.secret && (
+                  <At x={12} y={48.5} w={375.9} h={36} className="flex items-center justify-between gap-2 rounded-md border pr-2 pl-3" style={{ ...line, background: 'rgba(242,241,237,.3)', animation: 'svc-in .25s ease-out' }}>
+                    <span className="truncate font-mono text-[12px] font-medium">{r.secret}</span>
+                    <Ico d={COPY} style={muted} />
+                  </At>
+                )}
+                <At x={cols[0] - 510} y={h / 2 - 10} className="text-[14px] leading-5" style={muted}>
+                  {r.on}
+                </At>
+                <At x={cols[1] - 510} y={h / 2 - 10} className="text-[14px] leading-5" style={muted}>
+                  {r.last}
+                </At>
+                <At x={852} y={h / 2 - 8} className="flex gap-3" style={muted}>
+                  <span data-t={`again-${r.app}`}>
+                    <Ico d={REFRESH} />
+                  </span>
+                  <span data-t={`off-${r.app}`}>
+                    <Ico d={TRASH} style={{ color: K.danger }} />
+                  </span>
+                </At>
+              </div>
+            );
+          })}
         </At>
       </>
     ) : (
@@ -213,18 +249,19 @@ const Server = ({ linked }: { linked: boolean }) => (
       </>
     )}
   </>
-);
+  );
+};
 
 /* ── Set Up MCP ── */
 
-const APPS: [string, string, number, number, number, ReactNode][] = [
-  ['ChatGPT', 'Pro/Team/Enterprise account', 489, 329, 98, <OpenAIIcon key="i" className="h-5 w-5" />],
-  ['Claude', 'Web app connectors (claude.ai) - signs you in', 806, 329, 98, <ClaudeIcon key="i" className="h-5 w-5" />],
-  ['Claude Desktop', 'Desktop app - config file', 489, 439, 78, <ClaudeIcon key="i" className="h-5 w-5" />],
-  ['Claude Code (CLI)', 'For terminal-based users', 806, 439, 78, <ClaudeCodeIcon key="i" className="h-5 w-5" />],
-  ['VS Code', 'Integrated Development Environment', 489, 529, 98, <VSCodeIcon key="i" className="h-5 w-5" />],
-  ['Cursor IDE', 'AI-first code editor', 806, 529, 98, <CursorIcon key="i" className="h-5 w-5" />],
-  ['Other Tool', 'Generic MCP configuration', 489, 639, 78, <Ico key="i" d={GEAR} size={20} />],
+const APPS: [string, string, number, number, number][] = [
+  ['ChatGPT', 'Pro/Team/Enterprise account', 489, 329, 98],
+  ['Claude', 'Web app connectors (claude.ai) - signs you in', 806, 329, 98],
+  ['Claude Desktop', 'Desktop app - config file', 489, 439, 78],
+  ['Claude Code (CLI)', 'For terminal-based users', 806, 439, 78],
+  ['VS Code', 'Integrated Development Environment', 489, 529, 98],
+  ['Cursor IDE', 'AI-first code editor', 806, 529, 98],
+  ['Other Tool', 'Generic MCP configuration', 489, 639, 78],
 ];
 const HOW = [
   'Go to Settings → Connectors',
@@ -237,7 +274,7 @@ const HOW = [
 ];
 
 /** The dialog's frame. Its children keep the live page's coordinates; `from` is where it starts there and `top` where it sits now. */
-const Dialog = ({ from, top, h, step, children }: { from: number; top: number; h: number; step: number; children: ReactNode }) => (
+export const Dialog = ({ from, top, h, step, children }: { from: number; top: number; h: number; step: number; children: ReactNode }) => (
   <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.4)' }}>
     <At x={464} y={top} w={672} h={h} className="rounded-lg border bg-white" style={{ ...line, boxShadow: '0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)' }}>
       <div className="absolute" style={{ left: -465, top: -from - 1 }}>
@@ -259,17 +296,17 @@ const Dialog = ({ from, top, h, step, children }: { from: number; top: number; h
   </div>
 );
 
-const Pick = ({ hot }: { hot: boolean }) => (
+export const Pick = ({ hot }: { hot: string | null }) => (
   <Dialog from={214} top={214} h={528} step={1}>
     <At x={489} y={293} className="text-[16px] leading-6 font-semibold whitespace-nowrap">
       Select your MCP client
     </At>
-    {APPS.map(([name, sub, x, y, h, icon]) => {
-      const on = hot && name === 'Claude';
+    {APPS.map(([name, sub, x, y, h]) => {
+      const on = hot === name;
       return (
         <At key={name} x={x} y={y} w={305} h={h} t={`app-${name}`} className="flex items-start gap-3 rounded-md border p-4" style={{ borderColor: on ? P : K.line, background: on ? 'rgba(242,241,237,.3)' : undefined }}>
           <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-md border" style={{ ...line, background: 'rgba(242,241,237,.4)' }}>
-            {icon}
+            {icon(name, 20)}
           </span>
           <span className="block">
             <span className="block text-[16px] leading-6 font-semibold">{name}</span>
@@ -359,18 +396,18 @@ const Connect = ({ gen, copied }: { gen: 'no' | 'busy' | 'yes'; copied: boolean 
 
 /* ── Claude ── */
 
-const C = { bg: '#FAF9F5', side: '#F5F4ED', line: '#E3E1D8', ink: '#1F1E1B', dim: '#73726C', bubble: '#F0EEE6', clay: '#D97757' };
-const SERIF = "ui-serif, Georgia, 'Times New Roman', serif";
-const edge = { borderColor: C.line };
-const dim = { color: C.dim };
+export const C = { bg: '#FAF9F5', side: '#F5F4ED', line: '#E3E1D8', ink: '#1F1E1B', dim: '#73726C', bubble: '#F0EEE6', clay: '#D97757' };
+export const SERIF = "ui-serif, Georgia, 'Times New Roman', serif";
+export const edge = { borderColor: C.line };
+export const dim = { color: C.dim };
 
-const Tile = ({ size = 40 }: { size?: number }) => (
+export const Tile = ({ size = 40 }: { size?: number }) => (
   <span className="flex shrink-0 items-center justify-center rounded-lg border bg-white" style={{ ...edge, width: size, height: size }}>
     <Image src="/icon.png" alt="" width={size / 2} height={size / 2} />
   </span>
 );
 
-const Window = ({ on, children }: { on: 'connectors' | 'chat'; children: ReactNode }) => (
+export const Window = ({ on, children }: { on: 'connectors' | 'chat'; children: ReactNode }) => (
   <div className="absolute inset-0" style={{ background: C.bg, color: C.ink, animation: 'svc-fade .3s ease-out' }}>
     <div className="absolute inset-y-0 left-0 w-[288px] border-r px-3 text-[14px]" style={{ ...edge, background: C.side }}>
       <div className="flex h-[60px] items-center justify-between px-2">
@@ -435,7 +472,7 @@ const CInput = ({ t, label, v, ph, on }: { t: string; label: string; v: string; 
     </div>
   </>
 );
-const Dark = ({ t, children, off }: { t: string; children: ReactNode; off?: boolean }) => (
+export const Dark = ({ t, children, off }: { t: string; children: ReactNode; off?: boolean }) => (
   <span data-t={t} className="flex h-10 items-center rounded-lg px-4 text-[14px] font-medium text-white" style={{ background: C.ink, opacity: off ? 0.4 : 1 }}>
     {children}
   </span>
@@ -572,7 +609,7 @@ type Talk = {
   bill: boolean;
 };
 
-const Composer = ({ y, h, v, ph }: { y: number; h: number; v: string; ph: string }) => (
+export const Composer = ({ y, h, v, ph }: { y: number; h: number; v: string; ph: string }) => (
   <At x={564} y={y} w={760} h={h} t="c-box" className="rounded-[20px] border bg-white px-4 pt-3.5 text-[16px] leading-6" style={{ ...edge, boxShadow: '0 4px 20px rgba(31,30,27,.05)' }}>
     {v ? (
       <>
@@ -595,16 +632,87 @@ const Composer = ({ y, h, v, ph }: { y: number; h: number; v: string; ph: string
   </At>
 );
 
+/** A new chat. */
+export const Fresh = ({ typed }: { typed: string }) => (
+  <>
+    <At x={564} y={318} w={760} className="flex items-center justify-center gap-4 text-[38px] leading-[48px]" style={{ fontFamily: SERIF }}>
+      <ClaudeIcon className="h-9 w-9" />
+      Good afternoon, Noah
+    </At>
+    <Composer y={398} h={132} v={typed} ph="How can I help you today?" />
+  </>
+);
+
+/** What was asked, and the Taskip tools Claude calls for it. `wait`: the current call needs a yes first. */
+export const Asked = ({ calls, done, busy, wait, children }: { calls: string[]; done: number; busy: boolean; wait?: boolean; children: string }) => (
+  <>
+    <div className="ml-auto w-[600px] rounded-2xl px-4 py-3 text-[16px] leading-6" style={{ background: C.bubble, animation: 'svc-in .25s ease-out' }}>
+      {children}
+    </div>
+    <div className="mt-7 flex items-center gap-2 text-[14px] leading-5" style={dim}>
+      Used Taskip integration
+      <ChevronDown size={14} />
+    </div>
+    <div className="mt-3 ml-1.5 space-y-3 border-l pl-5" style={edge}>
+      {calls.slice(0, done + (busy ? 1 : 0)).map((c, i) => (
+        <div key={c} className="flex items-center gap-2.5 text-[14px] leading-6" style={{ animation: 'svc-in .25s ease-out' }}>
+          <Image src="/icon.png" alt="" width={18} height={18} />
+          {c}
+          {i < done ? <Check size={15} strokeWidth={2.2} style={{ color: '#3A7A35' }} /> : wait ? null : <Spinner size={14} />}
+        </div>
+      ))}
+      {!done && !busy && <Dots size={6} c={C.dim} gap={4} />}
+    </div>
+  </>
+);
+
+/** Claude asks before it changes something. */
+export const Gate = ({ tool, children }: { tool: string; children: ReactNode }) => (
+  <div key={tool} className="mt-5 rounded-xl border bg-white p-4" style={{ ...edge, boxShadow: '0 4px 20px rgba(31,30,27,.06)', animation: 'svc-in .25s ease-out' }}>
+    <div className="flex items-center gap-3 text-[15px] font-medium">
+      <Tile size={32} />
+      Claude wants to use {tool} from Taskip
+    </div>
+    <div className="mt-3 rounded-lg px-3 py-2.5 text-[14px] leading-6" style={{ background: C.bg }}>
+      {children}
+    </div>
+    <div className="mt-4 flex gap-2">
+      <Dark t="c-allow">Allow once</Dark>
+      <span className="flex h-10 items-center rounded-lg border px-4 text-[14px] font-medium" style={edge}>
+        Always allow
+      </span>
+      <span className="flex h-10 items-center rounded-lg border px-4 text-[14px] font-medium" style={edge}>
+        Deny
+      </span>
+    </div>
+  </div>
+);
+
+export const Says = ({ children }: { children: string }) => (
+  <div className="mt-6 text-[17px] leading-7" style={{ fontFamily: SERIF }}>
+    {children}
+  </div>
+);
+
+export const Marks = () => (
+  <div className="mt-4 flex gap-4" style={dim}>
+    <Copy size={16} strokeWidth={1.75} />
+    <ThumbsUp size={16} strokeWidth={1.75} />
+    <ThumbsDown size={16} strokeWidth={1.75} />
+    <RotateCcw size={16} strokeWidth={1.75} />
+  </div>
+);
+
+export const Small = () => (
+  <At x={564} y={924} w={760} className="text-center text-[12px] leading-5" style={dim}>
+    Claude is AI and can make mistakes. Please double-check responses.
+  </At>
+);
+
 const Chat = ({ s }: { s: Talk }) => (
   <Window on="chat">
     {!s.sent ? (
-      <>
-        <At x={564} y={318} w={760} className="flex items-center justify-center gap-4 text-[38px] leading-[48px]" style={{ fontFamily: SERIF }}>
-          <ClaudeIcon className="h-9 w-9" />
-          Good afternoon, Noah
-        </At>
-        <Composer y={398} h={132} v={s.typed} ph="How can I help you today?" />
-      </>
+      <Fresh typed={s.typed} />
     ) : (
       <>
         <At x={289} y={0} w={1311} h={56} className="flex items-center gap-1.5 px-6 text-[14px] font-medium">
@@ -612,48 +720,11 @@ const Chat = ({ s }: { s: Talk }) => (
           <ChevronDown size={15} style={dim} />
         </At>
         <At x={564} y={84} w={760}>
-          <div className="ml-auto w-[600px] rounded-2xl px-4 py-3 text-[16px] leading-6" style={{ background: C.bubble, animation: 'svc-in .25s ease-out' }}>
+          <Asked calls={CALLS} done={s.calls} busy={s.busy || s.ask} wait={s.ask}>
             {ASK}
-          </div>
-          <div className="mt-7 flex items-center gap-2 text-[14px] leading-5" style={dim}>
-            Used Taskip integration
-            <ChevronDown size={14} />
-          </div>
-          <div className="mt-3 ml-1.5 space-y-3 border-l pl-5" style={edge}>
-            {CALLS.slice(0, Math.min(CALLS.length, s.calls + (s.busy || s.ask ? 1 : 0))).map((c, i) => (
-              <div key={c} className="flex items-center gap-2.5 text-[14px] leading-6" style={{ animation: 'svc-in .25s ease-out' }}>
-                <Image src="/icon.png" alt="" width={18} height={18} />
-                {c}
-                {i < s.calls ? <Check size={15} strokeWidth={2.2} style={{ color: '#3A7A35' }} /> : s.busy ? <Spinner size={14} /> : null}
-              </div>
-            ))}
-            {!s.calls && !s.busy && <Dots size={6} c={C.dim} gap={4} />}
-          </div>
-          {s.ask && (
-            <div className="mt-5 rounded-xl border bg-white p-4" style={{ ...edge, boxShadow: '0 4px 20px rgba(31,30,27,.06)', animation: 'svc-in .25s ease-out' }}>
-              <div className="flex items-center gap-3 text-[15px] font-medium">
-                <Tile size={32} />
-                Claude wants to use Send invoice from Taskip
-              </div>
-              <div className="mt-3 rounded-lg px-3 py-2.5 text-[14px] leading-6" style={{ background: C.bg }}>
-                Inv-Dec-2026-1019 to emma@northlane.com
-              </div>
-              <div className="mt-4 flex gap-2">
-                <Dark t="c-allow">Allow once</Dark>
-                <span className="flex h-10 items-center rounded-lg border px-4 text-[14px] font-medium" style={edge}>
-                  Always allow
-                </span>
-                <span className="flex h-10 items-center rounded-lg border px-4 text-[14px] font-medium" style={edge}>
-                  Deny
-                </span>
-              </div>
-            </div>
-          )}
-          {s.say && (
-            <div className="mt-6 text-[17px] leading-7" style={{ fontFamily: SERIF }}>
-              {s.say}
-            </div>
-          )}
+          </Asked>
+          {s.ask && <Gate tool="Send invoice">Inv-Dec-2026-1019 to emma@northlane.com</Gate>}
+          {s.say && <Says>{s.say}</Says>}
           {s.bill && (
             <div style={{ animation: 'svc-in .35s ease-out' }}>
               <div className="mt-4 overflow-hidden rounded-xl border bg-white" style={edge}>
@@ -676,19 +747,12 @@ const Chat = ({ s }: { s: Talk }) => (
                   ))}
                 </div>
               </div>
-              <div className="mt-4 flex gap-4" style={dim}>
-                <Copy size={16} strokeWidth={1.75} />
-                <ThumbsUp size={16} strokeWidth={1.75} />
-                <ThumbsDown size={16} strokeWidth={1.75} />
-                <RotateCcw size={16} strokeWidth={1.75} />
-              </div>
+              <Marks />
             </div>
           )}
         </At>
         <Composer y={812} h={104} v="" ph="Reply to Claude..." />
-        <At x={564} y={924} w={760} className="text-center text-[12px] leading-5" style={dim}>
-          Claude is AI and can make mistakes. Please double-check responses.
-        </At>
+        <Small />
       </>
     )}
   </Window>
@@ -699,7 +763,7 @@ const Chat = ({ s }: { s: Talk }) => (
 type S = Talk & {
   page: 'keys' | 'mcp' | 'connectors' | 'chat' | 'invoices';
   dialog: 0 | 1 | 2;
-  hot: boolean;
+  hot: string | null;
   gen: 'no' | 'busy' | 'yes';
   copied: boolean;
   add: Add;
@@ -707,7 +771,7 @@ type S = Talk & {
   toast: string | null;
 };
 const NO_ADD: Add = { step: 0, menu: false, name: '', url: '', focus: null };
-const START: S = { page: 'keys', dialog: 0, hot: false, gen: 'no', copied: false, add: NO_ADD, link: 'no', toast: null, typed: '', sent: false, calls: 0, busy: false, ask: false, say: '', bill: false };
+const START: S = { page: 'keys', dialog: 0, hot: null, gen: 'no', copied: false, add: NO_ADD, link: 'no', toast: null, typed: '', sent: false, calls: 0, busy: false, ask: false, say: '', bill: false };
 const END: S = { ...START, page: 'chat', gen: 'yes', link: 'yes', sent: true, calls: 3, say: SAY, bill: true };
 
 /** Set up MCP in Taskip, connect Claude, then have Claude create and send an invoice. */
@@ -721,7 +785,7 @@ export function McpHeroScreen() {
     set({ dialog: 1 });
     await k.wait(900);
     await point('app-Claude', 650);
-    set({ hot: true });
+    set({ hot: 'Claude' });
     await k.wait(400);
     await click('app-Claude', { travel: 50 });
     set({ dialog: 2 });
@@ -801,7 +865,7 @@ export function McpHeroScreen() {
           <>
             <SettingsNav active="AI & MCP" />
             <Header tab={s.page} />
-            {s.page === 'keys' ? <Keys /> : <Server linked={s.gen === 'yes'} />}
+            {s.page === 'keys' ? <Keys /> : <Server rows={s.gen === 'yes' ? [{ app: 'Claude', on: '29-12-2026', last: 'Never' }] : []} />}
             {s.dialog === 1 && <Pick hot={s.hot} />}
             {s.dialog === 2 && <Connect gen={s.gen} copied={s.copied} />}
           </>

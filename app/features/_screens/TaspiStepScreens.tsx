@@ -296,7 +296,7 @@ const DealCard = ({ d, t, fresh }: { d: Deal; t?: string; fresh?: boolean }) => 
 
 const tool = 'flex items-center gap-1.5 rounded-[7px] border px-2.5 text-[13px] leading-[19.5px] whitespace-nowrap';
 
-function Deals({ moved }: { moved: boolean }) {
+export function Deals({ moved }: { moved: boolean }) {
   const cols = DEALS.map((c, i) => (i === (moved ? 2 : 1) ? [ACME, ...c] : c));
   const sum = (c: Deal[]) => c.reduce((a, d) => a + d.amount, 0);
   const total = cols.slice(0, 4).reduce((a, c) => a + sum(c), 0);

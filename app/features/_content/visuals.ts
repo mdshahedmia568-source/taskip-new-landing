@@ -45,8 +45,8 @@ export const VISUALS: Record<string, { hero: ScreenId; sections: ScreenId[]; pai
   'workflow-automation': { hero: 'workflowHero', sections: ['workflowBuild', 'workflowBranch', 'workflowTimeline', 'workflowConnect'] },
   // Hero: Dashboard → Taspi → create an invoice → confirm → send it & add a task → Invoices page · Lead, ticket and WhatsApp in one request · Deal, task and ticket moved · Email summary → reply → Send · Business overview, unpaid invoices and deals (all live app UI)
   'taspi-ai-agent': { hero: 'taspiHero', sections: ['taspiModules', 'taspiMoves', 'taspiDrafts', 'taspiAsk'] },
-  // Hero: Settings → Set Up MCP → connect Claude → create and send an invoice from a chat → Invoices page (live app UI) · AI reads your workspace · Takes action · Secure connection · For agencies using AI
-  'mcp-server': { hero: 'mcpHero', sections: ['integrations', 'tour', 'integrations', 'workflow'] },
+  // Hero: Settings → Set Up MCP → connect Claude → create and send an invoice from a chat → Invoices page · Pipeline and unpaid invoices from Claude, tickets from ChatGPT · Draft invoice, task and deal move · A secret per app, regenerate, disconnect · Claude Code in the terminal → Tasks (all live app UI)
+  'mcp-server': { hero: 'mcpHero', sections: ['mcpRead', 'mcpAct', 'mcpSecure', 'mcpTeam'] },
   // My week · Approve · Approved hours to invoices
   'time-tracking': { hero: 'timeAppHero', sections: ['timeAppTask', 'timeAppApprove', 'timeAppLedger'] },
   // Hero: Embeds list → Add Embed → preview → people → an embed in its frame · Figma, client portal, zoom · Google Doc, Sheet, live edits · Notion, Loom · Remove a client on the edit page (all live app UI)

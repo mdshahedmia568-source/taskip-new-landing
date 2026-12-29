@@ -126,6 +126,10 @@ const TaspiMovesScreen = dynamic(() => import('./TaspiStepScreens').then((m) => 
 const TaspiDraftsScreen = dynamic(() => import('./TaspiStepScreens').then((m) => m.TaspiDraftsScreen), { ssr: false });
 const TaspiAskScreen = dynamic(() => import('./TaspiStepScreens').then((m) => m.TaspiAskScreen), { ssr: false });
 const McpHeroScreen = dynamic(() => import('./McpAppScreens').then((m) => m.McpHeroScreen), { ssr: false });
+const McpReadScreen = dynamic(() => import('./McpStepScreens').then((m) => m.McpReadScreen), { ssr: false });
+const McpActScreen = dynamic(() => import('./McpStepScreens').then((m) => m.McpActScreen), { ssr: false });
+const McpSecureScreen = dynamic(() => import('./McpStepScreens').then((m) => m.McpSecureScreen), { ssr: false });
+const McpTeamScreen = dynamic(() => import('./McpStepScreens').then((m) => m.McpTeamScreen), { ssr: false });
 const EmbedFigmaScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedFigmaScreen), { ssr: false });
 const EmbedDocScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedDocScreen), { ssr: false });
 const EmbedNotionScreen = dynamic(() => import('./EmbedStepScreens').then((m) => m.EmbedNotionScreen), { ssr: false });
@@ -188,6 +192,10 @@ const FIXED: Record<string, ComponentType> = {
   taspiDrafts: TaspiDraftsScreen,
   taspiAsk: TaspiAskScreen,
   mcpHero: McpHeroScreen,
+  mcpRead: McpReadScreen,
+  mcpAct: McpActScreen,
+  mcpSecure: McpSecureScreen,
+  mcpTeam: McpTeamScreen,
   embedFigma: EmbedFigmaScreen,
   embedDoc: EmbedDocScreen,
   embedNotion: EmbedNotionScreen,

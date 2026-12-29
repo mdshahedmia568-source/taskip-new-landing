@@ -372,7 +372,8 @@ const Note = ({ x, y, w, c, title, sub, children }: { x: number; y: number; w: n
   </At>
 );
 
-export function Invoices() {
+/** `draft`: the new invoice has not been sent yet. */
+export function Invoices({ draft }: { draft?: boolean }) {
   return (
     <div className="absolute inset-0" style={{ animation: 'svc-fade .3s ease-out' }}>
       <At x={92} y={93} className="text-[24px] leading-8 font-semibold">
@@ -458,7 +459,9 @@ export function Invoices() {
           Actions
         </Head>
       </At>
-      {ROWS.map(([no, what, who, due, amount, kind], i) => (
+      {ROWS.map(([no, what, who, due, amount, was], i) => {
+        const kind = draft && !i ? 'Draft' : was;
+        return (
         <At key={no} x={92} y={521 + i * 53} w={1484} h={53} className="border-b" style={{ borderColor: 'rgba(228,226,221,.6)' }}>
           <Box x={12} y={17} />
           <At x={56} y={6} className="flex items-center gap-3 text-[13px] leading-5 font-medium whitespace-nowrap" t={i ? undefined : 'new-row'}>
@@ -491,7 +494,8 @@ export function Invoices() {
             <Ellipsis size={16} strokeWidth={2} />
           </At>
         </At>
-      ))}
+        );
+      })}
     </div>
   );
 }

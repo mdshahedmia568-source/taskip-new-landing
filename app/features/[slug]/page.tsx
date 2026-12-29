@@ -15,7 +15,6 @@ import LogosStrip from '@/app/(homepage)/_components/LogosStrip';
 import { REVIEWS } from '@/app/(homepage)/_components/reviews-data';
 import UserAvatar from '@/components/UserAvatar';
 import EidasComplianceSection from '@/app/features/e-signatures/_components/EidasComplianceSection';
-import McpSectionMockup from '@/app/features/mcp-server/_components/McpSectionMockup';
 import FeatureStickyCTA from '@/app/features/_components/FeatureStickyCTA';
 import { Container, HRule } from '@/app/(homepage)/_ui/layout';
 import Reveal from '@/app/(homepage)/_ui/Reveal';
@@ -488,14 +487,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               }
               // Full rows keep alternating sides, whatever pairs come between them.
               const flip = (i - 2 * (vis.pairs ?? []).filter((p) => p < i).length) % 2 === 1;
-              const visual =
-                feature.slug === 'mcp-server' ? (
-                  <div className="overflow-hidden rounded-xl bg-home-shade p-4 sm:p-6 lg:p-8">
-                    <McpSectionMockup index={i} />
-                  </div>
-                ) : (
-                  <SectionVisual id={vis.sections[i % vis.sections.length]} index={i} />
-                );
+              const visual = <SectionVisual id={vis.sections[i % vis.sections.length]} index={i} />;
               return (
                 <div
                   key={title}

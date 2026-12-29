@@ -24,6 +24,10 @@ export type ScreenId =
   | 'taspiDrafts'
   | 'taspiAsk'
   | 'mcpHero'
+  | 'mcpRead'
+  | 'mcpAct'
+  | 'mcpSecure'
+  | 'mcpTeam'
   | 'embedFigma'
   | 'embedDoc'
   | 'embedNotion'
@@ -185,6 +189,10 @@ export function screenRatio(id: ScreenId): number {
     taspiDrafts: 1600 / 956,
     taspiAsk: 1600 / 956,
     mcpHero: 1600 / 956,
+    mcpRead: 1600 / 956,
+    mcpAct: 1600 / 956,
+    mcpSecure: 1600 / 956,
+    mcpTeam: 1600 / 956,
     embedFigma: 1600 / 956,
     embedDoc: 1600 / 956,
     embedNotion: 1600 / 956,
