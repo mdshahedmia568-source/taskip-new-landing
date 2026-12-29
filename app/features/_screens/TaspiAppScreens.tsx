@@ -17,31 +17,31 @@ import { useFilm } from './ProfitStepScreens';
  * with the new invoice on it. People, projects, invoices and amounts are samples.
  */
 
-const BLUE = '#3C83F6';
+export const BLUE = '#3C83F6';
 const FOLDERS = 4;
 const INVOICES = 7;
 const NO = 'Inv-Dec-2026-1019';
-const shadow = { boxShadow: INPUT_SHADOW };
+export const shadow = { boxShadow: INPUT_SHADOW };
 
-const SPARK = ['M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z'];
-const PERSON = ['M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0', 'M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2'];
+export const SPARK = ['M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z'];
+export const PERSON = ['M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0', 'M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2'];
 const TOOL = ['M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5'];
-const CHECK = ['M5 12l5 5l10 -10'];
-const BOLT = ['M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11'];
+export const CHECK = ['M5 12l5 5l10 -10'];
+export const BOLT = ['M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11'];
 const ENDLESS = ['M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828'];
 const REFRESH = ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'];
-const HISTORY = ['M12 8l0 4l2 2', 'M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'];
+export const HISTORY = ['M12 8l0 4l2 2', 'M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'];
 const UP = ['M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3'];
 const NOPE = ['M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3'];
-const OPEN = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
+export const OPEN = ['M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6', 'M11 13l9 -9', 'M15 4h5v5'];
 const RING = ['M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'];
 const FLAG = ['M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z', 'M5 21v-7'];
 const FOLDER = ['M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2'];
 const BILL = ['M14 3v4a1 1 0 0 0 1 1h4', 'M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z', 'M9 7l1 0', 'M9 13l6 0', 'M13 17l2 0'];
-const TASK = ['M9 11l3 3l8 -8', 'M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9'];
+export const TASK = ['M9 11l3 3l8 -8', 'M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9'];
 const TREND = ['M3 17l6 -6l4 4l8 -8', 'M14 7l7 0l0 7'];
 const HEADSET = ['M4 14v-3a8 8 0 1 1 16 0v3', 'M18 19c0 1.657 -2.686 3 -6 3', 'M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z', 'M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z'];
-const FILTER = ['M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z'];
+export const FILTER = ['M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z'];
 const TAG = ['M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z'];
 const COLUMNS = ['M4 6l5.5 0', 'M4 10l5.5 0', 'M4 14l5.5 0', 'M4 18l5.5 0', 'M14.5 6l5.5 0', 'M14.5 10l5.5 0', 'M14.5 14l5.5 0', 'M14.5 18l5.5 0'];
 const IMPORT = ['M14 3v4a1 1 0 0 0 1 1h4', 'M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3'];
@@ -249,7 +249,7 @@ const TEAM: [string, string, string, string, string][] = [
   ['Olivia Reed', 'Designer', '88%', '11', '28h'],
 ];
 
-function Dash({ sent }: { sent: boolean }) {
+export function Dash({ sent }: { sent: boolean }) {
   return (
     <>
       <At x={92} y={95} className="text-[20px] leading-7 font-semibold">
@@ -509,17 +509,18 @@ type S = { page: 'dash' | 'invoices'; open: boolean; typed: string; focus: boole
 const START: S = { page: 'dash', open: false, typed: '', focus: false, step: 0, sent: false };
 const END: S = { ...START, open: true, step: 5 };
 
-const SUGGEST: [string, string[], string, string][] = [
+export type Hint = [label: string, icon: string[], bg: string, ink: string];
+const SUGGEST: Hint[] = [
   ['Update ticket status', HEADSET, '#FFEDD5', '#EA580C'],
   ['Create an invoice', BILL, '#EDE9FE', '#7C3AED'],
   ['Create a task', TASK, '#DBEAFE', '#2563EB'],
   ['Create a lead', TREND, '#D1FAE5', '#059669'],
 ];
 
-const pop: CSSProperties = { animation: 'svc-in .3s ease-out' };
+export const pop: CSSProperties = { animation: 'svc-in .3s ease-out' };
 const round = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full';
 
-const Said = ({ children }: { children: string }) => (
+export const Said = ({ children }: { children: string }) => (
   <div className="flex justify-end gap-2.5" style={pop}>
     <p className="max-w-[329px] rounded-2xl rounded-tr px-3.5 py-2.5 text-[14px] leading-[22.75px]" style={{ background: BLUE, color: '#fff' }}>
       {children}
@@ -530,7 +531,7 @@ const Said = ({ children }: { children: string }) => (
   </div>
 );
 
-const Dots = ({ size, c, gap }: { size: number; c: string; gap: number }) => (
+export const Dots = ({ size, c, gap }: { size: number; c: string; gap: number }) => (
   <span className="flex items-center" style={{ gap }}>
     {[0, 1, 2].map((i) => (
       <span key={i} className="rounded-full motion-safe:animate-bounce" style={{ width: size, height: size, background: c, animationDelay: `${i * 0.15}s` }} />
@@ -539,7 +540,7 @@ const Dots = ({ size, c, gap }: { size: number; c: string; gap: number }) => (
 );
 
 /** Taspi's side of a turn: the bubble, then the results of what it ran. */
-const Reply = ({ children, results }: { children: ReactNode; results?: ReactNode }) => (
+export const Reply = ({ children, results }: { children: ReactNode; results?: ReactNode }) => (
   <div className="flex items-start gap-2.5" style={pop}>
     <span className={`${round} mt-0.5`} style={{ background: K.infoBg, color: K.info }}>
       <Ico d={SPARK} size={14} />
@@ -553,14 +554,14 @@ const Reply = ({ children, results }: { children: ReactNode; results?: ReactNode
   </div>
 );
 
-const Rate = () => (
+export const Rate = () => (
   <div className="flex h-[22px] items-center gap-3 pl-[5px]" style={muted}>
     <Ico d={UP} size={14} />
     <Ico d={NOPE} size={14} />
   </div>
 );
 
-const Taken = ({ n }: { n: number }) => (
+export const Taken = ({ n }: { n: number }) => (
   <span className="mb-2 flex items-center gap-1 text-[11px] leading-[17.9px]" style={muted}>
     <Ico d={DOWN} size={12} />
     {n} step{n > 1 && 's'} taken
@@ -568,7 +569,7 @@ const Taken = ({ n }: { n: number }) => (
 );
 
 /** The steps while Taspi works: done ones are crossed out. */
-const Working = ({ now, word }: { now: string; word: string }) => (
+export const Working = ({ now, word }: { now: string; word: string }) => (
   <span className="flex flex-col gap-1.5 py-0.5 text-[11px] leading-[17.9px]" style={{ color: K.info }}>
     <span className="flex items-center gap-1.5 line-through" style={{ ...muted, textDecorationColor: 'rgba(112,107,102,.5)' }}>
       <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full" style={{ background: BLUE, color: '#fff' }}>
@@ -585,7 +586,7 @@ const Working = ({ now, word }: { now: string; word: string }) => (
   </span>
 );
 
-function Confirm({ verb, id, nth, busy, children }: { verb: string; id: string; nth?: number; busy: boolean; children: string }) {
+export function Confirm({ verb, id, nth, busy, children }: { verb: string; id: string; nth?: number; busy: boolean; children: string }) {
   return (
     <div className="overflow-hidden rounded-xl border" style={{ ...pop, ...shadow, borderColor: 'rgba(60,131,246,.2)', background: `linear-gradient(to bottom, rgba(60,131,246,.1), ${K.bg})` }}>
       <div className="flex h-10 items-center gap-2 border-b px-3 text-[12px] font-semibold" style={{ borderColor: 'rgba(60,131,246,.1)', background: 'rgba(60,131,246,.08)', color: K.info }}>
@@ -773,9 +774,12 @@ function Talk({ n }: { n: number }) {
 
 const STATUS: Record<number, string> = { 1: 'Thinking…', 2: 'Fetching contacts...', 4: 'Creating invoice...', 6: 'Loading invoice...', 8: 'Running send invoice...', 10: 'Creating task...' };
 
-function Panel({ s }: { s: S }) {
-  const busy = STATUS[s.step];
-  const asks = [3, 7, 9].includes(s.step);
+/**
+ * The panel over the page. `talk` is the conversation, or null for the greeting; `busy` is what
+ * Taspi is doing now, and `asks` means a confirm card is waiting. An open record has its own
+ * greeting (`hello`) and `hints`, without the line under it.
+ */
+export function Panel({ talk, busy, asks, credits, typed, focus, hello, hints = SUGGEST }: { talk: ReactNode; busy?: string; asks: boolean; credits: number; typed: string; focus: boolean; hello?: string; hints?: Hint[] }) {
   return (
     <>
       <div className="absolute inset-0 z-30" style={{ background: 'rgba(0,0,0,.2)', animation: 'svc-fade .25s ease-out' }} />
@@ -795,13 +799,13 @@ function Panel({ s }: { s: S }) {
                 AI Agent <span className="opacity-60">·</span>
                 <span className="flex items-center gap-0.5" style={{ color: 'rgba(23,93,207,.7)' }}>
                   <Ico d={BOLT} size={12} />
-                  <b style={{ color: K.fg }}>{s.step > 10 ? 14 : s.step > 4 ? 13 : 12}/</b>
+                  <b style={{ color: K.fg }}>{credits}/</b>
                   <Ico d={ENDLESS} size={14} />
                 </span>
               </>
             )}
           </At>
-          {!!s.step && (
+          {talk && (
             <At x={307} y={26} style={muted}>
               <Ico d={REFRESH} />
             </At>
@@ -813,42 +817,46 @@ function Panel({ s }: { s: S }) {
             <Ico d={CLOSE} />
           </At>
         </At>
-        {s.step ? (
+        {talk ? (
           // Opens at the top, and keeps the newest message in view once the talk is longer than the panel.
           <At x={0} y={70} w={419} h={737} className="flex flex-col-reverse overflow-hidden">
             <div className="flex min-h-full shrink-0 flex-col gap-4 p-4">
-              <Talk n={s.step} />
+              {talk}
             </div>
           </At>
         ) : (
           <>
-            <At x={182} y={297} w={56} h={56} className="flex items-center justify-center rounded-full" style={{ background: K.infoBg, color: K.info }}>
-              <Ico d={BRAIN} size={28} />
-              <span className="absolute right-0 bottom-0 h-3.5 w-3.5 rounded-full border-2" style={{ background: '#21C45D', borderColor: K.bg }} />
-            </At>
-            <At x={41} y={369} w={339} className="text-center text-[14px] leading-[19.25px] font-semibold">
-              Good morning, Noah! What can I take off your plate today?
-            </At>
-            <At x={41} y={414} w={339} className="text-center text-[11.5px] leading-[18.7px]" style={muted}>
-              I can handle invoices, tasks, leads, tickets, reports &amp; more — just ask.
-            </At>
-            {SUGGEST.map(([l, d, bg, ink], i) => (
-              <At key={l} x={41 + (i % 2) * 173.5} y={471 + (i >> 1) * 58} w={165.5} h={50} className="flex items-center gap-2.5 rounded-xl border px-3 text-[11px] leading-[13.75px] font-medium" style={{ ...line, ...muted, ...shadow }}>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: bg, color: ink }}>
-                  <Ico d={d} size={14} />
+            <At x={41} y={70} w={339} h={737} className="flex flex-col items-center justify-center">
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-full" style={{ background: K.infoBg, color: K.info }}>
+                <Ico d={BRAIN} size={28} />
+                <span className="absolute right-0 bottom-0 h-3.5 w-3.5 rounded-full border-2" style={{ background: '#21C45D', borderColor: K.bg }} />
+              </span>
+              <span className="mt-4 text-center text-[14px] leading-[19.25px] font-semibold">{hello ?? 'Good morning, Noah! What can I take off your plate today?'}</span>
+              {!hello && (
+                <span className="mt-1.5 text-center text-[11.5px] leading-[18.7px]" style={muted}>
+                  I can handle invoices, tasks, leads, tickets, reports &amp; more — just ask.
                 </span>
-                {l}
-              </At>
-            ))}
+              )}
+              <span className="mt-5 grid w-full grid-cols-2 gap-2">
+                {hints.map(([l, d, bg, ink]) => (
+                  <span key={l} data-t={`hint-${l}`} className="flex h-[50px] items-center gap-2.5 rounded-xl border px-3 text-[11px] leading-[13.75px] font-medium" style={{ ...line, ...muted, ...shadow }}>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: bg, color: ink }}>
+                      <Ico d={d} size={14} />
+                    </span>
+                    {l}
+                  </span>
+                ))}
+              </span>
+            </At>
           </>
         )}
         <At x={0} y={807} w={419} h={149} className="border-t" style={line}>
           <At x={193} y={7} w={32} h={4} className="rounded-full" style={{ background: K.soft }} />
           <At x={16} y={17} w={387} h={120} t="ask" className="rounded-xl border" style={{ ...line, background: K.soft }}>
             <div className="absolute text-[14px] leading-[22.75px]" style={{ left: 12, right: 12, top: 8 }}>
-              {s.typed}
-              {s.focus && !busy && !asks && <Caret />}
-              {!s.typed && <span style={muted}>{asks ? 'Please confirm or cancel the action above…' : 'Ask anything…'}</span>}
+              {typed}
+              {focus && !busy && !asks && <Caret />}
+              {!typed && <span style={muted}>{asks ? 'Please confirm or cancel the action above…' : 'Ask anything…'}</span>}
             </div>
             <At x={12} y={86} className="flex items-center gap-1.5 text-[10px] leading-[15px]" style={muted}>
               {busy ? (
@@ -860,7 +868,7 @@ function Panel({ s }: { s: S }) {
                 'Shift+Enter for newline'
               )}
             </At>
-            <At x={341} y={78} w={32} h={32} t="send" className="flex items-center justify-center rounded-lg" style={{ background: BLUE, color: '#fff', opacity: s.typed ? 1 : 0.4 }}>
+            <At x={341} y={78} w={32} h={32} t="send" className="flex items-center justify-center rounded-lg" style={{ background: BLUE, color: '#fff', opacity: typed ? 1 : 0.4 }}>
               <Ico d={SEND} size={14} />
             </At>
           </At>
@@ -932,7 +940,7 @@ export function TaspiHeroScreen() {
         {invoices ? <Invoices /> : <Dash sent={s.sent} />}
         <Rail on={invoices ? INVOICES : FOLDERS} />
         <At x={1363} y={18} w={36} h={36} t="taspi" />
-        {s.open && <Panel s={s} />}
+        {s.open && <Panel talk={s.step ? <Talk n={s.step} /> : null} busy={STATUS[s.step]} asks={[3, 7, 9].includes(s.step)} credits={s.step > 10 ? 14 : s.step > 4 ? 13 : 12} typed={s.typed} focus={s.focus} />}
       </Stage>
     </div>
   );

@@ -19,6 +19,10 @@ export type ScreenId =
   | 'workflowHero'
   | 'embedHero'
   | 'taspiHero'
+  | 'taspiModules'
+  | 'taspiMoves'
+  | 'taspiDrafts'
+  | 'taspiAsk'
   | 'embedFigma'
   | 'embedDoc'
   | 'embedNotion'
@@ -175,6 +179,10 @@ export function screenRatio(id: ScreenId): number {
     workflowHero: 1600 / 956,
     embedHero: 1600 / 956,
     taspiHero: 1600 / 956,
+    taspiModules: 1600 / 956,
+    taspiMoves: 1600 / 956,
+    taspiDrafts: 1600 / 956,
+    taspiAsk: 1600 / 956,
     embedFigma: 1600 / 956,
     embedDoc: 1600 / 956,
     embedNotion: 1600 / 956,
