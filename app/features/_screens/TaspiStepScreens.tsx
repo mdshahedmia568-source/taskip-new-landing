@@ -564,7 +564,7 @@ export function TaspiMovesScreen() {
 
 /* ── 3. An email summed up and answered ── */
 
-const HELLO = `Looking at "${EMMA.subject}" — want me to draft a reply, send one, or summarize it?`;
+const HELLO = `Looking at "${EMMA.subject}". Want me to draft a reply, send one, or summarize it?`;
 const HINTS: Hint[] = [
   ['Write a draft reply', PENCIL, '#EEF2FF', '#6366F1'],
   ['Reply and send', SEND, '#ECFDF5', '#10B981'],

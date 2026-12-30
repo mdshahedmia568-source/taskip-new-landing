@@ -374,17 +374,17 @@ const ROWS: Row[] = [
   { id: 'noah', name: 'Noah Müller', email: 'noah.mueller@example.com', phone: '+49305550101', company: 'Fabrikam GmbH', type: 'Lead', owner: 'Emma Davis', tags: ['Trial'], last: '2h ago' },
   { id: 'liam', name: 'Liam Garcia', email: 'liam.garcia@example.com', phone: '+34915550144', company: 'Contoso Ltd', type: 'Client', owner: 'Emma Davis', tags: ['VIP'], last: '5h ago' },
   { id: 'ava', name: 'Ava Thompson', email: 'ava.thompson@example.com', phone: '+14155550132', company: 'Northwind Traders', type: 'Lead', owner: 'Daniel Kim', tags: ['Newsletter', 'Webinar'], last: 'yesterday' },
-  { id: 'olivia', name: 'Olivia Chen', email: 'olivia@brightpixel.io', phone: '—', company: 'Bright Pixel', type: 'Client', owner: 'Daniel Kim', tags: [], last: 'yesterday' },
+  { id: 'olivia', name: 'Olivia Chen', email: 'olivia@brightpixel.io', phone: '-', company: 'Bright Pixel', type: 'Client', owner: 'Daniel Kim', tags: [], last: 'yesterday' },
   { id: 'doris', name: 'Doris Justice', email: 'doris.justice@example.com', phone: '+13411863148', company: 'Acme Corp', type: 'Lead', owner: 'Emma Davis', tags: ['Referral'], last: '2d ago' },
-  { id: 'abdul', name: 'Abdul Aziz', email: 'abdul.aziz@example.com', phone: '—', company: 'Acme Corp', type: 'Client', tags: [], last: '3d ago' },
+  { id: 'abdul', name: 'Abdul Aziz', email: 'abdul.aziz@example.com', phone: '-', company: 'Acme Corp', type: 'Client', tags: [], last: '3d ago' },
   { id: 'ethan', name: 'Ethan Brooks', email: 'ethan@hollowpine.com', phone: '+16465550178', company: 'Hollow Pine', type: 'Lead', owner: 'Daniel Kim', tags: ['Website'], last: 'last wk.' },
-  { id: 'james', name: 'James Martinez', email: 'james@martinezlaw.com', phone: '—', type: 'Client', tags: [], last: 'last wk.' },
+  { id: 'james', name: 'James Martinez', email: 'james@martinezlaw.com', phone: '-', type: 'Client', tags: [], last: 'last wk.' },
   { id: 'mia', name: 'Mia Rossi', email: 'mia.rossi@example.com', phone: '+390255501234', company: 'Studio Rossi', type: 'Client', owner: 'Emma Davis', tags: [], last: '2w ago' },
   { id: 'hannah', name: 'Hannah Schmidt', email: 'hannah@nordlicht.de', phone: '+49405550188', company: 'Nordlicht', type: 'Lead', tags: ['Webinar'], last: '2w ago' },
   { id: 'aurelia', name: 'Aurelia Torres', email: 'aurelia@torres.co', phone: '3589042719', company: 'Aurelia Torres', type: 'Client', tags: [], last: '3w ago' },
-  { id: 'jakeem', name: 'Jakeem Pitts', email: 'jakeem@pittsdesign.com', phone: '—', company: 'Pitts Design', type: 'Client', tags: [], last: '—' },
-  { id: 'lucas', name: 'Lucas Weber', email: 'lucas.weber@example.com', phone: '+43155550199', company: 'Weber & Co', type: 'Client', tags: [], last: '—' },
-  { id: 'grace', name: 'Grace Turner', email: 'grace@turnerhq.com', phone: '—', type: 'Client', tags: [], last: '—' },
+  { id: 'jakeem', name: 'Jakeem Pitts', email: 'jakeem@pittsdesign.com', phone: '-', company: 'Pitts Design', type: 'Client', tags: [], last: '-' },
+  { id: 'lucas', name: 'Lucas Weber', email: 'lucas.weber@example.com', phone: '+43155550199', company: 'Weber & Co', type: 'Client', tags: [], last: '-' },
+  { id: 'grace', name: 'Grace Turner', email: 'grace@turnerhq.com', phone: '-', type: 'Client', tags: [], last: '-' },
 ];
 
 const SOFIA: Row = { id: 'sofia', name: 'Sofia Bennett', email: 'sofia@lumenstudio.co', phone: '+442079460321', company: 'Lumen Studio', type: 'Lead', owner: 'Emma Davis', tags: ['Website'], last: 'just now' };
@@ -427,7 +427,7 @@ function ContactRow({ r, fresh, hot }: { r: Row; fresh?: boolean; hot?: boolean 
             <span className="truncate">{r.company}</span>
           </>
         ) : (
-          '—'
+          '-'
         )}
       </div>
       <div className="shrink-0 px-3" style={{ width: COLS[4].w }}>
@@ -440,11 +440,11 @@ function ContactRow({ r, fresh, hot }: { r: Row; fresh?: boolean; hot?: boolean 
             <span className="truncate">{r.owner}</span>
           </>
         ) : (
-          '—'
+          '-'
         )}
       </div>
       <div className="flex shrink-0 items-center gap-1 px-3" style={{ width: COLS[6].w }}>
-        {r.tags.length ? r.tags.map((t) => <Tag key={t} l={t} />) : '—'}
+        {r.tags.length ? r.tags.map((t) => <Tag key={t} l={t} />) : '-'}
       </div>
       <div className="shrink-0 truncate px-3" style={{ width: COLS[7].w }}>
         {r.last}

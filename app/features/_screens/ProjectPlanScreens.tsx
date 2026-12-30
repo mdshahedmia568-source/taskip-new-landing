@@ -68,7 +68,7 @@ function BacklogRow({ it, i, held, start }: { it: Item; i: number; held: boolean
         <ChevronDown size={12} style={{ opacity: 0.5 }} />
       </span>
       <span className="flex w-10 items-center gap-1 px-1.5 text-[11.5px]" style={muted}>
-        <Clock size={12} strokeWidth={1.75} />—
+        <Clock size={12} strokeWidth={1.75} />-
       </span>
       {it.who ? (
         <Avatar name={it.who} size={20} />

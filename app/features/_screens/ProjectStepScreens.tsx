@@ -43,7 +43,7 @@ import { DLG, Mention, TaskDialog, type Comment, type Dlg, type Event, type Task
 export type Click = (id: string, o?: Parameters<typeof clickOn>[4]) => Promise<void>;
 export const useCur = () => useState<CursorState>(CURSOR_HIDDEN);
 
-export const SITE: Proj = { name: 'Website Redesign', key: 'WR', status: 'Working', prio: 'Medium', pct: 43, dates: '01 Dec 2026 – —', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 6 };
+export const SITE: Proj = { name: 'Website Redesign', key: 'WR', status: 'Working', prio: 'Medium', pct: 43, dates: '01 Dec 2026', lead: 'Olivia Reed', members: ['Noah Kim', 'Lucas Hart'], backlog: 6 };
 export const STAGES: Stages = [
   ['Planning', 'rgba(112,107,102,.3)', P],
   ['Design', 'rgba(60,131,246,.3)', '#3C83F6'],

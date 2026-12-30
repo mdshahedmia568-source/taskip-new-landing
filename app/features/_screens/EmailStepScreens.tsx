@@ -571,7 +571,7 @@ function ImapDialog({ s }: { s: Conn }) {
         </>
       ) : (
         <>
-          {fold(701.5, 'Sending settings (SMTP) — required to send email from Brightline')}
+          {fold(701.5, 'Sending settings (SMTP), required to send email from Brightline')}
           <At x={191} y={745.5 - up} w={141.4} h={40} t="test" className="flex items-center justify-center gap-2 rounded-md text-[14px] leading-5 font-medium" style={{ background: K.soft, opacity: s.pass && !s.busy ? 1 : 0.5 }}>
             {s.busy && <Spinning size={14} />}
             {s.tested && <Check size={14} style={{ color: P }} />}

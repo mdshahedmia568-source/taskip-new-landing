@@ -25,7 +25,7 @@ const ENTRIES = [
   { task: 'Homepage hero design', project: 'Website redesign · Acme Corp', time: '2h 15m', rate: '$270.00', bill: true },
   { task: 'Client review call', project: 'Website redesign · Acme Corp', time: '0h 45m', rate: '$90.00', bill: true },
   { task: 'Sprint planning', project: 'Mobile app MVP · Orbit Systems', time: '1h 30m', rate: '$180.00', bill: true },
-  { task: 'Internal standup', project: 'Brightline Studio', time: '0h 30m', rate: '—', bill: false },
+  { task: 'Internal standup', project: 'Brightline Studio', time: '0h 30m', rate: '-', bill: false },
 ];
 
 const fmt = (h: number) => {

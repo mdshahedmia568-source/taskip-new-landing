@@ -390,7 +390,7 @@ export function DealDetailScreen() {
             </div>
             <div className="mt-[12px] flex items-start">
               <div>
-                <p className="text-[22px] font-semibold">Meadowlane — {SHOP.title}</p>
+                <p className="text-[22px] font-semibold">Meadowlane: {SHOP.title}</p>
                 <p className="mt-[4px] text-[14px]">
                   <b className="font-semibold">$9,800.00</b>
                   <span style={{ color: T.muted }}> · ${(9800 * s.prob / 100).toLocaleString('en-US')}.00 weighted</span>
@@ -662,13 +662,13 @@ export function DealRecordScreen() {
   return (
     <div ref={ref}>
       <ScaleFrame w={W} h={H}>
-        <AppShell w={W} h={H} active="crm" crumbs={['Deals', 'Opportunity', 'Meadowlane — E-commerce b…']}>
+        <AppShell w={W} h={H} active="crm" crumbs={['Deals', 'Opportunity', 'Meadowlane: E-commerce b…']}>
           <div className="absolute inset-0 flex">
             {/* Left: the deal and its details */}
             <aside className="relative w-[312px] shrink-0 overflow-hidden border-r bg-white" style={{ borderColor: T.line }}>
               <div className="px-[18px] pt-[18px]">
                 <p className="flex items-center gap-[10px] text-[19px] font-semibold">
-                  <ArrowLeft className="size-[17px]" strokeWidth={1.8} /> Meadowlane — E-co…
+                  <ArrowLeft className="size-[17px]" strokeWidth={1.8} /> Meadowlane: E-co…
                   <MoreHorizontal className="ml-auto size-[16px]" style={{ color: T.muted }} strokeWidth={1.8} />
                 </p>
                 <p className="mt-[4px] flex items-center gap-[6px] pl-[27px] text-[12.5px]" style={{ color: T.muted }}>

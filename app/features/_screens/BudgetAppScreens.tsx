@@ -120,7 +120,7 @@ function Day({ d, y }: { d: (typeof DAYS)[number]; y: number }) {
             </span>
           </span>
           <span className="absolute" style={{ left: 1412, top: e.ok ? 7 : 16, color: e.ok ? K.fg : K.muted }}>
-            {e.ok ? usd(e.h * RATE) : '—'}
+            {e.ok ? usd(e.h * RATE) : '-'}
             {e.ok && (
               <span className="mt-px block text-[11px] leading-[16.5px]" style={muted}>
                 {RATE}/hr
@@ -302,7 +302,7 @@ export function TrackTime({ s }: { s: Pop }) {
               Assigned to me
             </span>
           </At>
-          <Select y={365} ph="No task — track on the project" />
+          <Select y={365} ph="No task, track on the project" />
           <At x={1012} y={478} className={`font-medium ${small}`} style={{ color: P }}>
             Log time manually
           </At>

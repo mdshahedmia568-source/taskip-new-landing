@@ -1034,7 +1034,7 @@ function Daily({ log = { on: false, who: null, pop: false } }: { log?: Log }) {
           <div className="flex items-center gap-2 leading-5">
             <span className="font-medium">{d}</span>
             <span className="flex-1 text-[12px]" style={muted}>
-              — {who}
+              · {who}
             </span>
             <span className="text-[12px]" style={muted}>
               {tags.reduce((a, t) => a + t[0], 0)} actions

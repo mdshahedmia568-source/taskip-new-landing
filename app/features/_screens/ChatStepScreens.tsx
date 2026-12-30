@@ -350,7 +350,7 @@ export function Taspi({ s, talk }: { s: Talk; talk?: ReactNode }) {
               Morning, Noah! What are we working on?
             </At>
             <At x={41} y={404} w={339} className="text-center text-[11.5px] leading-[18.7px]" style={muted}>
-              I can handle invoices, tasks, leads, tickets, reports &amp; more — just ask.
+              I can handle invoices, tasks, leads, tickets, reports &amp; more. Just ask.
             </At>
             {SUGGEST.map(([l, d, bg, ink], i) => (
               <At key={l} x={41 + (i % 2) * 173.5} y={462 + (i >> 1) * 58} w={165.5} h={50} className="flex items-center gap-2.5 rounded-xl border px-3 text-[11px] leading-[13.75px] font-medium shadow-sm" style={{ ...line, ...muted }}>
@@ -484,7 +484,7 @@ function Info({ r, s }: { r: Room; s: Ctrl }) {
       'Type',
       <span key="y" className="flex items-center gap-1.5">
         <Ico d={r.lock ? LOCK : HASH} size={14} />
-        {r.lock ? 'Private — only invited members can see and join' : 'Public — anyone in the workspace can join'}
+        {r.lock ? 'Private: only invited members can see and join' : 'Public: anyone in the workspace can join'}
       </span>,
       72,
       72,
@@ -539,7 +539,7 @@ function Info({ r, s }: { r: Room; s: Ctrl }) {
             <At x={52} y={303} className="text-[12px] leading-[18px] font-medium whitespace-nowrap">
               Mute Notifications
               <span className="mt-0.5 block text-[10px] leading-[15px] font-normal" style={muted}>
-                Silence notifications from this channel — mentions still notify you
+                Silence notifications from this channel. Mentions still notify you
               </span>
             </At>
             <At x={462} y={311} className="rounded px-2 text-[10px] leading-[19px] font-semibold" style={{ background: K.soft, ...muted }}>

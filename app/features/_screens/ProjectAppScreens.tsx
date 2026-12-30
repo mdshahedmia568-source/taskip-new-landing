@@ -97,10 +97,10 @@ const NAME = 'Online Store Launch';
 const CLIENT = 'Emma Davis';
 export type Row = { name: string; who: string[]; lead?: string; prio: Prio; pct: number; time: string; status: Status; health: number; team: string[] };
 export const ROWS: Row[] = [
-  { name: 'Website Redesign', who: ['Emma Davis'], lead: 'Olivia Reed', prio: 'Medium', pct: 43, time: '01 Dec 2026 – —', status: 'Working', health: 5, team: ['Noah Kim', 'Lucas Hart'] },
-  { name: 'Brand Identity Package', who: ['Liam Carter'], prio: 'Medium', pct: 64, time: '20 Nov 2026 – —', status: 'Working', health: 4, team: ['Olivia Reed', 'Sofia Lane'] },
-  { name: 'SEO Audit', who: [], prio: 'Low', pct: 25, time: '20 Dec 2026 – —', status: 'Draft', health: 5, team: ['Sofia Lane'] },
-  { name: 'Mobile App Development', who: ['Emma Davis', 'Liam Carter'], prio: 'High', pct: 0, time: '—', status: 'Working', health: 5, team: ['Lucas Hart', 'Noah Kim'] },
+  { name: 'Website Redesign', who: ['Emma Davis'], lead: 'Olivia Reed', prio: 'Medium', pct: 43, time: '01 Dec 2026', status: 'Working', health: 5, team: ['Noah Kim', 'Lucas Hart'] },
+  { name: 'Brand Identity Package', who: ['Liam Carter'], prio: 'Medium', pct: 64, time: '20 Nov 2026', status: 'Working', health: 4, team: ['Olivia Reed', 'Sofia Lane'] },
+  { name: 'SEO Audit', who: [], prio: 'Low', pct: 25, time: '20 Dec 2026', status: 'Draft', health: 5, team: ['Sofia Lane'] },
+  { name: 'Mobile App Development', who: ['Emma Davis', 'Liam Carter'], prio: 'High', pct: 0, time: '-', status: 'Working', health: 5, team: ['Lucas Hart', 'Noah Kim'] },
 ];
 const ADDED: Row = { name: NAME, who: [CLIENT], prio: 'High', pct: 0, time: '23 Dec 2026 – 31 Dec 2026', status: 'Draft', health: 5, team: ['Noah Kim'] };
 const HEADS: [string, number][] = [
@@ -242,7 +242,7 @@ export function Projects({ rows, menu, tools = PLAIN, children }: { rows: Row[];
       ))}
       {rows.map((r) => {
         const y = rowY(r);
-        const dash = <span style={{ color: K.muted }}>—</span>;
+        const dash = <span style={{ color: K.muted }}>-</span>;
         const cell = (x: number, node: ReactNode) => (
           <At x={x} y={y} h={44} className="flex items-center text-[12.5px] whitespace-nowrap">
             {node}
@@ -801,7 +801,7 @@ function Card({ t, drag }: { t: Task; drag: Drag | null }) {
       </div>
       <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] leading-[19px]" style={{ color: K.muted }}>
         <CalendarDays size={14} strokeWidth={1.75} />
-        {t.date ?? '23 Dec → —'}
+        {t.date ?? '23 Dec'}
       </div>
       <div className="mt-2.5 flex items-center gap-2" style={{ color: K.muted }}>
         <span className={chip} style={{ borderColor: K.line }}>
@@ -976,7 +976,7 @@ export function ListView({ tasks, stages = STAGES }: { tasks: Task[]; stages?: S
                     1100,
                     <>
                       <CalendarDays size={14} strokeWidth={1.75} />
-                      {t.date ?? '23 Dec → —'}
+                      {t.date ?? '23 Dec'}
                     </>,
                   )}
                   {cell(1286, <span className="text-[11.5px]" style={{ color: K.fg }}>N/A</span>)}

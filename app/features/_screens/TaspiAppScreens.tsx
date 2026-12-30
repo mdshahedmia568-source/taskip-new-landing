@@ -838,7 +838,7 @@ export function Panel({ talk, busy, asks, credits, typed, focus, hello, hints = 
               <span className="mt-4 text-center text-[14px] leading-[19.25px] font-semibold">{hello ?? 'Good morning, Noah! What can I take off your plate today?'}</span>
               {!hello && (
                 <span className="mt-1.5 text-center text-[11.5px] leading-[18.7px]" style={muted}>
-                  I can handle invoices, tasks, leads, tickets, reports &amp; more — just ask.
+                  I can handle invoices, tasks, leads, tickets, reports &amp; more. Just ask.
                 </span>
               )}
               <span className="mt-5 grid w-full grid-cols-2 gap-2">

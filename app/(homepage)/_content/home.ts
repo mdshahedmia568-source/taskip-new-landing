@@ -302,7 +302,7 @@ export const REPLACE = {
 /* ── Built for everyone ── */
 export const BUILT_FOR = {
   title: 'Built for Everyone Who Works with Clients',
-  sub: 'No matter your industry, Taskip adapts to how your team works — from solo freelancers to 200-person agencies.',
+  sub: 'No matter your industry, Taskip adapts to how your team works, from solo freelancers to 200-person agencies.',
   cta: 'Try Taskip for free',
   /* Figma designs the Digital Marketing content; the other tabs use the live site's copy and
      customer stories for that industry. `screen` picks the app screen shown for the tab. */
@@ -313,7 +313,7 @@ export const BUILT_FOR = {
       label: 'Digital Marketing Agency',
       eyebrow: 'For Digital Marketing Teams',
       heading: 'Streamline Campaigns & Automate Client Tasks for Faster Results',
-      desc: 'Streamline campaign management and automate client tasks for faster results. Run every account, deliverable, and report from a single workspace — no more tool-hopping.',
+      desc: 'Streamline campaign management and automate client tasks for faster results. Run every account, deliverable, and report from a single workspace, with no more tool-hopping.',
       bullets: [
         'Centralise all client campaigns, leads, and deliverables in one place',
         'Automate reporting, follow-ups, and recurring client tasks',
@@ -495,10 +495,10 @@ export const FAQ = {
     },
     {
       q: "What's included in the free trial?",
-      a: 'The free trial gives you full access to all features — client portal, projects, invoicing, CRM, automation, and more. No credit card required to start. We also offer a 30-day money-back guarantee on all paid plans so you can try risk-free.',
+      a: 'The free trial gives you full access to all features, including client portal, projects, invoicing, CRM, automation, and more. No credit card required to start. We also offer a 30-day money-back guarantee on all paid plans so you can try risk-free.',
     },
     {
-      q: 'How does client access work — do they need to pay?',
+      q: 'How does client access work? Do they need to pay?',
       a: 'No. Clients join your portal for free through an invitation link. They never need a paid seat. Inside the portal they can view project progress, approve and e-sign documents, share files, open support tickets, and pay invoices through 6+ payment gateways including Stripe and PayPal. You control exactly what each client can see.',
     },
     {

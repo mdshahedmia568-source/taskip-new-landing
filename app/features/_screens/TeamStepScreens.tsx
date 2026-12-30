@@ -792,7 +792,7 @@ function MemberOverview() {
             items={[
               ['Email', mail(LUCAS.name)],
               ['Position', LUCAS.job],
-              ['Timezone', '—'],
+              ['Timezone', '-'],
               ['Working days', 'Mon, Tue, Wed, Thu, Fri'],
               ['Weekly capacity', '40h'],
             ]}

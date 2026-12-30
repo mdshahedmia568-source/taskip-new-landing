@@ -738,7 +738,7 @@ export function Activities({ doc, events }: { doc: string; events: Event[] }) {
             {e.type === 'signed' && `Signer '${e.who?.n}' signed the document.`}
             {e.type === 'created' && `Document '${doc}' was created.`}
             <span className="mt-0.5 block text-[12px] leading-[19px]" style={muted}>
-              {e.type === 'done' && 'Document signing process completed — all signers have signed.'}
+              {e.type === 'done' && 'Document signing process completed. All signers have signed.'}
               {e.type === 'signed' && (
                 <>
                   Signer {e.who?.e} signed the document.

@@ -112,8 +112,8 @@ type Row = { name: string; who: string[]; prio: Prio; pct: number; time: string;
 const ROWS: Row[] = [
   { name: 'Website Redesign', who: ['Emma Davis'], prio: 'Medium', pct: 29, time: '01 Dec 2026 – 28 Dec 2026', status: 'Working', health: 5, team: ['Olivia Reed', 'Noah Kim', 'Lucas Hart'] },
   { name: 'Brand Identity Package', who: ['Liam Carter'], prio: 'Medium', pct: 64, time: '20 Nov 2026 – 15 Jan 2027', status: 'Working', health: 4, team: ['Olivia Reed', 'Sofia Lane'] },
-  { name: 'SEO Audit', who: [], prio: 'Low', pct: 25, time: '20 Dec 2026 – —', status: 'Draft', health: 5, team: ['Sofia Lane'] },
-  { name: 'Mobile App Development', who: ['Emma Davis', 'Liam Carter'], prio: 'High', pct: 0, time: '—', status: 'Working', health: 5, team: ['Lucas Hart', 'Noah Kim', 'Sofia Lane'] },
+  { name: 'SEO Audit', who: [], prio: 'Low', pct: 25, time: '20 Dec 2026', status: 'Draft', health: 5, team: ['Sofia Lane'] },
+  { name: 'Mobile App Development', who: ['Emma Davis', 'Liam Carter'], prio: 'High', pct: 0, time: '-', status: 'Working', health: 5, team: ['Lucas Hart', 'Noah Kim', 'Sofia Lane'] },
 ];
 const HEADS: [string, number][] = [
   ['Project', 160],
@@ -225,7 +225,7 @@ function ProjectsList({ hot }: { hot: boolean }) {
       </At>
       {ROWS.map((r, i) => {
         const y = 281 + i * 44;
-        const dash = <span style={{ color: K.muted }}>—</span>;
+        const dash = <span style={{ color: K.muted }}>-</span>;
         const cell = (x: number, node: ReactNode) => (
           <At x={x} y={y} h={44} className="flex items-center text-[12.5px] whitespace-nowrap">
             {node}

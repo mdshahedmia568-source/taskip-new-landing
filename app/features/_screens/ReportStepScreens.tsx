@@ -108,7 +108,7 @@ function Owed() {
   return (
     <>
       <Tiles y={20} cols={2} items={[['Total Outstanding', '$12450']]} />
-      <Title y={118.5}>Aging Buckets — Invoice Count</Title>
+      <Title y={118.5}>Aging Buckets: Invoice Count</Title>
       <At x={20} y={150.5}>
         <Columns
           w={FULL}
@@ -130,7 +130,7 @@ function Owed() {
         return (
           <div key={age}>
             <Title y={top}>
-              {age} days — {rows.length} Invoices
+              {age} days: {rows.length} Invoices
             </Title>
             <At x={20} y={top + 32} w={FULL} className="overflow-hidden rounded-lg border" style={{ ...line, background: CARD }}>
               <div className="grid h-[36.5px] items-center border-b text-[11px] font-medium tracking-[.025em] uppercase" style={{ ...DUE, ...muted, background: K.soft }}>

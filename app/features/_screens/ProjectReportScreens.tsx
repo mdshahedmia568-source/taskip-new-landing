@@ -475,7 +475,7 @@ export function ProjectTimeScreen() {
 /* ── 7. The activity log ── */
 
 type Log = Event & { day: string };
-const ADDED: Task = { id: 'WR-8', t: 'Launch checklist', col: 0, date: '23 Dec → —', prio: 'Low', who: 'Noah Kim', status: 'To Do' };
+const ADDED: Task = { id: 'WR-8', t: 'Launch checklist', col: 0, date: '23 Dec', prio: 'Low', who: 'Noah Kim', status: 'To Do' };
 const LOGS: Log[] = [
   { day: 'Today', kind: 'move', text: "Task 'Launch checklist' priority changed from 'Low' to 'High'.", who: 'Noah Kim', when: 'just now', group: 'Task Operations' },
   { day: 'Today', kind: 'move', text: "Task 'Homepage design' status changed from 'In Progress' to 'Review'.", who: 'Noah Kim', when: '1 minute ago', group: 'Task Operations' },

@@ -478,7 +478,7 @@ export function QuoteManageScreen() {
                         </span>
                         <span className="flex items-center gap-[8px] text-[12.5px]" style={{ color: q.st === 'Viewed' ? '#6D28D9' : T.muted }}>
                           {q.seen && <Eye className="size-[14px] shrink-0" strokeWidth={1.9} />}
-                          <span className="truncate">{q.seen ?? '—'}</span>
+                          <span className="truncate">{q.seen ?? '-'}</span>
                           {q.follow && (
                             <span
                               data-t="remind"

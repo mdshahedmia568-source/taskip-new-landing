@@ -226,7 +226,7 @@ function Billing({ b }: { b: Bill }) {
       <Field x={34} y={195} w={459} l="Billable Rate (per hour)" v={b.rate} ph="Leave blank to inherit" />
       <Field x={509} y={195} w={459} l="Cost Rate (per hour)" v={b.cost} ph="Leave blank to inherit" focus={b.focus === 'cost'} t="cost" />
       <Field x={34} y={267} w={934} l="Contract value (USD)" v={b.contract} ph="Not set" focus={b.focus === 'contract'} t="contract" hint="What the client agreed to pay. It is compared with what is invoiced and paid, and is not the budget cap." />
-      <Field x={34} y={359} w={934} l="Billing Profile" v="None — use project rate only" kind="select" hint="Provides a default billable/cost rate when this project doesn't set its own." />
+      <Field x={34} y={359} w={934} l="Billing Profile" v="None, use project rate only" kind="select" hint="Provides a default billable/cost rate when this project doesn't set its own." />
       <At x={34} y={457} className="text-[14px] leading-5 font-medium whitespace-nowrap">
         Billable by default
         <span className="mt-0.5 block text-[12px] leading-[18px] font-normal" style={muted}>

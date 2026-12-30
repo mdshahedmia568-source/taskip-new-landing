@@ -324,7 +324,7 @@ function EntryRow({ e, fresh }: { e: Entry; fresh?: boolean }) {
         )}
       </span>
       <span className="absolute leading-tight" style={{ left: COL.amt, top: e.amt ? 5 : 11 }}>
-        <span className="block text-[12.5px] font-medium">{e.amt ? e.amt[0] : '—'}</span>
+        <span className="block text-[12.5px] font-medium">{e.amt ? e.amt[0] : '-'}</span>
         {e.amt && (
           <span className="block text-[10.5px]" style={{ color: K.muted }}>
             {e.amt[1]}
@@ -865,12 +865,12 @@ function Workload({ weeks }: { weeks: number }) {
                       </span>
                     </>
                   ) : (
-                    '–'
+                    '-'
                   )}
                 </span>
               ))}
               <span className="flex items-center px-2.5 text-[12px]" style={{ width: 100, color: '#A8A29E' }}>
-                –
+                -
               </span>
             </div>
           );
@@ -1115,10 +1115,10 @@ function TrackPopover({ p, sec, today }: { p: Pop; sec: number; today: number })
                     <Check size={10} strokeWidth={2.5} /> Assigned to me
                   </span>
                 </div>
-                <Field t="task" value={p.task ?? 'No task — track on the project'} ph="" open={p.taskOpen} filled />
+                <Field t="task" value={p.task ?? 'No task, track on the project'} ph="" open={p.taskOpen} filled />
                 {p.taskOpen && (
                   <ListCard search="Search tasks...">
-                    <Item t="t-none" title="No task — track on the project" checked={!p.task} hot={p.hotTask === 'none'} />
+                    <Item t="t-none" title="No task, track on the project" checked={!p.task} hot={p.hotTask === 'none'} />
                     {TASKS.map((n) => (
                       <Item key={n} t={`t-${n}`} title={n} hot={p.hotTask === n} checked={p.task === n} />
                     ))}

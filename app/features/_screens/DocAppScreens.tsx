@@ -458,7 +458,7 @@ function Editor({ d, y, busy }: { d: Doc; y: number; busy: boolean }) {
             </Li>
           ))}
           <H2 y={844}>Investment &amp; Pricing</H2>
-          <Para y={893}>Package: [Package Name] — $[Amount] / [billing period]</Para>
+          <Para y={893}>Package: [Package Name], $[Amount] / [billing period]</Para>
           <At x={0} y={958} w={894} h={1} style={{ background: K.line, opacity: 0.6 }} />
           <PageNo y={997} n={1} />
         </Sheet>

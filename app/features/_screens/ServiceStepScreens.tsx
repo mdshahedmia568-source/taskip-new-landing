@@ -849,7 +849,7 @@ function Checkout({ st }: { st: CoState }) {
     <div className="absolute inset-0 z-20 overflow-hidden" style={{ background: K.bg, animation: 'svc-fade .3s ease-out' }}>
       <div className="absolute inset-0" style={{ transform: `translateY(${-st.scroll}px)`, transition: `transform ${SCROLL_MS}ms ${EASE}` }}>
         <At x={312} y={32} w={643} className="rounded-xl border p-6" style={{ borderColor: K.line, boxShadow: INPUT_SHADOW }}>
-          <div className="text-[14px] leading-5 font-medium">Hello there! Great choice — let&apos;s move forward and finalize your order.</div>
+          <div className="text-[14px] leading-5 font-medium">Hello there! Great choice, let&apos;s move forward and finalize your order.</div>
           <div className="mt-4 flex h-[114px] items-center gap-4 rounded-lg border px-4" style={{ background: K.soft, borderColor: K.line }}>
             <span className="relative h-20 w-20 overflow-hidden rounded-md">
               <Cover art="web" />
