@@ -442,6 +442,10 @@ export const LANGUAGES = {
     { name: 'Finland', flag: 'finland' },
     { name: 'Portugal', flag: 'portugal' },
     { name: 'England', flag: 'england' },
+    { name: 'France', flag: 'france' },
+    { name: 'Italy', flag: 'italy' },
+    { name: 'China', flag: 'china' },
+    { name: 'Bangladesh', flag: 'bangladesh' },
   ],
   request: 'Request',
 };

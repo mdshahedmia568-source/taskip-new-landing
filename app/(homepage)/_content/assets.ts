@@ -119,6 +119,10 @@ export const ASSETS = {
       germany: '/images/home/languages/flag-germany.png',
       england: '/images/home/languages/flag-england.png',
       spain: '/images/home/languages/flag-spain.png',
+      france: '/images/home/languages/flag-france.svg',
+      italy: '/images/home/languages/flag-italy.svg',
+      china: '/images/home/languages/flag-china.svg',
+      bangladesh: '/images/home/languages/flag-bangladesh.svg',
     },
   },
   download: {

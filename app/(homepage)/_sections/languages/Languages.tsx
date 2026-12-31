@@ -9,7 +9,7 @@ import LanguagesGlobe from './LanguagesGlobe';
 
 const F = ASSETS.languages.flags;
 
-/** "We support 13+ languages": animated dot globe with the heading floating over it, then the country list. */
+/** "We support 13+ languages": animated dot globe with the heading floating over it, then the country list, 13 countries and the Request button in two rows of 7 on desktop. */
 export default function Languages() {
   return (
     <section className="pt-16 xl:pt-[140px]">
@@ -24,13 +24,13 @@ export default function Languages() {
           </Reveal>
         </div>
 
-        <ul className="mx-auto mt-10 grid max-w-[1008px] grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 xl:mt-[72px] xl:grid-cols-5 xl:gap-y-14 wide:grid-cols-[193px_211px_258px_225px_auto] wide:gap-x-0">
+        <ul className="mx-auto mt-10 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:mt-[72px] xl:grid-cols-[repeat(7,auto)] xl:justify-between xl:gap-x-4 xl:gap-y-14">
           {LANGUAGES.countries.map((c) => (
             <li key={c.name} className="flex items-center gap-3">
-              <span className="relative size-10 shrink-0 overflow-hidden rounded-full border border-home-line sm:size-12">
+              <span className="relative size-10 shrink-0 overflow-hidden rounded-full border border-home-line sm:size-12 xl:size-10 wide:size-12">
                 <Image src={F[c.flag as keyof typeof F]} alt="" width={96} height={96} className="size-full object-cover" />
               </span>
-              <span className="text-[20px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[26px]">{c.name}</span>
+              <span className="text-[20px] leading-[1.15] tracking-[-0.02em] text-black sm:text-[26px] xl:text-[20px] wide:text-[24px]">{c.name}</span>
             </li>
           ))}
           <li className="flex items-center">
