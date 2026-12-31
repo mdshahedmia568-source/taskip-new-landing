@@ -54,7 +54,8 @@ export default function CtaWaves() {
           WebkitMaskImage: 'radial-gradient(60% 75% at 68% 50%, #000, transparent)',
         }}
       />
-      <svg className="absolute inset-0 size-full" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" fill="none">
+      {/* The ribbon fades down behind the copy (left on desktop, top when stacked) so the text reads clearly */}
+      <svg className="absolute inset-0 size-full [mask-image:linear-gradient(180deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_45%,#000_65%)] xl:[mask-image:linear-gradient(90deg,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.18)_30%,#000_50%)]" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" fill="none">
         <defs>
           <linearGradient id="cta-strand" x1="0" y1={H} x2={W} y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#00B289" stopOpacity="0.15" />

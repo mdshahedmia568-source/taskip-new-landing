@@ -28,7 +28,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 function CtaBand() {
   const c = FOOTER.cta;
   return (
-    <div className="relative overflow-hidden bg-[#03140F] xl:h-[458px]">
+    <div className="relative overflow-hidden rounded-xl bg-[#03140F] xl:h-[458px]">
       <CtaWaves />
       <div className="relative flex flex-col gap-12 px-6 py-12 sm:px-10 sm:py-14 xl:h-full xl:flex-row xl:items-center xl:gap-10 xl:py-0 xl:pr-10 xl:pl-12 wide:gap-16 wide:pl-16">
         <div className="flex max-w-[440px] flex-col gap-6 xl:w-[400px] xl:shrink-0 wide:w-[440px]">
