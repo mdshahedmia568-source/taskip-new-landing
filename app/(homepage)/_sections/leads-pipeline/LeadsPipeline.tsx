@@ -55,9 +55,10 @@ export default function LeadsPipeline() {
                   ))}
                 </CardText>
               </div>
-              {/* The live app's Deals board, the same screen as on the Sales Pipeline page */}
+              {/* The live app's Deals board, the same screen as on the Sales Pipeline page. On desktop it is sized
+                  by height to fill the card down to its bottom padding and runs off the right edge. */}
               <div
-                className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-[#F9F8F6] shadow-[0_4px_22px_rgba(0,0,0,0.1)] xl:absolute xl:top-[154px] xl:left-8 xl:mt-0 xl:w-[calc(100%-64px)] xl:max-w-[472px]"
+                className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-[#F9F8F6] shadow-[0_4px_22px_rgba(0,0,0,0.1)] xl:absolute xl:top-[154px] xl:left-8 xl:mt-0 xl:h-[376px] xl:w-auto xl:max-w-none"
                 style={{ aspectRatio: String(screenRatio('deals')) }}
               >
                 <Screen id="deals" />
