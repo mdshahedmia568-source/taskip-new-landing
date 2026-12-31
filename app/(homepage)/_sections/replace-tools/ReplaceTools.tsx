@@ -7,6 +7,7 @@ import { ASSETS } from '../../_content/assets';
 import { LINKS, REPLACE } from '../../_content/home';
 
 const R = ASSETS.replace;
+const G = { teal: ASSETS.leads.glowRight, orange: ASSETS.leads.glowLeft };
 
 function IconBox({ src, size = 24 }: { src: string; size?: number }) {
   return (
@@ -60,13 +61,18 @@ function OthersCard() {
   );
 }
 
-/** Right card: everything included in Taskip, on a textured green frame. */
+/** Right card: everything included in Taskip, a white card with a soft teal and orange glow behind it
+    (the same glow as the leads section). */
 function TaskipCard() {
   const p = REPLACE.price;
   return (
-    <div className="relative w-full overflow-hidden rounded-[32px] p-3 sm:p-6 xl:h-[871px] xl:w-[534px] xl:shrink-0">
-      <Image src={R.cardBg} alt="" fill sizes="(min-width: 1024px) 534px, 100vw" className="object-cover" />
-      <div className="relative flex flex-col items-center gap-6 rounded-[20px] bg-white px-3 py-6 sm:px-8 xl:h-[823px]">
+    <div className="relative w-full xl:h-[871px] xl:w-[534px] xl:shrink-0">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* Teal on the top left, orange mirrored onto the top right */}
+        <Image src={G.teal} alt="" width={686} height={547} className="absolute max-w-none" style={{ left: '-4%', top: '-3.5%', width: '58%', height: '60%' }} />
+        <Image src={G.orange} alt="" width={686} height={547} className="absolute max-w-none -scale-x-100" style={{ left: '46%', top: '-3.5%', width: '58%', height: '60%' }} />
+      </div>
+      <div className="relative flex flex-col items-center gap-6 rounded-[32px] bg-white px-6 py-9 shadow-[0_4px_22px_rgba(0,0,0,0.1)] sm:px-14 sm:py-12 xl:h-full">
         <Image src="/logo.svg" alt="Taskip" width={131} height={40} className="h-10 w-auto" />
         <div className="flex w-full flex-col gap-[18px]">
           <ul className="grid grid-cols-2 gap-2">
