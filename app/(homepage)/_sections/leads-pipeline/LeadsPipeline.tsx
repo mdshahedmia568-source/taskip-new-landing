@@ -5,8 +5,8 @@ import SectionHeading from '../../_ui/SectionHeading';
 import Reveal from '../../_ui/Reveal';
 import { ASSETS } from '../../_content/assets';
 import { LEADS, LINKS } from '../../_content/home';
-import CreateLeadScreen from './screens/CreateLeadScreen';
-import PipelineScreen from './screens/PipelineScreen';
+import Screen from '../../../features/_screens/Screen';
+import { screenRatio } from '../../../features/_screens/meta';
 import LeadTimelineScreen from './screens/LeadTimelineScreen';
 
 const A = ASSETS.leads;
@@ -39,8 +39,9 @@ export default function LeadsPipeline() {
               <CardText title={LEADS.capture.title}>
                 <p>{LEADS.capture.text}</p>
               </CardText>
-              <div className="w-full max-w-[624px] overflow-hidden rounded-2xl [filter:drop-shadow(0_4px_11px_rgba(0,0,0,0.1))]">
-                <CreateLeadScreen />
+              {/* The live app's Contacts page, the same screen as on the Lead Management page */}
+              <div className="w-full max-w-[624px] overflow-hidden rounded-2xl bg-[#F9F8F6] [filter:drop-shadow(0_4px_11px_rgba(0,0,0,0.1))]" style={{ aspectRatio: String(screenRatio('leadCapture')) }}>
+                <Screen id="leadCapture" />
               </div>
             </Reveal>
 
@@ -54,10 +55,12 @@ export default function LeadsPipeline() {
                   ))}
                 </CardText>
               </div>
-              <div className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-white shadow-[0_4px_22px_rgba(0,0,0,0.1)] xl:absolute xl:top-[154px] xl:left-8 xl:mt-0 xl:w-[calc(100%-64px)] xl:max-w-[472px] wide:h-[373px]">
-                <div className="w-[102.12%] max-w-none">
-                  <PipelineScreen />
-                </div>
+              {/* The live app's Deals board, the same screen as on the Sales Pipeline page */}
+              <div
+                className="relative mt-6 w-full max-w-[472px] overflow-hidden rounded-2xl bg-[#F9F8F6] shadow-[0_4px_22px_rgba(0,0,0,0.1)] xl:absolute xl:top-[154px] xl:left-8 xl:mt-0 xl:w-[calc(100%-64px)] xl:max-w-[472px]"
+                style={{ aspectRatio: String(screenRatio('deals')) }}
+              >
+                <Screen id="deals" />
               </div>
             </Reveal>
           </div>
