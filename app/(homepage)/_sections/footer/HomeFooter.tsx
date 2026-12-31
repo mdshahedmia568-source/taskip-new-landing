@@ -22,16 +22,17 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Closing call to action band with the dashboard shot. */
+/** Closing call to action band with the dashboard shot, on white with a soft teal glow in the top left
+    corner and an orange one in the top right (the colours of the leads and Replace Tools glows). */
+const CTA_GLOW = [
+  'radial-gradient(38% 75% at 0% 0%, rgba(0,169,127,0.32), rgba(0,169,127,0) 100%)',
+  'radial-gradient(38% 75% at 100% 0%, rgba(255,170,98,0.45), rgba(255,170,98,0) 100%)',
+].join(', ');
+
 function CtaBand() {
   const c = FOOTER.cta;
   return (
-    <div className="relative overflow-hidden bg-white xl:h-[458px]">
-      <div className="absolute inset-0 overflow-hidden">
-        <span className="absolute inset-x-0" style={{ height: '158.95%', top: '-13.32%' }}>
-          <Image src={F.ctaBackground} alt="" fill sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover object-top" />
-        </span>
-      </div>
+    <div className="relative overflow-hidden bg-white xl:h-[458px]" style={{ backgroundImage: CTA_GLOW }}>
       <div className="relative flex flex-col gap-10 p-6 sm:p-10 xl:absolute xl:inset-0 xl:block xl:p-0">
         <div className="flex max-w-[309px] flex-col gap-6 xl:absolute xl:max-wide:max-w-[264px] xl:top-[calc(50%+50.5px)] xl:left-12 xl:-translate-y-1/2">
           <div className="flex flex-col gap-3 text-home-800">
