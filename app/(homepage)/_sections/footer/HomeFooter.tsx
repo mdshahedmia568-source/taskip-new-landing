@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Container, HRule } from '../../_ui/layout';
 import PillButton from '../../_ui/PillButton';
 import { DashboardStill } from '../../_mockups/app/Stills';
+import CtaWaves from './CtaWaves';
 import { ASSETS } from '../../_content/assets';
 import { FOOTER, LINKS } from '../../_content/home';
 
@@ -22,31 +23,27 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Closing call to action band with the dashboard shot. */
+/** Closing call to action band with the dashboard shot, on a dark field with a ribbon of teal strands. */
 function CtaBand() {
   const c = FOOTER.cta;
   return (
-    <div className="relative overflow-hidden bg-white xl:h-[458px]">
-      <div className="absolute inset-0 overflow-hidden">
-        <span className="absolute inset-x-0" style={{ height: '158.95%', top: '-13.32%' }}>
-          <Image src={F.ctaBackground} alt="" fill sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover object-top" />
-        </span>
-      </div>
+    <div className="relative overflow-hidden bg-[#03140F] xl:h-[458px]">
+      <CtaWaves />
       <div className="relative flex flex-col gap-10 p-6 sm:p-10 xl:absolute xl:inset-0 xl:block xl:p-0">
         <div className="flex max-w-[309px] flex-col gap-6 xl:absolute xl:max-wide:max-w-[264px] xl:top-[calc(50%+50.5px)] xl:left-12 xl:-translate-y-1/2">
-          <div className="flex flex-col gap-3 text-home-800">
+          <div className="flex flex-col gap-3 text-white">
             <h2 className="text-[20px] leading-[1.15] font-medium">
               {c.titleLines[0]}
               <br />
               {c.titleLines[1]}
             </h2>
-            <p className="text-[14px] leading-[1.4]">{c.text}</p>
+            <p className="text-[14px] leading-[1.4] text-white/70">{c.text}</p>
           </div>
           <PillButton href={LINKS.register} arrow external className="self-start">
             {c.button}
           </PillButton>
         </div>
-        <div className="relative aspect-[944/439] w-full overflow-hidden rounded-xl xl:absolute xl:top-[60px] xl:left-[340px] xl:w-[944px] wide:left-[409px]">
+        <div className="relative aspect-[944/439] w-full overflow-hidden rounded-xl shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_24px_60px_rgba(0,0,0,0.45)] xl:absolute xl:top-[60px] xl:left-[340px] xl:w-[944px] wide:left-[409px]">
           <div role="img" aria-label="Taskip dashboard overview" className="absolute inset-0">
             <DashboardStill h={670} />
           </div>
