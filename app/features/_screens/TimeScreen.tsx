@@ -169,7 +169,7 @@ export default function TimeScreen({ tab = 'My Time', w = 1200, h = 800 }: { tab
                   </span>
                   <span className="w-[140px] tabular-nums">{e.time}</span>
                   <span className="w-[140px]">
-                    {e.bill ? <Chip bg="var(--app-pri-soft, #EAF1FE)" color={T.blueText}>Billable</Chip> : <Chip>Non-billable</Chip>}
+                    {e.bill ? <Chip bg="var(--app-pri-soft, #EAF1FE)" color={T.blueText}>Billable</Chip> : <Chip>Nonbillable</Chip>}
                   </span>
                   <span className="ml-auto font-medium tabular-nums">{e.rate}</span>
                 </div>

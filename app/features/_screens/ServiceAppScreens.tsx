@@ -129,16 +129,16 @@ export type Pkg = { name: string; price: number; desc: string; days: number; rev
 type Art = 'web' | 'brand' | 'writing' | 'app';
 export type Service = { id: string; name: string; desc: string; art: Art; pkgs: Pkg[] };
 
-const COMMON = ['Mobile responsive design', 'Contact form integration', 'Custom animations', 'E-commerce functionality'];
+const COMMON = ['Mobile responsive design', 'Contact form integration', 'Custom animations', 'Ecommerce functionality'];
 export const WEB: Service = {
   id: 'web',
   name: 'Web Design',
   art: 'web',
-  desc: 'A complete website design service template with three tiers, covering everything from a landing page to a full multi-page business site.',
+  desc: 'A complete website design service template with three tiers, covering everything from a landing page to a full multipage business site.',
   pkgs: [
-    { name: 'Starter', price: 299, desc: 'Perfect for small businesses needing a clean, professional online presence.', days: 7, rev: 2, items: ['1-page landing site', ...COMMON] },
-    { name: 'Business', price: 599, desc: 'A multi-page site with a polished design suited for growing businesses.', days: 14, rev: 4, items: ['Up to 5 pages', ...COMMON] },
-    { name: 'Premium', price: 1199, desc: 'A full-featured website with advanced design, animations, and e-commerce ready.', days: 21, rev: 6, items: ['Up to 10 pages', ...COMMON] },
+    { name: 'Starter', price: 299, desc: 'Perfect for small businesses needing a clean, professional online presence.', days: 7, rev: 2, items: ['1 page landing site', ...COMMON] },
+    { name: 'Business', price: 599, desc: 'A multipage site with a polished design suited for growing businesses.', days: 14, rev: 4, items: ['Up to 5 pages', ...COMMON] },
+    { name: 'Premium', price: 1199, desc: 'A full featured website with advanced design, animations, and ecommerce ready.', days: 21, rev: 6, items: ['Up to 10 pages', ...COMMON] },
   ],
 };
 const price = (name: string, n: number): Pkg => ({ name, price: n, desc: '', days: 7, rev: 2, items: [] });
@@ -155,7 +155,7 @@ const CATALOG: Service[] = [
     id: 'app',
     name: 'App Development',
     art: 'app',
-    desc: 'Custom mobile application development for iOS and Android, from MVP to full enterprise-grade apps.',
+    desc: 'Custom mobile application development for iOS and Android, from MVP to full enterprise grade apps.',
     pkgs: [price('Starter', 2499), price('Business', 4999), price('Premium', 9999)],
   },
 ];
@@ -545,7 +545,7 @@ function CatalogPage({ services, grid, hot }: { services: Service[]; grid: boole
               </div>
               <div className="px-4">
                 <div className="mt-[14px] text-[12px] leading-[18px]" style={{ color: K.muted }}>
-                  One-Time
+                  One Time
                 </div>
                 <div className="mt-2 text-[14px] leading-5 font-semibold">{s.name}</div>
                 <div className="mt-2 line-clamp-2 h-10 text-[13px] leading-5" style={{ color: K.muted }}>
@@ -594,7 +594,7 @@ function CatalogPage({ services, grid, hot }: { services: Service[]; grid: boole
                   N/A
                 </At>
                 <At x={791} y={y + 16} className="text-[14px] leading-5">
-                  One-Time
+                  One Time
                 </At>
                 <At x={932} y={y + 15}>
                   <PriceChips pkgs={s.pkgs} />
@@ -733,7 +733,7 @@ export type Extra = { type?: string; typeOpen?: boolean; portOpen?: boolean; por
 
 /** `saved` draws the service's own page (tabs, public link); otherwise it is the Create form. */
 export function ServicePage({ f, art, saved, demo, scroll, press, x = {} }: { f: Form; art: Art; saved: boolean; demo: boolean; scroll: number; press: string | null; x?: Extra }) {
-  const type = x.type ?? 'One-Time';
+  const type = x.type ?? 'One Time';
   const port = x.port ?? [];
   const top = saved ? 272 : 229;
   const stick = Math.min(scroll, top - 109);
@@ -750,7 +750,7 @@ export function ServicePage({ f, art, saved, demo, scroll, press, x = {} }: { f:
   const steps: [string, string, boolean][] = [
     ['basics', 'Basics', Boolean(f.name && f.desc)],
     ['packages', 'Service Packages', f.pkgs.length > 0],
-    ['addons', 'Add-ons', false],
+    ['addons', 'Addons', false],
     ['delivery', 'Delivery and Automation', saved],
     ['portfolio', 'Portfolio', port.length > 0],
     ['faqs', 'FAQs', demo],
@@ -839,7 +839,7 @@ export function ServicePage({ f, art, saved, demo, scroll, press, x = {} }: { f:
               </div>
               {x.typeOpen && (
                 <div className="absolute right-0 left-0 z-10 rounded-md border bg-white p-1 text-[14px]" style={{ top: 68, borderColor: K.line, boxShadow: '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1)', animation: 'svc-pop .15s ease-out' }}>
-                  {['One-Time', 'Subscription'].map((o) => (
+                  {['One Time', 'Subscription'].map((o) => (
                     <div key={o} data-t={`type-${o}`} className="flex h-8 items-center gap-2 rounded px-2" style={{ background: o === type ? '#EEECE8' : undefined }}>
                       <Check size={16} strokeWidth={1.75} style={{ opacity: o === type ? 1 : 0 }} />
                       {o}
@@ -936,16 +936,16 @@ export function ServicePage({ f, art, saved, demo, scroll, press, x = {} }: { f:
 
         <Section
           id="addons"
-          title="Add-ons"
-          sub="Select add-ons available for this service"
+          title="Addons"
+          sub="Select addons available for this service"
           right={
             <span className="text-[14px] leading-5 font-medium" style={{ color: K.priInk }}>
-              Manage Add-ons
+              Manage Addons
             </span>
           }
         >
           <div className="mt-4 text-[14px] leading-5" style={{ color: K.muted }}>
-            No global add-ons available. Create them in Settings → Addon Settings.
+            No global addons available. Create them in Settings → Addon Settings.
           </div>
         </Section>
 
@@ -1135,7 +1135,7 @@ function Choose({ hot }: { hot: boolean }) {
       {(
         [
           [Pencil, 'Start from Scratch', 'Build your service your own way', 'scratch'],
-          [LayoutTemplate, 'Use a Template', 'Start with a pre-built structure', 'template'],
+          [LayoutTemplate, 'Use a Template', 'Start with a prebuilt structure', 'template'],
         ] as [IconT, string, string, string][]
       ).map(([I, l, d, t], i) => (
         <div key={t} data-t={t} className="absolute flex flex-col items-center rounded-lg border px-5 text-center transition-colors duration-200" style={{ left: 24 + i * 221, top: 90, width: 209, height: 162, borderColor: hot && !i ? K.pri : K.line }}>

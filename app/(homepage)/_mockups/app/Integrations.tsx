@@ -30,7 +30,7 @@ const APPS: { n: string; d: string; logo: ReactNode; on?: string }[] = [
   { n: 'Google Meet Integration', d: 'Create Meet links for every booking', logo: <Tile bg="#E6F4EA"><Video className="size-[18px]" style={{ color: '#188038' }} strokeWidth={2} /></Tile>, on: 'Connected' },
   { n: 'Xero', d: 'Push invoices and payments to Xero', logo: <Tile bg="#E1F5FB"><span className="text-[15px] font-bold" style={{ color: '#13B5EA' }}>x</span></Tile> },
   { n: 'Zoom Integration', d: 'Meeting links for calls and demos', logo: <Tile bg="#E8F0FE"><Video className="size-[18px]" style={{ color: '#2D8CFF' }} strokeWidth={2} /></Tile> },
-  { n: 'Twilio SMS', d: 'Text reminders and two-way SMS', logo: <Tile bg="#FDE8EA"><Phone className="size-[17px]" style={{ color: '#F22F46' }} strokeWidth={2} /></Tile> },
+  { n: 'Twilio SMS', d: 'Text reminders and two way SMS', logo: <Tile bg="#FDE8EA"><Phone className="size-[17px]" style={{ color: '#F22F46' }} strokeWidth={2} /></Tile> },
   { n: 'Google Drive', d: 'Attach and share Drive files in projects', logo: <Tile bg="#FEF7E0"><HardDrive className="size-[17px]" style={{ color: '#E37400' }} strokeWidth={2} /></Tile> },
 ];
 

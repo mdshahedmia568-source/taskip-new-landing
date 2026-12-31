@@ -115,7 +115,7 @@ async function openSection(s: Script, root: HTMLElement | null, setCur: (c: Curs
 
 /* ── 1. Tiered packages ── */
 
-const PREMIUM = { ...WEB.pkgs[2], items: ['Up to 10 pages', 'Mobile responsive design', 'E-commerce functionality'] };
+const PREMIUM = { ...WEB.pkgs[2], items: ['Up to 10 pages', 'Mobile responsive design', 'Ecommerce functionality'] };
 const TWO: Service = { ...WEB, pkgs: WEB.pkgs.slice(0, 2) };
 const THREE: Service = { ...WEB, pkgs: [...TWO.pkgs, PREMIUM] };
 
@@ -142,7 +142,7 @@ export function ServicePackagesScreen() {
       await click('type', 700);
       set({ x: { typeOpen: true } });
       await s.wait(1200);
-      await click('type-One-Time', 450);
+      await click('type-One Time', 450);
       set({ x: {} });
       await s.wait(400);
 
@@ -322,7 +322,7 @@ function OrdersPage({ orders, fresh, menu, hot }: { orders: Order[]; fresh?: boo
                 {o.client}
               </>,
             )}
-            {cell(790, 'One-Time')}
+            {cell(790, 'One Time')}
             {cell(
               904,
               <Chip bg={K.okBg} color={K.ok} h={24}>
@@ -945,7 +945,7 @@ function Checkout({ st }: { st: CoState }) {
 
         <At x={978} y={32} w={309} h={369} className="rounded-xl p-6" style={{ background: K.soft }}>
           <div className="mb-4 text-[14px] leading-5 font-medium">Order Summary</div>
-          {row('Service Type', 'One-Time')}
+          {row('Service Type', 'One Time')}
           {row(
             'Quantity',
             <span className="flex h-[34px] items-center rounded-md border" style={{ background: K.bg, borderColor: K.line }}>

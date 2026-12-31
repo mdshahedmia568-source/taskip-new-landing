@@ -297,7 +297,7 @@ const WHOLE: Sum = {
     ['Draft', 2],
     ['Archived', 3],
     ['Completion Rate', '38%'],
-    ['On-Time Rate', '91%'],
+    ['On Time Rate', '91%'],
   ],
   ring: [9, 10, 2, 3, 2],
   tasks: [
@@ -340,7 +340,7 @@ const ONE: Sum = {
     ['Draft', 1],
     ['Archived', 0],
     ['Completion Rate', '40%'],
-    ['On-Time Rate', '100%'],
+    ['On Time Rate', '100%'],
   ],
   ring: [2, 2, 1, 0, 0],
   tasks: [

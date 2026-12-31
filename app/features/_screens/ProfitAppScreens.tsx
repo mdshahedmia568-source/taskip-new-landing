@@ -94,7 +94,7 @@ function Filters({ v }: { v: View }) {
           {v.type ?? 'All billing types'}
           <ChevronDown size={16} strokeWidth={2} style={{ opacity: 0.5 }} />
         </span>
-        {v.menu === 'type' && <Menu t="b" items={['All billing types', 'Hourly', 'Fixed price', 'Retainer', 'Non-billable', 'Internal']} value={v.type ?? 'All billing types'} hot={v.hot} />}
+        {v.menu === 'type' && <Menu t="b" items={['All billing types', 'Hourly', 'Fixed price', 'Retainer', 'Nonbillable', 'Internal']} value={v.type ?? 'All billing types'} hot={v.hot} />}
       </span>
       <span className={`${box} gap-3`} style={white}>
         All currencies

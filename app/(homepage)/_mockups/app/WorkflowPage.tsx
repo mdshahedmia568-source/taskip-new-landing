@@ -206,7 +206,7 @@ export default function WorkflowPage({ s }: { s: FlowState }) {
             </span>
           </p>
           {[
-            ['Re-entry', 'Never, a contact enters once'],
+            ['Reentry', 'Never, a contact enters once'],
             ['Goal', 'Kickoff call booked'],
             ['Respect DND', 'Yes'],
             ['Sending window', 'Weekdays, 9 AM – 5 PM'],

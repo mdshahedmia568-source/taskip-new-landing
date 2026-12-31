@@ -6,9 +6,9 @@ import './globals.css';
    re-rendered at most once an hour instead of being frozen at build time. */
 export const revalidate = 3600;
 
-const TITLE = 'AI-First Client Portal Software for Agencies | Taskip';
+const TITLE = 'AI First Client Portal Software for Agencies | Taskip';
 const DESCRIPTION =
-  'Taskip is the AI-first client portal for agencies. Manage clients, projects, invoicing & support with a built-in AI agent and MCP server. Try free.';
+  'Taskip is the AI first client portal for agencies. Manage clients, projects, invoicing & support with a built-in AI agent and MCP server. Try free.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://taskip.net'),
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: '/images/taskip-og-meta-image.png',
         width: 2506,
         height: 1294,
-        alt: 'Taskip homepage: AI-First Client Portal Software for Agencies',
+        alt: 'Taskip homepage: AI First Client Portal Software for Agencies',
       },
     ],
   },

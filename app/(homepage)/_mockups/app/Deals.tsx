@@ -23,7 +23,7 @@ export const DEALS: Deal[] = [
   { id: 'seo', title: 'SEO retainer', who: 'Fieldstone · Irene Kovac', amount: 7200, owner: { l: 'E', bg: '#EDE7FE', fg: '#6D28D9' } },
   { id: 'web', title: 'Website redesign', who: 'Maya Collins', person: true, amount: 12000, mail: true, owner: { l: 'N', bg: '#E0EBFF', fg: '#1D4ED8' } },
   { id: 'app', title: 'Mobile app MVP', who: 'Orbit Systems · Kai Anderson', amount: 18500, owner: { l: 'R', bg: '#DBF7E8', fg: '#15803D' } },
-  { id: 'shop', title: 'E-commerce build', who: 'Meadowlane · Olivia Brooks', amount: 9800, mail: true, owner: { l: 'E', bg: '#EDE7FE', fg: '#6D28D9' } },
+  { id: 'shop', title: 'Ecommerce build', who: 'Meadowlane · Olivia Brooks', amount: 9800, mail: true, owner: { l: 'E', bg: '#EDE7FE', fg: '#6D28D9' } },
   { id: 'care', title: 'Annual support plan', who: 'Peak Advisory · Lina Haddad', amount: 6000, owner: { l: 'N', bg: '#E0EBFF', fg: '#1D4ED8' } },
   { id: 'land', title: 'Landing page sprint', who: 'Juniper Works · Tara Mitchell', amount: 2400, owner: { l: 'R', bg: '#DBF7E8', fg: '#15803D' } },
 ];

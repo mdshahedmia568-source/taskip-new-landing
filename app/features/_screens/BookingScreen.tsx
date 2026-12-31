@@ -14,7 +14,7 @@ import { AppShell, Avatar, Btn, Chip, T, Toast, UTabs } from '../../(homepage)/_
 const BOOKINGS = [
   { title: 'Discovery call', who: 'Maya Collins', l: 'M', bg: '#FFE9E4', fg: '#C2410C', date: 'Tue, Dec 22', time: '10:00 – 10:30 AM', tz: 'America/New_York', where: 'Google Meet' },
   { title: 'Website review', who: 'Daniel Kim', l: 'D', bg: '#FEF3C7', fg: '#B45309', date: 'Wed, Dec 23', time: '2:00 – 3:00 PM', tz: 'Europe/London', where: 'Zoom' },
-  { title: 'Monthly check-in', who: 'Lina Haddad', l: 'L', bg: '#F3E8FF', fg: '#7E22CE', date: 'Thu, Dec 24', time: '9:30 – 10:00 AM', tz: 'Asia/Dubai', where: 'Google Meet' },
+  { title: 'Monthly check in', who: 'Lina Haddad', l: 'L', bg: '#F3E8FF', fg: '#7E22CE', date: 'Thu, Dec 24', time: '9:30 – 10:00 AM', tz: 'Asia/Dubai', where: 'Google Meet' },
 ];
 const NEW = { title: 'Strategy session', who: 'Olivia Brooks', l: 'O', bg: '#E0F2FE', fg: '#0369A1', date: 'Mon, Dec 21', time: '4:00 – 4:45 PM', tz: 'America/Toronto', where: 'Google Meet' };
 

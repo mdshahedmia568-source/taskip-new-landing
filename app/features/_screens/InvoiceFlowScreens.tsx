@@ -490,7 +490,7 @@ export function InvoicePublishScreen() {
                     </Btn>
                   </div>
                   <div className="mt-[14px] flex flex-col gap-[8px] text-[12.5px]" style={{ color: T.text }}>
-                    {['Clients open, review and pay from the link', 'No login needed to view or pay', 'No PDF attachments, no back-and-forth'].map((l) => (
+                    {['Clients open, review and pay from the link', 'No login needed to view or pay', 'No PDF attachments, no back and forth'].map((l) => (
                       <p key={l} className="flex items-center gap-[8px]">
                         <span className="flex size-[16px] items-center justify-center rounded-full" style={{ background: T.blueSoft, color: T.blue }}>
                           <Check className="size-[10px]" strokeWidth={3} />
@@ -947,7 +947,7 @@ export function InvoicePaymentsScreen() {
                           <span className="flex size-[15px] items-center justify-center rounded-[4px]" style={{ background: T.blueHi }}>
                             <Check className="size-[10px] text-white" strokeWidth={3} />
                           </span>
-                          Auto-send to the client on each cycle
+                          Auto send to the client on each cycle
                         </p>
                       </div>
                     </Expand>
@@ -1150,7 +1150,7 @@ export function InvoiceGatewaysScreen() {
                   {s.paying ? 'Processing…' : gw ? payLabel : `Pay ${money(TOTAL)}`}
                 </span>
                 <p className="mt-[8px] flex items-center justify-center gap-[6px] text-[11.5px]" style={{ color: T.muted }}>
-                  <Lock className="size-[11px]" strokeWidth={2} /> Secure, PCI-compliant checkout
+                  <Lock className="size-[11px]" strokeWidth={2} /> Secure, PCI compliant checkout
                 </p>
               </div>
 
@@ -1348,7 +1348,7 @@ export function InvoiceTemplatesScreen() {
                 </div>
                 <p className="mt-[14px] flex items-center gap-[8px] rounded-[8px] px-[12px] py-[9px] text-[12.5px]" style={{ background: T.blueSoft, color: T.blueText }}>
                   <CheckCircle2 className="size-[14px] shrink-0" strokeWidth={2} />
-                  Line items, client and totals stay as they are. Nothing to re-enter.
+                  Line items, client and totals stay as they are. Nothing to reenter.
                 </p>
               </div>
             </div>

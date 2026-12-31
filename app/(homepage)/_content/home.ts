@@ -41,13 +41,13 @@ const FEATURE_MENU: Record<string, { desc: string; icon: LucideIcon }> = {
   'quotation-software': { desc: 'Branded quotes that convert to invoices', icon: FileText },
   'time-tracking': { desc: 'Timers, timesheets and billing sync', icon: Timer },
   'service-catalog': { desc: 'Package and sell your services', icon: Package },
-  'client-portal': { desc: 'A white-label home for your clients', icon: LayoutDashboard },
+  'client-portal': { desc: 'A white label home for your clients', icon: LayoutDashboard },
   'team-management': { desc: 'Roles, access and team workload', icon: Users },
   'project-management': { desc: 'Tasks, boards and milestones', icon: FolderKanban },
-  'e-signatures': { desc: 'Contracts with built-in e-signatures', icon: PenLine },
+  'e-signatures': { desc: 'Contracts with built in eSignatures', icon: PenLine },
   'form-builder': { desc: 'Intake and onboarding forms', icon: ClipboardList },
   'project-profitability': { desc: 'See the margin on every project', icon: PiggyBank },
-  'project-budget-approval': { desc: 'Get client sign-off on budgets', icon: BadgeCheck },
+  'project-budget-approval': { desc: 'Get client sign off on budgets', icon: BadgeCheck },
   whatsapp: { desc: 'A shared WhatsApp inbox for your team', icon: MessageCircle },
   'email-management': { desc: 'Client emails in one shared inbox', icon: Mail },
   'team-chat': { desc: 'Channels and threads for every project', icon: MessagesSquare },
@@ -135,7 +135,7 @@ export const NAV: NavItem[] = [
         heading: 'Explore',
         links: [
           { label: 'Integrations', href: '/integrations/', desc: 'Connect the tools you already use', icon: Puzzle },
-          { label: 'Templates', href: '/templates/', desc: 'Ready-made workflows and documents', icon: LayoutTemplate },
+          { label: 'Templates', href: '/templates/', desc: 'Ready made workflows and documents', icon: LayoutTemplate },
           { label: 'Free Tools', href: '/tools/', desc: 'Free generators and calculators', icon: Wrench },
           { label: 'Download Apps', href: '/download/', desc: 'Desktop and mobile apps', icon: Download },
         ],
@@ -161,7 +161,7 @@ export const NAV: NavItem[] = [
 export const HERO = {
   titleLines: ['Run Your Entire Agency', 'by Asking'],
   badge: '“do it”',
-  sub: 'Replace 8+ disconnected tools with one AI-first, white-label workspace. Taskip keeps your clients, projects, proposals, invoices, and support connected in one place, with client portal software your clients log in to.',
+  sub: 'Replace 8+ disconnected tools with one AI first, white label workspace. Taskip keeps your clients, projects, proposals, invoices, and support connected in one place, with client portal software your clients log in to.',
   primaryCta: 'Try Taskip for free',
   secondaryCta: 'Book a demo call',
   g2: { score: '4.9/5', label: 'reviews on G2' },
@@ -190,7 +190,7 @@ export type RichText = (string | { text: string; color: string })[];
 /* ── Manage your business ── */
 export const MANAGE = {
   title: [
-    'Manage your business with Taskip, the all-in-one platform for ',
+    'Manage your business with Taskip, the all in one platform for ',
     { text: 'Services', color: '#0284C7' },
     ', ',
     { text: 'Projects', color: '#9333EA' },
@@ -201,7 +201,7 @@ export const MANAGE = {
   cta: 'Try Taskip for free',
   items: [
     { id: 'publish', title: 'Publish Services', text: 'List your services with clear details so leads know exactly what you offer.' },
-    { id: 'shared', title: 'Shared Projects', text: 'Work with clients in real-time. Share updates, files, and progress in one place.' },
+    { id: 'shared', title: 'Shared Projects', text: 'Work with clients in real time. Share updates, files, and progress in one place.' },
     { id: 'close', title: 'Close Projects', text: 'Track every step of your pipeline and convert leads into clients faster.' },
   ],
 };
@@ -253,7 +253,7 @@ export const RESULTS = {
     { value: '25%', label: 'Faster Project Delivery', bg: '#F1F1F1' },
   ],
   quote: {
-    text: 'Taskip has transformed how we manage projects at BitByte Technology. Its intuitive tools streamline workflows, save hours weekly, and make client handovers seamless. A must-have for any growing agency.',
+    text: 'Taskip has transformed how we manage projects at BitByte Technology. Its intuitive tools streamline workflows, save hours weekly, and make client handovers seamless. A must have for any growing agency.',
     name: 'Nurul Amin',
     role: 'Founder - Bitcommerz',
   },
@@ -302,7 +302,7 @@ export const REPLACE = {
 /* ── Built for everyone ── */
 export const BUILT_FOR = {
   title: 'Built for Everyone Who Works with Clients',
-  sub: 'No matter your industry, Taskip adapts to how your team works, from solo freelancers to 200-person agencies.',
+  sub: 'No matter your industry, Taskip adapts to how your team works, from solo freelancers to 200 person agencies.',
   cta: 'Try Taskip for free',
   /* Figma designs the Digital Marketing content; the other tabs use the live site's copy and
      customer stories for that industry. `screen` picks the app screen shown for the tab. */
@@ -313,12 +313,12 @@ export const BUILT_FOR = {
       label: 'Digital Marketing Agency',
       eyebrow: 'For Digital Marketing Teams',
       heading: 'Streamline Campaigns & Automate Client Tasks for Faster Results',
-      desc: 'Streamline campaign management and automate client tasks for faster results. Run every account, deliverable, and report from a single workspace, with no more tool-hopping.',
+      desc: 'Streamline campaign management and automate client tasks for faster results. Run every account, deliverable, and report from a single workspace, with no more tool hopping.',
       bullets: [
         'Centralise all client campaigns, leads, and deliverables in one place',
-        'Automate reporting, follow-ups, and recurring client tasks',
+        'Automate reporting, follow ups, and recurring client tasks',
         'Share live dashboards with clients through the branded portal',
-        'Bill clients accurately with milestone-linked invoices',
+        'Bill clients accurately with milestone linked invoices',
       ],
       screen: 'dashboard',
       story: { kind: 'figma' },
@@ -328,10 +328,10 @@ export const BUILT_FOR = {
       label: 'Advertising Agency',
       eyebrow: 'For Advertising Teams',
       heading: 'Run Campaigns, Approvals & Billing from One Place',
-      desc: 'Keep media plans, creative approvals, and client sign-offs moving. Every brief, asset, and invoice lives in one workspace your whole team can see.',
+      desc: 'Keep media plans, creative approvals, and client sign offs moving. Every brief, asset, and invoice lives in one workspace your whole team can see.',
       bullets: [
         'Track every campaign brief from pitch to delivery',
-        'Collect client approvals with e-signed documents',
+        'Collect client approvals with eSigned documents',
         'Keep budgets and invoices tied to each campaign',
         'Give clients one portal for files, feedback, and billing',
       ],
@@ -342,11 +342,11 @@ export const BUILT_FOR = {
       id: 'design',
       label: 'Design Agency',
       eyebrow: 'For Design Studios',
-      heading: 'Deliver Design Projects Without the Back-and-Forth',
+      heading: 'Deliver Design Projects Without the Back and Forth',
       desc: 'From brief to final handover: organize revisions, share previews, and get paid without chasing emails or juggling five different tools.',
       bullets: [
         'Manage design requests and revisions on one board',
-        'Share work-in-progress with clients in the portal',
+        'Share work in progress with clients in the portal',
         'Turn approved scopes into invoices in one click',
         'Keep briefs, assets, and feedback in a single thread',
       ],
@@ -363,7 +363,7 @@ export const BUILT_FOR = {
         'Plan shoots, launches, and deliverables on one calendar',
         'Route client feedback straight to the right task',
         'Automate recurring retainers and status updates',
-        'Onboard new clients with ready-made intake forms',
+        'Onboard new clients with ready made intake forms',
       ],
       screen: 'inbox',
       story: { kind: 'review', quote: '“I look forward to streamlining all my client data, contracts, and invoicing.”', person: 'Ramie C.', role: 'Owner, Kinetic Timing' },
@@ -376,7 +376,7 @@ export const BUILT_FOR = {
       desc: 'Scope, sprints, and support in one workspace. Tie every ticket to a client, every milestone to an invoice, and every release to a happy handover.',
       bullets: [
         'Track sprints and client tickets side by side',
-        'Lock scope with e-signed proposals and agreements',
+        'Lock scope with eSigned proposals and agreements',
         'Invoice by milestone the moment work is accepted',
         'Give clients a portal for tickets, docs, and payments',
       ],
@@ -462,7 +462,7 @@ export const DOWNLOAD = {
 export type Review = { source: 'g2' | 'gmail' | 'quote'; text: string; name: string; role: string; avatar?: 'aminul' | 'abdur' | 'karlo' | 'nurul' };
 export const TESTIMONIALS = {
   title: 'Agencies Love Taskip',
-  sub: 'Taskip fits your team’s style perfectly, whether your’re a solo frellancer or a 200-person agency.',
+  sub: 'Taskip fits your team’s style perfectly, whether your’re a solo frellancer or a 200 person agency.',
   columns: [
     [
       { source: 'g2', text: 'The interface is clean and intuitive, task management feels smooth and straightforward, and the collaboration features work flawlessly. Everything feels well thought out, dependable, and genuinely reliable.', name: 'Aminul l.', role: 'CEO - Small Business', avatar: 'aminul' },
@@ -487,23 +487,23 @@ export const FAQ = {
   items: [
     {
       q: 'What exactly is Taskip and who is it built for?',
-      a: 'Taskip is an all-in-one client portal and business management platform built for agencies, freelancers, and service businesses. It brings CRM, projects, invoicing, contracts, and client communication together in one place, so you can run your entire operation without juggling multiple tools.',
+      a: 'Taskip is an all in one client portal and business management platform built for agencies, freelancers, and service businesses. It brings CRM, projects, invoicing, contracts, and client communication together in one place, so you can run your entire operation without juggling multiple tools.',
     },
     {
-      q: 'Can I white-label Taskip with my own brand?',
-      a: 'Yes. You can run your client portal under your own custom domain with your logo and brand colors, so clients see your agency front and center, not Taskip. White-labeling covers the portal, documents, and invoices.',
+      q: 'Can I white label Taskip with my own brand?',
+      a: 'Yes. You can run your client portal under your own custom domain with your logo and brand colors, so clients see your agency front and center, not Taskip. White labeling covers the portal, documents, and invoices.',
     },
     {
       q: "What's included in the free trial?",
-      a: 'The free trial gives you full access to all features, including client portal, projects, invoicing, CRM, automation, and more. No credit card required to start. We also offer a 30-day money-back guarantee on all paid plans so you can try risk-free.',
+      a: 'The free trial gives you full access to all features, including client portal, projects, invoicing, CRM, automation, and more. No credit card required to start. We also offer a 30 day money back guarantee on all paid plans so you can try risk free.',
     },
     {
       q: 'How does client access work? Do they need to pay?',
-      a: 'No. Clients join your portal for free through an invitation link. They never need a paid seat. Inside the portal they can view project progress, approve and e-sign documents, share files, open support tickets, and pay invoices through 6+ payment gateways including Stripe and PayPal. You control exactly what each client can see.',
+      a: 'No. Clients join your portal for free through an invitation link. They never need a paid seat. Inside the portal they can view project progress, approve and eSign documents, share files, open support tickets, and pay invoices through 6+ payment gateways including Stripe and PayPal. You control exactly what each client can see.',
     },
     {
       q: 'Is my data secure in Taskip?',
-      a: 'Yes. Your data is encrypted in transit and at rest, protected with role-based access controls, and backed up regularly. Taskip is GDPR compliant and offers EU data hosting, and you stay in control of exactly which team members and clients can see each project, document, or invoice.',
+      a: 'Yes. Your data is encrypted in transit and at rest, protected with role based access controls, and backed up regularly. Taskip is GDPR compliant and offers EU data hosting, and you stay in control of exactly which team members and clients can see each project, document, or invoice.',
     },
   ],
   support: { name: 'Sharifur here', wave: ' 👋', text: 'Join with me for instant support', cta: 'Join Discord', href: 'https://discord.gg/T5d4PVTm9R' },
@@ -516,7 +516,7 @@ export const FOOTER = {
     text: 'See how Taskip helps your team manage work faster, stay organised, and get better results without extra effort.',
     button: 'Try Taskip for free',
   },
-  about: 'Taskip is an all-in-one agency management and client portal platform that helps solopreneurs and digital agencies manage clients, projects, billing, and support effortlessly.',
+  about: 'Taskip is an all in one agency management and client portal platform that helps solopreneurs and digital agencies manage clients, projects, billing, and support effortlessly.',
   community: [
     { label: 'Join Discord', href: 'https://discord.gg/T5d4PVTm9R' },
     { label: 'Join Facebook Community', href: 'https://www.facebook.com/groups/946760807258378' },

@@ -147,7 +147,7 @@ export function Timesheet() {
       418,
     ],
     [
-      'Non-billable',
+      'Nonbillable',
       <span key="n" style={muted}>
         0m
       </span>,

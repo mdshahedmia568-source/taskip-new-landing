@@ -41,7 +41,7 @@ export default function DocumentPage({ s, docLeft, docShift = 0 }: { s: Agreemen
       <div className="flex h-[48px] shrink-0 items-center gap-[10px] border-b px-[20px]" style={{ borderColor: T.line }}>
         <ArrowLeft className="size-[15px]" style={{ color: T.muted }} strokeWidth={1.8} />
         <span className="text-[14px] font-medium" style={{ color: T.text }}>
-          SOW: E-commerce Build · Meadowlane
+          SOW: Ecommerce Build · Meadowlane
         </span>
         <span className="ml-auto flex items-center gap-[10px] text-[12.5px]" style={{ color: T.muted }}>
           <Minus className="size-[13px]" strokeWidth={1.8} />
@@ -70,7 +70,7 @@ export default function DocumentPage({ s, docLeft, docShift = 0 }: { s: Agreemen
           className={docLeft === undefined ? 'absolute top-[22px] left-1/2 w-[660px] -translate-x-[58%] px-[56px] pt-[44px] pb-[40px]' : 'absolute top-[22px] w-[660px] px-[56px] pt-[44px] pb-[40px]'}
           style={{ background: '#FBFAF8', boxShadow: '0 1px 4px rgba(0,0,0,.08)', ...(docLeft === undefined ? {} : { left: docLeft, transform: `translateY(${-docShift}px)` }) }}
         >
-          <p className="text-[23px] leading-[1.25] font-bold">E-commerce Build: Statement of Work</p>
+          <p className="text-[23px] leading-[1.25] font-bold">Ecommerce Build: Statement of Work</p>
           <p className="mt-[4px] text-[12.5px]" style={{ color: T.muted }}>
             Brightline Studio × Meadowlane Wellness · 15 Dec 2026
           </p>

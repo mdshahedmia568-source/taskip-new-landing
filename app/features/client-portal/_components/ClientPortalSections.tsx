@@ -16,24 +16,24 @@ const COMPARISON_ROWS: { label: string; cells: string[] }[] = [
     cells: [
       '$12/mo (Freelancer, billed monthly)',
       '$19/mo (START)',
-      'Free (max 2 internal users); Agency White-label $29 per internal user/mo',
+      'Free (max 2 internal users); Agency White label $29 per internal user/mo',
       'Free (5 active contacts); Starter $29/mo billed annually ($49 monthly)',
       '$29/mo (Freelancer, billed monthly)',
     ],
   },
   {
-    label: 'White-label',
+    label: 'White label',
     cells: [
-      'Included on Growing Agency ($59) and Agency Pro ($89); paid add-on on Freelancer and Startup Team',
+      'Included on Growing Agency ($59) and Agency Pro ($89); paid addon on Freelancer and Startup Team',
       '"Extreme White Labeling" on every plan',
-      'Advanced branding and unbranded emails on Agency White-label',
+      'Advanced branding and unbranded emails on Agency White label',
       `"Remove Assembly badge" on Professional (price: ${SEE_VENDOR})`,
       'Custom branding on Freelancer and up',
     ],
   },
   {
     label: 'Custom domain',
-    cells: ['Included on every paid plan', SEE_VENDOR, 'Agency White-label plan', 'Professional plan', 'Team Starter ($99/mo) and up'],
+    cells: ['Included on every paid plan', SEE_VENDOR, 'Agency White label plan', 'Professional plan', 'Team Starter ($99/mo) and up'],
   },
   {
     label: 'Invoicing & payments',
@@ -55,14 +55,14 @@ const COMPARISON_ROWS: { label: string; cells: string[] }[] = [
   },
   {
     label: 'Free plan / trial',
-    cells: ['7-day trial', '14-day free trial, no free plan', 'Free plan + 14-day trial of Agency White-label', 'Free plan (5 active contacts)', '7-day free trial'],
+    cells: ['7 day trial', '14 day free trial, no free plan', 'Free plan + 14 day trial of Agency White label', 'Free plan (5 active contacts)', '7 day free trial'],
   },
 ];
 
 const VS_PAGES = ['taskip-vs-suitedash', 'taskip-vs-kitchen-co', 'taskip-vs-wayfront', 'taskip-vs-agencyhandy', 'taskip-vs-manyrequests'];
 
 const GUIDES = [
-  { href: '/client-portal-setup-checklist-7-days/', label: '7-day client portal setup checklist' },
+  { href: '/client-portal-setup-checklist-7-days/', label: '7 day client portal setup checklist' },
   { href: '/client-portal-onboarding-guide/', label: 'Client portal onboarding guide' },
   { href: '/client-portal-roi-calculator-freelancers/', label: 'Client portal ROI calculator for freelancers' },
   { href: '/client-portal-software/', label: 'Best client portal software' },
@@ -85,7 +85,7 @@ export function ClientPortalPricing() {
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-gray-200" style={{ backgroundColor: '#F4F4F4' }}>
-                    {['Plan', 'Price (monthly)', 'Users', 'Client portal', 'Custom domain', 'White-label branding'].map((h) => (
+                    {['Plan', 'Price (monthly)', 'Users', 'Client portal', 'Custom domain', 'White label branding'].map((h) => (
                       <th key={h} scope="col" className={TH}>{h}</th>
                     ))}
                   </tr>
@@ -102,7 +102,7 @@ export function ClientPortalPricing() {
                         <td className={TD}><Check size={14} className="mr-1 inline text-brand" strokeWidth={2.5} />Unlimited clients</td>
                         <td className={TD}><Check size={14} className="text-brand" strokeWidth={2.5} aria-label="Included" /></td>
                         <td className={TD}>
-                          {whiteLabel ? <><Check size={14} className="mr-1 inline text-brand" strokeWidth={2.5} />Included</> : 'Paid add-on'}
+                          {whiteLabel ? <><Check size={14} className="mr-1 inline text-brand" strokeWidth={2.5} />Included</> : 'Paid addon'}
                         </td>
                       </tr>
                     );
@@ -112,7 +112,7 @@ export function ClientPortalPricing() {
             </div>
           </div>
           <p className="mt-4 text-[13px] text-gray-500">
-            A free Starter plan is also available. 30-day money-back guarantee on every paid plan.{' '}
+            A free Starter plan is also available. 30 day money back guarantee on every paid plan.{' '}
             <Link href="/price-plan/" className="font-medium text-brand hover:underline">See full pricing</Link>
           </p>
         </div>

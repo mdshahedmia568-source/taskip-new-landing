@@ -86,7 +86,7 @@ export const BFCM_PHASES: readonly BfcmPhase[] = [
   withCopy(
     {
       id: 'ye',
-      occasion: 'Year-End Sale',
+      occasion: 'Year End Sale',
       start: '2026-12-05T00:00:00-05:00',
       end: '2026-12-31T23:59:59-05:00',
       code: 'YEAREND40',
@@ -94,8 +94,8 @@ export const BFCM_PHASES: readonly BfcmPhase[] = [
       theme: { bg: '#03140F', accent: '#6CDAAA', ink: '#03140F', icon: '🎉' },
       bonus: '2x Taspi credits for 3 months',
     },
-    'Year-End Sale: {pct}% off + 2× Taspi credits. Code {code} →',
-    'Year-End Sale: {pct}% off. Code {code} →',
+    'Year End Sale: {pct}% off + 2× Taspi credits. Code {code} →',
+    'Year End Sale: {pct}% off. Code {code} →',
   ),
 ];
 

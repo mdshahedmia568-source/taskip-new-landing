@@ -633,7 +633,7 @@ const ACT_LIVE: Act[] = [
 const ITEMS: [string, string, string, string][] = [
   ['Discovery & UX audit', '1', '$1200', '$1200.00'],
   ['UI design (12 screens)', '1', '$2800', '$2800.00'],
-  ['Front-end build', '1', '$2400', '$2400.00'],
+  ['Front end build', '1', '$2400', '$2400.00'],
 ];
 
 function DocLogo({ size = 1, light }: { size?: number; light?: boolean }) {

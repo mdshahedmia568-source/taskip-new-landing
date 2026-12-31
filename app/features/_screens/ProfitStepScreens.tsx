@@ -210,7 +210,7 @@ export const LIMITS = {
 export type Limit = keyof typeof LIMITS;
 export type Bill = { type: string; rate: string; cost: string; contract: string; menu: boolean; hot: string | null; focus: 'cost' | 'contract' | 'hours' | 'amount' | null; hours: string; amount?: string; limit: Limit; lMenu: boolean };
 export const BILL: Bill = { type: 'Hourly', rate: '75', cost: '', contract: '', menu: false, hot: null, focus: null, hours: '', limit: 'Hard limit', lMenu: false };
-const TYPES = ['Hourly', 'Fixed Price', 'Retainer', 'Non-billable', 'Internal'];
+const TYPES = ['Hourly', 'Fixed Price', 'Retainer', 'Nonbillable', 'Internal'];
 const soft: CSSProperties = { background: 'rgba(242,241,237,.3)' };
 const cap = 'text-[11.5px] leading-[17.25px] font-semibold tracking-[.03em] uppercase';
 

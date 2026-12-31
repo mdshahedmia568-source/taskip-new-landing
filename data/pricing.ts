@@ -193,9 +193,9 @@ const ALL = [true, true, true, true] as [boolean, boolean, boolean, boolean];
 export const COMPARISON_TABLE: ComparisonCategory[] = [
   {
     category: 'Users & Limits',
-    tip: 'Account-level caps: how many teammates, workspaces, and how much storage each plan includes.',
+    tip: 'Account level caps: how many teammates, workspaces, and how much storage each plan includes.',
     rows: [
-      { label: 'Workspaces', values: ['1', '1', '3', '5'], tip: 'A workspace is a separate company/brand instance, useful if you run multiple agencies or white-label sub-brands.' },
+      { label: 'Workspaces', values: ['1', '1', '3', '5'], tip: 'A workspace is a separate company/brand instance, useful if you run multiple agencies or white label sub brands.' },
       { label: 'User(s)', values: ['1', '10', '25', 'Unlimited'] },
       { label: 'Secure Cloud Storage', values: ['100 GB', '250 GB', '500 GB', '1 TB'] },
       { label: 'Max File Upload Size', values: PLANS.map((p) => p.fileUploadCap) as [ComparisonValue, ComparisonValue, ComparisonValue, ComparisonValue], tip: 'Largest single file you can attach or share with clients, project files, chat, documents.' },
@@ -206,7 +206,7 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
     category: 'Automation & AI',
     tip: 'Automate repetitive tasks and processes to save time and ensure consistency.',
     rows: [
-      { label: 'Taspi (AI Agent)', values: ALL, tip: "Taskip's built-in AI agent that drafts replies, summarizes threads, and recommends next actions across your workspace." },
+      { label: 'Taspi (AI Agent)', values: ALL, tip: "Taskip's built in AI agent that drafts replies, summarizes threads, and recommends next actions across your workspace." },
       {
         label: 'Workflow Automation',
         values: PLANS.map((p) => formatWorkflowCap(p.workflowAutomationCap, { bare: true })) as [ComparisonValue, ComparisonValue, ComparisonValue, ComparisonValue],
@@ -224,22 +224,22 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
     tip: 'List and sell your services directly through Taskip. Clients browse, pick, and check out without a separate storefront.',
     rows: [
       { label: 'Service Catalog', values: ALL },
-      { label: 'Service Type (One-Time & Subscription)', values: ALL },
+      { label: 'Service Type (One Time & Subscription)', values: ALL },
       { label: 'Service Listing & Packages', values: ALL },
       { label: 'Checkout', values: ALL },
-      { label: 'Add-Ons & Quantity', values: ALL },
+      { label: 'Addons & Quantity', values: ALL },
     ],
   },
   {
     category: 'Client Portal',
-    tip: 'The white-label workspace your clients log into, free for them, no client seat charges on any plan.',
+    tip: 'The white label workspace your clients log into, free for them, no client seat charges on any plan.',
     rows: [
       { label: 'Unlimited Client Accounts', values: ALL },
-      { label: 'Branded Portal Domain (app.example.com)', values: ALL, tip: 'Point your own subdomain at the client portal so it looks fully in-house, no "taskip.net" in the URL.' },
+      { label: 'Branded Portal Domain (app.example.com)', values: ALL, tip: 'Point your own subdomain at the client portal so it looks fully in house, no "taskip.net" in the URL.' },
       { label: 'Client Conversation', values: ALL },
       { label: 'Global Client Support', values: ALL },
       { label: 'Onboarding Screens', values: ALL },
-      { label: 'Client-side Teams', values: ALL },
+      { label: 'Client side Teams', values: ALL },
       { label: 'File Sharing', values: ALL },
     ],
   },
@@ -251,7 +251,7 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
       { label: 'No Transaction Fees', values: ALL, tip: "Taskip doesn't add its own cut on top. You only pay your payment gateway's standard processing fee." },
       { label: 'Proposals', values: ALL },
       { label: 'Quotations', values: ALL },
-      { label: 'Invoices (One-time & Recurring)', values: ALL },
+      { label: 'Invoices (One time & Recurring)', values: ALL },
       { label: 'Automated Invoicing & Reminders', values: ALL },
       { label: 'VAT & Tax Management', values: ALL, tip: 'Apply tax rates per region and show them itemized on invoices and quotes.' },
       { label: 'Multiple Currencies', values: ALL },
@@ -289,14 +289,14 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
       { label: 'Internal Team Chat', values: ALL },
       { label: 'Support Ticketing System', values: ALL },
       { label: 'Meeting Scheduler', values: ALL },
-      { label: 'WhatsApp Team Inbox', values: ['+$5 intro', '+$5 intro', '+$5 intro', '+$5 intro'], tip: 'Connect a personal or WhatsApp Business number to a shared team inbox: unlimited messages, no per-message fees. $5 for your first payment, then $10/month, or $19 every 3 months, your choice.' },
+      { label: 'WhatsApp Team Inbox', values: ['+$5 intro', '+$5 intro', '+$5 intro', '+$5 intro'], tip: 'Connect a personal or WhatsApp Business number to a shared team inbox: unlimited messages, no per message fees. $5 for your first payment, then $10/month, or $19 every 3 months, your choice.' },
     ],
   },
   {
     category: 'Documents & Forms',
     rows: [
       { label: 'Document Creation', values: ALL },
-      { label: 'E-Signature', values: ALL },
+      { label: 'eSignature', values: ALL },
       { label: 'Templates (Invoices & Quotations)', values: ALL },
       { label: 'Forms (Order, Public)', values: ALL },
       { label: 'Embedded Forms', values: ALL, tip: 'Drop a Taskip form onto your own website via an embed code, submissions still land inside Taskip.' },
@@ -307,7 +307,7 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
     category: 'Integrations & APIs',
     tip: 'Connect Taskip to your existing stack, or build on top of it directly.',
     rows: [
-      { label: 'Taskip MCP', values: ALL, tip: 'Model Context Protocol server that connects Claude, ChatGPT, or any MCP-compatible AI assistant directly to your Taskip workspace. Included on every paid plan.' },
+      { label: 'Taskip MCP', values: ALL, tip: 'Model Context Protocol server that connects Claude, ChatGPT, or any MCP compatible AI assistant directly to your Taskip workspace. Included on every paid plan.' },
       { label: 'Public API Access', values: [false, false, true, true], tip: 'Read/write your Taskip data programmatically to build custom integrations or internal tools on top of your account.' },
       { label: 'Webhooks', values: [false, false, true, true], tip: 'Get an instant HTTP notification the moment something happens in Taskip (invoice paid, task completed), no polling needed.' },
       { label: 'External App Embeds', values: ALL },
@@ -318,20 +318,20 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
   {
     category: 'Security',
     rows: [
-      { label: 'Two-Factor Authentication (2FA)', values: ALL },
+      { label: 'Two Factor Authentication (2FA)', values: ALL },
       { label: 'IP Whitelisting / SSO', values: [false, false, false, true], tip: 'Restrict workspace access to approved IP ranges, or let your team sign in via your company\'s SSO provider.' },
     ],
   },
   {
-    category: 'Branding & White-Label',
-    tip: 'Make the client-facing portal look fully like your own product, not a third-party tool.',
+    category: 'Branding & White Label',
+    tip: 'Make the client facing portal look fully like your own product, not a third party tool.',
     rows: [
-      { label: 'White-Label Branding', values: ['Paid add-on', 'Paid add-on', true, true], tip: 'Replace Taskip logos and branding sitewide with your own, clients never see the Taskip name. Included on Growing Agency and Agency Pro. Freelancer and Startup Team can add it as a paid add-on.' },
+      { label: 'White Label Branding', values: ['Paid addon', 'Paid addon', true, true], tip: 'Replace Taskip logos and branding sitewide with your own, clients never see the Taskip name. Included on Growing Agency and Agency Pro. Freelancer and Startup Team can add it as a paid addon.' },
       { label: 'Custom Domain', values: ALL },
       { label: 'SMTP Server', values: ALL, tip: 'Send portal emails (invoices, notifications) from your own mail server/domain instead of Taskip\'s.' },
       { label: 'Custom Email', values: ALL },
-      { label: 'Client Portal Customization', values: ['Paid add-on', 'Paid add-on', true, true], tip: 'Customize colors, layout, and copy on the client-facing portal beyond just your logo. Included on Growing Agency and Agency Pro. Freelancer and Startup Team can add it as a paid add-on.' },
-      { label: 'Portal SEO & Custom Sign-in', values: ALL },
+      { label: 'Client Portal Customization', values: ['Paid addon', 'Paid addon', true, true], tip: 'Customize colors, layout, and copy on the client facing portal beyond just your logo. Included on Growing Agency and Agency Pro. Freelancer and Startup Team can add it as a paid addon.' },
+      { label: 'Portal SEO & Custom Sign in', values: ALL },
     ],
   },
   {
@@ -363,7 +363,7 @@ export const COMPARISON_TABLE: ComparisonCategory[] = [
 export const PRICING_FAQS = [
   {
     q: 'How does the trial work?',
-    a: "You can start on the free plan, which is free forever, or start a 7-day trial with full access to Taskip's premium features. When a trial ends, choose a paid plan or stay on the free plan. You can upgrade anytime from your billing page to pick up right where you left off.",
+    a: "You can start on the free plan, which is free forever, or start a 7 day trial with full access to Taskip's premium features. When a trial ends, choose a paid plan or stay on the free plan. You can upgrade anytime from your billing page to pick up right where you left off.",
   },
   {
     q: 'Do I need a credit card to sign up?',
@@ -371,7 +371,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Can I cancel at any time?',
-    a: "Yes, you can cancel anytime. There's no long-term commitment: your subscription will stop renewing once the current billing period ends.",
+    a: "Yes, you can cancel anytime. There's no long term commitment: your subscription will stop renewing once the current billing period ends.",
   },
   {
     q: 'Can I ask for a refund?',
@@ -410,10 +410,10 @@ export const PLAN_CHOOSER_STEPS = [
   },
   {
     step: 'Check what you need beyond core features',
-    detail: 'Need white-label branding, webhooks, or public APIs? Those are included on Growing Agency and up, and white-label branding is also available as a paid add-on on the lower plans.',
+    detail: 'Need white label branding, webhooks, or public APIs? Those are included on Growing Agency and up, and white label branding is also available as a paid addon on the lower plans.',
   },
   {
     step: 'Buy now, switch anytime',
-    detail: 'Every paid plan is covered by a 30-day money-back guarantee. Upgrade or downgrade whenever your team changes, billing adjusts automatically.',
+    detail: 'Every paid plan is covered by a 30 day money back guarantee. Upgrade or downgrade whenever your team changes, billing adjusts automatically.',
   },
 ];

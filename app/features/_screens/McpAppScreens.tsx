@@ -258,9 +258,9 @@ const APPS: [string, string, number, number, number][] = [
   ['ChatGPT', 'Pro/Team/Enterprise account', 489, 329, 98],
   ['Claude', 'Web app connectors (claude.ai) - signs you in', 806, 329, 98],
   ['Claude Desktop', 'Desktop app - config file', 489, 439, 78],
-  ['Claude Code (CLI)', 'For terminal-based users', 806, 439, 78],
+  ['Claude Code (CLI)', 'For terminal based users', 806, 439, 78],
   ['VS Code', 'Integrated Development Environment', 489, 529, 98],
-  ['Cursor IDE', 'AI-first code editor', 806, 529, 98],
+  ['Cursor IDE', 'AI first code editor', 806, 529, 98],
   ['Other Tool', 'Generic MCP configuration', 489, 639, 78],
 ];
 const HOW = [
@@ -561,7 +561,7 @@ const Connectors = ({ add, link }: { add: Add; link: 'no' | 'wait' | 'yes' }) =>
                   </span>
                 </span>
               </div>
-              <div className="mt-5 mb-2 text-[14px] leading-5 font-medium">Sign-in method</div>
+              <div className="mt-5 mb-2 text-[14px] leading-5 font-medium">Sign in method</div>
               <div className="flex h-11 items-center gap-3 rounded-lg border px-3 text-[15px]" style={{ borderColor: '#2C84DB' }}>
                 <span className="h-4 w-4 rounded-full border-[5px]" style={{ borderColor: '#2C84DB' }} />
                 Sign in now
@@ -705,7 +705,7 @@ export const Marks = () => (
 
 export const Small = () => (
   <At x={564} y={924} w={760} className="text-center text-[12px] leading-5" style={dim}>
-    Claude is AI and can make mistakes. Please double-check responses.
+    Claude is AI and can make mistakes. Please double check responses.
   </At>
 );
 

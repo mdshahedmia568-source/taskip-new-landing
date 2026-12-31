@@ -729,7 +729,7 @@ function MemberOverview() {
           items={[
             { l: 'Open tasks', v: LUCAS.open, hint: '0 due today' },
             { l: 'Overdue', v: LATE.length, c: RED, hint: 'Needs attention', hc: RED },
-            { l: 'On-time rate', v: '92%', hint: 'Last 30 days' },
+            { l: 'On time rate', v: '92%', hint: 'Last 30 days' },
             { l: 'Avg. completion', v: '3.1 days', hint: 'per task' },
             { l: 'Earned, 30 days', v: usd(REV), hint: `${usd(REV - COST)} profit · ${pct((REV - COST) / REV)}`, hc: GREEN },
           ]}

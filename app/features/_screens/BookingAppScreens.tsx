@@ -112,7 +112,7 @@ function PageHead({ tab }: { tab: Tab }) {
 export type Booking = { day: string; at: string; utc: string; zone?: string; title: string; who: string; host: string; mins: number };
 export const BOOKED: Booking[] = [
   { day: 'Mon, Dec 28, 2026', at: '10:00 am - 10:30 am', utc: '03:00 PM - 03:30 PM', title: 'Website Review', who: 'Emma Davis', host: 'Noah Kim', mins: 30 },
-  { day: 'Tue, Dec 29, 2026', at: '11:00 am - 11:30 am', utc: '04:00 PM - 04:30 PM', title: 'Monthly Check-in', who: 'Daniel Moore', host: 'Olivia Reed', mins: 30 },
+  { day: 'Tue, Dec 29, 2026', at: '11:00 am - 11:30 am', utc: '04:00 PM - 04:30 PM', title: 'Monthly Check in', who: 'Daniel Moore', host: 'Olivia Reed', mins: 30 },
   { day: 'Thu, Jan 7, 2027', at: '10:30 am - 11:00 am', utc: '03:30 PM - 04:00 PM', title: 'Website Review', who: 'Sofia Rossi', host: 'Noah Kim', mins: 30 },
 ];
 
@@ -187,7 +187,7 @@ export function Bookings({ rows = BOOKED }: { rows?: Booking[] }) {
 type Kind = { title: string; mins: number; host: string; booked: number };
 const KINDS: Kind[] = [
   { title: 'Website Review', mins: 30, host: 'Noah Kim', booked: 8 },
-  { title: 'Monthly Check-in', mins: 30, host: 'Olivia Reed', booked: 5 },
+  { title: 'Monthly Check in', mins: 30, host: 'Olivia Reed', booked: 5 },
   { title: 'Project Kickoff', mins: 30, host: 'Olivia Reed', booked: 3 },
 ];
 const NEW: Kind = { title: TITLE, mins: 15, host: 'Noah Kim', booked: 0 };

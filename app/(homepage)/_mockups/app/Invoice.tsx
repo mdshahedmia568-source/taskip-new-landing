@@ -9,7 +9,7 @@ import { Btn, T, WorkspaceMark, rise } from './ui';
 
 export type Item = { name: string; desc?: string; qty: number; price: number };
 export const ITEMS: Item[] = [
-  { name: 'E-commerce build: design & development', desc: 'Shopify theme, 12 templates', qty: 1, price: 8400 },
+  { name: 'Ecommerce build: design & development', desc: 'Shopify theme, 12 templates', qty: 1, price: 8400 },
   { name: 'Payment gateway integration', desc: 'Stripe + PayPal checkout', qty: 1, price: 900 },
   { name: 'Hosting & care plan', desc: 'Monthly updates and backups', qty: 3, price: 150 },
 ];
@@ -60,7 +60,7 @@ export function InvoiceDoc({
           </div>
           <div>
             <p className="text-white/70">Subject</p>
-            <p className="text-[13.5px] font-medium text-white">E-commerce build, milestone 2</p>
+            <p className="text-[13.5px] font-medium text-white">Ecommerce build, milestone 2</p>
           </div>
         </div>
       </div>

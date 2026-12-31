@@ -336,7 +336,7 @@ const QUOTES: Q[] = [
   { no: 'QT-0019', client: 'Acme Corp', subject: 'Website redesign, phase 2', date: 'Jan 05, 2027', amt: '$9,914.40', st: 'Draft' },
   { no: 'QT-0018', client: 'Orbit Systems', subject: 'SaaS onboarding flows', date: 'Dec 29, 2026', amt: '$9,800.00', st: 'Sent', seen: 'Not opened · 7 days', follow: true },
   { no: 'QT-0017', client: 'Peak Advisory', subject: 'Brand identity', date: 'Dec 22, 2026', amt: '$6,000.00', st: 'Accepted', seen: 'Viewed 3 times' },
-  { no: 'QT-0016', client: 'Nova Retail', subject: 'E-commerce migration', date: 'Dec 20, 2026', amt: '$4,500.00', st: 'Sent', seen: 'Not opened yet' },
+  { no: 'QT-0016', client: 'Nova Retail', subject: 'Ecommerce migration', date: 'Dec 20, 2026', amt: '$4,500.00', st: 'Sent', seen: 'Not opened yet' },
   { no: 'QT-0015', client: 'Fieldstone', subject: 'SEO retainer', date: 'Dec 18, 2026', amt: '$3,200.00', st: 'Declined', seen: 'Viewed once' },
   { no: 'QT-0014', client: 'Meadowlane', subject: 'Content strategy', date: 'Dec 10, 2026', amt: '$5,600.00', st: 'Accepted', seen: 'Viewed 2 times' },
   { no: 'QT-0013', client: 'Orbit Systems', subject: 'Design system audit', date: 'Dec 02, 2026', amt: '$2,400.00', st: 'Sent', seen: 'Viewed once' },
@@ -380,7 +380,7 @@ export function QuoteManageScreen() {
       set({ menu: false, hover: undefined, client: 'Orbit Systems' });
       await k.wait(1000);
       await clickOn(k, root, setCur, 'remind');
-      set({ reminded: true, toast: 'Follow-up sent to Orbit Systems for QT-0018' });
+      set({ reminded: true, toast: 'Follow up sent to Orbit Systems for QT-0018' });
       setCur((c) => ({ ...c, shown: false }));
       await k.wait(3000);
     },
@@ -909,7 +909,7 @@ export function QuoteConvertScreen() {
                 <Panel title="Activity">
                   <div className="mt-[12px] flex flex-col gap-[10px]">
                     {[
-                      { on: s.invoice, I: ReceiptText, c: T.blueHi, t: 'Converted to invoice INV-1049', d: 'Nothing re-entered · just now' },
+                      { on: s.invoice, I: ReceiptText, c: T.blueHi, t: 'Converted to invoice INV-1049', d: 'Nothing reentered · just now' },
                       { on: s.accepted, I: CheckCircle2, c: T.green, t: 'Accepted by Maya Collins', d: 'Signed online · just now' },
                       { on: true, I: Eye, c: T.muted, t: 'Viewed by Maya Collins', d: 'Today, 10:02 AM' },
                       { on: true, I: Send, c: T.muted, t: 'Sent to maya@acme.co', d: 'Jan 05, 9:40 AM' },

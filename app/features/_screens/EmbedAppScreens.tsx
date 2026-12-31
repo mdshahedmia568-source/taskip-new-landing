@@ -147,7 +147,7 @@ export const Doc = ({ w, h, launch = 'January 12' }: { w: number; h: number; lau
         <tbody>
           {[
             ['Step', 'Owner', 'Due'],
-            ['Design sign-off', 'Emma Davis', 'January 5'],
+            ['Design sign off', 'Emma Davis', 'January 5'],
             ['Build and test', 'Lucas Hart', 'January 9'],
             ['Launch', 'Olivia Reed', launch],
           ].map((r, i) => (

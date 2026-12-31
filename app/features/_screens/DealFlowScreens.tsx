@@ -475,7 +475,7 @@ export function DealDetailScreen() {
               <Cell label="SOURCE">Referral</Cell>
               <Cell label="TAGS">
                 <span className="rounded-[5px] px-[6px] py-[2px] text-[12px] font-medium" style={{ background: 'var(--app-pri-soft, #EAF1FE)', color: T.blueText }}>
-                  E-commerce
+                  Ecommerce
                 </span>
               </Cell>
             </div>
@@ -539,7 +539,7 @@ export function DealDetailScreen() {
 
         <Toast on={s.toast} className="bottom-[84px] left-[760px] z-40">
           <span className="size-[9px] rounded-full" style={{ background: '#EF4444' }} />
-          Marked Hot · moves to the top of your follow-ups
+          Marked Hot · moves to the top of your follow ups
         </Toast>
         <Cursor state={cur} size={34} />
       </ScaleFrame>
@@ -662,13 +662,13 @@ export function DealRecordScreen() {
   return (
     <div ref={ref}>
       <ScaleFrame w={W} h={H}>
-        <AppShell w={W} h={H} active="crm" crumbs={['Deals', 'Opportunity', 'Meadowlane: E-commerce b…']}>
+        <AppShell w={W} h={H} active="crm" crumbs={['Deals', 'Opportunity', 'Meadowlane: Ecommerce b…']}>
           <div className="absolute inset-0 flex">
             {/* Left: the deal and its details */}
             <aside className="relative w-[312px] shrink-0 overflow-hidden border-r bg-white" style={{ borderColor: T.line }}>
               <div className="px-[18px] pt-[18px]">
                 <p className="flex items-center gap-[10px] text-[19px] font-semibold">
-                  <ArrowLeft className="size-[17px]" strokeWidth={1.8} /> Meadowlane: E-co…
+                  <ArrowLeft className="size-[17px]" strokeWidth={1.8} /> Meadowlane: Eco…
                   <MoreHorizontal className="ml-auto size-[16px]" style={{ color: T.muted }} strokeWidth={1.8} />
                 </p>
                 <p className="mt-[4px] flex items-center gap-[6px] pl-[27px] text-[12.5px]" style={{ color: T.muted }}>
@@ -761,7 +761,7 @@ export function DealRecordScreen() {
             {/* Centre: tabs */}
             <main className="relative min-w-0 flex-1 overflow-hidden">
               <div className="flex h-[52px] items-end gap-[28px] border-b bg-white px-[28px] text-[14px] font-medium" style={{ borderColor: T.line, color: T.muted }}>
-                {(['Catch-up', 'About', 'Activities', 'Conversations'] as const).map((l) => (
+                {(['Catch up', 'About', 'Activities', 'Conversations'] as const).map((l) => (
                   <span key={l} data-t={`tab-${l.toLowerCase()}`} className="relative pb-[14px] transition-colors duration-300" style={s.tab === l ? { color: T.blue } : undefined}>
                     {l}
                     <span className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full transition-opacity duration-300" style={{ background: T.blue, opacity: s.tab === l ? 1 : 0 }} />
@@ -799,7 +799,7 @@ export function DealRecordScreen() {
                     </div>
                   </div>
                   <p className="text-[12.5px] font-semibold">Dec 18</p>
-                  <Activity I={FileText} title="Proposal sent: E-commerce build v2" by={OWNER.name} time="03:40 PM" />
+                  <Activity I={FileText} title="Proposal sent: Ecommerce build v2" by={OWNER.name} time="03:40 PM" />
                   <p className="text-[12.5px] font-semibold">Dec 15</p>
                   <Activity I={ArrowRightLeft} title="Stage changed: Qualification → Proposal/Quotation" by={OWNER.name} time="11:12 AM" />
                   <p className="text-[12.5px] font-semibold">Dec 9</p>

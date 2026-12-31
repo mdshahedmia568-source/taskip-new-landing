@@ -39,7 +39,7 @@ export type ServiceState = {
 export const SVC = {
   name: 'Website Design & Development',
   category: 'Web Design',
-  desc: 'A fast, conversion-focused website built on your brand. Strategy, design, build and launch in 14 days.',
+  desc: 'A fast, conversion focused website built on your brand. Strategy, design, build and launch in 14 days.',
   price: '2,500',
 };
 export const SVC_START: ServiceState = { name: '', category: '', desc: '', price: '', cover: false, focus: '', scroll: false, publishing: false, published: false };
@@ -91,7 +91,7 @@ export default function ServicePage({ s }: { s: ServiceState }) {
   const steps = [
     { l: 'Basics', on: !!s.name && !!s.desc && s.focus !== 'desc' && s.focus !== 'name' },
     { l: 'Service Packages', on: !!s.price && s.focus !== 'price' },
-    { l: 'Add-ons' },
+    { l: 'Addons' },
     { l: 'Delivery and Automation' },
     { l: 'Portfolio' },
     { l: 'FAQs' },
@@ -151,7 +151,7 @@ export default function ServicePage({ s }: { s: ServiceState }) {
                   <Select t="category" value={s.category} placeholder="Select category" focus={s.focus === 'category'} />
                 </Field>
                 <Field label="Service Type" className="flex-1">
-                  <Select value="One-Time" />
+                  <Select value="One Time" />
                 </Field>
               </div>
               <Field label="Service Description">
@@ -238,7 +238,7 @@ export default function ServicePage({ s }: { s: ServiceState }) {
             </div>
             <div className="px-[12px] py-[10px]">
               <p className="text-[11px]" style={{ color: T.muted }}>
-                One-Time{s.category ? ` · ${s.category}` : ''}
+                One Time{s.category ? ` · ${s.category}` : ''}
               </p>
               <p className="mt-[2px] text-[13.5px] leading-[1.3] font-semibold">{s.name || 'Service Name'}</p>
               <p className="mt-[3px] line-clamp-2 text-[11.5px] leading-[1.45]" style={{ color: T.muted }}>

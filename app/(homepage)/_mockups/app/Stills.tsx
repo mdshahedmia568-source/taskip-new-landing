@@ -65,7 +65,7 @@ export function MobileStill() {
 export function AgreementStill() {
   return (
     <ScaleFrame w={1440} h={1080}>
-      <AppShell w={1440} h={1080} active="docs" crumbs={['Documents', 'SOW: E-commerce Build']}>
+      <AppShell w={1440} h={1080} active="docs" crumbs={['Documents', 'SOW: Ecommerce Build']}>
         <DocumentPage s={AGR_DONE} docLeft={24} docShift={300} />
       </AppShell>
     </ScaleFrame>

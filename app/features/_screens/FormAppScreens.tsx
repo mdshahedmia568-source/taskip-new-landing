@@ -186,7 +186,7 @@ const StartDialog = ({ hot }: { hot: boolean }) => (
     {(
       [
         ['Start from scratch', 'Build your form field by field', FILE],
-        ['Use a template', 'Start from 56 pre-built forms', GRID],
+        ['Use a template', 'Start from 56 prebuilt forms', GRID],
       ] as [string, string, string[]][]
     ).map(([l, d, icon], i) => (
       <At key={l} x={24 + i * 237} y={68} w={225} h={142} t={`start-${i}`} className="flex flex-col items-center rounded-lg border pt-5 transition-colors" style={{ borderColor: hot && !i ? P : K.line }}>

@@ -79,7 +79,7 @@ export const REPORTS: Record<'revenue' | 'projects' | 'workload' | 'services', R
       { label: 'Utilization', value: 82, suffix: '%' },
       { label: 'Open tasks', value: 47 },
     ],
-    chart: { title: 'Hours by team member', legend: ['Billable', 'Non-billable'], bars: [[62, 8], [70, 6], [54, 12], [76, 4], [40, 18], [66, 10]], labels: ['Noah', 'Maya', 'Daniel', 'Lina', 'Kai', 'Irene'] },
+    chart: { title: 'Hours by team member', legend: ['Billable', 'Nonbillable'], bars: [[62, 8], [70, 6], [54, 12], [76, 4], [40, 18], [66, 10]], labels: ['Noah', 'Maya', 'Daniel', 'Lina', 'Kai', 'Irene'] },
     breakdown: {
       title: 'Capacity this week',
       cards: [
@@ -92,7 +92,7 @@ export const REPORTS: Record<'revenue' | 'projects' | 'workload' | 'services', R
   },
   services: {
     group: 'SERVICE CATALOG',
-    items: ['Service Sales', 'Top Services', 'Orders by Status', 'Add-on Revenue'],
+    items: ['Service Sales', 'Top Services', 'Orders by Status', 'Addon Revenue'],
     item: 'Service Sales',
     range: 'Last 6 months',
     kpis: [
@@ -101,7 +101,7 @@ export const REPORTS: Record<'revenue' | 'projects' | 'workload' | 'services', R
       { label: 'Avg. order', value: 175, prefix: '$' },
       { label: 'Repeat buyers', value: 41, suffix: '%' },
     ],
-    chart: { title: 'Orders by month', legend: ['Orders', 'Add-ons'], bars: [[40, 12], [48, 14], [52, 20], [64, 22], [58, 26], [74, 30]], labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
+    chart: { title: 'Orders by month', legend: ['Orders', 'Addons'], bars: [[40, 12], [48, 14], [52, 20], [64, 22], [58, 26], [74, 30]], labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
     breakdown: {
       title: 'Top services',
       cards: [

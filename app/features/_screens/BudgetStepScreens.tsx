@@ -240,7 +240,7 @@ export function BudgetCapsScreen() {
 
 const MODES: Limit[] = ['Hard limit', 'Limited overrun', 'Warn only'];
 const PEOPLE = ['Owner (always)', 'Administrators', 'Managers', 'Project leads'];
-const VIA = ['In-app notification', 'Email'];
+const VIA = ['In app notification', 'Email'];
 type Policy = {
   modes: string[];
   mode: Limit;
@@ -270,7 +270,7 @@ const POLICY: Policy = {
   leads: true,
   marks: '80, 90, 100',
   to: ['Owner (always)', 'Administrators'],
-  via: ['In-app notification'],
+  via: ['In app notification'],
   refused: false,
   must: false,
   behalf: false,
@@ -442,7 +442,7 @@ function PolicyPage({ s }: { s: Policy }) {
                 <Turn className="border-t pt-3.5" t="release" on={s.release} l="Administrators can let work go on before payment" d="They must leave a note. The invoice stays owed." />
               </div>
             </Split>
-            <Split title="What this does" sub="A plain-words summary of your current choices.">
+            <Split title="What this does" sub="A plain words summary of your current choices.">
               <ul className="list-disc space-y-1 pl-5 text-[14px] leading-5">
                 {summary(s).map((l) => (
                   <li key={l} style={{ animation: 'svc-fade .4s ease-out' }}>

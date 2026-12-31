@@ -307,7 +307,7 @@ function EntryRow({ e, fresh }: { e: Entry; fresh?: boolean }) {
         {e.who[0]}
       </span>
       <span className="absolute top-1/2 -translate-y-1/2 text-[12.5px] font-medium" style={{ left: COL.bill, color: e.bill ? K.okEm : K.muted, fontWeight: e.bill ? 500 : 400 }}>
-        {e.bill ? 'Billable' : 'Non-billable'}
+        {e.bill ? 'Billable' : 'Nonbillable'}
       </span>
       <span className="absolute leading-tight" style={{ left: COL.st, top: e.note ? 4 : 10 }}>
         <span
@@ -366,7 +366,7 @@ function Timesheet({ added }: { added: boolean }) {
           170,
           K.okEm,
         )}
-        {stat('Non-billable', dur(tracked - billable), 160, K.muted)}
+        {stat('Nonbillable', dur(tracked - billable), 160, K.muted)}
         <div className="flex flex-col justify-center px-5">
           <span className="text-[10px] font-medium tracking-[.05em] uppercase" style={{ color: K.muted }}>
             Amount

@@ -34,7 +34,7 @@ const HUB_FAQS = [
   },
   {
     q: 'What is Taspi?',
-    a: 'Taspi is Taskip’s built-in AI agent that helps automate everyday work. Use natural language to create invoices, manage projects, update CRM records, summarize activity, and complete routine tasks directly within your workspace.',
+    a: 'Taspi is Taskip’s built in AI agent that helps automate everyday work. Use natural language to create invoices, manage projects, update CRM records, summarize activity, and complete routine tasks directly within your workspace.',
   },
   {
     q: 'Does Taskip support MCP?',

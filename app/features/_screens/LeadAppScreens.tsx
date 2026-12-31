@@ -648,8 +648,8 @@ const NOAH_EARLIER: Item[] = [
   { id: 'n-created', kind: 'system', title: 'Contact created via Import', by: 'Emma Davis', time: '09:16 PM', ago: '13 days ago' },
 ];
 
-type HeroPage = { page: 'list' | 'detail'; tab: 'Catch-up' | 'Activities'; brief: Brief; shown: Set<string> };
-const HERO_PAGE: HeroPage = { page: 'list', tab: 'Catch-up', brief: 'idle', shown: new Set() };
+type HeroPage = { page: 'list' | 'detail'; tab: 'Catch up' | 'Activities'; brief: Brief; shown: Set<string> };
+const HERO_PAGE: HeroPage = { page: 'list', tab: 'Catch up', brief: 'idle', shown: new Set() };
 
 export function LeadContactsScreen() {
   const ref = useRef<HTMLDivElement>(null);
@@ -709,7 +709,7 @@ export function LeadContactsScreen() {
       },
       finish: () => {
         setSt({ ...LIST_START, view: 'Leads' });
-        setHp({ page: 'detail', tab: 'Catch-up', brief: 'done', shown: new Set() });
+        setHp({ page: 'detail', tab: 'Catch up', brief: 'done', shown: new Set() });
         setCur(CURSOR_HIDDEN);
       },
       loopDelay: 1400,
@@ -865,7 +865,7 @@ function ImportModal({ on, source }: { on: boolean; source: string }) {
             <div>
               <div className="text-[14px] font-semibold">Where are you coming from?</div>
               <div className="text-[12px]" style={{ color: K.muted }}>
-                We pre-match the columns of each tool&apos;s export for you.
+                We prematch the columns of each tool&apos;s export for you.
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -1625,7 +1625,7 @@ function CatchUp({ p, brief }: { p: Profile; brief: Brief }) {
               [
                 [StickyNote, 'Log a first note'],
                 [Mail, 'Send a first message'],
-                [ClipboardList, 'Plan a follow-up task'],
+                [ClipboardList, 'Plan a follow up task'],
                 [CalendarClock, 'Book a meeting'],
               ] as [IconT, string][]
             ).map(([I, l]) => (
@@ -1694,7 +1694,7 @@ function CatchUp({ p, brief }: { p: Profile; brief: Brief }) {
             <div className="mt-2.5 text-[11px] font-semibold tracking-wide uppercase" style={{ color: K.muted }}>
               Next best action
             </div>
-            <div className="mt-1.5 text-[13px]">Send a short check-in about the trial and offer a 20 minute setup call.</div>
+            <div className="mt-1.5 text-[13px]">Send a short check in about the trial and offer a 20 minute setup call.</div>
           </Collapse>
           <div className="mt-3 border-t pt-3" style={{ borderColor: K.line }}>
             <span className="inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[13px] font-medium" style={{ borderColor: K.pri, color: K.pri }}>
@@ -1754,7 +1754,7 @@ export function ContactPage({
   wrap?: boolean;
   extraTop?: Item | null;
   p?: Profile;
-  tab?: 'Catch-up' | 'Activities';
+  tab?: 'Catch up' | 'Activities';
   today?: Item[];
   earlier?: Item[];
   brief?: Brief;
@@ -1792,14 +1792,14 @@ export function ContactPage({
         {/* Middle column */}
         <div className="absolute top-0 bottom-0 overflow-hidden" style={{ left: 316, right: 374 }}>
           <div className="flex bg-white px-6" style={{ height: 44, borderBottom: `1px solid ${K.line}` }}>
-            {['Catch-up', 'About', 'Activities', 'Conversations'].map((t) => (
+            {['Catch up', 'About', 'Activities', 'Conversations'].map((t) => (
               <span key={t} data-t={`tab-${t}`} className="relative flex h-full items-center px-3 text-[13px]" style={{ color: t === tab ? K.pri : K.muted, fontWeight: t === tab ? 600 : 500 }}>
                 {t}
                 {t === tab && <span className="absolute right-0 bottom-[-1px] left-0 h-[2px]" style={{ background: K.pri }} />}
               </span>
             ))}
           </div>
-          {tab === 'Catch-up' && <CatchUp p={p} brief={brief} />}
+          {tab === 'Catch up' && <CatchUp p={p} brief={brief} />}
           <div className="px-6 pt-[22px]" style={{ display: tab === 'Activities' ? undefined : 'none' }}>
             <div className={`flex gap-1.5 overflow-hidden ${wrap ? 'flex-wrap' : ''}`}>
               {CHIPS.map(([l, k]) => {
@@ -2130,7 +2130,7 @@ function EventModal({ st }: { st: EvState }) {
           <div className="mt-3 rounded-md px-3 py-2.5 text-[12.5px]" style={{ background: K.soft, color: K.muted }}>
             {st.format === 'Google Meet'
               ? 'A Google Meet link is created with the event and added to the invite and the reminders.'
-              : "No link or address. The event still goes to the calendar, the invite and the reminders. Good for focus blocks, internal check-ins, or anything you'll sort out later."}
+              : "No link or address. The event still goes to the calendar, the invite and the reminders. Good for focus blocks, internal check ins, or anything you'll sort out later."}
           </div>
         </div>
         <div>
@@ -2173,7 +2173,7 @@ function EventModal({ st }: { st: EvState }) {
             })}
           </div>
           <div className="mt-2 text-[12px]" style={{ color: K.muted }}>
-            Emailed to attendees and shown in-app for you. Defaults come from your reminder settings.
+            Emailed to attendees and shown in app for you. Defaults come from your reminder settings.
           </div>
         </div>
         {(

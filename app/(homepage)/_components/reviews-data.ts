@@ -40,7 +40,7 @@ export const REVIEWS = [
   },
   {
     quote:
-      'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game-changer, streamlining my entire workflow.',
+      'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game changer, streamlining my entire workflow.',
     name: 'Subrata S.',
     role: 'Chief Executive Officer',
     rating: 5,
@@ -51,7 +51,7 @@ export const REVIEWS = [
   /* Website testimonials — source: taskip.net homepage */
   {
     quote:
-      'Moving under one roof from managing multiple tools is life-saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
+      'Moving under one roof from managing multiple tools is life saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
     name: 'Abdur Rahman',
     role: 'Founder, QuomodoSoft',
     rating: 5,
@@ -73,7 +73,7 @@ export const REVIEWS = [
   },
   {
     quote:
-      'This serves as an all-in-one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
+      'This serves as an all in one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
     name: 'Bulbul Ahmed',
     role: 'Founder, BinaryFusion',
     rating: 5,

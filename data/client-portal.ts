@@ -126,26 +126,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         intro: 'Building software rather than marketing sites changes the rhythm of client work. The same portal handles it.',
         items: [
           { title: 'Bill by sprint or milestone', text: 'Invoice each sprint or milestone as it is approved, instead of waiting for a single launch payment.' },
-          { title: 'Release sign-off with a record', text: 'Clients approve each release in the portal, so there is a dated record of what was accepted.' },
-          { title: 'Bug reports as tickets', text: 'Post-launch issues come in as support tickets with priority, not as scattered emails and chat messages.' },
+          { title: 'Release sign off with a record', text: 'Clients approve each release in the portal, so there is a dated record of what was accepted.' },
+          { title: 'Bug reports as tickets', text: 'Post launch issues come in as support tickets with priority, not as scattered emails and chat messages.' },
           { title: 'Maintenance retainers after launch', text: 'Move finished projects onto a recurring maintenance invoice so support work is paid for, not absorbed.' },
         ],
       },
     ],
     seoTitle: 'Client Portal for Web Development Agencies | Taskip',
-    metaDescription: 'Share staging links, run revision rounds, collect launch sign-off and invoice by milestone from one branded client portal for web dev agencies.',
+    metaDescription: 'Share staging links, run revision rounds, collect launch sign off and invoice by milestone from one branded client portal for web dev agencies.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for web development agencies is a branded workspace where each client follows their website build stage by stage. They see progress from discovery to launch, review staging links, leave feedback in one thread per project, approve each revision round, sign off before go-live, and pay their invoices. Taskip runs that whole pipeline, plus the maintenance retainer after launch, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for web development agencies is a branded workspace where each client follows their website build stage by stage. They see progress from discovery to launch, review staging links, leave feedback in one thread per project, approve each revision round, sign off before go live, and pay their invoices. Taskip runs that whole pipeline, plus the maintenance retainer after launch, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Web Development Agencies',
       sub: 'Built for how website projects run: share staging links, approve revision rounds, sign off before launch, and get paid, with no feedback buried three replies deep in an email thread.',
     },
     intro: {
       heading: 'What Web Development Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for web agencies that want portal, approvals and invoicing in one tool, flat from $12/mo. Website projects rarely stall on the code. They stall because the client sent feedback over WhatsApp, nobody can prove which revision round was already approved, and the hosting credentials still have not arrived two days before launch. Taskip puts the build, the approvals, the [sign-off](/features/e-signatures/), and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for web agencies that want portal, approvals and invoicing in one tool, flat from $12/mo. Website projects rarely stall on the code. They stall because the client sent feedback over WhatsApp, nobody can prove which revision round was already approved, and the hosting credentials still have not arrived two days before launch. Taskip puts the build, the approvals, the [sign off](/features/e-signatures/), and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around the Way Website Projects Actually Run',
@@ -169,7 +169,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           name: 'Launch',
-          desc: 'Collect signed sign-off, hand over hosting and domain access as shared documents, and send the final invoice from the same screen.',
+          desc: 'Collect signed sign off, hand over hosting and domain access as shared documents, and send the final invoice from the same screen.',
         },
       ],
     },
@@ -178,12 +178,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       text: 'Every portal demo shows a login screen and a progress bar, so the feature list tells you little about how it copes with a live website build. These are the checks that actually decide whether it survives contact with a real website project, whichever tool you end up choosing.',
       items: [
         {
-          title: 'It makes sense to a non-technical client',
+          title: 'It makes sense to a nontechnical client',
           desc: 'Your client is a restaurant owner or a marketing manager, not a developer. If the first screen is a task board with story points, they will email you instead.',
         },
         {
           title: 'Access without another password',
-          desc: 'A café owner reviewing a staging link on their phone will not stop to set up a password. Ask for magic-link access, so the link in your email opens straight onto the project.',
+          desc: 'A café owner reviewing a staging link on their phone will not stop to set up a password. Ask for magic link access, so the link in your email opens straight onto the project.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -195,16 +195,16 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'If approval lives in one tool and the invoice lives in another, you will chase payment manually forever. The launch approval and the launch invoice belong in the same system.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Look for your own domain in the portal address, not only a logo slot. A site owner who sees a vendor name in the URL while signing off a launch starts to wonder who they are dealing with.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing scales with your team, and some tools charge per client portal. For an agency adding both, a flat rate is usually cheaper by the second or third hire.',
+          desc: 'Per seat pricing scales with your team, and some tools charge per client portal. For an agency adding both, a flat rate is usually cheaper by the second or third hire.',
         },
         {
           title: 'It handles life after launch',
-          desc: 'Websites are not done at go-live. If the tool has no concept of support requests or recurring invoices, your maintenance retainers end up back in your inbox.',
+          desc: 'Websites are not done at go live. If the tool has no concept of support requests or recurring invoices, your maintenance retainers end up back in your inbox.',
         },
         {
           title: 'It stays current without manual updating',
@@ -221,14 +221,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see status, not a dedicated branded experience.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so web agencies share build progress without a new subscription.',
           tradeoff:
-            'The client sees your internal tool, not your brand, and the interface is built for your team, not for someone approving a website. There is no invoicing or e-signature built in, and one wrong permission turns a guest into someone who can edit your board.',
+            'The client sees your internal tool, not your brand, and the interface is built for your team, not for someone approving a website. There is no invoicing or eSignature built in, and one wrong permission turns a guest into someone who can edit your board.',
         },
         {
           title: 'A Notion template',
           bestFor: 'One or two clients, you are not on WordPress, and you are comfortable updating a shared page by hand.',
-          cost: 'Free if you assemble the page yourself, or a one-time fee for a ready-made template.',
+          cost: 'Free if you assemble the page yourself, or a one time fee for a ready made template.',
           tradeoff:
-            'There is no real client login. Access relies on a shared link or a paid Notion guest seat, so anything can be forwarded to anyone. There is no built-in invoicing or e-signature either, and every status update is one you type in by hand, which drifts stale the same way a spreadsheet does.',
+            'There is no real client login. Access relies on a shared link or a paid Notion guest seat, so anything can be forwarded to anyone. There is no built in invoicing or eSignature either, and every status update is one you type in by hand, which drifts stale the same way a spreadsheet does.',
         },
         {
           title: 'A WordPress client portal plugin',
@@ -239,34 +239,34 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'Patchstack, 2025 WordPress Security Report', url: 'https://patchstack.com/whitepaper/2025-mid-year-vulnerability-report/' },
         },
         {
-          title: 'An off-the-shelf portal',
+          title: 'An off the shelf portal',
           bestFor: 'Five or more concurrent website projects, a team, and retainers you want billed automatically.',
-          cost: 'Anywhere from $12 to $200 a month for a website-project portal, depending on whether the tool bills per seat.',
+          cost: 'Anywhere from $12 to $200 a month for a website project portal, depending on whether the tool bills per seat.',
           tradeoff:
             'A recurring cost and someone else\'s roadmap. In exchange, security patching, uptime, and feature work stop being your problem.',
         },
         {
           title: 'Hiring a freelancer to build one',
           bestFor: 'You want something custom without staffing the build yourself, and you can write a clear enough spec to hand off.',
-          cost: 'Commonly $3,000 to $15,000 depending on scope, roughly a third to half of a fully in-house custom build.',
+          cost: 'Commonly $3,000 to $15,000 depending on scope, roughly a third to half of a fully in house custom build.',
           tradeoff:
-            'You still own it after delivery. Hosting, security patching, and every future feature request become yours, the same maintenance burden as building it in-house, just with a smaller invoice up front, and the freelancer who built it is not guaranteed to be around when something breaks.',
+            'You still own it after delivery. Hosting, security patching, and every future feature request become yours, the same maintenance burden as building it in house, just with a smaller invoice up front, and the freelancer who built it is not guaranteed to be around when something breaks.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'Genuinely unusual requirements that no existing tool serves, or a portal that is itself part of your product offering.',
-          cost: 'A custom build means writing client login, staging-link review, change-request tracking and invoicing yourself. Expect it to cost well beyond a yearly subscription and to sit unused for months while it is built.',
+          cost: 'A custom build means writing client login, staging link review, change request tracking and invoicing yourself. Expect it to cost well beyond a yearly subscription and to sit unused for months while it is built.',
           tradeoff:
             'The portal becomes a second product you maintain, and every sprint spent on it is a sprint not spent on a paying website. The build gets budgeted; the second year of fixes and upgrades usually does not.',
         },
       ],
       verdict:
-        'Rough rule: under about five active clients and simple file handoff, a no-code or low-cost option genuinely is cheaper, so use a guest seat in whatever you already run, a Notion template, or a plugin if you are on WordPress. Past that, maintenance and security time usually exceeds the subscription, and for an agency whose billable hours are the actual product, that time is the expensive part. A freelancer build saves the initial staffing but not the years of upkeep after. Build it yourself, or hand it to a freelancer, only when the portal is the offering, not when it is overhead.',
+        'Rough rule: under about five active clients and simple file handoff, a no code or low cost option genuinely is cheaper, so use a guest seat in whatever you already run, a Notion template, or a plugin if you are on WordPress. Past that, maintenance and security time usually exceeds the subscription, and for an agency whose billable hours are the actual product, that time is the expensive part. A freelancer build saves the initial staffing but not the years of upkeep after. Build it yourself, or hand it to a freelancer, only when the portal is the offering, not when it is overhead.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip is not the right answer for every agency, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Pinned page feedback'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Pinned page feedback'],
       rows: [
         {
           tool: 'Taskip',
@@ -281,7 +281,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SuiteDash',
-          cells: ['Heavy white-label and automation, with a longer setup before the first website project goes in', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Heavy white label and automation, with a longer setup before the first website project goes in', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
@@ -297,7 +297,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Agency Handy',
-          cells: ['Order-style and service-catalog delivery', 'Flat tiers', 'Yes', 'Yes', 'Limited'],
+          cells: ['Order style and service catalog delivery', 'Flat tiers', 'Yes', 'Yes', 'Limited'],
         },
         {
           tool: 'Basecamp',
@@ -309,7 +309,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'A WordPress plugin',
-          cells: ['One to five clients, already on WordPress', 'One-time or annual licence', 'Yes', 'Varies by plugin', 'No'],
+          cells: ['One to five clients, already on WordPress', 'One time or annual licence', 'Yes', 'Varies by plugin', 'No'],
         },
       ],
       note:
@@ -317,23 +317,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     pitfalls: {
       heading: 'Why Client Portals Fail on Website Projects',
-      text: 'The common objection is "my clients will never log in," and it is usually correct, because most portals earn that outcome. Four reasons, starting with feedback that ends up in email threads and bug-tracker screenshots instead of one place, and what actually fixes each.',
+      text: 'The common objection is "my clients will never log in," and it is usually correct, because most portals earn that outcome. Four reasons, starting with feedback that ends up in email threads and bug tracker screenshots instead of one place, and what actually fixes each.',
       items: [
         {
           problem: 'It is one more login for someone who did not ask for one',
-          fix: 'Use low-friction access, put the direct link inside the email you were already sending, and never make a client create an account to approve one thing.',
+          fix: 'Use low friction access, put the direct link inside the email you were already sending, and never make a client create an account to approve one thing.',
         },
         {
           problem: 'The client opens it and sees a developer\'s task board',
-          fix: 'The client view should answer three questions: what stage is my site at, what do you need from me, and what am I being asked to approve. Keep sprint-level detail on your side of the wall.',
+          fix: 'The client view should answer three questions: what stage is my site at, what do you need from me, and what am I being asked to approve. Keep sprint level detail on your side of the wall.',
         },
         {
           problem: 'The staging status is out of date, so the client asks on WhatsApp instead',
-          fix: 'Update the stage from the board your developers already work on. A hand-copied status falls a revision round behind within a fortnight, and the client is back to emailing you for the real answer.',
+          fix: 'Update the stage from the board your developers already work on. A hand copied status falls a revision round behind within a fortnight, and the client is back to emailing you for the real answer.',
         },
         {
           problem: 'After launch there is nothing left for the client to open',
-          fix: 'Give launch week and the months after it a reason to open the link: a revision round to approve, a care-plan invoice to pay, a fix ticket to raise. A portal that only holds hosting handover files is opened once and forgotten.',
+          fix: 'Give launch week and the months after it a reason to open the link: a revision round to approve, a care plan invoice to pay, a fix ticket to raise. A portal that only holds hosting handover files is opened once and forgotten.',
         },
       ],
     },
@@ -344,7 +344,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Discovery, Design, Development, Revisions, and Launch as real project stages',
           'Kanban board per project with milestones and deadlines',
-          'Client-visible progress in a fully white-labeled portal, your logo and your domain',
+          'Client visible progress in a fully white labeled portal, your logo and your domain',
           'Internal tasks stay internal, clients only see what you publish to them',
         ],
       },
@@ -355,16 +355,16 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Share staging and preview links in the portal, not in a forwarded email',
           'Client feedback lands on the project thread, tied to the round it belongs to',
           'Mark each revision round approved before the next one opens',
-          'Out-of-scope requests become a quote instead of quiet extra work',
+          'Out of scope requests become a quote instead of quiet extra work',
         ],
       },
       {
-        title: 'Launch Sign-Off, Then the Invoice',
-        desc: 'Go-live approval and getting paid for it happen in the same place.',
+        title: 'Launch Sign Off, Then the Invoice',
+        desc: 'Go live approval and getting paid for it happen in the same place.',
         bullets: [
-          'Collect a signed launch approval with built-in e-signatures',
-          'Share hosting, DNS, and admin handover docs as client-visible files',
-          'Send the launch balance invoice the moment sign-off lands',
+          'Collect a signed launch approval with built in eSignatures',
+          'Share hosting, DNS, and admin handover docs as client visible files',
+          'Send the launch balance invoice the moment sign off lands',
           'Clients pay the milestone or launch invoice by card or PayPal inside the portal',
         ],
       },
@@ -372,10 +372,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Maintenance Retainers That Run Themselves',
         desc: 'The part of a web agency that compounds: recurring care plans after the build ships.',
         bullets: [
-          'Post-launch fix requests arrive as support tickets from the same portal',
+          'Post launch fix requests arrive as support tickets from the same portal',
           'Recurring monthly invoices for care plans, sent automatically',
           'Automated reminders so retainer work never sits unanswered',
-          'Redesign and phase-two work starts in the workspace the client already uses',
+          'Redesign and phase two work starts in the workspace the client already uses',
         ],
       },
     ],
@@ -387,18 +387,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Share', desc: 'Staging link goes out in the portal, visible to the client alongside the project stage it belongs to.' },
         { title: 'Review', desc: 'Client feedback lands on one project thread, timestamped, with your replies in the same place.' },
         { title: 'Approve', desc: 'The round is marked approved, which closes it and opens the next one.' },
-        { title: 'Sign off', desc: 'Final go-live approval is captured as a signed document, not a "looks good" in chat.' },
+        { title: 'Sign off', desc: 'Final go live approval is captured as a signed document, not a "looks good" in chat.' },
         { title: 'Invoice', desc: 'The launch invoice references the approval it was triggered by.' },
       ],
       boundary:
-        'To be clear about what this is: Taskip holds the approval trail, the thread, the rounds, the signature, and the invoice tied to them. It does not render pixel-level pins on a live page the way a dedicated review tool does. Agencies that need annotation on a rendered page usually pair one with Taskip, and keep the approval record and the billing here.',
+        'To be clear about what this is: Taskip holds the approval trail, the thread, the rounds, the signature, and the invoice tied to them. It does not render pixel level pins on a live page the way a dedicated review tool does. Agencies that need annotation on a rendered page usually pair one with Taskip, and keep the approval record and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding hidden from site owners (included on Growing Agency and Agency Pro, paid add-on on Freelancer and Startup Team)',
+          'Taskip branding hidden from site owners (included on Growing Agency and Agency Pro, paid addon on Freelancer and Startup Team)',
           'Site owners sign in to your studio, not to a vendor\'s dashboard',
         ],
       },
@@ -415,21 +415,21 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Send a quotation, convert it to an invoice when accepted',
           'Signed build contract and deposit invoice go out together',
-          'Scope changes mid-build become a new quote with its own paper trail',
+          'Scope changes mid build become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for developers, designers, and project managers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for developers, designers, and project managers',
+          'Internal discussion separate from client facing threads',
           'Time tracking per project when you bill hourly or against a retainer',
         ],
       },
     ],
     stats: [
       { value: '2×', label: 'client capacity at CoderMoon, from 4 to 8 concurrent website projects' },
-      { value: '5+ hrs', label: 'saved weekly on admin, follow-ups, and invoicing at CoderMoon' },
+      { value: '5+ hrs', label: 'saved weekly on admin, follow ups, and invoicing at CoderMoon' },
       { value: '5', label: 'tools CoderMoon replaced: Trello, Sheets, Forms, Gmail threads, and WhatsApp' },
       { value: '$12/mo', label: 'flat starting price, not billed per client portal' },
     ],
@@ -439,13 +439,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Chief Executive Officer',
         photo: '/images/subrata.png',
         quote:
-          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game-changer, streamlining my entire workflow.',
+          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game changer, streamlining my entire workflow.',
       },
     ],
     faqs: [
       {
         q: 'What is a client portal for a web development agency?',
-        a: 'A client portal for web development agencies is a branded workspace where each client follows their own website build. They see which stage the project is in, review staging links, leave feedback on one thread, approve revision rounds, sign off before go-live, and pay invoices. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool that most website projects get managed with.',
+        a: 'A client portal for web development agencies is a branded workspace where each client follows their own website build. They see which stage the project is in, review staging links, leave feedback on one thread, approve revision rounds, sign off before go live, and pay invoices. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool that most website projects get managed with.',
       },
       {
         q: 'Is a client portal the same as a CRM?',
@@ -453,7 +453,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'What should a web development client portal include?',
-        a: 'Six things, at minimum: project stages the client can see, a single place for feedback on staging builds, a record of which revision rounds were approved, a way to capture signed launch sign-off, file sharing for handover documents like hosting and DNS access, and invoicing tied to project milestones. Taskip covers all six, plus support tickets for maintenance retainers after launch.',
+        a: 'Six things, at minimum: project stages the client can see, a single place for feedback on staging builds, a record of which revision rounds were approved, a way to capture signed launch sign off, file sharing for handover documents like hosting and DNS access, and invoicing tied to project milestones. Taskip covers all six, plus support tickets for maintenance retainers after launch.',
       },
       {
         q: 'How do clients review a staging site through Taskip?',
@@ -461,15 +461,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Can my website clients review staging on our own domain, under our branding?',
-        a: 'Yes, on any paid plan: the portal opens on your domain with your logo and colors, so a site owner reviewing a staging link sees your agency and not ours. Removing Taskip branding entirely is included on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team. Hosting handover files and launch sign-off sit behind the same address, so the client stays in your branded space from the first revision round to go-live.',
+        a: 'Yes, on any paid plan: the portal opens on your domain with your logo and colors, so a site owner reviewing a staging link sees your agency and not ours. Removing Taskip branding entirely is included on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team. Hosting handover files and launch sign off sit behind the same address, so the client stays in your branded space from the first revision round to go live.',
       },
       {
         q: 'How do maintenance retainers work after a site launches?',
-        a: 'The same portal carries on after go-live. Clients submit fix requests as [support tickets](/features/support-tickets/), recurring invoices go out monthly for the care plan, and automated reminders keep requests from sitting. Phase-two work and redesigns start as new projects in the workspace the client is already logged into.',
+        a: 'The same portal carries on after go live. Clients submit fix requests as [support tickets](/features/support-tickets/), recurring invoices go out monthly for the care plan, and automated reminders keep requests from sitting. Phase two work and redesigns start as new projects in the workspace the client is already logged into.',
       },
       {
         q: 'How much does a client portal for a web development agency cost?',
-        a: 'A client portal for web development agencies generally runs from around $12 to $200 a month. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three clients or thirty, while per-seat tools multiply as your team grows, so a five-person agency can pay several times more for the same capability. Taskip [starts at $12/month flat](/price-plan/) and is not priced per client portal, covering the portal, projects, CRM, quotes, invoicing, forms, e-signatures, and support tickets, which is work that otherwise needs 8+ tools.',
+        a: 'A client portal for web development agencies generally runs from around $12 to $200 a month. The bigger variable is the pricing model: flat rate tools charge the same whether you have three clients or thirty, while per seat tools multiply as your team grows, so a five person agency can pay several times more for the same capability. Taskip [starts at $12/month flat](/price-plan/) and is not priced per client portal, covering the portal, projects, CRM, quotes, invoicing, forms, eSignatures, and support tickets, which is work that otherwise needs 8+ tools.',
       },
       {
         q: 'Should I build my own client portal instead of paying for one?',
@@ -481,11 +481,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does this work for WordPress, Webflow, and Shopify projects?',
-        a: 'Yes, because the portal sits alongside the build rather than inside the platform you build on. The workflow is the same whether you are shipping a WordPress theme, a Webflow site, or a Shopify store: share the staging or preview link, collect feedback on the project thread, close each revision round, capture launch sign-off, and hand over hosting, DNS, and admin access as client-visible files. Nothing about it is tied to one CMS.',
+        a: 'Yes, because the portal sits alongside the build rather than inside the platform you build on. The workflow is the same whether you are shipping a WordPress theme, a Webflow site, or a Shopify store: share the staging or preview link, collect feedback on the project thread, close each revision round, capture launch sign off, and hand over hosting, DNS, and admin access as client visible files. Nothing about it is tied to one CMS.',
       },
       {
         q: 'Is there a free client portal for web development agencies?',
-        a: 'There are free tiers and free WordPress plugins, and for one or two clients they can be enough. The usual limits are no white-labeling, no invoicing, caps on clients or storage, and no approval record, which is the piece that matters most when a project goes sideways. If you are running several concurrent builds, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free WordPress plugins, and for one or two clients they can be enough. The usual limits are no white labeling, no invoicing, caps on clients or storage, and no approval record, which is the piece that matters most when a project goes sideways. If you are running several concurrent builds, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -560,7 +560,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             bg: '#1DB894',
             name: 'You',
             time: '11:14 am',
-            content: 'Both updated on staging, which closes revision round 2 of 3. Sending the sign-off document now.',
+            content: 'Both updated on staging, which closes revision round 2 of 3. Sending the sign off document now.',
             reactions: { emoji: '🚀', count: 1 },
           },
           {
@@ -583,7 +583,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       workflow: {
         steps: [
-          { n: 1, label: 'Launch approved', desc: 'Client signs the go-live document', emoji: '✍️', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
+          { n: 1, label: 'Launch approved', desc: 'Client signs the go live document', emoji: '✍️', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
           { n: 2, label: 'Handover shared', desc: 'Hosting and DNS docs published to the portal', emoji: '🔑', iconBg: '#DBEAFE', borderColor: '#93C5FD' },
           { n: 3, label: 'Balance invoiced', desc: 'Final invoice sent automatically', emoji: '📄', iconBg: '#FEF3C7', borderColor: '#FCD34D' },
           { n: 4, label: 'Care plan starts', desc: 'Monthly retainer invoice scheduled', emoji: '🔄', iconBg: '#E0E7FF', borderColor: '#A5B4FC' },
@@ -611,14 +611,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       'A client portal for digital marketing agencies is a branded workspace where each client follows their campaign relationship from onboarding to results. They see project status, approve deliverables, sign proposals, and pay retainer invoices, alongside the reporting dashboard your agency already uses for the campaign numbers. Taskip runs the relationship, not the reporting, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Marketing Agencies',
-      sub: 'Built for how agency-client relationships run: proposals, onboarding, project visibility, and retainer invoicing, working alongside AgencyAnalytics or Looker Studio for campaign reporting.',
+      sub: 'Built for how agency client relationships run: proposals, onboarding, project visibility, and retainer invoicing, working alongside AgencyAnalytics or Looker Studio for campaign reporting.',
     },
     intro: {
       heading: 'What Digital Marketing Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for marketing agencies that want proposals, client comms, projects and retainer invoicing in one tool, flat from $12/mo. It works alongside AgencyAnalytics or Looker Studio for campaign reporting, not instead of them. Client relationships stall for reasons that have nothing to do with campaign performance: a proposal sitting unsigned, a retainer invoice chased by hand every month, or a client with no idea what stage their onboarding is at. Taskip runs the [proposal](/features/e-signatures/), the project, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember. If paid media is the bulk of what you sell, the [client portal for PPC agencies](/client-portal/agencies/ppc-agencies/) page covers ad account access, creative approvals, and management-fee billing in more depth.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for marketing agencies that want proposals, client comms, projects and retainer invoicing in one tool, flat from $12/mo. It works alongside AgencyAnalytics or Looker Studio for campaign reporting, not instead of them. Client relationships stall for reasons that have nothing to do with campaign performance: a proposal sitting unsigned, a retainer invoice chased by hand every month, or a client with no idea what stage their onboarding is at. Taskip runs the [proposal](/features/e-signatures/), the project, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember. If paid media is the bulk of what you sell, the [client portal for PPC agencies](/client-portal/agencies/ppc-agencies/) page covers ad account access, creative approvals, and management fee billing in more depth.',
     },
     pipeline: {
-      heading: 'Built Around How Agency-Client Relationships Actually Run',
+      heading: 'Built Around How Agency Client Relationships Actually Run',
       text: 'Five stages, one workspace, and a client who can see exactly where their campaign and their relationship with you stand.',
       stages: [
         { name: 'Lead', desc: 'A prospect enters the pipeline from a form, referral, or outreach, scored and assigned before the first call.' },
@@ -630,7 +630,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     buyerChecklist: {
       heading: 'What to Look For in a Client Portal for Digital Marketing Agencies',
-      text: 'A feature list will not tell you whether a marketing lead ever opens the portal after the first monthly report goes out. These are the checks that actually decide whether it survives contact with a real agency-client relationship, whichever tool you end up choosing.',
+      text: 'A feature list will not tell you whether a marketing lead ever opens the portal after the first monthly report goes out. These are the checks that actually decide whether it survives contact with a real agency client relationship, whichever tool you end up choosing.',
       items: [
         {
           title: 'It complements your reporting tool, not replaces it',
@@ -638,7 +638,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'A marketing lead juggling several channels will not create another account just to approve a strategy. Look for magic-link access, so the link in your monthly report email lands inside the portal.',
+          desc: 'A marketing lead juggling several channels will not create another account just to approve a strategy. Look for magic link access, so the link in your monthly report email lands inside the portal.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -655,12 +655,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'Bain & Company, customer retention research', url: 'https://www.bain.com/insights/retaining-customers-is-the-real-challenge/' },
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Make sure the portal can sit on your own domain and not just carry your logo. A retainer client paying for strategy across several channels will notice when the login page belongs to another vendor.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-client or per-seat pricing scales with your roster. For an agency managing a growing number of retainers, a flat rate is usually cheaper by the third or fourth client.',
+          desc: 'Per client or per seat pricing scales with your roster. For an agency managing a growing number of retainers, a flat rate is usually cheaper by the third or fourth client.',
         },
         {
           title: 'It stays current without manual updating',
@@ -684,32 +684,32 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see task status alongside whatever reporting tool covers the numbers.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so marketing agencies share campaign updates without a new subscription.',
           tradeoff:
-            'The client lands inside your task tool with your team\'s cards around them, and there is no proposal, retainer invoice, or e-signature to go with it. A single mis-set permission lets a guest move cards on a channel plan they were only meant to read.',
+            'The client lands inside your task tool with your team\'s cards around them, and there is no proposal, retainer invoice, or eSignature to go with it. A single misset permission lets a guest move cards on a channel plan they were only meant to read.',
         },
         {
           title: 'A Notion client hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand between reporting cycles.',
-          cost: 'Free if you build the hub yourself, or a one-time fee for a purchased template.',
+          cost: 'Free if you build the hub yourself, or a one time fee for a purchased template.',
           tradeoff:
-            'Nothing here is a real client login, and there is no invoicing or e-signature either. The channel summary is whatever you last typed, so it trails the campaign calendar by the next reporting cycle.',
+            'Nothing here is a real client login, and there is no invoicing or eSignature either. The channel summary is whatever you last typed, so it trails the campaign calendar by the next reporting cycle.',
         },
         {
           title: 'A dedicated reporting tool alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is the dashboard, and everything else happens over email.',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is the dashboard, and everything else happens over email.',
           cost: 'Roughly $20 to $70 a month, often per client or per data source.',
           tradeoff:
             'It is built for one job. Proposals, contracts, project status, and retainer invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal, paired with your reporting tool',
+          title: 'An off the shelf portal, paired with your reporting tool',
           bestFor: 'A growing roster of retainer clients where proposals, onboarding, project visibility, and invoicing all need one home.',
           cost: 'The range runs from $12 to $200 a month, driven by whether pricing follows seats or follows your client count, and it sits on top of your reporting tool.',
           tradeoff:
             'A recurring cost and someone else\'s roadmap, plus you are still paying for a reporting tool separately. In return, hosting, security updates and portal upkeep are handled by the vendor, not your strategists.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Agencies with in-house developers and a reporting or billing workflow that no packaged tool handles.',
+          title: 'A custom built portal',
+          bestFor: 'Agencies with in house developers and a reporting or billing workflow that no packaged tool handles.',
           cost: 'A custom build means wiring up client login, campaign reporting views, approvals and retainer invoicing yourself. Budget well above a subscription, and expect the first usable version to be months away.',
           tradeoff:
             'A homegrown portal turns into a product your team supports indefinitely, using developer hours that never reach a client invoice. The launch is the cheap part; the second year of fixes is what gets missed.',
@@ -721,7 +721,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip is not a reporting tool, and pretending otherwise wastes your time. Below is what each option covers and what you would still need to bolt on.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Campaign reporting'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Campaign reporting'],
       rows: [
         {
           tool: 'Taskip',
@@ -738,25 +738,25 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'AgencyAnalytics',
           source: { label: 'agencyanalytics.com/pricing', url: 'https://agencyanalytics.com/pricing' },
           checked: 'November 2026',
-          cells: ['Agencies whose main client-facing deliverable is the campaign dashboard itself', 'Per client, $20 per client per month billed annually, 14-day trial', 'Logo, colors and custom domain listed', 'Not listed', 'Yes, this is its core'],
+          cells: ['Agencies whose main client facing deliverable is the campaign dashboard itself', 'Per client, $20 per client per month billed annually, 14 day trial', 'Logo, colors and custom domain listed', 'Not listed', 'Yes, this is its core'],
         },
         {
           tool: 'Swydo',
           source: { label: 'swydo.com/pricing', url: 'https://www.swydo.com/pricing/' },
           checked: 'November 2026',
-          cells: ['Agencies wanting deep white-label reporting across many data sources', 'Per data source, from €69/mo billed monthly (€62 annual)', 'Full white-labeling listed', 'Not listed', 'Yes, this is its core'],
+          cells: ['Agencies wanting deep white label reporting across many data sources', 'Per data source, from €69/mo billed monthly (€62 annual)', 'Full white labeling listed', 'Not listed', 'Yes, this is its core'],
         },
         {
           tool: 'SuiteDash',
           source: { label: 'suitedash.com/pricing', url: 'https://suitedash.com/pricing/' },
           checked: 'November 2026',
-          cells: ['Extensive white-label and automation, but a slower setup before the first retainer client is live', 'Flat per account, from $19/mo billed monthly', 'Yes, all plans', 'Yes', 'Not listed'],
+          cells: ['Extensive white label and automation, but a slower setup before the first retainer client is live', 'Flat per account, from $19/mo billed monthly', 'Yes, all plans', 'Yes', 'Not listed'],
         },
         {
           tool: 'Content Snare',
           source: { label: 'contentsnare.com/pricing', url: 'https://contentsnare.com/pricing/' },
           checked: 'November 2026',
-          cells: ['Agencies whose biggest bottleneck is collecting content and assets from clients', 'Active-request tiers, from $42/mo billed monthly ($35 annual)', 'Not listed', 'Not listed', 'Not listed'],
+          cells: ['Agencies whose biggest bottleneck is collecting content and assets from clients', 'Active request tiers, from $42/mo billed monthly ($35 annual)', 'Not listed', 'Not listed', 'Not listed'],
         },
         {
           tool: 'Google Looker Studio',
@@ -776,7 +776,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'The portal shows internal channel tasks, not the client\'s decisions',
-          fix: 'Limit the client view to three things: where the campaign stands, what you need from them, and which strategy or deliverable is waiting for approval. Keep sprint-level detail on your side.',
+          fix: 'Limit the client view to three things: where the campaign stands, what you need from them, and which strategy or deliverable is waiting for approval. Keep sprint level detail on your side.',
         },
         {
           problem: 'Campaign status is out of date, so the client trusts the report email instead',
@@ -784,7 +784,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'Nothing in the portal is due once the monthly report has been sent',
-          fix: 'Attach the monthly recap, the retainer invoice and next month\'s strategy approval to the portal, so the report link points clients there. A storage-only portal gets opened once and left.',
+          fix: 'Attach the monthly recap, the retainer invoice and next month\'s strategy approval to the portal, so the report link points clients there. A storage only portal gets opened once and left.',
         },
       ],
     },
@@ -794,9 +794,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire sales process from first contact to signed retainer.',
         bullets: [
           'Custom pipeline stages from lead to signed client',
-          'Drag-and-drop deal management with deal value',
+          'Drag and drop deal management with deal value',
           'Signable proposal sent from the same workspace as the retainer invoice',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -810,7 +810,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Campaigns Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing your internal task board.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing your internal task board.',
         bullets: [
           'A campaign board per client, built for their view and not for your team\'s',
           'Onboarding, strategy, and campaign stages the client can follow',
@@ -829,7 +829,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a marketing client are about what was promised, not what was delivered. Taskip stores the proposal as sent, each strategy approval, and the retainer fee tied to it.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole relationship.' },
@@ -843,18 +843,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from the retainer client\'s view (included on Growing Agency and Agency Pro, paid add-on on Freelancer and Startup Team)',
-          'Retainer clients sign in on your agency\'s domain and never see a third-party product name',
+          'Taskip branding removed from the retainer client\'s view (included on Growing Agency and Agency Pro, paid addon on Freelancer and Startup Team)',
+          'Retainer clients sign in on your agency\'s domain and never see a third party product name',
         ],
       },
       {
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for briefs, brand assets, and ad account access',
-          'Collect everything at onboarding, not mid-campaign',
+          'Collect everything at onboarding, not mid campaign',
           'Everything filed against the right client automatically',
         ],
       },
@@ -863,21 +863,21 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Quote a retainer, then turn the accepted proposal into its first invoice',
           'Contract signature and first retainer invoice happen in the same step',
-          'Scope changes mid-retainer become a new quote with its own paper trail',
+          'Scope changes mid retainer become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for strategists, designers, and account managers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for strategists, designers, and account managers',
+          'Internal discussion separate from client facing threads',
           'Hours logged per client, for hourly work or to check effort against a retainer',
         ],
       },
     ],
     stats: [
       { value: '2×', label: 'client capacity at RIVERA Marketing, from 4 to 8 active projects' },
-      { value: '5+ hrs', label: 'saved weekly on admin, follow-ups, and invoicing at RIVERA Marketing' },
+      { value: '5+ hrs', label: 'saved weekly on admin, follow ups, and invoicing at RIVERA Marketing' },
       { value: '4', label: 'tools RIVERA Marketing replaced: Trello, Sheets, Forms, and WhatsApp' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
@@ -904,10 +904,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         intro: 'Marketing work repeats every month, so the portal is built around the monthly cycle.',
         items: [
           { title: 'Monthly retainer billing', text: 'Set up a recurring invoice once and each month it lands in the client portal on schedule. Clients pay by card, PayPal or bank payment, and Taskip adds no transaction fees on top of your gateway.' },
-          { title: 'Content and ad approvals', text: 'Send copy, creatives and ad drafts for approval in the project, and keep the client sign-off as a dated record. Send the monthly scope or retainer agreement for e-signature from the same workspace.' },
+          { title: 'Content and ad approvals', text: 'Send copy, creatives and ad drafts for approval in the project, and keep the client sign off as a dated record. Send the monthly scope or retainer agreement for eSignature from the same workspace.' },
           { title: 'Sharing reports', text: 'Share report files in the portal, or use external app embeds, available on every plan, to show a live dashboard from your reporting tool inside the client portal.' },
           { title: 'Requests from clients', text: 'Clients send requests as support tickets or through your forms, so a small change request is tracked against the client and not lost in an email thread.' },
-          { title: 'WhatsApp for clients who live there', text: 'The WhatsApp team inbox is a paid add-on on every plan, at $5 for the first payment and then $10 a month. It puts client WhatsApp conversations in the same inbox as your email.' },
+          { title: 'WhatsApp for clients who live there', text: 'The WhatsApp team inbox is a paid addon on every plan, at $5 for the first payment and then $10 a month. It puts client WhatsApp conversations in the same inbox as your email.' },
         ],
       },
     ],
@@ -922,19 +922,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'What should a marketing agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before kickoff, onboarding forms for brand assets and account access, client-visible project status, a record of approved deliverables, retainer invoicing on a schedule, and support requests for ad-hoc work. Taskip covers all six, and pairs with whatever reporting tool already covers campaign numbers.',
+        a: 'Six things, at minimum: a proposal and contract flow before kickoff, onboarding forms for brand assets and account access, client visible project status, a record of approved deliverables, retainer invoicing on a schedule, and support requests for ad hoc work. Taskip covers all six, and pairs with whatever reporting tool already covers campaign numbers.',
       },
       {
         q: 'Can clients open our marketing portal on our own domain?',
-        a: 'Yes, on any paid plan the portal opens on your domain with your logo and colors, ahead of every strategy approval and monthly recap. Hiding the Taskip name completely is included on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team. A retainer client with several channels in play then sees one consistent front door for your agency.',
+        a: 'Yes, on any paid plan the portal opens on your domain with your logo and colors, ahead of every strategy approval and monthly recap. Hiding the Taskip name completely is included on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team. A retainer client with several channels in play then sees one consistent front door for your agency.',
       },
       {
         q: 'How do retainers work after a campaign launches?',
-        a: 'The same portal carries on through the retainer. Recurring invoices go out monthly on schedule, automated reminders keep payments from sitting, and ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread.',
+        a: 'The same portal carries on through the retainer. Recurring invoices go out monthly on schedule, automated reminders keep payments from sitting, and ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread.',
       },
       {
         q: 'How much does a client portal for digital marketing agencies cost?',
-        a: 'A retainer portal on Taskip starts at [$12/mo flat](/price-plan/), and the price does not rise with each client you add. A client portal for digital marketing agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for campaign reporting. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three retainers or thirty, while per-client or per-seat tools multiply as your roster grows. Proposals, onboarding forms, the campaign board, retainer invoices and support tickets sit in one workspace, replacing work that otherwise needs 8+ tools.',
+        a: 'A retainer portal on Taskip starts at [$12/mo flat](/price-plan/), and the price does not rise with each client you add. A client portal for digital marketing agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for campaign reporting. The bigger variable is the pricing model: flat rate tools charge the same whether you have three retainers or thirty, while per client or per seat tools multiply as your roster grows. Proposals, onboarding forms, the campaign board, retainer invoices and support tickets sit in one workspace, replacing work that otherwise needs 8+ tools.',
       },
       {
         q: 'Should I just use a reporting tool instead of a full portal?',
@@ -966,7 +966,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for digital marketing agencies?',
-        a: 'There are free tiers and free tools like Looker Studio for the reporting half, and for one or two clients they can be enough. The usual limits on the portal side are no white-labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a proposal or scope gets disputed. If you are running several concurrent retainers, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free tools like Looker Studio for the reporting half, and for one or two clients they can be enough. The usual limits on the portal side are no white labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a proposal or scope gets disputed. If you are running several concurrent retainers, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -1014,7 +1014,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         channels: ['Google Ads, Priya Health', 'Social Media, Rivera Co', 'Content Strategy, MillerCo'],
         messages: [
           { initial: 'P', bg: '#3B82F6', name: 'Priya Sharma', time: 'Today 10:05 am', content: 'CTR jumped 34% this week, great work on the new ad copy!' },
-          { initial: 'Y', bg: '#1DB894', name: 'You', time: '10:12 am', content: "Glad it's working! Should we scale the budget on the top-performing ad set?", reactions: { emoji: '📈', count: 1 } },
+          { initial: 'Y', bg: '#1DB894', name: 'You', time: '10:12 am', content: "Glad it's working! Should we scale the budget on the top performing ad set?", reactions: { emoji: '📈', count: 1 } },
           { initial: 'P', bg: '#3B82F6', name: 'Priya Sharma', time: '10:20 am', content: "Yes, let's push another $500/week into it.", threadCount: 1 },
         ],
       },
@@ -1091,7 +1091,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           { title: 'Bill media spend on its own line', text: 'Pass ad spend through at cost, or with a disclosed markup, on a separate invoice line so clients see exactly what went to the platforms.' },
           { title: 'Invoice the management fee as a retainer', text: 'Charge your management or creative fee on a recurring invoice that does not move with how much media runs that month.' },
           { title: 'Agree the model in the contract', text: 'Write the fee model, whether a percentage of spend, a flat retainer or a hybrid, into the advertising agency contract before the first campaign.' },
-          { title: 'Keep approvals next to the invoice', text: 'The approved brief and creative sign-off live in the same portal, so any billing question has the record right beside it.' },
+          { title: 'Keep approvals next to the invoice', text: 'The approved brief and creative sign off live in the same portal, so any billing question has the record right beside it.' },
         ],
       },
     ],
@@ -1101,21 +1101,21 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for advertising agencies is a branded workspace where each client follows their campaign from brief to delivery. They see production status, approve creative rounds, sign off on the final cut, and pay invoices, alongside whatever dedicated proofing tool handles frame-by-frame video or print markup. Taskip runs the relationship and the record, not the pixel-level annotation, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for advertising agencies is a branded workspace where each client follows their campaign from brief to delivery. They see production status, approve creative rounds, sign off on the final cut, and pay invoices, alongside whatever dedicated proofing tool handles frame by frame video or print markup. Taskip runs the relationship and the record, not the pixel level annotation, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Advertising Agencies',
-      sub: 'An approval trail on every brief and creative round: proposals, production visibility, client sign-off, and invoicing, working alongside a dedicated proofing tool for frame-by-frame creative feedback.',
+      sub: 'An approval trail on every brief and creative round: proposals, production visibility, client sign off, and invoicing, working alongside a dedicated proofing tool for frame by frame creative feedback.',
     },
     intro: {
       heading: 'What Advertising Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for advertising agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo. It works alongside Filestage or GoVisually for frame-accurate creative proofing, not instead of them. Campaigns stall for reasons that have nothing to do with the creative itself: a brief buried in an inbox, a fourth revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and creative round, and runs the [proposal](/features/e-signatures/), the production board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for advertising agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo. It works alongside Filestage or GoVisually for frame accurate creative proofing, not instead of them. Campaigns stall for reasons that have nothing to do with the creative itself: a brief buried in an inbox, a fourth revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and creative round, and runs the [proposal](/features/e-signatures/), the production board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Advertising Campaigns Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their campaign stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their campaign stands without a status update email.',
       stages: [
         { name: 'Brief', desc: 'The client brief lands with budget, channels, and deadline, logged before creative work starts.' },
-        { name: 'Concept', desc: 'Creative concepts and a proposal go out for sign-off before production begins.' },
+        { name: 'Concept', desc: 'Creative concepts and a proposal go out for sign off before production begins.' },
         { name: 'Production', desc: 'The team builds the asset, TV, print, OOH, or digital, on a board the client can watch.' },
         { name: 'Client Review', desc: 'Deliverables go out for feedback and approval, tied to the round they belong to.' },
         { name: 'Delivered', desc: 'The campaign ships and the invoice goes out referencing exactly what was approved.' },
@@ -1127,12 +1127,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           title: 'It handles version feedback, not just file storage',
-          desc: 'Advertising creative goes through rounds, an industry benchmark put email-based approval cycles at roughly 32 days against 18 for teams running a structured workflow. A portal has to show which version a comment belongs to, or "check the notes on v3" becomes a scavenger hunt through email.',
+          desc: 'Advertising creative goes through rounds, an industry benchmark put email based approval cycles at roughly 32 days against 18 for teams running a structured workflow. A portal has to show which version a comment belongs to, or "check the notes on v3" becomes a scavenger hunt through email.',
           source: { label: 'Cway, 2026 Artwork Approval Benchmark', url: 'https://www.cwaysoftware.com/resources/the-packaging-artwork-approval-benchmark' },
         },
         {
           title: 'Access without another password',
-          desc: 'A brand manager or CMO signing off a cut will not set up an account to do it. Use magic-link access, so the review request opens the campaign directly.',
+          desc: 'A brand manager or CMO signing off a cut will not set up an account to do it. Use magic link access, so the review request opens the campaign directly.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -1148,12 +1148,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'You need to see which accounts are up for renewal, which are at risk, and what every open proposal promised, not just the status of the campaign in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Ask for a custom domain, not only a logo field. A CMO approving a campaign under another company\'s web address is a small credibility cost you are paying for nothing.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing scales with your team. For an agency running production, accounts, and creative staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing scales with your team. For an agency running production, accounts, and creative staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -1177,31 +1177,31 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see production status alongside a separate proofing tool.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so advertising agencies share creative status without a new subscription.',
           tradeoff:
-            'The client enters your internal tool rather than a branded space, with no proposal, invoice or e-signature behind it. One loosened permission lets a guest reorder a production board they were only meant to watch.',
+            'The client enters your internal tool rather than a branded space, with no proposal, invoice or eSignature behind it. One loosened permission lets a guest reorder a production board they were only meant to watch.',
         },
         {
           title: 'A Notion campaign hub',
           bestFor: 'A few brand accounts and a team happy to retype the media plan status between review rounds.',
-          cost: 'Free to build yourself, or a one-time purchase for a template.',
+          cost: 'Free to build yourself, or a one time purchase for a template.',
           tradeoff:
-            'A shared page is not a client login, and it has no invoicing or e-signature. Each production round has to be retyped by someone, so the page lags behind whichever round the creatives are actually on.',
+            'A shared page is not a client login, and it has no invoicing or eSignature. Each production round has to be retyped by someone, so the page lags behind whichever round the creatives are actually on.',
         },
         {
           title: 'A dedicated proofing tool alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is frame-by-frame creative review, and everything else happens over email.',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is frame by frame creative review, and everything else happens over email.',
           cost: 'Roughly $12 to $350 a month depending on the tool and team size.',
           tradeoff:
             'It is built for one job. Proposals, contracts, account status, and invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal, paired with a proofing tool',
+          title: 'An off the shelf portal, paired with a proofing tool',
           bestFor: 'A growing roster of accounts where briefs, proposals, production visibility, and invoicing all need one home.',
           cost: 'From $12 to $200 a month for the portal side, depending on whether the vendor charges per seat.',
           tradeoff:
-            'A recurring cost and someone else\'s roadmap, plus you are still paying for a proofing tool separately for the creative review itself. What you get back is vendor-run hosting, patching and upkeep, so none of that lands on your production team.',
+            'A recurring cost and someone else\'s roadmap, plus you are still paying for a proofing tool separately for the creative review itself. What you get back is vendor run hosting, patching and upkeep, so none of that lands on your production team.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'Agencies with their own dev team and an approval workflow that no packaged tool supports.',
           cost: 'A custom build means building brief intake, creative approvals, client login and billing yourself. Plan for a bill well above a subscription and a long wait, measured in months, before anyone uses it.',
           tradeoff:
@@ -1209,12 +1209,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       verdict:
-        'Rough rule: if the only thing your client ever does is mark up a video or a print layout, a dedicated proofing tool alone is enough, and a full portal is overhead. Once proposals, account visibility across campaigns, or invoicing become real friction, pair a dedicated portal with whatever proofing tool already handles frame-by-frame creative review, rather than trying to make either tool do both jobs.',
+        'Rough rule: if the only thing your client ever does is mark up a video or a print layout, a dedicated proofing tool alone is enough, and a full portal is overhead. Once proposals, account visibility across campaigns, or invoicing become real friction, pair a dedicated portal with whatever proofing tool already handles frame by frame creative review, rather than trying to make either tool do both jobs.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not a frame-by-frame proofing tool, and pretending otherwise wastes your time. The table shows what each option handles and what it leaves out.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Frame-accurate creative proofing'],
+      text: 'Taskip is not a frame by frame proofing tool, and pretending otherwise wastes your time. The table shows what each option handles and what it leaves out.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Frame accurate creative proofing'],
       rows: [
         {
           tool: 'Taskip',
@@ -1229,7 +1229,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Filestage',
-          cells: ['Agencies running standardized, multi-stage creative review at scale', 'Flat tiers, from $199/mo billed monthly', 'Not publicly confirmed', 'No', 'Yes, this is its core'],
+          cells: ['Agencies running standardized, multistage creative review at scale', 'Flat tiers, from $199/mo billed monthly', 'Not publicly confirmed', 'No', 'Yes, this is its core'],
         },
         {
           tool: 'GoVisually',
@@ -1237,7 +1237,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SuiteDash',
-          cells: ['White-label depth and automation that come with a heavier setup before the first campaign is in', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['White label depth and automation that come with a heavier setup before the first campaign is in', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
@@ -1249,7 +1249,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' Most agencies that need both a portal and frame-accurate proofing end up running one of each rather than choosing between them.',
+        PRICES_NOTE + ' Most agencies that need both a portal and frame accurate proofing end up running one of each rather than choosing between them.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Advertising Agencies',
@@ -1257,11 +1257,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           problem: 'It cannot show which version a comment belongs to',
-          fix: 'Do not try to force frame-by-frame video or print markup into a general portal. Keep pinned creative feedback in a dedicated proofing tool and use the portal for the round-level approval record and everything around it.',
+          fix: 'Do not try to force frame by frame video or print markup into a general portal. Keep pinned creative feedback in a dedicated proofing tool and use the portal for the round level approval record and everything around it.',
         },
         {
           problem: 'The client view is a production board, not a list of decisions',
-          fix: 'A brand manager should see three things: which campaign stage is live, whose sign-off is still outstanding, and what is waiting on them. Production detail stays on your side.',
+          fix: 'A brand manager should see three things: which campaign stage is live, whose sign off is still outstanding, and what is waiting on them. Production detail stays on your side.',
         },
         {
           problem: 'The approval status is stale, so reviewers chase each other by email',
@@ -1269,7 +1269,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'No reviewer has a standing task waiting for them',
-          fix: 'Give each reviewer an action every round: the next cut to approve, the invoice to pay, or the follow-up brief to read. A portal that only stores creative files is opened once and dropped.',
+          fix: 'Give each reviewer an action every round: the next cut to approve, the invoice to pay, or the follow up brief to read. A portal that only stores creative files is opened once and dropped.',
         },
       ],
     },
@@ -1279,14 +1279,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Handle selling from the first brief through to a signed campaign contract.',
         bullets: [
           'Custom pipeline stages from brief to signed campaign',
-          'Drag-and-drop deal management with campaign value',
+          'Drag and drop deal management with campaign value',
           'Campaign proposals and contracts issued from the same workspace',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
         title: 'Client Feedback in One Thread',
-        desc: 'Notes on each creative round, from brief questions to final-cut comments, stay on one campaign thread instead of drifting across email and Slack.',
+        desc: 'Notes on each creative round, from brief questions to final cut comments, stay on one campaign thread instead of drifting across email and Slack.',
         bullets: [
           'One thread per client campaign, not per channel',
           'Reviewer feedback and approvals dated and linked to the creative round',
@@ -1295,7 +1295,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Campaigns Your Client Can Actually See',
-        desc: 'Campaign progress shown in a fully white-labeled portal, with your internal production board kept out of view.',
+        desc: 'Campaign progress shown in a fully white labeled portal, with your internal production board kept out of view.',
         bullets: [
           'A board per client campaign, shaped for the client\'s view rather than the studio\'s',
           'Brief, concept, production, and review stages the client can follow',
@@ -1314,7 +1314,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with an advertising client are about what was approved, not what was delivered. Taskip stores the proposal, every approved round, and the cost attached to each.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole campaign.' },
@@ -1324,14 +1324,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'Each invoice names the approved round or milestone that released it.' },
       ],
       boundary:
-        'In plain terms: Taskip keeps the proposal, the campaign thread, the sign-offs and the invoices that follow from them. It does not render frame-by-frame video markup or pixel-level print annotation the way a dedicated proofing tool does. Agencies pair Taskip with a proofing tool for that, and keep the relationship, the approvals, and the billing here.',
+        'In plain terms: Taskip keeps the proposal, the campaign thread, the sign offs and the invoices that follow from them. It does not render frame by frame video markup or pixel level print annotation the way a dedicated proofing tool does. Agencies pair Taskip with a proofing tool for that, and keep the relationship, the approvals, and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding hidden on brand-side screens (included on Growing Agency and Agency Pro, paid add-on on Freelancer and Startup Team)',
+          'Taskip branding hidden on brand side screens (included on Growing Agency and Agency Pro, paid addon on Freelancer and Startup Team)',
           'Brand teams sign in to your agency\'s portal, not to a vendor\'s product',
         ],
       },
@@ -1339,7 +1339,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for briefs, brand assets, and campaign goals',
-          'Collect everything before production starts, not mid-campaign',
+          'Collect everything before production starts, not mid campaign',
           'Everything filed against the right client automatically',
         ],
       },
@@ -1348,14 +1348,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Issue a campaign proposal, then convert it to an invoice once accepted',
           'Signed campaign contract and deposit invoice in a single step',
-          'Scope changes mid-campaign become a new quote with its own paper trail',
+          'Scope changes mid campaign become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for creatives, producers, and account managers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for creatives, producers, and account managers',
+          'Internal discussion separate from client facing threads',
           'Hours logged per client for hourly billing or retainer tracking',
         ],
       },
@@ -1363,7 +1363,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '7h', label: 'saved per week by cutting down on admin work' },
       { value: '85%', label: 'of agencies see smoother teamwork and faster execution' },
-      { value: '25%', label: 'increase in on-time client deliverables' },
+      { value: '25%', label: 'increase in on time client deliverables' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
     testimonials: [
@@ -1372,25 +1372,25 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Founder, BinaryFusion',
         photo: '/images/bulbul.png',
         quote:
-          'This serves as an all-in-one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
+          'This serves as an all in one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
       },
     ],
     faqs: [
       {
         q: 'What is a client portal for an advertising agency?',
-        a: 'A client portal for advertising agencies is a branded workspace where each client follows their campaign from brief to delivery. They see production status, review and approve creative rounds, sign proposals, and pay invoices, alongside whatever dedicated proofing tool handles frame-by-frame markup. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most campaigns get managed with.',
+        a: 'A client portal for advertising agencies is a branded workspace where each client follows their campaign from brief to delivery. They see production status, review and approve creative rounds, sign proposals, and pay invoices, alongside whatever dedicated proofing tool handles frame by frame markup. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most campaigns get managed with.',
       },
       {
         q: 'Is a client portal the same as a proofing tool?',
-        a: 'No, and a product that markets itself as both usually does one job poorly. A proofing tool like Filestage or GoVisually shows frame-by-frame video comments and pixel-level print annotation. A client portal is the workspace for everything around the creative: proposals, briefs, account status, and invoicing. Agencies that want creative proofing and a client record in one place normally keep a proofing tool and a portal side by side.',
+        a: 'No, and a product that markets itself as both usually does one job poorly. A proofing tool like Filestage or GoVisually shows frame by frame video comments and pixel level print annotation. A client portal is the workspace for everything around the creative: proposals, briefs, account status, and invoicing. Agencies that want creative proofing and a client record in one place normally keep a proofing tool and a portal side by side.',
       },
       {
         q: 'What should an advertising agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client-visible production status, a record of approved creative rounds, invoicing tied to the campaign, and support requests for ad-hoc work. Taskip covers all six, and pairs with whatever proofing tool already handles frame-by-frame review.',
+        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client visible production status, a record of approved creative rounds, invoicing tied to the campaign, and support requests for ad hoc work. Taskip covers all six, and pairs with whatever proofing tool already handles frame by frame review.',
       },
       {
         q: 'Can brand clients review campaigns on our own domain?',
-        a: 'Yes, the portal runs on your custom domain with your logo and colors on any paid plan, so brief, concept and final-cut approvals stay in your branded space. Taskip branding is removed entirely on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team. A CMO approving a cut sees your agency at every step.',
+        a: 'Yes, the portal runs on your custom domain with your logo and colors on any paid plan, so brief, concept and final cut approvals stay in your branded space. Taskip branding is removed entirely on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team. A CMO approving a cut sees your agency at every step.',
       },
       {
         q: 'How does invoicing work across multiple campaigns?',
@@ -1398,7 +1398,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'How much does a client portal for advertising agencies cost?',
-        a: 'Production, approvals and billing on Taskip start at [$12/mo flat](/price-plan/), without a per-client charge. A client portal for advertising agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for creative proofing. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three accounts or thirty, while per-seat tools multiply as your team grows. Briefs, proposals, the production board, creative sign-offs and invoices live in one workspace, which otherwise takes 8+ tools.',
+        a: 'Production, approvals and billing on Taskip start at [$12/mo flat](/price-plan/), without a per client charge. A client portal for advertising agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for creative proofing. The bigger variable is the pricing model: flat rate tools charge the same whether you have three accounts or thirty, while per seat tools multiply as your team grows. Briefs, proposals, the production board, creative sign offs and invoices live in one workspace, which otherwise takes 8+ tools.',
       },
       {
         q: 'Should I just use a proofing tool instead of a full portal?',
@@ -1410,11 +1410,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does this work alongside Filestage or GoVisually?',
-        a: 'Yes. Taskip does not render frame-by-frame video comments or pixel-level print annotation, so agencies pair it with a dedicated proofing tool for that and use Taskip for the proposal, the brief, the account, and the invoice around it.',
+        a: 'Yes. Taskip does not render frame by frame video comments or pixel level print annotation, so agencies pair it with a dedicated proofing tool for that and use Taskip for the proposal, the brief, the account, and the invoice around it.',
       },
       {
         q: 'Is there a free client portal for advertising agencies?',
-        a: 'There are free tiers and free proofing tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white-labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a campaign scope gets disputed. If you are running several concurrent accounts, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free proofing tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a campaign scope gets disputed. If you are running several concurrent accounts, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -1461,7 +1461,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         channels: ['TV Commercial, RetailCo', 'Digital Banner Series, SportsBrand', 'Social Campaign, FoodChain'],
         messages: [
           { initial: 'S', bg: '#8B5CF6', name: 'Sarah Bennett', time: 'Today 9:15 am', content: 'Love the concept! A few notes on the second scene, can we brighten the lighting?' },
-          { initial: 'Y', bg: '#1DB894', name: 'You', time: '9:22 am', content: "Absolutely, we'll bump the exposure and re-render by tomorrow.", reactions: { emoji: '🎬', count: 1 } },
+          { initial: 'Y', bg: '#1DB894', name: 'You', time: '9:22 am', content: "Absolutely, we'll bump the exposure and rerender by tomorrow.", reactions: { emoji: '🎬', count: 1 } },
           { initial: 'S', bg: '#8B5CF6', name: 'Sarah Bennett', time: '9:30 am', content: 'Perfect, excited to see the revised cut!', threadCount: 2 },
         ],
       },
@@ -1527,26 +1527,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     industry: 'Design Agencies',
     seoTitle: 'Client Portal for Design Agencies & Designers | Taskip',
     metaDescription:
-      'A branded client portal for design agencies and designers: briefs, file delivery, client feedback and sign-off, plus invoices, in one login. Start free.',
+      'A branded client portal for design agencies and designers: briefs, file delivery, client feedback and sign off, plus invoices, in one login. Start free.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-07-31',
     updatedAt: '2026-11-14',
     definition:
-      'A client portal for design agencies is a branded workspace where each client follows their project from brief to final delivery. They see project status, leave feedback tied to a revision round, approve the final design, and pay invoices, alongside Figma or a dedicated design-review tool for pixel-pinned annotation on the actual mockup. Taskip runs the relationship and the record, not the pinned comment, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for design agencies is a branded workspace where each client follows their project from brief to final delivery. They see project status, leave feedback tied to a revision round, approve the final design, and pay invoices, alongside Figma or a dedicated design review tool for pixel pinned annotation on the actual mockup. Taskip runs the relationship and the record, not the pinned comment, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Design Agencies and Designers',
-      sub: 'An approval trail on every brief and revision round: proposals, project visibility, client sign-off, and invoicing, working alongside Figma or a dedicated design-review tool for pixel-pinned feedback.',
+      sub: 'An approval trail on every brief and revision round: proposals, project visibility, client sign off, and invoicing, working alongside Figma or a dedicated design review tool for pixel pinned feedback.',
     },
     intro: {
       heading: 'What Design Agencies Actually Need From a Client Portal',
-      text: 'Taskip, a [white-label client portal](/features/client-portal/), is best for design agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries, including Panze Studio, which tripled project capacity from 5 to 15 concurrent projects after moving onto it. It works alongside Figma or a dedicated design-review tool for pixel-pinned feedback, not instead of them. Projects stall for reasons that have nothing to do with the design itself: a brief buried in an inbox, a revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and revision round, and runs the [proposal](/features/e-signatures/), the project board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, a [white label client portal](/features/client-portal/), is best for design agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries, including Panze Studio, which tripled project capacity from 5 to 15 concurrent projects after moving onto it. It works alongside Figma or a dedicated design review tool for pixel pinned feedback, not instead of them. Projects stall for reasons that have nothing to do with the design itself: a brief buried in an inbox, a revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and revision round, and runs the [proposal](/features/e-signatures/), the project board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Design Projects Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status update email.',
       stages: [
         { name: 'Brief', desc: 'The client brief lands with scope, references, and deadline, logged before design work starts.' },
-        { name: 'Concept', desc: 'Initial concepts and a proposal go out for direction sign-off before full production begins.' },
+        { name: 'Concept', desc: 'Initial concepts and a proposal go out for direction sign off before full production begins.' },
         { name: 'Design', desc: 'The team builds the deliverable, brand identity, UI, or print, on a board the client can watch.' },
         { name: 'Client Review', desc: 'Feedback goes out for review and approval, tied to the revision round it belongs to.' },
         { name: 'Delivered', desc: 'Final files ship and the invoice goes out referencing exactly what was approved.' },
@@ -1558,7 +1558,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           title: 'Clients comment in Figma, you approve the round in Taskip',
-          desc: 'That split works because each tool does the job it is actually good at. Figma handles the pixel-pinned comment on the mockup, using a free View seat so clients never need a paid account. Taskip closes the round, keeps the approval record, and ties the next invoice to what was actually approved.',
+          desc: 'That split works because each tool does the job it is actually good at. Figma handles the pixel pinned comment on the mockup, using a free View seat so clients never need a paid account. Taskip closes the round, keeps the approval record, and ties the next invoice to what was actually approved.',
           source: { label: 'Figma, Guide to Collaborating With Clients', url: 'https://help.figma.com/hc/en-us/articles/21051216849175-Guide-to-collaborating-with-clients-in-Figma' },
         },
         {
@@ -1579,12 +1579,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'You need to see which clients are up for a new project, which are at risk, and what every open proposal promised, not just the status of the project in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'A logo upload alone still leaves a vendor\'s name in the address bar. A custom domain matters when a brand client is paying premium rates for a studio identity and opens review links on their phone.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing scales with your team. For a studio running design, production, and account staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing scales with your team. For a studio running design, production, and account staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -1593,7 +1593,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       ],
     },
     buildVsBuy: {
-      heading: 'Do You Need a Full Client Portal, or Just a Design-Review Tool?',
+      heading: 'Do You Need a Full Client Portal, or Just a Design Review Tool?',
       text: 'For a design agency the honest starting question is not build versus buy, it is whether Figma comments or a dedicated review tool already covers what you need. Here is the real range of options.',
       options: [
         {
@@ -1608,44 +1608,44 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see project status alongside Figma comments.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so design agencies share work in progress without a new subscription.',
           tradeoff:
-            'The client lands in your ClickUp or Monday workspace instead of a studio-branded page, and there is no proposal signing or invoicing. A badly set guest permission can also expose production tasks the client was never meant to see.',
+            'The client lands in your ClickUp or Monday workspace instead of a studio branded page, and there is no proposal signing or invoicing. A badly set guest permission can also expose production tasks the client was never meant to see.',
         },
         {
           title: 'A Notion project hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand between review rounds.',
-          cost: 'Free to build, or a one-time template fee, but the real cost is the hours spent maintaining it between review rounds.',
+          cost: 'Free to build, or a one time template fee, but the real cost is the hours spent maintaining it between review rounds.',
           tradeoff:
             'Clients open a shared page rather than a login, there is no invoicing or signing, and by the third revision round nobody can tell which Notion page holds the approved concept.',
         },
         {
-          title: 'A dedicated design-review tool alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is pixel-pinned feedback on a mockup, and everything else happens over email.',
+          title: 'A dedicated design review tool alone',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is pixel pinned feedback on a mockup, and everything else happens over email.',
           cost: 'Roughly $9 to $215 a month depending on the tool and team size.',
           tradeoff:
             'It is built for one job. Proposals, contracts, client status, and invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal, paired with Figma or a review tool',
+          title: 'An off the shelf portal, paired with Figma or a review tool',
           bestFor: 'A growing roster of clients where briefs, proposals, project visibility, and invoicing all need one home.',
           cost: 'Roughly $12 to $200 a month, and for a studio the number that moves is how many designers, producers and account staff the tool bills for.',
           tradeoff:
-            'A monthly subscription, and the portal\'s roadmap is not yours. You also keep paying for Figma seats or a review tool, because pinned comments stay there. What you stop owning is hosting, patching and uptime for the client-facing side.',
+            'A monthly subscription, and the portal\'s roadmap is not yours. You also keep paying for Figma seats or a review tool, because pinned comments stay there. What you stop owning is hosting, patching and uptime for the client facing side.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger studios with in-house developers and requirements no off-the-shelf tool covers.',
+          title: 'A custom built portal',
+          bestFor: 'Larger studios with in house developers and requirements no off the shelf tool covers.',
           cost: 'A custom build means writing file review, feedback threads, client login and invoicing yourself, which is months of developer time before a single client sees a brand concept in it.',
           tradeoff:
             'Every bug in your portal lands on a design lead\'s desk, and those hours are never billed. The build is the cheap part; the second year of fixes and client requests is what studios miss.',
         },
       ],
       verdict:
-        'Rough rule: if the only thing your client ever does is comment on a mockup, Figma or a dedicated review tool alone is enough, and a full portal is overhead. Once proposals, client visibility across projects, or invoicing become real friction, pair a dedicated portal with whichever tool already handles pixel-pinned feedback, rather than trying to make either tool do both jobs.',
+        'Rough rule: if the only thing your client ever does is comment on a mockup, Figma or a dedicated review tool alone is enough, and a full portal is overhead. Once proposals, client visibility across projects, or invoicing become real friction, pair a dedicated portal with whichever tool already handles pixel pinned feedback, rather than trying to make either tool do both jobs.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not a design-review tool, and pretending otherwise wastes your time. Here is where each option genuinely fits, and what it is missing.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Pinned design annotation'],
+      text: 'Taskip is not a design review tool, and pretending otherwise wastes your time. Here is where each option genuinely fits, and what it is missing.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Pinned design annotation'],
       rows: [
         {
           tool: 'Taskip',
@@ -1668,13 +1668,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Filestage',
           source: { label: 'filestage.io/pricing', url: 'https://filestage.io/pricing/' },
           checked: 'November 2026',
-          cells: ['Agencies running standardized, multi-stage creative review at scale', 'Free plan with 1 active project, paid plans from $199/mo', 'Not listed', 'Not listed', 'Yes, annotation tools are its core'],
+          cells: ['Agencies running standardized, multistage creative review at scale', 'Free plan with 1 active project, paid plans from $199/mo', 'Not listed', 'Not listed', 'Yes, annotation tools are its core'],
         },
         {
           tool: 'Mably',
           source: { label: 'mably.io/pricing', url: 'https://mably.io/pricing' },
           checked: 'November 2026',
-          cells: ['Designers who mainly need files, feedback and approvals in a branded portal', 'Starter $9/mo, Growth $19/mo, launch discount listed', 'Custom logo on all plans, hide "Powered by" on Growth', 'Invoice status shown beside deliverables', 'Per-file feedback and revisions, pinned annotation not listed'],
+          cells: ['Designers who mainly need files, feedback and approvals in a branded portal', 'Starter $9/mo, Growth $19/mo, launch discount listed', 'Custom logo on all plans, hide "Powered by" on Growth', 'Invoice status shown beside deliverables', 'Per file feedback and revisions, pinned annotation not listed'],
         },
         {
           tool: 'HoneyBook',
@@ -1686,7 +1686,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Assembly (formerly Copilot)',
           source: { label: 'assembly.com/pricing', url: 'https://assembly.com/pricing' },
           checked: 'November 2026',
-          cells: ['Productized design services that want a polished client-facing app', 'Free plan, Starter $29/mo billed annually, capped by contacts and users', 'Custom domain from Professional ($99/mo annual)', 'Yes, billing and payments', 'Not listed'],
+          cells: ['Productized design services that want a polished client facing app', 'Free plan, Starter $29/mo billed annually, capped by contacts and users', 'Custom domain from Professional ($99/mo annual)', 'Yes, billing and payments', 'Not listed'],
         },
         {
           tool: 'A shared Drive folder',
@@ -1694,7 +1694,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' Most agencies that need both a portal and pixel-pinned review end up running one of each rather than choosing between them.',
+        PRICES_NOTE + ' Most agencies that need both a portal and pixel pinned review end up running one of each rather than choosing between them.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Design Agencies',
@@ -1702,11 +1702,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           problem: 'It cannot show which round a comment belongs to',
-          fix: 'Do not try to force pixel-pinned annotation into a general portal. Keep pinned design feedback in Figma or a dedicated review tool and use the portal for the round-level approval record and everything around it.',
+          fix: 'Do not try to force pixel pinned annotation into a general portal. Keep pinned design feedback in Figma or a dedicated review tool and use the portal for the round level approval record and everything around it.',
         },
         {
           problem: 'It shows the client your production board, not their decisions',
-          fix: 'The client view should answer three questions: what stage is my project at, what do you need from me, and what am I being asked to approve. Keep production-level detail on your side of the wall.',
+          fix: 'The client view should answer three questions: what stage is my project at, what do you need from me, and what am I being asked to approve. Keep production level detail on your side of the wall.',
         },
         {
           problem: 'Round status is out of date, so clients email instead',
@@ -1724,23 +1724,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire sales process from first brief to signed contract.',
         bullets: [
           'Custom pipeline stages from brief to signed project',
-          'Drag-and-drop deal management with project value',
+          'Drag and drop deal management with project value',
           'Proposal and contract go out before the brief form does',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
         title: 'Client Feedback in One Thread',
         desc: 'Every conversation about a project lives on one project thread, not scattered across email and Slack.',
         bullets: [
-          'A single thread per project, so round-two notes are not split across email and Slack',
+          'A single thread per project, so round two notes are not split across email and Slack',
           'Feedback and approvals timestamped and tied to the round',
           'Studio chatter about a layout stays off the thread the client sees',
         ],
       },
       {
         title: 'Projects Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing your internal production board.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing your internal production board.',
         bullets: [
           'A board per client showing only the stages they need to act on',
           'Brief, concept, design, and review stages the client can follow',
@@ -1759,7 +1759,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a design client are about what was approved, not what was delivered. The record shows which concept was proposed, which round was signed off, and what that round cost.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole project.' },
@@ -1769,14 +1769,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The invoice goes out referencing the round or milestone it was triggered by.' },
       ],
       boundary:
-        'To be clear about what this is: Taskip holds the signed proposal, the round-by-round thread, the approvals and the invoice they trigger. It does not render pixel-pinned annotation on a live design file the way Figma or a dedicated review tool does. Agencies pair Taskip with one of those for that, and keep the relationship, the approvals, and the billing here.',
+        'To be clear about what this is: Taskip holds the signed proposal, the round by round thread, the approvals and the invoice they trigger. It does not render pixel pinned annotation on a live design file the way Figma or a dedicated review tool does. Agencies pair Taskip with one of those for that, and keep the relationship, the approvals, and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding stays out of the client\'s view, with full white label included on Growing Agency and Agency Pro and sold as an add-on on Freelancer and Startup Team',
+          'Taskip branding stays out of the client\'s view, with full white label included on Growing Agency and Agency Pro and sold as an addon on Freelancer and Startup Team',
           'Clients log into your studio, not into someone else\'s software',
         ],
       },
@@ -1784,7 +1784,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for briefs, references, and brand assets',
-          'Collect everything before design work starts, not mid-project',
+          'Collect everything before design work starts, not mid project',
           'Everything filed against the right client automatically',
         ],
       },
@@ -1793,21 +1793,21 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'An accepted proposal converts straight into the deposit invoice',
           'Signed contract and deposit invoice leave in the same send',
-          'Scope changes mid-project become a new quote with its own paper trail',
+          'Scope changes mid project become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for designers, producers, and account managers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for designers, producers, and account managers',
+          'Internal discussion separate from client facing threads',
           'Hours logged per client for studios billing by the hour or on a design retainer',
         ],
       },
     ],
     stats: [
       { value: '3×', label: 'project capacity at Panze Studio, from 5 to 15 concurrent projects' },
-      { value: '8+ hrs', label: 'saved weekly on admin, follow-ups, and invoicing at Panze Studio' },
+      { value: '8+ hrs', label: 'saved weekly on admin, follow ups, and invoicing at Panze Studio' },
       { value: '5', label: 'tools Panze Studio replaced: Doplac, Forms, TidyCal, Discord, and manual invoicing' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
@@ -1828,7 +1828,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         items: [
           { title: 'Briefs and intake forms', text: 'Collect the brief with the form builder, including conditional logic so each client only answers the questions that apply. Submissions land inside Taskip, attached to the client.' },
           { title: 'Delivering files and versions', text: 'Share deliverables in the client portal, within the file upload cap of your plan. Taskip also connects to Google Drive if your team keeps working files there.' },
-          { title: 'Feedback and sign-off', text: 'Clients leave feedback in the project conversation and approve each round, and you can send the final scope for e-signature. For pinned comments on a live mockup, pair the portal with Figma or a review tool.' },
+          { title: 'Feedback and sign off', text: 'Clients leave feedback in the project conversation and approve each round, and you can send the final scope for eSignature. For pinned comments on a live mockup, pair the portal with Figma or a review tool.' },
           { title: 'Invoices, deposits and retainers', text: 'Send a deposit invoice before work starts, bill the balance on delivery, and use recurring invoices for retainers. Clients pay from the portal by card, PayPal or bank payment.' },
         ],
       },
@@ -1848,27 +1848,27 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for a design agency?',
-        a: 'A client portal for design agencies is a branded workspace where each client follows their project from brief to final delivery. They see project status, review and approve revision rounds, sign proposals, and pay invoices, alongside Figma or a dedicated design-review tool for pixel-pinned annotation. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most projects get managed with.',
+        a: 'A client portal for design agencies is a branded workspace where each client follows their project from brief to final delivery. They see project status, review and approve revision rounds, sign proposals, and pay invoices, alongside Figma or a dedicated design review tool for pixel pinned annotation. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most projects get managed with.',
       },
       {
-        q: 'Is a client portal the same as a design-review tool?',
-        a: 'No. A tool that tries to be both tends to do only one job well. A design-review tool like Figma comments or Filestage shows pixel-pinned annotation directly on the mockup. A client portal is the workspace for everything around the design: proposals, briefs, project status, and invoicing. Studios that need both usually keep Figma or Filestage for pinned notes and Taskip for everything around the round.',
+        q: 'Is a client portal the same as a design review tool?',
+        a: 'No. A tool that tries to be both tends to do only one job well. A design review tool like Figma comments or Filestage shows pixel pinned annotation directly on the mockup. A client portal is the workspace for everything around the design: proposals, briefs, project status, and invoicing. Studios that need both usually keep Figma or Filestage for pinned notes and Taskip for everything around the round.',
       },
       {
         q: 'What should a design agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client-visible project status, a record of approved revision rounds, invoicing tied to the project, and support requests for ad-hoc work. Taskip covers all six, and pairs with Figma or a dedicated review tool for pixel-pinned feedback.',
+        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client visible project status, a record of approved revision rounds, invoicing tied to the project, and support requests for ad hoc work. Taskip covers all six, and pairs with Figma or a dedicated review tool for pixel pinned feedback.',
       },
       {
         q: 'Can design clients open the portal on our studio\'s own domain?',
-        a: 'Yes. A client opening a concept review sees your studio\'s domain, logo and colors on every paid plan. Removing Taskip branding completely is included on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team. That decides whether a brand client sees your studio or a software vendor on each review page.',
+        a: 'Yes. A client opening a concept review sees your studio\'s domain, logo and colors on every paid plan. Removing Taskip branding completely is included on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team. That decides whether a brand client sees your studio or a software vendor on each review page.',
       },
       {
         q: 'How does invoicing work across multiple projects?',
-        a: 'Each invoice ties back to the project and the round that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring retainer work bills automatically on schedule.',
+        a: 'Each invoice ties back to the project and the round that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring retainer work bills automatically on schedule.',
       },
       {
         q: 'How much does a client portal for design agencies cost?',
-        a: '[Plans start at $12/mo on a flat rate](/price-plan/), whatever the number of design clients. A client portal for design agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for design review. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three clients or thirty, while per-seat tools multiply as your team grows. Briefs, proposals, project boards, signed approvals, invoices and support requests sit in one subscription, which replaces 8+ tools a studio would otherwise stitch together.',
+        a: '[Plans start at $12/mo on a flat rate](/price-plan/), whatever the number of design clients. A client portal for design agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for design review. The bigger variable is the pricing model: flat rate tools charge the same whether you have three clients or thirty, while per seat tools multiply as your team grows. Briefs, proposals, project boards, signed approvals, invoices and support requests sit in one subscription, which replaces 8+ tools a studio would otherwise stitch together.',
       },
       {
         q: 'Should I just use Figma comments instead of a full portal?',
@@ -1880,11 +1880,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does this work alongside Figma or SuperOkay?',
-        a: 'Yes. Taskip does not render pixel-pinned annotation on a live design file, so agencies pair it with Figma or a dedicated review tool for that and use Taskip for the proposal, the brief, the client relationship, and the invoice around it.',
+        a: 'Yes. Taskip does not render pixel pinned annotation on a live design file, so agencies pair it with Figma or a dedicated review tool for that and use Taskip for the proposal, the brief, the client relationship, and the invoice around it.',
       },
       {
         q: 'Can clients approve designs in the portal?',
-        a: 'Yes. Clients approve each revision round in the project, and you can send the final scope or contract for e-signature. Taskip keeps that approval as a dated record. It does not pin comments on a mockup, so keep pixel-level feedback in Figma or a review tool.',
+        a: 'Yes. Clients approve each revision round in the project, and you can send the final scope or contract for eSignature. Taskip keeps that approval as a dated record. It does not pin comments on a mockup, so keep pixel level feedback in Figma or a review tool.',
       },
       {
         q: 'Can I deliver large files to design clients?',
@@ -1900,7 +1900,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for design agencies?',
-        a: 'There are free tiers and free design-review tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white-labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a project scope gets disputed. If you are running several concurrent projects, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free design review tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a project scope gets disputed. If you are running several concurrent projects, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -1949,7 +1949,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         messages: [
           { initial: 'J', bg: '#3B82F6', name: 'Jake Harper', time: 'Today 2:05 pm', content: 'Just pushed the revised homepage layout, team, can you check the CTA placement before I share with the client?' },
           { initial: 'Y', bg: '#1DB894', name: 'You', time: '2:12 pm', content: "Looks solid! I'd nudge the CTA up slightly above the fold.", reactions: { emoji: '👍', count: 2 } },
-          { initial: 'S', bg: '#8B5CF6', name: 'Sara Kim', time: '2:20 pm', content: 'Agreed, updating now, will re-share for final check.', threadCount: 1 },
+          { initial: 'S', bg: '#8B5CF6', name: 'Sara Kim', time: '2:20 pm', content: 'Agreed, updating now, will reshare for final check.', threadCount: 1 },
         ],
       },
       projects: {
@@ -2018,26 +2018,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     seoTitle: 'Client Portal for Creative Agencies | Taskip',
     metaDescription:
-      'A branded client portal for creative agencies. Manage briefs, multi-format client approvals, project delivery, and invoicing from one place.',
+      'A branded client portal for creative agencies. Manage briefs, multiformat client approvals, project delivery, and invoicing from one place.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for creative agencies is a branded workspace where each client follows their project from brief to final delivery, whatever the discipline: branding, video, illustration, campaigns, or copy. They see project status, leave feedback tied to a revision round, approve the final work, and pay invoices, alongside a multi-format review tool for pixel and frame-level markup on the deliverable itself. Taskip runs the relationship and the record, not the pinned comment, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for creative agencies is a branded workspace where each client follows their project from brief to final delivery, whatever the discipline: branding, video, illustration, campaigns, or copy. They see project status, leave feedback tied to a revision round, approve the final work, and pay invoices, alongside a multiformat review tool for pixel and frame level markup on the deliverable itself. Taskip runs the relationship and the record, not the pinned comment, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Creative Agencies',
-      sub: 'Structured brief intake forms, revision rounds with a sign-off record, and full white-label on your domain, working alongside a multi-format review tool for pixel and frame-level feedback.',
+      sub: 'Structured brief intake forms, revision rounds with a sign off record, and full white label on your domain, working alongside a multiformat review tool for pixel and frame level feedback.',
     },
     intro: {
       heading: 'What Creative Agencies Actually Need From a Client Portal',
-      text: 'Taskip, a [white-label client portal](/features/client-portal/), is best for creative agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. It works alongside a multi-format review tool for pixel and frame-level feedback, not instead of them. Projects stall for reasons that have nothing to do with the work itself: a brief buried in an inbox, a revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and revision round, and runs the [proposal](/features/e-signatures/), the project board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, a [white label client portal](/features/client-portal/), is best for creative agencies that want briefs, proposals, client comms, projects and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. It works alongside a multiformat review tool for pixel and frame level feedback, not instead of them. Projects stall for reasons that have nothing to do with the work itself: a brief buried in an inbox, a revision round nobody agreed to, or an invoice sent weeks after delivery. Taskip keeps an approval trail on every brief and revision round, and runs the [proposal](/features/e-signatures/), the project board, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Creative Projects Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status update email.',
       stages: [
         { name: 'Brief', desc: 'The client brief lands with scope, references, and deadline, logged before creative work starts.' },
-        { name: 'Concept', desc: 'Initial concepts and a proposal go out for direction sign-off before full production begins.' },
+        { name: 'Concept', desc: 'Initial concepts and a proposal go out for direction sign off before full production begins.' },
         { name: 'Production', desc: 'The team builds the deliverable, whatever the medium, on a board the client can watch.' },
         { name: 'Client Review', desc: 'Feedback goes out for review and approval, tied to the revision round it belongs to.' },
         { name: 'Delivered', desc: 'Final files ship and the invoice goes out referencing exactly what was approved.' },
@@ -2074,12 +2074,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'You need to see which clients are up for a new project, which are at risk, and what every open proposal promised, not just the status of the project in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'A logo upload is not enough if the address still names someone else. Campaign clients who forward the link to their leadership should see your agency\'s domain, not a software vendor\'s.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing scales with your team. For an agency running strategists, designers, and producers through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing scales with your team. For an agency running strategists, designers, and producers through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -2089,7 +2089,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     buildVsBuy: {
       heading: 'Do You Need a Full Client Portal, or Just a Review Tool?',
-      text: 'For a creative agency the honest starting question is not build versus buy, it is whether a multi-format review tool already covers what you need. Here is the real range of options.',
+      text: 'For a creative agency the honest starting question is not build versus buy, it is whether a multiformat review tool already covers what you need. Here is the real range of options.',
       options: [
         {
           title: 'A shared Drive or Dropbox folder',
@@ -2108,39 +2108,39 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         {
           title: 'A Notion project hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand between review rounds.',
-          cost: 'Free to build, or a one-time template fee, with the maintenance paid in hours instead.',
+          cost: 'Free to build, or a one time template fee, with the maintenance paid in hours instead.',
           tradeoff:
             'Clients get a page rather than a login, billing and signing live elsewhere, and once a campaign has several formats in flight the page cannot show which version of which asset was approved.',
         },
         {
           title: 'A dedicated review tool alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is markup across video, images, and documents, and everything else happens over email.',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is markup across video, images, and documents, and everything else happens over email.',
           cost: 'Roughly $12 to $350 a month depending on the tool and team size.',
           tradeoff:
             'It is built for one job. Proposals, contracts, account status, and invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal, paired with a review tool',
+          title: 'An off the shelf portal, paired with a review tool',
           bestFor: 'A growing roster of clients across multiple disciplines where briefs, proposals, project visibility, and invoicing all need one home.',
           cost: 'Roughly $12 to $200 a month, rising with the number of strategists, designers and producers on a tool that bills per seat.',
           tradeoff:
-            'You pay monthly and follow the vendor\'s roadmap, and the review tool for pixel and frame-level markup remains a separate subscription. In return, hosting, patching and uptime for the client-facing side are no longer your team\'s job.',
+            'You pay monthly and follow the vendor\'s roadmap, and the review tool for pixel and frame level markup remains a separate subscription. In return, hosting, patching and uptime for the client facing side are no longer your team\'s job.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'Agencies with their own engineering team and a delivery process no packaged tool fits.',
-          cost: 'A custom build means writing asset delivery, sign-off, client login and billing yourself, using developer time a creative studio rarely has spare. Expect a cost well beyond a subscription and months of work before the first client uses it.',
+          cost: 'A custom build means writing asset delivery, sign off, client login and billing yourself, using developer time a creative studio rarely has spare. Expect a cost well beyond a subscription and months of work before the first client uses it.',
           tradeoff:
             'The portal becomes a second product your agency has to support, and none of that time is billable. The build is rarely the surprise; the second year of fixes and format requests is.',
         },
       ],
       verdict:
-        'Rough rule: if the only thing your client ever does is mark up a file, a dedicated review tool alone is enough, and a full portal is overhead. Once proposals, client visibility across disciplines, or invoicing become real friction, pair a dedicated portal with whatever review tool already handles pixel and frame-level feedback, rather than trying to make either tool do both jobs.',
+        'Rough rule: if the only thing your client ever does is mark up a file, a dedicated review tool alone is enough, and a full portal is overhead. Once proposals, client visibility across disciplines, or invoicing become real friction, pair a dedicated portal with whatever review tool already handles pixel and frame level feedback, rather than trying to make either tool do both jobs.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not a multi-format review tool, and pretending otherwise wastes your time. Here is where each option genuinely fits, and what it is missing.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Multi-format review'],
+      text: 'Taskip is not a multiformat review tool, and pretending otherwise wastes your time. Here is where each option genuinely fits, and what it is missing.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Multiformat review'],
       rows: [
         {
           tool: 'Taskip',
@@ -2163,7 +2163,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SuiteDash',
-          cells: ['Heavy white-label and automation for agencies willing to configure it', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Heavy white label and automation for agencies willing to configure it', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
@@ -2174,7 +2174,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           cells: [
             'Productized agencies wanting design annotations and billing bundled',
             'Flat tiers, from $99/mo',
-            'Full white-label only on the $399/mo Pro tier',
+            'Full white label only on the $399/mo Pro tier',
             'Yes',
             'Yes, from the $149/mo Core tier up',
           ],
@@ -2185,7 +2185,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' Most agencies that need both a portal and multi-format review end up running one of each rather than choosing between them.',
+        PRICES_NOTE + ' Most agencies that need both a portal and multiformat review end up running one of each rather than choosing between them.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Creative Agencies',
@@ -2193,11 +2193,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           problem: 'It forces every deliverable into the same file type',
-          fix: 'Do not try to force pixel or frame-level markup into a general portal. Keep pinned feedback in a dedicated review tool that handles whatever format the deliverable actually is, and use the portal for the round-level approval record and everything around it.',
+          fix: 'Do not try to force pixel or frame level markup into a general portal. Keep pinned feedback in a dedicated review tool that handles whatever format the deliverable actually is, and use the portal for the round level approval record and everything around it.',
         },
         {
           problem: 'It shows the client your production board instead of a decision',
-          fix: 'The client view should answer three questions: what stage is my project at, what do you need from me, and what am I being asked to approve. Keep production-level detail on your side of the wall.',
+          fix: 'The client view should answer three questions: what stage is my project at, what do you need from me, and what am I being asked to approve. Keep production level detail on your side of the wall.',
         },
         {
           problem: 'Campaign status lags behind the real work',
@@ -2215,9 +2215,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire sales process from first brief to signed contract.',
         bullets: [
           'Custom pipeline stages from brief to signed project',
-          'Drag-and-drop deal management with project value',
+          'Drag and drop deal management with project value',
           'Proposal and contract sent from the workspace where the brief form lives',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -2231,7 +2231,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Projects Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing your internal production board.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing your internal production board.',
         bullets: [
           'One board per client, free of the internal task names your team uses',
           'Brief, concept, production, and review stages the client can follow',
@@ -2250,7 +2250,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a creative client are about what was approved, not what was delivered. The record covers the brief version, the concept that was approved, and what the work cost.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole project.' },
@@ -2260,14 +2260,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The invoice goes out referencing the round or milestone it was triggered by.' },
       ],
       boundary:
-        'To be clear about what this is: Taskip holds the proposal, the feedback thread, the round approvals and the matching invoice. It does not render pixel or frame-level markup on the deliverable itself the way a dedicated review tool does. Agencies pair Taskip with one of those for that, and keep the relationship, the approvals, and the billing here.',
+        'To be clear about what this is: Taskip holds the proposal, the feedback thread, the round approvals and the matching invoice. It does not render pixel or frame level markup on the deliverable itself the way a dedicated review tool does. Agencies pair Taskip with one of those for that, and keep the relationship, the approvals, and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding hidden from clients entirely, which comes with Growing Agency and Agency Pro and is an add-on on Freelancer and Startup Team',
+          'Taskip branding hidden from clients entirely, which comes with Growing Agency and Agency Pro and is an addon on Freelancer and Startup Team',
           'Campaign clients sign in to your agency\'s portal, with no vendor name to explain',
         ],
       },
@@ -2275,7 +2275,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for briefs, references, and brand assets',
-          'Collect everything before production starts, not mid-project',
+          'Collect everything before production starts, not mid project',
           'Everything filed against the right client automatically',
         ],
       },
@@ -2284,22 +2284,22 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Convert an accepted proposal into an invoice without retyping the scope',
           'The signed contract and the deposit invoice go out together',
-          'Scope changes mid-project become a new quote with its own paper trail',
+          'Scope changes mid project become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for strategists, designers, and producers',
-          'Internal discussion separate from client-facing threads',
-          'Per-client time tracking for hourly work and monthly creative retainers',
+          'Role based permissions for strategists, designers, and producers',
+          'Internal discussion separate from client facing threads',
+          'Per client time tracking for hourly work and monthly creative retainers',
         ],
       },
     ],
     stats: [
       { value: '7h', label: 'saved per week by cutting down on admin work' },
       { value: '85%', label: 'of agencies see smoother teamwork and faster execution' },
-      { value: '25%', label: 'increase in on-time client deliverables' },
+      { value: '25%', label: 'increase in on time client deliverables' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
     testimonials: [
@@ -2314,27 +2314,27 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for a creative agency?',
-        a: 'A client portal for creative agencies is a branded workspace where each client follows their project from brief to final delivery, whatever the discipline. They see project status, review and approve revision rounds, sign proposals, and pay invoices, alongside a multi-format review tool for pixel and frame-level markup. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most projects get managed with.',
+        a: 'A client portal for creative agencies is a branded workspace where each client follows their project from brief to final delivery, whatever the discipline. They see project status, review and approve revision rounds, sign proposals, and pay invoices, alongside a multiformat review tool for pixel and frame level markup. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most projects get managed with.',
       },
       {
         q: 'Is a client portal the same as a review tool?',
-        a: 'No. A tool that claims both jobs is usually weaker at one of them. A review tool like Filestage shows pixel and frame-level markup across video, images, and documents. A client portal is the workspace for everything around the work: proposals, briefs, project status, and invoicing. Agencies that need both normally pair a markup tool for the file with Taskip for the brief, approval and billing around it.',
+        a: 'No. A tool that claims both jobs is usually weaker at one of them. A review tool like Filestage shows pixel and frame level markup across video, images, and documents. A client portal is the workspace for everything around the work: proposals, briefs, project status, and invoicing. Agencies that need both normally pair a markup tool for the file with Taskip for the brief, approval and billing around it.',
       },
       {
         q: 'What should a creative agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client-visible project status, a record of approved revision rounds, invoicing tied to the project, and support requests for ad-hoc work. Taskip covers all six, and pairs with a dedicated review tool for pixel and frame-level feedback.',
+        a: 'Six things, at minimum: a proposal and contract flow before the brief starts, intake forms for the brief and brand assets, client visible project status, a record of approved revision rounds, invoicing tied to the project, and support requests for ad hoc work. Taskip covers all six, and pairs with a dedicated review tool for pixel and frame level feedback.',
       },
       {
         q: 'Can creative clients use the portal under our agency\'s own domain and branding?',
-        a: 'Yes. Your domain, logo and colors apply on any paid plan, so a campaign client reviews work on a page that carries your agency\'s identity. Full removal of Taskip branding is included on Growing Agency ($59/month) and Agency Pro, and costs extra as an add-on on Freelancer and Startup Team. A brand team forwarding the link internally then sees your agency, not a platform.',
+        a: 'Yes. Your domain, logo and colors apply on any paid plan, so a campaign client reviews work on a page that carries your agency\'s identity. Full removal of Taskip branding is included on Growing Agency ($59/month) and Agency Pro, and costs extra as an addon on Freelancer and Startup Team. A brand team forwarding the link internally then sees your agency, not a platform.',
       },
       {
         q: 'How does invoicing work across multiple projects?',
-        a: 'Each invoice ties back to the project and the round that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring retainer work bills automatically on schedule.',
+        a: 'Each invoice ties back to the project and the round that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring retainer work bills automatically on schedule.',
       },
       {
         q: 'How much does a client portal for creative agencies cost?',
-        a: '[Pricing begins at $12/mo, flat](/price-plan/), with no per-client charge. A client portal for creative agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for file review. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three clients or thirty, while per-seat tools multiply as your team grows. Briefs, proposals, boards, approvals, invoices and support requests share one plan, standing in for 8+ tools a creative team would otherwise juggle.',
+        a: '[Pricing begins at $12/mo, flat](/price-plan/), with no per client charge. A client portal for creative agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for file review. The bigger variable is the pricing model: flat rate tools charge the same whether you have three clients or thirty, while per seat tools multiply as your team grows. Briefs, proposals, boards, approvals, invoices and support requests share one plan, standing in for 8+ tools a creative team would otherwise juggle.',
       },
       {
         q: 'Should I just use a review tool instead of a full portal?',
@@ -2350,7 +2350,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for creative agencies?',
-        a: 'There are free tiers and free review tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white-labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a project scope gets disputed. If you are running several concurrent projects, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free review tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a project scope gets disputed. If you are running several concurrent projects, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -2468,29 +2468,29 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       { href: '/templates/agency-retainer-agreement/', label: 'Retainer agreement' },
     ],
     seoTitle: 'Client Portal for Professional Services Firms | Taskip',
-    metaDescription: 'A branded client portal for professional services firms: engagements, secure documents, e-signatures and invoicing in one place. Free plan.',
+    metaDescription: 'A branded client portal for professional services firms: engagements, secure documents, eSignatures and invoicing in one place. Free plan.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for professional services firms is a branded workspace where each client follows their engagement from intake to close-out. They see engagement status, review and sign documents, approve deliverables, and pay invoices, all secured behind role-based access instead of a shared inbox. Taskip runs the relationship, the record, and the billing in one workspace, built for firms that need a lean generalist rather than a narrow tool built for a single profession.',
+      'A client portal for professional services firms is a branded workspace where each client follows their engagement from intake to close out. They see engagement status, review and sign documents, approve deliverables, and pay invoices, all secured behind role based access instead of a shared inbox. Taskip runs the relationship, the record, and the billing in one workspace, built for firms that need a lean generalist rather than a narrow tool built for a single profession.',
     hero: {
       headline: 'Client Portal for Professional Services Firms',
-      sub: 'Best for firms running several kinds of engagement from one portal: structured intake, secure document sharing, e-signed sign-off, and invoicing, all under your own domain.',
+      sub: 'Best for firms running several kinds of engagement from one portal: structured intake, secure document sharing, eSigned sign off, and invoicing, all under your own domain.',
     },
     intro: {
       heading: 'What Professional Services Firms Actually Need From a Client Portal',
-      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for professional services firms that want engagements, documents, e-signatures and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Engagements stall for reasons that have nothing to do with the expertise itself: a document sitting unsigned, a deadline nobody flagged, or an invoice sent weeks after the work closed. Taskip keeps a secure record of every [document](/features/e-signatures/), every [invoice](/features/invoicing-software/), and every engagement in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for professional services firms that want engagements, documents, eSignatures and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Engagements stall for reasons that have nothing to do with the expertise itself: a document sitting unsigned, a deadline nobody flagged, or an invoice sent weeks after the work closed. Taskip keeps a secure record of every [document](/features/e-signatures/), every [invoice](/features/invoicing-software/), and every engagement in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Client Engagements Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their engagement stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their engagement stands without a status update email.',
       stages: [
         { name: 'Inquiry', desc: 'A prospective client submits an intake form with scope and goals, logged before the first call.' },
         { name: 'Engagement Letter', desc: 'Scope, fees, and terms go out as a signable engagement letter from the same workspace the client will use throughout.' },
         { name: 'Onboarding', desc: 'Intake forms and document requests collect what the engagement needs before work starts.' },
-        { name: 'Active Engagement', desc: 'The client sees real progress and can access documents without a status-update call.' },
-        { name: 'Close-Out', desc: 'Final deliverables and sign-off ship, and the invoice goes out referencing exactly what was completed.' },
+        { name: 'Active Engagement', desc: 'The client sees real progress and can access documents without a status update call.' },
+        { name: 'Close Out', desc: 'Final deliverables and sign off ship, and the invoice goes out referencing exactly what was completed.' },
       ],
     },
     buyerChecklist: {
@@ -2499,7 +2499,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           title: 'It is not built only for one profession',
-          desc: 'Deep vertical tools exist for accounting (Karbon, TaxDome) and financial advisory (eMoney, RightCapital). If your firm is purely one of those and needs the vertical-specific integrations, a specialist tool usually beats a generalist. A broader portal is the better fit once your firm spans more than one kind of engagement.',
+          desc: 'Deep vertical tools exist for accounting (Karbon, TaxDome) and financial advisory (eMoney, RightCapital). If your firm is purely one of those and needs the vertical specific integrations, a specialist tool usually beats a generalist. A broader portal is the better fit once your firm spans more than one kind of engagement.',
         },
         {
           title: 'Access without another password',
@@ -2519,12 +2519,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'You need to see which clients are up for renewal, which are at risk, and what every open engagement letter promised, not just the status of the engagement in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Ask whether the portal sits at an address under your firm\'s name for every service line, not just a logo dropped onto the vendor\'s page. Clients noticing another company name on "your" portal undercuts the trust you are asking for.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing grows with every partner, associate and admin you add. For a firm running partners, associates, and support staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing grows with every partner, associate and admin you add. For a firm running partners, associates, and support staff through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -2533,7 +2533,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       ],
     },
     buildVsBuy: {
-      heading: 'Should You Use a Generalist Portal or a Vertical-Specific Tool?',
+      heading: 'Should You Use a Generalist Portal or a Vertical Specific Tool?',
       text: 'For a professional services firm the real choice is not build versus buy, it is whether your work is narrow enough to justify a tool built for one profession. Here is the real range of options.',
       options: [
         {
@@ -2558,34 +2558,34 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'A Notion hub copes with one engagement type, but a firm running audits, advisory retainers and HR projects ends up with a page per client and no signed engagement letter or invoice attached to any of them. Every update is typed in by hand.',
         },
         {
-          title: 'A vertical-specific tool alone',
+          title: 'A vertical specific tool alone',
           bestFor: 'You are purely accounting or purely financial advisory and want the deepest native integrations only a vertical tool builds.',
           cost: 'Roughly $59 to $600 a month per user, depending on the profession and tier.',
           tradeoff:
             'It only fits one profession. If your firm also runs consulting, HR advisory, or any engagement outside that one vertical, you are back to a second tool for everything else.',
         },
         {
-          title: 'An off-the-shelf generalist portal',
+          title: 'An off the shelf generalist portal',
           bestFor: 'Firms spanning more than one kind of engagement, or firms too broad to fit a single vertical tool.',
           cost: 'Roughly $12 to $200 a month, and the spread comes mostly from whether the tool charges per seat.',
           tradeoff:
-            'You give up the deepest vertical-specific integrations in exchange for one system that covers every engagement type you run.',
+            'You give up the deepest vertical specific integrations in exchange for one system that covers every engagement type you run.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger firms with in-house developers and requirements no off-the-shelf tool covers.',
-          cost: 'A custom build means building secure document exchange, engagement tracking, e-signatures and billing yourself. A client will wait months to sign a first engagement letter through it, and the bill lands well above a monthly plan.',
+          title: 'A custom built portal',
+          bestFor: 'Larger firms with in house developers and requirements no off the shelf tool covers.',
+          cost: 'A custom build means building secure document exchange, engagement tracking, eSignatures and billing yourself. A client will wait months to sign a first engagement letter through it, and the bill lands well above a monthly plan.',
           tradeoff:
             'Your developers become the portal\'s support desk, and every partner request, from a new engagement type to a revised fee schedule, joins their backlog. The build is rarely the problem. The second year of upkeep is.',
         },
       ],
       verdict:
-        'Rough rule: if your firm is purely accounting or purely financial advisory and wants the deepest native integrations, a vertical-specific tool usually wins. Once your firm spans more than one kind of engagement, or you would rather run one system than juggle several vertical tools, a generalist portal is the better trade.',
+        'Rough rule: if your firm is purely accounting or purely financial advisory and wants the deepest native integrations, a vertical specific tool usually wins. Once your firm spans more than one kind of engagement, or you would rather run one system than juggle several vertical tools, a generalist portal is the better trade.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not a vertical-specific practice-management tool, and pretending otherwise wastes your time. Firms running Taskip report a 25% reduction in missed deadlines, here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Built for one profession'],
+      text: 'Taskip is not a vertical specific practice management tool, and pretending otherwise wastes your time. Firms running Taskip report a 25% reduction in missed deadlines, here is where each option genuinely fits.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Built for one profession'],
       rows: [
         {
           tool: 'Taskip',
@@ -2595,12 +2595,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'Flat, from $12/mo',
             'Yes, custom domain',
             'Yes',
-            'No, works for any professional-services engagement',
+            'No, works for any professional services engagement',
           ],
         },
         {
           tool: 'Clinked',
-          cells: ['Firms wanting deep white-label and separate client workspaces', 'Per user on the entry plan, flat tiers above it', 'Custom domain from the Standard tier up', 'Not confirmed', 'No'],
+          cells: ['Firms wanting deep white label and separate client workspaces', 'Per user on the entry plan, flat tiers above it', 'Custom domain from the Standard tier up', 'Not confirmed', 'No'],
         },
         {
           tool: 'Karbon',
@@ -2608,23 +2608,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'eMoney',
-          cells: ['Financial advisors wanting planning-specific client portals', 'Quote-based', 'Limited', 'No', 'Yes, financial advisory only'],
+          cells: ['Financial advisors wanting planning specific client portals', 'Quote based', 'Limited', 'No', 'Yes, financial advisory only'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
-          cells: ['Small professional firms wanting a refined client-facing portal', 'Starts at $29/mo billed annually, with tiers set by contact and internal user counts', 'Yes', 'Yes', 'No'],
+          cells: ['Small professional firms wanting a refined client facing portal', 'Starts at $29/mo billed annually, with tiers set by contact and internal user counts', 'Yes', 'Yes', 'No'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Extensive white-label and automation, with a longer setup than a lighter portal', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Extensive white label and automation, with a longer setup than a lighter portal', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
       ],
       note:
-        PRICES_NOTE + ' Vertical-specific tools are quoted per user, which multiplies fast for a growing team.',
+        PRICES_NOTE + ' Vertical specific tools are quoted per user, which multiplies fast for a growing team.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Professional Services Firms',
-      text: 'The common objection is "my clients just want a phone call," and it is usually half right. In a multi-service firm the same four things tend to go wrong, and each one has a fix.',
+      text: 'The common objection is "my clients just want a phone call," and it is usually half right. In a multiservice firm the same four things tend to go wrong, and each one has a fix.',
       items: [
         {
           problem: 'It asks the client to trust a system they do not understand',
@@ -2646,14 +2646,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     security: {
       heading: 'How Taskip Protects Client Data',
-      text: 'Professional-services engagements involve sensitive client information, so security is not optional. Below are the controls Taskip supports today, and no certification is implied.',
+      text: 'Professional services engagements involve sensitive client information, so security is not optional. Below are the controls Taskip supports today, and no certification is implied.',
       items: [
         {
           label: 'Encryption in transit and at rest',
-          desc: 'Client data is encrypted end-to-end, so a document sitting in the portal is protected the same way it would be in transit.',
+          desc: 'Client data is encrypted end to end, so a document sitting in the portal is protected the same way it would be in transit.',
         },
         {
-          label: 'Role-based permission controls',
+          label: 'Role based permission controls',
           desc: 'Granular permissions decide exactly what each client and team member can see, so one client can never see another client\'s engagement.',
         },
         {
@@ -2662,7 +2662,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           label: 'A signed audit trail on every document',
-          desc: 'E-signatures carry a timestamped record of who signed what and when, the record that holds up when an engagement gets disputed.',
+          desc: 'eSignatures carry a timestamped record of who signed what and when, the record that holds up when an engagement gets disputed.',
         },
       ],
       source: { label: 'GDPR.eu, What Is GDPR?', url: 'https://gdpr.eu/what-is-gdpr/' },
@@ -2673,9 +2673,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire intake process from first inquiry to signed engagement letter.',
         bullets: [
           'Custom pipeline stages from inquiry to signed engagement',
-          'Drag-and-drop engagement management with value tracking',
+          'Drag and drop engagement management with value tracking',
           'Engagement letters sent from the same workspace',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -2689,10 +2689,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Engagements Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing internal case notes.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing internal case notes.',
         bullets: [
           'Status view per client, built for their eyes, not your team\'s',
-          'Inquiry, onboarding, active, and close-out stages the client can follow',
+          'Inquiry, onboarding, active, and close out stages the client can follow',
           'Documents, contracts, and deliverables filed against the right engagement',
         ],
       },
@@ -2708,24 +2708,24 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'inbox', 'workflow', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
-      text: 'Most disputes with a professional-services client are about what was agreed, not what was delivered. When a fee is questioned, Taskip shows the proposal, the signed letter and the amount billed.',
+      heading: 'How Client Sign Off Works in Taskip',
+      text: 'Most disputes with a professional services client are about what was agreed, not what was delivered. When a fee is questioned, Taskip shows the proposal, the signed letter and the amount billed.',
       steps: [
         { title: 'Propose', desc: 'Scope and fees go out as a signable engagement letter from the portal the client will use for the whole relationship.' },
         { title: 'Onboard', desc: 'Intake forms collect the information and documents the engagement needs before work starts.' },
         { title: 'Deliver', desc: 'Work updates and documents land on one client thread, timestamped, with your replies in the same place.' },
-        { title: 'Sign Off', desc: 'Deliverables and close-out are marked approved, with a signed record.' },
+        { title: 'Sign Off', desc: 'Deliverables and close out are marked approved, with a signed record.' },
         { title: 'Invoice', desc: 'The invoice goes out referencing the engagement or milestone it was triggered by.' },
       ],
       boundary:
-        'The scope of the tool: Taskip keeps the engagement letter, client thread, documents and linked invoice together. It does not replace a deep vertical practice-management tool built for one profession. Firms that need that pair a vertical tool with Taskip, or use Taskip alone once they span more than one kind of engagement.',
+        'The scope of the tool: Taskip keeps the engagement letter, client thread, documents and linked invoice together. It does not replace a deep vertical practice management tool built for one profession. Firms that need that pair a vertical tool with Taskip, or use Taskip alone once they span more than one kind of engagement.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from every engagement page your corporate clients open (included on Growing Agency and Agency Pro, a paid add-on on Freelancer and Startup Team)',
+          'Taskip branding removed from every engagement page your corporate clients open (included on Growing Agency and Agency Pro, a paid addon on Freelancer and Startup Team)',
           'A client moving from audit work to advisory stays in the same portal under your name',
         ],
       },
@@ -2733,7 +2733,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for scope, goals, and required documents',
-          'Collect everything before the engagement starts, not mid-way',
+          'Collect everything before the engagement starts, not midway',
           'Everything filed against the right client automatically',
         ],
       },
@@ -2742,14 +2742,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Send an engagement letter, convert it to an invoice when accepted',
           'Engagement letter and deposit invoice go out together for one signature and one payment',
-          'Scope changes mid-engagement become a new quote with its own paper trail',
+          'Scope changes mid engagement become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for partners, associates, and support staff',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for partners, associates, and support staff',
+          'Internal discussion separate from client facing threads',
           'Hours logged per client, so hourly work and retainer usage sit on one record',
         ],
       },
@@ -2771,31 +2771,31 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for a professional services firm?',
-        a: 'A client portal for professional services firms is a branded workspace where each client follows their engagement from intake to close-out. They see engagement status, review and sign documents, approve deliverables, and pay invoices, all secured behind role-based access. For the firm, it replaces the mix of email, spreadsheets, phone calls, and a separate invoicing tool most engagements get managed with.',
+        a: 'A client portal for professional services firms is a branded workspace where each client follows their engagement from intake to close out. They see engagement status, review and sign documents, approve deliverables, and pay invoices, all secured behind role based access. For the firm, it replaces the mix of email, spreadsheets, phone calls, and a separate invoicing tool most engagements get managed with.',
       },
       {
-        q: 'Is a generalist portal the same as vertical practice-management software?',
-        a: 'Not quite. Software built for accounting or advisory practices goes deeper on that profession, while a generalist portal goes wider across engagement types. Vertical software like Karbon or eMoney builds deep, profession-specific workflows for accounting or financial advisory. A generalist portal covers engagements, documents, and invoicing across any profession, but without those native vertical integrations. Firms purely in one profession often prefer the vertical tool; firms spanning more than one prefer the generalist.',
+        q: 'Is a generalist portal the same as vertical practice management software?',
+        a: 'Not quite. Software built for accounting or advisory practices goes deeper on that profession, while a generalist portal goes wider across engagement types. Vertical software like Karbon or eMoney builds deep, profession specific workflows for accounting or financial advisory. A generalist portal covers engagements, documents, and invoicing across any profession, but without those native vertical integrations. Firms purely in one profession often prefer the vertical tool; firms spanning more than one prefer the generalist.',
       },
       {
         q: 'What should a professional services client portal include?',
-        a: 'Six things, at minimum: an engagement letter and signature flow before work starts, intake forms for scope and required documents, client-visible engagement status, a record of approved deliverables, invoicing tied to the engagement, and secure document storage. Taskip covers all six across any profession.',
+        a: 'Six things, at minimum: an engagement letter and signature flow before work starts, intake forms for scope and required documents, client visible engagement status, a record of approved deliverables, invoicing tied to the engagement, and secure document storage. Taskip covers all six across any profession.',
       },
       {
         q: 'Can corporate clients reach the portal on our firm\'s own domain?',
-        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on on Freelancer and Startup Team. A corporate client with an audit scope, an HR deliverable and an invoice open at once sees one address under your firm\'s name instead of three vendor logins.',
+        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid addon on Freelancer and Startup Team. A corporate client with an audit scope, an HR deliverable and an invoice open at once sees one address under your firm\'s name instead of three vendor logins.',
       },
       {
         q: 'Is my client data secure?',
-        a: 'Client data is protected with encryption, secure client portals, and role-based permission controls, so confidential engagement information stays exactly as private as your work requires. Support requests come in as [support tickets](/features/support-tickets/) rather than a separate email thread outside that access control.',
+        a: 'Client data is protected with encryption, secure client portals, and role based permission controls, so confidential engagement information stays exactly as private as your work requires. Support requests come in as [support tickets](/features/support-tickets/) rather than a separate email thread outside that access control.',
       },
       {
         q: 'How much does a client portal for professional services firms cost?',
-        a: 'Taskip starts at [$12/mo flat](/price-plan/), and the price does not rise with the number of client companies you onboard. A client portal for professional services firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for a vertical-specific one. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three clients or thirty, while per-seat vertical tools multiply as your team grows. Engagement letters, document exchange, intake forms, invoices, e-signatures and support tickets sit in one Taskip workspace, which replaces the 8+ tools a multi-service firm would otherwise stitch together.',
+        a: 'Taskip starts at [$12/mo flat](/price-plan/), and the price does not rise with the number of client companies you onboard. A client portal for professional services firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for a vertical specific one. The bigger variable is the pricing model: flat rate tools charge the same whether you have three clients or thirty, while per seat vertical tools multiply as your team grows. Engagement letters, document exchange, intake forms, invoices, eSignatures and support tickets sit in one Taskip workspace, which replaces the 8+ tools a multiservice firm would otherwise stitch together.',
       },
       {
-        q: 'Should I use a vertical-specific tool instead of a generalist portal?',
-        a: 'If your firm is purely accounting or purely financial advisory and you want the deepest native integrations, yes, a vertical-specific tool usually wins. Once your firm spans more than one kind of engagement, or you would rather run one system than juggle several vertical tools, a generalist portal is the better trade.',
+        q: 'Should I use a vertical specific tool instead of a generalist portal?',
+        a: 'If your firm is purely accounting or purely financial advisory and you want the deepest native integrations, yes, a vertical specific tool usually wins. Once your firm spans more than one kind of engagement, or you would rather run one system than juggle several vertical tools, a generalist portal is the better trade.',
       },
       {
         q: 'Will clients on a long engagement keep logging in, or fall back to emailing partners?',
@@ -2803,11 +2803,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does this work for consulting, accounting, and advisory firms in the same portal?',
-        a: 'Yes, because the portal tracks the engagement and the record, not the profession. A consulting engagement, a compliance audit, and an advisory retainer all move through the same inquiry, onboarding, delivery, and close-out stages, with documents, signatures, and invoicing attached to each.',
+        a: 'Yes, because the portal tracks the engagement and the record, not the profession. A consulting engagement, a compliance audit, and an advisory retainer all move through the same inquiry, onboarding, delivery, and close out stages, with documents, signatures, and invoicing attached to each.',
       },
       {
         q: 'Is there a free client portal for professional services firms?',
-        a: 'There are free tiers and free document-sharing tools for one or two clients, and they can be enough at that scale. The usual limits are no white-labeling, no invoicing, caps on clients, and no signed audit trail, which is the piece that matters most when an engagement gets disputed. If you are running several concurrent engagements, the cost of a paid portal is typically less than one unbilled hour a month spent chasing signatures and payments.',
+        a: 'There are free tiers and free document sharing tools for one or two clients, and they can be enough at that scale. The usual limits are no white labeling, no invoicing, caps on clients, and no signed audit trail, which is the piece that matters most when an engagement gets disputed. If you are running several concurrent engagements, the cost of a paid portal is typically less than one unbilled hour a month spent chasing signatures and payments.',
       },
     ],
     relatedFeatures: [
@@ -2873,7 +2873,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       workflow: {
         steps: [
           { n: 1, label: 'Client Inquiry Received', desc: 'Intake form submitted, engagement opens', emoji: '⚡', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
-          { n: 2, label: 'Send Engagement Letter', desc: 'Branded letter + scope doc auto-delivered', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
+          { n: 2, label: 'Send Engagement Letter', desc: 'Branded letter + scope doc auto delivered', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
           { n: 3, label: 'Onboard to Client Portal', desc: 'Secure portal provisioned with files and tasks', emoji: '🔗', iconBg: '#DBEAFE', borderColor: '#93C5FD' },
           { n: 4, label: 'Issue Retainer Invoice', desc: 'Invoice generated and payment link sent', emoji: '📄', iconBg: '#FEF3C7', borderColor: '#FDE68A' },
           { n: 5, label: 'Begin Engagement + Assign Team', desc: 'Engagement board created, team notified', emoji: '🔔', iconBg: '#D1FAE5', borderColor: '#6EE7B7' },
@@ -2906,7 +2906,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for consulting firms is a branded workspace where each client follows their engagement from discovery call to program completion. They book sessions, track program milestones, review deliverables, and pay invoices, all in one place instead of a separate scheduling tool, a spreadsheet, and email. Taskip runs the relationship, the schedule, and the billing in one workspace, built for firms that sell programs and sessions rather than document-heavy engagements.',
+      'A client portal for consulting firms is a branded workspace where each client follows their engagement from discovery call to program completion. They book sessions, track program milestones, review deliverables, and pay invoices, all in one place instead of a separate scheduling tool, a spreadsheet, and email. Taskip runs the relationship, the schedule, and the billing in one workspace, built for firms that sell programs and sessions rather than document heavy engagements.',
     hero: {
       headline: 'Client Portal for Consulting Firms',
       sub: 'For coaches and consultants who book sessions, track programs, and invoice from one portal: discovery calls, session scheduling, progress tracking, and invoicing, all under your own domain.',
@@ -2917,9 +2917,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     pipeline: {
       heading: 'Built Around How Consulting Engagements Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their program stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their program stands without a status update email.',
       stages: [
-        { name: 'Discovery', desc: 'A prospect books a discovery call directly from your calendar, no back-and-forth email required.' },
+        { name: 'Discovery', desc: 'A prospect books a discovery call directly from your calendar, no back and forth email required.' },
         { name: 'Proposal', desc: 'Scope, program structure, and fees go out as a signable proposal from the same workspace.' },
         { name: 'Onboarding', desc: 'Intake forms collect goals and context before the first working session.' },
         { name: 'Active Program', desc: 'Sessions get scheduled, progress gets tracked, and the client sees real momentum.' },
@@ -2952,12 +2952,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'You need to see which clients are up for a new program, which are at risk, and what every open proposal promised, not just the status of the program in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Booking and program views should sit on your firm\'s own domain, not only carry your logo. A coaching client sharing sensitive context loses some of the trust you are asking for if another company\'s name shows up.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing scales with your team. For a firm running multiple consultants through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing scales with your team. For a firm running multiple consultants through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -2981,12 +2981,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see program status.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so consultants share program progress without a new subscription.',
           tradeoff:
-            'Clients see your internal task view rather than a branded program page, and booking, proposals and invoices all sit outside it. A mis-set guest permission can show one client\'s program notes to another.',
+            'Clients see your internal task view rather than a branded program page, and booking, proposals and invoices all sit outside it. A misset guest permission can show one client\'s program notes to another.',
         },
         {
           title: 'A Notion program hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand between sessions.',
-          cost: 'Free to set up, or a one-time template fee, with every update typed in by you after each session.',
+          cost: 'Free to set up, or a one time template fee, with every update typed in by you after each session.',
           tradeoff:
             'Clients get a shared page rather than a login, and nothing books sessions or collects fees, so after each call you retype the status and the next date.',
         },
@@ -2998,15 +2998,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'It is built for one job. Proposals, program tracking, and invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal with scheduling built in',
+          title: 'An off the shelf portal with scheduling built in',
           bestFor: 'Firms wanting booking, program tracking, and invoicing in one tool, not stitched together.',
-          cost: 'Roughly $12 to $200 a month, with the spread coming from per-seat billing as more consultants join.',
+          cost: 'Roughly $12 to $200 a month, with the spread coming from per seat billing as more consultants join.',
           tradeoff:
             'A recurring cost and someone else\'s roadmap. In exchange, you run one system instead of three, and security patching and uptime stop being your problem.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger firms with in-house developers and requirements no off-the-shelf tool covers.',
+          title: 'A custom built portal',
+          bestFor: 'Larger firms with in house developers and requirements no off the shelf tool covers.',
           cost: 'A custom build means writing session booking, program tracking, client login and invoicing yourself. Plan for a cost well above a subscription and months of work before the first client books a session.',
           tradeoff:
             'Your own portal becomes a product you support indefinitely, and the hours come out of billable sessions. The first release is not the cost firms miss; the second year of fixes is.',
@@ -3018,7 +3018,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip is not a scheduling tool alone, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Scheduling built in'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Scheduling built in'],
       rows: [
         {
           tool: 'Taskip',
@@ -3037,15 +3037,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Clinked',
-          cells: ['Firms wanting deep white-label and separate client workspaces', 'Per user on the entry plan, flat tiers above it', 'Custom domain from the Standard tier up', 'Not confirmed', 'No'],
+          cells: ['Firms wanting deep white label and separate client workspaces', 'Per user on the entry plan, flat tiers above it', 'Custom domain from the Standard tier up', 'Not confirmed', 'No'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Extensive white-label and automation, with a steeper setup to get through', 'Flat tiers, from $19/mo', 'Yes, extensive', 'Yes', 'Yes, built in'],
+          cells: ['Extensive white label and automation, with a steeper setup to get through', 'Flat tiers, from $19/mo', 'Yes, extensive', 'Yes', 'Yes, built in'],
         },
         {
           tool: 'Accelo',
-          cells: ['PSA-focused firms wanting deep profitability and time tracking', 'Quote-based, no published prices', 'Yes', 'Yes', 'Partial'],
+          cells: ['PSA focused firms wanting deep profitability and time tracking', 'Quote based, no published prices', 'Yes', 'Yes', 'Partial'],
         },
         {
           tool: 'A shared Drive folder',
@@ -3053,7 +3053,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' Accelo also charges a one-time implementation fee on top of the monthly cost.',
+        PRICES_NOTE + ' Accelo also charges a one time implementation fee on top of the monthly cost.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Consulting Firms',
@@ -3083,11 +3083,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           label: 'Encryption in transit and at rest',
-          desc: 'Client data is encrypted end-to-end, so a session note sitting in the portal is protected the same way it would be in transit.',
+          desc: 'Client data is encrypted end to end, so a session note sitting in the portal is protected the same way it would be in transit.',
         },
         {
-          label: 'Role-based permission controls',
-          desc: 'Role-based access keeps each coaching client inside their own program, and keeps associate consultants out of engagements they do not work on.',
+          label: 'Role based permission controls',
+          desc: 'Role based access keeps each coaching client inside their own program, and keeps associate consultants out of engagements they do not work on.',
         },
         {
           label: 'GDPR compliance with EU data hosting',
@@ -3095,7 +3095,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           label: 'A signed audit trail on every agreement',
-          desc: 'E-signatures carry a timestamped record of who signed what and when, the record that holds up when a program scope gets disputed.',
+          desc: 'eSignatures carry a timestamped record of who signed what and when, the record that holds up when a program scope gets disputed.',
         },
       ],
       source: { label: 'GDPR.eu, What Is GDPR?', url: 'https://gdpr.eu/what-is-gdpr/' },
@@ -3106,9 +3106,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire sales process from first call to signed agreement.',
         bullets: [
           'Custom pipeline stages from discovery to signed program',
-          'Drag-and-drop deal management with program value',
+          'Drag and drop deal management with program value',
           'Proposals and agreements sent from the same workspace',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -3117,12 +3117,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'One thread per client program, not per channel',
           'Session notes and approvals timestamped and tied to the program',
-          'Associate-to-lead discussion stays off the thread the client reads',
+          'Associate to lead discussion stays off the thread the client reads',
         ],
       },
       {
         title: 'Programs Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing internal notes.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing internal notes.',
         bullets: [
           'Status view per client, built for their eyes, not your team\'s',
           'Discovery, onboarding, active, and completion stages the client can follow',
@@ -3130,7 +3130,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         ],
       },
       {
-        title: 'Book Sessions Without the Email Back-and-Forth',
+        title: 'Book Sessions Without the Email Back and Forth',
         desc: 'The part of a consulting practice that compounds: a calendar that fills itself.',
         bullets: [
           'Branded booking pages for discovery calls and sessions',
@@ -3141,7 +3141,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'inbox', 'bookingCalendar', 'workflow'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a consulting client are about what was agreed, not what was delivered. Taskip keeps the record of what was proposed, what was signed, and what it cost.',
       steps: [
         { title: 'Propose', desc: 'Scope and fees go out as a signable proposal from the portal the client will use for the whole program.' },
@@ -3155,10 +3155,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Nothing Taskip-branded appears in the client view once full white label is on, which is included on Growing Agency and Agency Pro and sold as an add-on on Freelancer and Startup Team',
+          'Nothing Taskip branded appears in the client view once full white label is on, which is included on Growing Agency and Agency Pro and sold as an addon on Freelancer and Startup Team',
           'Coaching clients sign in to your firm\'s portal, not a vendor\'s',
         ],
       },
@@ -3166,7 +3166,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for goals, context, and background before session one',
-          'Collect everything before the program starts, not mid-way',
+          'Collect everything before the program starts, not midway',
           'Everything filed against the right client automatically',
         ],
       },
@@ -3174,15 +3174,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Proposals and Agreements Before Kickoff',
         bullets: [
           'An accepted proposal turns into the first program invoice',
-          'E-signature agreements and deposit invoices in one step',
-          'Scope changes mid-program become a new quote with its own paper trail',
+          'eSignature agreements and deposit invoices in one step',
+          'Scope changes mid program become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for lead and associate consultants',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for lead and associate consultants',
+          'Internal discussion separate from client facing threads',
           'Hours tracked per client for hourly advisory work or a monthly retainer',
         ],
       },
@@ -3219,19 +3219,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'What should a consulting firm client portal include?',
-        a: 'Six things, at minimum: a proposal and agreement flow before the first session, intake forms for goals and context, client-visible program status, session booking, invoicing tied to the program, and a record of what was delivered. Taskip covers all six.',
+        a: 'Six things, at minimum: a proposal and agreement flow before the first session, intake forms for goals and context, client visible program status, session booking, invoicing tied to the program, and a record of what was delivered. Taskip covers all six.',
       },
       {
         q: 'Can coaching clients book and pay on our firm\'s own domain?',
-        a: 'Yes. The portal, where clients book sessions, read notes and pay invoices, runs on your own domain with your logo and colors on any paid plan. Removing Taskip branding entirely is included on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team. An executive client then books and pays under your firm\'s name.',
+        a: 'Yes. The portal, where clients book sessions, read notes and pay invoices, runs on your own domain with your logo and colors on any paid plan. Removing Taskip branding entirely is included on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team. An executive client then books and pays under your firm\'s name.',
       },
       {
         q: 'How does invoicing work across multiple programs?',
-        a: 'Each invoice ties back to the program and the milestone that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring program billing runs automatically on schedule.',
+        a: 'Each invoice ties back to the program and the milestone that triggered it, so a client asking "what is this charge for" gets an answer instead of a guess. Ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, and recurring program billing runs automatically on schedule.',
       },
       {
         q: 'How much does a client portal for consulting firms cost?',
-        a: '[Plans start at $12/mo flat](/price-plan/), and the price does not rise with your client count. A client portal for consulting firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for a PSA-focused one like Accelo. Booking, proposals, program tracking, signed agreements, invoices and client requests run from one subscription instead of the 8+ tools a practice would otherwise combine.',
+        a: '[Plans start at $12/mo flat](/price-plan/), and the price does not rise with your client count. A client portal for consulting firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for a PSA focused one like Accelo. Booking, proposals, program tracking, signed agreements, invoices and client requests run from one subscription instead of the 8+ tools a practice would otherwise combine.',
       },
       {
         q: 'Should I use a scheduling tool instead of a full portal?',
@@ -3247,7 +3247,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for consulting firms?',
-        a: 'There are free scheduling tools and free tiers for one or two clients, and they can be enough at that scale. The usual limits are no white-labeling, no invoicing, caps on clients, and no proposal or approval record, which is the piece that matters most when a program scope gets disputed. If you are running several concurrent programs, the cost of a paid portal is typically less than one unbilled hour a month spent chasing bookings and payments across email.',
+        a: 'There are free scheduling tools and free tiers for one or two clients, and they can be enough at that scale. The usual limits are no white labeling, no invoicing, caps on clients, and no proposal or approval record, which is the piece that matters most when a program scope gets disputed. If you are running several concurrent programs, the cost of a paid portal is typically less than one unbilled hour a month spent chasing bookings and payments across email.',
       },
     ],
     relatedFeatures: [
@@ -3291,9 +3291,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       inbox: {
         emails: [
-          { initial: 'J', bg: '#8B5CF6', sender: 'Jane Porter', addr: 'jane@mediagroup...', time: '2h ago', subject: 'Session prep materials request', preview: 'Could you send the pre-session worksheet before Thursday...', tag: 'Session', tagColor: '#8B5CF6', selected: true, bold: true },
+          { initial: 'J', bg: '#8B5CF6', sender: 'Jane Porter', addr: 'jane@mediagroup...', time: '2h ago', subject: 'Session prep materials request', preview: 'Could you send the presession worksheet before Thursday...', tag: 'Session', tagColor: '#8B5CF6', selected: true, bold: true },
           { initial: 'C', bg: '#3B82F6', sender: 'Chris Owen', addr: 'chris@saasco...', time: '5h ago', subject: 'Strategy session notes, Q3', preview: 'Following up on our session, attaching my key takeaways...', tag: 'Strategy', tagColor: '#3B82F6', selected: false, bold: true },
-          { initial: 'L', bg: '#F97316', sender: 'Lisa Chan', addr: 'lisa@healthorg...', time: '1d ago', subject: 'Team feedback survey results', preview: "Results from the post-workshop survey are in, 9.2/10...", tag: 'Results', tagColor: '#F97316', selected: false, bold: false },
+          { initial: 'L', bg: '#F97316', sender: 'Lisa Chan', addr: 'lisa@healthorg...', time: '1d ago', subject: 'Team feedback survey results', preview: "Results from the post workshop survey are in, 9.2/10...", tag: 'Results', tagColor: '#F97316', selected: false, bold: false },
         ],
         notification: '↑ New message from Jane',
         detail: {
@@ -3313,7 +3313,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       bookingCalendar: {
         hostName: 'Marcus Reyes',
         hostRole: 'Lead Consultant',
-        headline: 'Book a 30-min discovery call.',
+        headline: 'Book a 30 min discovery call.',
         description: "No sales pitch. No obligation. Come with a challenge, leave with a clear action plan, a realistic engagement scope, and an honest read on whether we're the right fit.",
         duration: '30 Minutes',
         meetingVia: 'Google Meet',
@@ -3326,10 +3326,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       workflow: {
         steps: [
           { n: 1, label: 'Discovery Call Booked', desc: 'Prospect books via calendar, intake sent', emoji: '📅', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
-          { n: 2, label: 'Send Proposal & Agreement', desc: 'Coaching proposal + e-sign contract delivered', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
+          { n: 2, label: 'Send Proposal & Agreement', desc: 'Coaching proposal + eSign contract delivered', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
           { n: 3, label: 'Client Onboarding', desc: 'Portal access granted, program details uploaded', emoji: '🔗', iconBg: '#DBEAFE', borderColor: '#93C5FD' },
-          { n: 4, label: 'First Session Scheduled', desc: 'Calendar invite auto-sent with prep materials', emoji: '📅', iconBg: '#FEF3C7', borderColor: '#FDE68A' },
-          { n: 5, label: 'Progress Report Sent', desc: 'Automated check-in report delivered post-session', emoji: '📊', iconBg: '#D1FAE5', borderColor: '#6EE7B7' },
+          { n: 4, label: 'First Session Scheduled', desc: 'Calendar invite auto sent with prep materials', emoji: '📅', iconBg: '#FEF3C7', borderColor: '#FDE68A' },
+          { n: 5, label: 'Progress Report Sent', desc: 'Automated check in report delivered post session', emoji: '📊', iconBg: '#D1FAE5', borderColor: '#6EE7B7' },
         ],
       },
     },
@@ -3341,28 +3341,28 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     industry: 'Law Firms',
     seoTitle: 'Client Portal for Law Firms | Taskip',
     metaDescription:
-      'A branded client portal for law firms. Manage case intake, secure documents, e-signed retainers, and invoicing from one place.',
+      'A branded client portal for law firms. Manage case intake, secure documents, eSigned retainers, and invoicing from one place.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-07-31',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for law firms is a branded, secure workspace where each client follows their matter from intake to resolution. They see case status, review and sign documents, communicate with counsel, and pay invoices, all behind role-based access built to keep one client\'s matter separate from another\'s. Taskip runs the relationship, the record, and the billing in one workspace, built for firms that want a lean generalist rather than a costly per-user legal practice-management suite.',
+      'A client portal for law firms is a branded, secure workspace where each client follows their matter from intake to resolution. They see case status, review and sign documents, communicate with counsel, and pay invoices, all behind role based access built to keep one client\'s matter separate from another\'s. Taskip runs the relationship, the record, and the billing in one workspace, built for firms that want a lean generalist rather than a costly per user legal practice management suite.',
     hero: {
       headline: 'Client Portal for Law Firms',
-      sub: 'Best for solo attorneys and small firms that want a secure, flat-fee client portal, from $12/mo with no per-attorney cost: case intake, secure document sharing, e-signed retainers, and invoicing, all under your own domain.',
+      sub: 'Best for solo attorneys and small firms that want a secure, flat fee client portal, from $12/mo with no per attorney cost: case intake, secure document sharing, eSigned retainers, and invoicing, all under your own domain.',
     },
     intro: {
       heading: 'What Law Firms Actually Need From a Client Portal',
-      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for solo attorneys and small firms that want a secure, flat-fee client portal, from $12/mo with no per-attorney cost, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Matters stall for reasons that have nothing to do with the legal work itself: a retainer sitting unsigned, a deadline nobody flagged, or an invoice sent weeks after a matter closed. Taskip keeps a secure record of every [document](/features/e-signatures/), every [invoice](/features/invoicing-software/), and every matter in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for solo attorneys and small firms that want a secure, flat fee client portal, from $12/mo with no per attorney cost, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Matters stall for reasons that have nothing to do with the legal work itself: a retainer sitting unsigned, a deadline nobody flagged, or an invoice sent weeks after a matter closed. Taskip keeps a secure record of every [document](/features/e-signatures/), every [invoice](/features/invoicing-software/), and every matter in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Client Matters Actually Run',
-      text: 'Five stages, one workspace, and a client who can see exactly where their matter stands without a status-update call.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their matter stands without a status update call.',
       stages: [
         { name: 'Inquiry', desc: 'A prospective client submits an intake form with case details, logged before the first consultation.' },
         { name: 'Retainer', desc: 'Scope, fees, and terms go out as a signable retainer agreement from the same workspace the client will use throughout.' },
         { name: 'Onboarding', desc: 'Intake forms and document requests collect what the matter needs before work starts.' },
-        { name: 'Active Matter', desc: 'The client sees real case progress and can access documents without a status-update call.' },
+        { name: 'Active Matter', desc: 'The client sees real case progress and can access documents without a status update call.' },
         { name: 'Resolution', desc: 'The matter closes, and the final invoice goes out referencing exactly what was completed.' },
       ],
     },
@@ -3372,7 +3372,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           title: 'It keeps matters genuinely separate, not just hidden behind a login',
-          desc: 'Client data has to be genuinely restricted, not just tucked behind a login screen. Role-based permissions have to guarantee one client can never see another client\'s matter. That is a technical control, not a substitute for how your firm actually handles privileged communications.',
+          desc: 'Client data has to be genuinely restricted, not just tucked behind a login screen. Role based permissions have to guarantee one client can never see another client\'s matter. That is a technical control, not a substitute for how your firm actually handles privileged communications.',
         },
         {
           title: 'Access without another password',
@@ -3389,15 +3389,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'A CRM view across every client relationship',
-          desc: 'You need to see which clients have matters up for renewal, which need follow-up, and what every open retainer promised, not just the status of the case in front of you.',
+          desc: 'You need to see which clients have matters up for renewal, which need follow up, and what every open retainer promised, not just the status of the case in front of you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Ask whether the portal sits at an address under your firm\'s name, so the link a client is told to trust is not on a vendor\'s domain. Clients noticing another company name on "your" portal undercuts the trust you are asking for.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-seat pricing grows with every attorney, associate and paralegal you add. For a firm running partners, associates, and paralegals through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
+          desc: 'Per seat pricing grows with every attorney, associate and paralegal you add. For a firm running partners, associates, and paralegals through the same tool, a flat rate is usually cheaper by the third or fourth hire.',
         },
         {
           title: 'It stays current without manual updating',
@@ -3406,8 +3406,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       ],
     },
     buildVsBuy: {
-      heading: 'Should You Use a Generalist Portal or Legal-Specific Practice Management Software?',
-      text: 'For a law firm the real choice is not build versus buy, it is whether your firm needs the deep legal-specific features that come with per-user practice-management pricing. Here is the real range of options.',
+      heading: 'Should You Use a Generalist Portal or Legal Specific Practice Management Software?',
+      text: 'For a law firm the real choice is not build versus buy, it is whether your firm needs the deep legal specific features that come with per user practice management pricing. Here is the real range of options.',
       options: [
         {
           title: 'A shared Drive or Dropbox folder',
@@ -3431,44 +3431,44 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'A Notion case hub gives the client a page to read, not a login, a signed retainer or an invoice, and every matter update is typed in by hand by someone who is also billing hours.',
         },
         {
-          title: 'Legal-specific practice-management software alone',
-          bestFor: 'You want trust accounting, conflict checking, and court-rule deadline calculations built natively for the legal profession.',
+          title: 'Legal specific practice management software alone',
+          bestFor: 'You want trust accounting, conflict checking, and court rule deadline calculations built natively for the legal profession.',
           cost: 'Roughly $39 to $170 a month per user.',
           tradeoff:
-            'It only fits legal work. If your firm also runs consulting or advisory engagements outside litigation, you are back to a second tool for everything else, and the per-user cost multiplies fast with associates and paralegals.',
+            'It only fits legal work. If your firm also runs consulting or advisory engagements outside litigation, you are back to a second tool for everything else, and the per user cost multiplies fast with associates and paralegals.',
         },
         {
-          title: 'An off-the-shelf generalist portal',
-          bestFor: 'Firms wanting a secure client portal without per-user legal-software pricing, or firms spanning more than litigation.',
+          title: 'An off the shelf generalist portal',
+          bestFor: 'Firms wanting a secure client portal without per user legal software pricing, or firms spanning more than litigation.',
           cost: 'Roughly $12 to $200 a month, with the range driven mostly by whether the tool charges per seat.',
           tradeoff:
-            'You give up native trust accounting and court-rule calendaring in exchange for one flat-fee system that covers case intake, documents, and billing.',
+            'You give up native trust accounting and court rule calendaring in exchange for one flat fee system that covers case intake, documents, and billing.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger firms with in-house developers and requirements no off-the-shelf tool covers.',
+          title: 'A custom built portal',
+          bestFor: 'Larger firms with in house developers and requirements no off the shelf tool covers.',
           cost: 'A custom build means building encrypted document exchange, matter tracking, client login and billing yourself, then keeping it secure. Expect a long wait before a client can upload a first ID document through it, and a bill well beyond a monthly plan.',
           tradeoff:
             'The firm becomes the software vendor, and every security patch and permission change competes with billable matters. The build is rarely what hurts. The second year of upkeep is.',
         },
       ],
       verdict:
-        'Rough rule: if your firm needs trust accounting and conflict checking built natively for litigation, legal-specific software usually wins. Once you want a secure, flat-fee client portal without per-user pricing, or your firm spans more than one kind of engagement, a generalist portal is the better trade.',
+        'Rough rule: if your firm needs trust accounting and conflict checking built natively for litigation, legal specific software usually wins. Once you want a secure, flat fee client portal without per user pricing, or your firm spans more than one kind of engagement, a generalist portal is the better trade.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not legal-specific practice-management software, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Built for legal practice'],
+      text: 'Taskip is not legal specific practice management software, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Built for legal practice'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'Solo attorneys and small firms wanting a secure, flat-fee client portal, from $12/mo with no per-attorney cost',
+            'Solo attorneys and small firms wanting a secure, flat fee client portal, from $12/mo with no per attorney cost',
             'Flat, from $12/mo',
             'Yes, custom domain',
             'Yes',
-            'No trust accounting or conflict checks, pair with Clio or MyCase if you need them and use Taskip as the client-facing portal and billing layer',
+            'No trust accounting or conflict checks, pair with Clio or MyCase if you need them and use Taskip as the client facing portal and billing layer',
           ],
         },
         {
@@ -3477,15 +3477,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'MyCase',
-          cells: ['Firms wanting legal-specific case management at a lower per-user cost than Clio', 'Per user, from $50/user/mo billed annually ($60 monthly)', 'Limited', 'Yes', 'Yes, this is its core'],
+          cells: ['Firms wanting legal specific case management at a lower per user cost than Clio', 'Per user, from $50/user/mo billed annually ($60 monthly)', 'Limited', 'Yes', 'Yes, this is its core'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Extensive white-label and automation, with a steeper setup than most small firms want', 'Flat tiers, from $19/mo', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Extensive white label and automation, with a steeper setup than most small firms want', 'Flat tiers, from $19/mo', 'Yes, extensive', 'Yes', 'No'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
-          cells: ['Small professional firms wanting a refined client-facing portal', 'From $29/mo billed annually, with tiers based on contacts and internal users', 'Yes', 'Yes', 'No'],
+          cells: ['Small professional firms wanting a refined client facing portal', 'From $29/mo billed annually, with tiers based on contacts and internal users', 'Yes', 'Yes', 'No'],
         },
         {
           tool: 'A shared Drive folder',
@@ -3493,11 +3493,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' Legal-specific tools are quoted per user, which multiplies fast for a growing team of associates and paralegals.',
+        PRICES_NOTE + ' Legal specific tools are quoted per user, which multiplies fast for a growing team of associates and paralegals.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Law Firms',
-      text: 'The common objection is "my clients just want a phone call," and it is usually half right. Law-firm portals tend to fail in four ways, including clients who will not upload documents to a link they do not recognise.',
+      text: 'The common objection is "my clients just want a phone call," and it is usually half right. Law firm portals tend to fail in four ways, including clients who will not upload documents to a link they do not recognise.',
       items: [
         {
           problem: 'It cannot prove who saw what, and when',
@@ -3523,10 +3523,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           label: 'Encryption in transit and at rest',
-          desc: 'Client data is encrypted end-to-end, so a document sitting in the portal is protected the same way it would be in transit.',
+          desc: 'Client data is encrypted end to end, so a document sitting in the portal is protected the same way it would be in transit.',
         },
         {
-          label: 'Role-based permission controls',
+          label: 'Role based permission controls',
           desc: 'Granular permissions decide exactly what each client and team member can see, so one client can never see another client\'s matter.',
         },
         {
@@ -3535,7 +3535,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           label: 'A signed audit trail on every document',
-          desc: 'E-signatures carry a timestamped record of who signed what and when, the record that holds up when a retainer or engagement gets disputed.',
+          desc: 'eSignatures carry a timestamped record of who signed what and when, the record that holds up when a retainer or engagement gets disputed.',
         },
       ],
       source: { label: 'GDPR.eu, What Is GDPR?', url: 'https://gdpr.eu/what-is-gdpr/' },
@@ -3546,9 +3546,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire intake process from first inquiry to signed retainer.',
         bullets: [
           'Custom pipeline stages from inquiry to signed retainer',
-          'Drag-and-drop case management with value tracking',
+          'Drag and drop case management with value tracking',
           'Retainer agreements sent from the same workspace',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -3562,7 +3562,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Matters Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing internal case notes.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing internal case notes.',
         bullets: [
           'Status view per client, built for their eyes, not your team\'s',
           'Inquiry, onboarding, active, and resolution stages the client can follow',
@@ -3581,7 +3581,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'inbox', 'workflow', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a legal client are about what was agreed, not what was delivered. If a fee is disputed, Taskip shows the signed retainer, the matter thread and the invoice raised.',
       steps: [
         { title: 'Propose', desc: 'Scope and fees go out as a signable retainer agreement from the portal the client will use for the whole matter.' },
@@ -3591,14 +3591,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The invoice goes out referencing the matter or milestone it was triggered by.' },
       ],
       boundary:
-        'The scope of the tool: Taskip keeps the retainer, matter thread, documents and linked invoice together. It does not replace legal-specific practice-management software built for trust accounting or conflict checking. Firms that need that pair a legal-specific tool with Taskip, or use Taskip alone once they span more than litigation.',
+        'The scope of the tool: Taskip keeps the retainer, matter thread, documents and linked invoice together. It does not replace legal specific practice management software built for trust accounting or conflict checking. Firms that need that pair a legal specific tool with Taskip, or use Taskip alone once they span more than litigation.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from every page a client sees during a matter (included on Growing Agency and Agency Pro, a paid add-on on Freelancer and Startup Team)',
+          'Taskip branding removed from every page a client sees during a matter (included on Growing Agency and Agency Pro, a paid addon on Freelancer and Startup Team)',
           'A client who signs a retainer and later pays an invoice is always on your firm\'s own domain',
         ],
       },
@@ -3606,7 +3606,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for case details and required documentation',
-          'Collect everything before representation begins, not mid-matter',
+          'Collect everything before representation begins, not mid matter',
           'Everything filed against the right client automatically',
         ],
       },
@@ -3614,15 +3614,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Retainer Agreements Before Kickoff',
         bullets: [
           'Send a retainer agreement, convert it to an invoice when accepted',
-          'E-signature agreements and deposit invoices in one step',
-          'Scope changes mid-matter become a new quote with its own paper trail',
+          'eSignature agreements and deposit invoices in one step',
+          'Scope changes mid matter become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for partners, associates, and paralegals',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for partners, associates, and paralegals',
+          'Internal discussion separate from client facing threads',
           'Hours logged per client, so hourly matters and retainer drawdown sit on one record',
         ],
       },
@@ -3651,38 +3651,38 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for a law firm?',
-        a: 'A client portal for law firms is a branded, secure workspace where each client follows their matter from intake to resolution. They see case status, review and sign documents, communicate with counsel, and pay invoices, all behind role-based access. For the firm, it replaces the mix of email, spreadsheets, phone calls, and a separate invoicing tool most matters get managed with.',
+        a: 'A client portal for law firms is a branded, secure workspace where each client follows their matter from intake to resolution. They see case status, review and sign documents, communicate with counsel, and pay invoices, all behind role based access. For the firm, it replaces the mix of email, spreadsheets, phone calls, and a separate invoicing tool most matters get managed with.',
       },
       {
-        q: 'Is a generalist portal the same as legal practice-management software?',
-        a: 'Not quite. Software like Clio or MyCase goes deep on legal practice, while a generalist portal stays shallower there and covers more kinds of work. Legal software like Clio or MyCase builds deep, profession-specific workflows including trust accounting and conflict checking. A generalist portal covers case intake, documents, and invoicing across any profession, but without those native legal-specific integrations. Firms purely doing litigation often prefer the legal-specific tool; firms spanning more than one kind of engagement prefer the generalist.',
+        q: 'Is a generalist portal the same as legal practice management software?',
+        a: 'Not quite. Software like Clio or MyCase goes deep on legal practice, while a generalist portal stays shallower there and covers more kinds of work. Legal software like Clio or MyCase builds deep, profession specific workflows including trust accounting and conflict checking. A generalist portal covers case intake, documents, and invoicing across any profession, but without those native legal specific integrations. Firms purely doing litigation often prefer the legal specific tool; firms spanning more than one kind of engagement prefer the generalist.',
       },
       {
         q: 'What should a law firm client portal include?',
-        a: 'Six things, at minimum: a retainer agreement and signature flow before work starts, intake forms for case details and required documents, client-visible matter status, a record of approved deliverables, invoicing tied to the matter, and secure document storage. Taskip covers all six across any profession.',
+        a: 'Six things, at minimum: a retainer agreement and signature flow before work starts, intake forms for case details and required documents, client visible matter status, a record of approved deliverables, invoicing tied to the matter, and secure document storage. Taskip covers all six across any profession.',
       },
       {
         q: 'Can clients open the portal on our firm\'s own domain instead of a vendor link?',
-        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on on Freelancer and Startup Team. For a client deciding whether to upload an ID or a signed retainer, a recognisable firm address on the page matters more than any feature on this list.',
+        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid addon on Freelancer and Startup Team. For a client deciding whether to upload an ID or a signed retainer, a recognisable firm address on the page matters more than any feature on this list.',
       },
       {
-        q: 'Is my client data secure, and does it support attorney-client confidentiality?',
-        a: 'Client data is protected with encryption, secure client portals, and role-based permission controls, so one client can never see another client\'s matter. Those are technical confidentiality controls, not a legal opinion, whether privilege is protected in a given matter still depends on your firm\'s own conduct and jurisdiction\'s rules, not on any software. Support requests come in as [support tickets](/features/support-tickets/) rather than a separate email thread outside that access control.',
+        q: 'Is my client data secure, and does it support attorney client confidentiality?',
+        a: 'Client data is protected with encryption, secure client portals, and role based permission controls, so one client can never see another client\'s matter. Those are technical confidentiality controls, not a legal opinion, whether privilege is protected in a given matter still depends on your firm\'s own conduct and jurisdiction\'s rules, not on any software. Support requests come in as [support tickets](/features/support-tickets/) rather than a separate email thread outside that access control.',
       },
       {
         q: 'How much does a client portal for law firms cost?',
-        a: 'Taskip starts at [$12/mo flat](/price-plan/), with no extra charge for each client or matter you open. A client portal for law firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for legal-specific software like Clio or MyCase. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three clients or thirty, while per-seat legal tools multiply as your team of associates and paralegals grows. Intake forms, retainers, matter threads, document exchange, e-signatures and invoices sit in one Taskip workspace, which replaces the 8+ tools a small firm would otherwise juggle.',
+        a: 'Taskip starts at [$12/mo flat](/price-plan/), with no extra charge for each client or matter you open. A client portal for law firms generally runs from around $12 to $200 a month for a generalist tool, or considerably more per user for legal specific software like Clio or MyCase. The bigger variable is the pricing model: flat rate tools charge the same whether you have three clients or thirty, while per seat legal tools multiply as your team of associates and paralegals grows. Intake forms, retainers, matter threads, document exchange, eSignatures and invoices sit in one Taskip workspace, which replaces the 8+ tools a small firm would otherwise juggle.',
       },
       {
-        q: 'Should I use legal-specific software instead of a generalist portal?',
-        a: 'If your firm needs trust accounting and conflict checking built natively for litigation, yes, legal-specific software usually wins. Once you want a secure, flat-fee client portal without per-user pricing, or your firm spans more than one kind of engagement, a generalist portal is the better trade.',
+        q: 'Should I use legal specific software instead of a generalist portal?',
+        a: 'If your firm needs trust accounting and conflict checking built natively for litigation, yes, legal specific software usually wins. Once you want a secure, flat fee client portal without per user pricing, or your firm spans more than one kind of engagement, a generalist portal is the better trade.',
       },
       {
         q: 'Can I use Taskip alongside Clio or MyCase?',
-        a: 'Yes. Firms that already run Clio or MyCase for trust accounting and conflict checking often keep it and use Taskip as the client-facing portal and billing layer on top, since neither Clio nor MyCase\'s client portal is their strongest piece. You are not choosing one system for everything, you are pairing the practice-management tool with a portal your clients actually want to log into.',
+        a: 'Yes. Firms that already run Clio or MyCase for trust accounting and conflict checking often keep it and use Taskip as the client facing portal and billing layer on top, since neither Clio nor MyCase\'s client portal is their strongest piece. You are not choosing one system for everything, you are pairing the practice management tool with a portal your clients actually want to log into.',
       },
       {
-        q: 'Will law-firm clients actually log in, or keep emailing?',
+        q: 'Will law firm clients actually log in, or keep emailing?',
         a: 'Only if you remove the friction. Portals fail for four predictable reasons: they cannot prove who saw what and when, they expose internal case notes instead of client decisions, the status goes stale because someone has to update it by hand, and there is no recurring reason to return. Fix those and adoption follows.',
       },
       {
@@ -3691,7 +3691,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for law firms?',
-        a: 'There are free tiers and free document-sharing tools for one or two clients, and they can be enough at that scale. The usual limits are no white-labeling, no invoicing, caps on clients, and no signed audit trail, which is the piece that matters most when a matter gets disputed. If you are running several concurrent matters, the cost of a paid portal is typically less than one unbilled hour a month spent chasing signatures and payments.',
+        a: 'There are free tiers and free document sharing tools for one or two clients, and they can be enough at that scale. The usual limits are no white labeling, no invoicing, caps on clients, and no signed audit trail, which is the piece that matters most when a matter gets disputed. If you are running several concurrent matters, the cost of a paid portal is typically less than one unbilled hour a month spent chasing signatures and payments.',
       },
     ],
     relatedFeatures: [
@@ -3757,7 +3757,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       workflow: {
         steps: [
           { n: 1, label: 'New Case Intake Submitted', desc: 'Prospect submits intake form, workflow triggered', emoji: '⚡', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
-          { n: 2, label: 'Send Retainer Agreement', desc: 'E-sign retainer auto-delivered to client inbox', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
+          { n: 2, label: 'Send Retainer Agreement', desc: 'eSign retainer auto delivered to client inbox', emoji: '✉️', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
           { n: 3, label: 'Client Onboarding', desc: 'Secure portal provisioned with case files', emoji: '🔗', iconBg: '#DBEAFE', borderColor: '#93C5FD' },
           { n: 4, label: 'Issue Retainer Invoice', desc: 'Invoice generated and payment link sent', emoji: '📄', iconBg: '#FEF3C7', borderColor: '#FDE68A' },
           { n: 5, label: 'Matter Opens + Team Assigned', desc: 'Case board created, team notified', emoji: '🔔', iconBg: '#D1FAE5', borderColor: '#6EE7B7' },
@@ -3788,15 +3788,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       'A client portal for freelancers is a branded workspace where each client follows their project from first inquiry to final invoice. They see project status, approve deliverables, sign proposals, and pay invoices, in one place instead of five separate apps built for a team you do not have. Taskip runs the whole relationship in one workspace, at a price built for a solo business, not an enterprise seat count.',
     hero: {
       headline: 'Client Portal for Freelancers',
-      sub: 'Start on the free plan. Send clients one branded link for proposals, project status, files and invoices. They log in for free, and you pay no per-client fees or Taskip transaction fees.',
+      sub: 'Start on the free plan. Send clients one branded link for proposals, project status, files and invoices. They log in for free, and you pay no per client fees or Taskip transaction fees.',
     },
     intro: {
       heading: 'What Freelancers Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software](/features/client-portal/), is best for freelancers who want a CRM, projects, invoicing and a branded portal in one tool, flat from $12/mo, with no per-client or per-project fees. Freelance businesses stall for reasons that have nothing to do with the work itself: a lead going cold because follow-up fell through the cracks, an invoice sent late because it lived in a different app, or a client who never got a professional first impression. Taskip runs the [proposal](/features/e-signatures/), the project, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [client portal software](/features/client-portal/), is best for freelancers who want a CRM, projects, invoicing and a branded portal in one tool, flat from $12/mo, with no per client or per project fees. Freelance businesses stall for reasons that have nothing to do with the work itself: a lead going cold because follow up fell through the cracks, an invoice sent late because it lived in a different app, or a client who never got a professional first impression. Taskip runs the [proposal](/features/e-signatures/), the project, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How Freelance Client Work Actually Runs',
-      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their project stands without a status update email.',
       stages: [
         { name: 'Inquiry', desc: 'A lead comes in through a form or referral, logged before it goes cold in your inbox.' },
         { name: 'Proposal', desc: 'Scope, pricing, and a signable contract go out from the same workspace the client will use once they say yes.' },
@@ -3815,7 +3815,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'Small-business clients juggle their own work and will not set up another account just to see your invoice. Prefer a portal that opens from the link in your email.',
+          desc: 'Small business clients juggle their own work and will not set up another account just to see your invoice. Prefer a portal that opens from the link in your email.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -3831,12 +3831,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'The lead who said "maybe next quarter" six months ago is easy to forget without a system tracking it for you.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'A custom domain is what makes a solo business look established, and a logo upload alone does not do that. A client noticing another company\'s name on "your" portal undercuts the professional impression you are going for.',
         },
         {
           title: 'Pricing built for a solo business, not an enterprise seat count',
-          desc: 'Per-user pricing assumes a team. A flat rate is what actually makes sense when the team is you.',
+          desc: 'Per user pricing assumes a team. A flat rate is what actually makes sense when the team is you.',
         },
         {
           title: 'It stays current without manual updating',
@@ -3872,13 +3872,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         {
           title: 'A Notion client hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand.',
-          cost: 'Free to set up, or a one-time template fee, and then yours to keep current alone.',
+          cost: 'Free to set up, or a one time template fee, and then yours to keep current alone.',
           tradeoff:
             'Clients get a link rather than a login, you still need separate invoicing and signing, and every update is something you type in between client calls, so it drifts.',
         },
         {
-          title: 'An off-the-shelf portal',
-          bestFor: 'Freelancers wanting proposals, projects, invoicing and a branded portal in one flat-fee tool.',
+          title: 'An off the shelf portal',
+          bestFor: 'Freelancers wanting proposals, projects, invoicing and a branded portal in one flat fee tool.',
           cost: 'Roughly $0 to $60 a month depending on the tool.',
           tradeoff:
             'A recurring cost, but one tool instead of four, and a client experience that looks like an agency, not a spreadsheet.',
@@ -3897,7 +3897,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip is not the only option built for solo freelancers, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Free plan available'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Free plan available'],
       rows: [
         {
           tool: 'Taskip',
@@ -3907,14 +3907,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'Flat, from $12/mo',
             'Yes, custom domain',
             'Yes',
-            'Yes, free plan with no credit card, plus a 7-day trial of paid features',
+            'Yes, free plan with no credit card, plus a 7 day trial of paid features',
           ],
         },
         {
           tool: 'Portlo',
           source: { label: 'portlo.io/pricing', url: 'https://portlo.io/pricing' },
           checked: 'November 2026',
-          cells: ['Freelancers wanting a lightweight delivery link with invoices and proposals', 'Flat tiers, from $9/mo (Pro)', 'Custom branding on Pro, white-label on Agency ($19/mo)', 'Yes, 5 a month on Free', 'Yes, 3 active portals'],
+          cells: ['Freelancers wanting a lightweight delivery link with invoices and proposals', 'Flat tiers, from $9/mo (Pro)', 'Custom branding on Pro, white label on Agency ($19/mo)', 'Yes, 5 a month on Free', 'Yes, 3 active portals'],
         },
         {
           tool: 'Mably',
@@ -3926,7 +3926,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Dubsado',
           source: { label: 'dubsado.com/pricing', url: 'https://www.dubsado.com/pricing' },
           checked: 'November 2026',
-          cells: ['Freelancers already using its proposal and contract workflow', 'Flat tiers, from $35/mo ($335/yr billed annually). 3 extra users free', 'Not listed', 'Yes, invoicing and payment plans', 'No, 21-day trial, no credit card'],
+          cells: ['Freelancers already using its proposal and contract workflow', 'Flat tiers, from $35/mo ($335/yr billed annually). 3 extra users free', 'Not listed', 'Yes, invoicing and payment plans', 'No, 21 day trial, no credit card'],
         },
         {
           tool: 'HoneyBook',
@@ -3944,15 +3944,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Plutio',
           source: { label: 'plutio.com/pricing', url: 'https://www.plutio.com/pricing' },
           checked: 'November 2026',
-          cells: ['Solo freelancers wanting a fully customizable workspace', 'Flat tiers, from $19/mo (Core)', 'Add-on on Core and Pro ($9/mo), included on Max ($199/mo)', 'Yes', 'No, 7-day trial'],
+          cells: ['Solo freelancers wanting a fully customizable workspace', 'Flat tiers, from $19/mo (Core)', 'Addon on Core and Pro ($9/mo), included on Max ($199/mo)', 'Yes', 'No, 7 day trial'],
         },
         {
           tool: 'Free invoicing tools alone',
-          cells: ['One or two clients, just need to get paid', 'Free or per-transaction fee', 'No', 'Invoicing only', 'Yes'],
+          cells: ['One or two clients, just need to get paid', 'Free or per transaction fee', 'No', 'Invoicing only', 'Yes'],
         },
       ],
       note:
-        PRICES_NOTE + ' Several of these charge extra for white-labeling even after you are already paying for the base plan.',
+        PRICES_NOTE + ' Several of these charge extra for white labeling even after you are already paying for the base plan.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail for Freelancers',
@@ -3964,7 +3964,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'It charges more the more successful you get',
-          fix: 'Per-client or per-project pricing punishes growth at the exact moment you need the tool most. A flat rate should stay flat as you add clients.',
+          fix: 'Per client or per project pricing punishes growth at the exact moment you need the tool most. A flat rate should stay flat as you add clients.',
         },
         {
           problem: 'Nothing updates unless you remember to',
@@ -3972,7 +3972,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'The client has no reason to return after the deposit',
-          fix: 'Tie the portal to the steps a small-business client cares about: the proposal to sign, the deposit to pay, the files to approve. A download page gets opened once.',
+          fix: 'Tie the portal to the steps a small business client cares about: the proposal to sign, the deposit to pay, the files to approve. A download page gets opened once.',
         },
       ],
     },
@@ -3982,9 +3982,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control your entire sales process from first inquiry to signed contract.',
         bullets: [
           'Track leads from first inquiry through signed deal',
-          'Drag-and-drop pipeline to move deals across stages visually',
+          'Drag and drop pipeline to move deals across stages visually',
           'Proposal and contract go to the client from the tool that already holds their details',
-          'Automated follow-up reminders so no lead goes cold',
+          'Automated follow up reminders so no lead goes cold',
         ],
       },
       {
@@ -3998,7 +3998,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Projects Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing your working notes.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing your working notes.',
         bullets: [
           'Kanban board per client, built for their eyes, not a team\'s',
           'Files, briefs, and deliverables filed against the right project',
@@ -4011,13 +4011,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Professional invoices designed and sent in under a minute',
           'Connect Stripe or PayPal for fast, frictionless payments',
-          'Automated payment reminders so you never send an awkward follow-up',
+          'Automated payment reminders so you never send an awkward follow up',
         ],
       },
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a freelance client are about what was agreed, not what was delivered. You keep a record of what you proposed, what the client approved, and what you charged for it.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole project.' },
@@ -4027,13 +4027,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The invoice goes out referencing the deliverable or milestone it was triggered by.' },
       ],
       boundary:
-        'To be clear about what this is: Taskip keeps your proposal, project thread, approvals and the invoice that follows in one record. It is built for one person running client work, not a team-collaboration suite with departments and approval chains. If you later hire, the same workspace scales with you rather than requiring a switch.',
+        'To be clear about what this is: Taskip keeps your proposal, project thread, approvals and the invoice that follows in one record. It is built for one person running client work, not a team collaboration suite with departments and approval chains. If you later hire, the same workspace scales with you rather than requiring a switch.',
     },
     extraFeatures: [
       {
         title: 'Effortless Meeting Scheduling',
         bullets: [
-          'No more back-and-forth emails, set your hours and clients book',
+          'No more back and forth emails, set your hours and clients book',
           'Automated confirmations keep everyone aligned',
           'Free up your time for billable work, not coordination',
         ],
@@ -4041,7 +4041,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       {
         title: 'Digital Document Cabinet',
         bullets: [
-          'Keep contracts, briefs, and proposals in one easy-to-access space',
+          'Keep contracts, briefs, and proposals in one easy to access space',
           'Share instantly with clients, no email attachments',
           'Everything filed against the right project automatically',
         ],
@@ -4050,22 +4050,22 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Workflow Automation',
         bullets: [
           'Automate mundane tasks like converting emails into contacts',
-          'Let routine follow-ups and reminders run themselves',
+          'Let routine follow ups and reminders run themselves',
           'Focus on billable work, not repetitive admin',
         ],
       },
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from your client\'s view, included on Growing Agency and Agency Pro and offered as an add-on on Freelancer and Startup Team',
+          'Taskip branding removed from your client\'s view, included on Growing Agency and Agency Pro and offered as an addon on Freelancer and Startup Team',
           'Clients log into your business, not into someone else\'s software',
         ],
       },
     ],
     stats: [
       { value: '2×', label: 'client capacity at RIVERA Marketing, from 4 to 8 active projects' },
-      { value: '5+ hrs', label: 'saved weekly on admin, follow-ups, and invoicing at RIVERA Marketing' },
+      { value: '5+ hrs', label: 'saved weekly on admin, follow ups, and invoicing at RIVERA Marketing' },
       { value: '4', label: 'tools RIVERA Marketing replaced: Trello, Sheets, Forms, and WhatsApp' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
@@ -4082,15 +4082,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'Can I put my clients on my own domain as a solo freelancer?',
-        a: 'Yes. Your own domain, logo and colors work on any paid plan, including the entry plans a solo freelancer would pick. Taking Taskip branding off completely is an add-on on Freelancer and Startup Team, and is included on Growing Agency ($59/month) and Agency Pro. A client paying a deposit then sees your business name, not a software brand.',
+        a: 'Yes. Your own domain, logo and colors work on any paid plan, including the entry plans a solo freelancer would pick. Taking Taskip branding off completely is an addon on Freelancer and Startup Team, and is included on Growing Agency ($59/month) and Agency Pro. A client paying a deposit then sees your business name, not a software brand.',
       },
       {
         q: 'Does pricing go up as I add more clients?',
-        a: 'No. Taskip [starts at $12/month flat](/price-plan/) and stays flat regardless of how many clients or projects you run, unlike tools that charge per client or per seat. Ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, at no extra cost.',
+        a: 'No. Taskip [starts at $12/month flat](/price-plan/) and stays flat regardless of how many clients or projects you run, unlike tools that charge per client or per seat. Ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread, at no extra cost.',
       },
       {
-        q: 'Will my small-business clients bother logging in?',
-        a: 'They will if the portal is where their next task lives: a proposal to sign, a deposit invoice, files to approve. It stops working when it was built for a team you do not have, the price grows with your client list, the status needs hand-updating, or there is nothing to come back for. Send the link with the proposal and the first login happens before the project starts.',
+        q: 'Will my small business clients bother logging in?',
+        a: 'They will if the portal is where their next task lives: a proposal to sign, a deposit invoice, files to approve. It stops working when it was built for a team you do not have, the price grows with your client list, the status needs hand updating, or there is nothing to come back for. Send the link with the proposal and the first login happens before the project starts.',
       },
       {
         q: 'Do my clients have to pay to use the portal?',
@@ -4098,7 +4098,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Can I send proposals and contracts from the portal?',
-        a: 'Yes. Proposals, quotations and contracts go out from the same workspace, and the client signs electronically. An accepted quotation converts to an invoice, so the scope the client approved is the scope you bill. See [e-signatures](/features/e-signatures/) for how it works.',
+        a: 'Yes. Proposals, quotations and contracts go out from the same workspace, and the client signs electronically. An accepted quotation converts to an invoice, so the scope the client approved is the scope you bill. See [eSignatures](/features/e-signatures/) for how it works.',
       },
       {
         q: 'What is the difference between a client portal and a CRM?',
@@ -4110,7 +4110,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'What if I grow into an agency?',
-        a: 'You keep the same workspace. Add users, then move to a plan with more workspaces and white-label branding. The [client portal for agencies](/client-portal/agencies/) page explains what changes at that stage.',
+        a: 'You keep the same workspace. Add users, then move to a plan with more workspaces and white label branding. The [client portal for agencies](/client-portal/agencies/) page explains what changes at that stage.',
       },
       {
         q: 'Is there a free client portal for freelancers?',
@@ -4140,7 +4140,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           { title: 'Smart client portal', text: 'One branded link for the project, the files, the proposal and the invoice. Clients are not charged a seat.' },
           { title: '200 AI credits and 500 automation runs a month', text: 'Taspi and workflow automation are on this plan, with those monthly caps.' },
           { title: 'Stripe, PayPal and bank', text: 'Clients can pay you from the portal. Taskip does not add its own transaction fee on top of the gateway.' },
-          { title: 'Your domain, white-label as an add-on', text: 'A branded portal domain is on every plan. Removing Taskip branding is an add-on on Freelancer and is included from Growing Agency.' },
+          { title: 'Your domain, white label as an addon', text: 'A branded portal domain is on every plan. Removing Taskip branding is an addon on Freelancer and is included from Growing Agency.' },
         ],
       },
       {
@@ -4149,8 +4149,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'You keep the same workspace when you hire. The [client portal for agencies](/client-portal/agencies/) page is the next read once the work looks like a team, not a solo practice.',
         items: [
           { title: 'Startup Team is $29 a month', text: 'Up to 10 users and 250 GB, still one workspace, still no fee per client.' },
-          { title: 'Growing Agency is $59 a month', text: 'Up to 25 users, 3 workspaces, and full white-label included.' },
-          { title: 'Nothing has to be re-sent', text: 'Clients, projects and invoices stay where they are. You add people, then another workspace if you need one.' },
+          { title: 'Growing Agency is $59 a month', text: 'Up to 25 users, 3 workspaces, and full white label included.' },
+          { title: 'Nothing has to be resent', text: 'Clients, projects and invoices stay where they are. You add people, then another workspace if you need one.' },
         ],
       },
     ],
@@ -4191,7 +4191,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         messages: [
           { initial: 'D', bg: '#3B82F6', name: 'Daniel Carter', time: 'Today 11:42 am', content: 'Hey! Just reviewed the latest wireframes, the hero section looks perfect. Can we tweak the CTA button color?' },
           { initial: 'Y', bg: '#1DB894', name: 'You', time: '11:55 am', content: "On it! Will push a revised version by EOD. Should it match the brand teal or go slightly darker?", reactions: { emoji: '👍', count: 1 } },
-          { initial: 'D', bg: '#3B82F6', name: 'Daniel Carter', time: '12:03 pm', content: "Let's go with the teal, feels more on-brand. Really happy with the progress!", threadCount: 1 },
+          { initial: 'D', bg: '#3B82F6', name: 'Daniel Carter', time: '12:03 pm', content: "Let's go with the teal, feels more on brand. Really happy with the progress!", threadCount: 1 },
         ],
       },
       projects: {
@@ -4266,18 +4266,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     publishedAt: '2026-09-27',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for SEO agencies is a branded workspace where each client follows their campaign from onboarding to results. They see deliverable status, approve content and technical work, sign proposals, and pay invoices, alongside a rank-tracking tool for organic traffic and keyword-position reporting. Taskip runs the relationship, not the rankings, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for SEO agencies is a branded workspace where each client follows their campaign from onboarding to results. They see deliverable status, approve content and technical work, sign proposals, and pay invoices, alongside a rank tracking tool for organic traffic and keyword position reporting. Taskip runs the relationship, not the rankings, in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for SEO Agencies',
       sub: 'Best for SEO agencies that want onboarding, deliverables, client comms and invoicing in one tool, flat from $12/mo, working alongside SE Ranking or SEOptimer for rank tracking.',
     },
     intro: {
       heading: 'What SEO Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for SEO agencies that want onboarding, deliverables, client comms and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. It works alongside a rank-tracking tool for organic traffic and keyword reporting, not instead of one. Campaigns stall for reasons that have nothing to do with the rankings themselves: an onboarding form nobody filled out, a content approval nobody chased, or an invoice sent weeks after a deliverable shipped. Taskip runs the [proposal](/features/e-signatures/), the deliverable tracking, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for SEO agencies that want onboarding, deliverables, client comms and invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. It works alongside a rank tracking tool for organic traffic and keyword reporting, not instead of one. Campaigns stall for reasons that have nothing to do with the rankings themselves: an onboarding form nobody filled out, a content approval nobody chased, or an invoice sent weeks after a deliverable shipped. Taskip runs the [proposal](/features/e-signatures/), the deliverable tracking, and the [invoice](/features/invoicing-software/) in one place your client can actually log into, with a single magic link and no password to create or remember.',
     },
     pipeline: {
       heading: 'Built Around How SEO Client Work Actually Runs',
-      text: 'Five stages, one workspace, and a client who can see exactly where their campaign stands without a status-update email.',
+      text: 'Five stages, one workspace, and a client who can see exactly where their campaign stands without a status update email.',
       stages: [
         { name: 'Audit', desc: 'A site audit and keyword opportunity review go out before any work is scoped.' },
         { name: 'Proposal', desc: 'Scope, deliverables, and fees go out as a signable proposal from the same workspace.' },
@@ -4296,7 +4296,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'A founder checking on an audit will not create an account for one content approval. Look for magic-link access, so the monthly report email opens straight onto their campaign.',
+          desc: 'A founder checking on an audit will not create an account for one content approval. Look for magic link access, so the monthly report email opens straight onto their campaign.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -4312,12 +4312,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'Rank trackers show you the numbers for one site. You also need to see which clients are up for renewal, which are at risk, and what the original proposal promised.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'The portal should live on your own domain, not only show your logo. Clients handing over Search Console access are trusting the name on the login page, so it should be yours.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-client pricing scales with your roster. For an agency managing a growing number of retainers, a flat rate is usually cheaper by the third or fourth client.',
+          desc: 'Per client pricing scales with your roster. For an agency managing a growing number of retainers, a flat rate is usually cheaper by the third or fourth client.',
         },
         {
           title: 'It stays current without manual updating',
@@ -4332,12 +4332,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     buildVsBuy: {
       heading: 'Do You Even Need a Client Portal, or Just a Rank Tracker?',
-      text: 'For an SEO agency the honest starting question is not build versus buy, it is whether a rank-tracking dashboard alone is enough. Here is the real range of options.',
+      text: 'For an SEO agency the honest starting question is not build versus buy, it is whether a rank tracking dashboard alone is enough. Here is the real range of options.',
       options: [
         {
-          title: 'A free rank-tracking tool alone',
+          title: 'A free rank tracking tool alone',
           bestFor: 'One or two clients, and all you need to show is keyword position and traffic, nothing about proposals, invoicing, or deliverable status.',
-          cost: 'Free to low-cost tiers, depending on the tool.',
+          cost: 'Free to low cost tiers, depending on the tool.',
           tradeoff:
             'It shows rankings and nothing else. No client login beyond a shared report, no invoicing, no record of what was proposed or approved, and someone has to compile deliverable status separately every month.',
         },
@@ -4346,32 +4346,32 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Airtable and just want the client to see task status alongside your rank tracker.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so SEO agencies share task progress without a new subscription.',
           tradeoff:
-            'The client lands in your task tool instead of a branded space, with no proposal, invoice or e-signature behind it. One loose permission lets a guest edit the deliverables board they only needed to read.',
+            'The client lands in your task tool instead of a branded space, with no proposal, invoice or eSignature behind it. One loose permission lets a guest edit the deliverables board they only needed to read.',
         },
         {
           title: 'A Notion client hub',
           bestFor: 'A handful of clients, and you are comfortable updating a shared page by hand between reporting cycles.',
-          cost: 'Free if you put the hub together yourself, or a one-time template fee.',
+          cost: 'Free if you put the hub together yourself, or a one time template fee.',
           tradeoff:
-            'A Notion hub works until the third monthly ranking report, then nobody knows which audit is current. It is not a client login, it has no invoicing or e-signature, and every deliverable status is typed in by hand.',
+            'A Notion hub works until the third monthly ranking report, then nobody knows which audit is current. It is not a client login, it has no invoicing or eSignature, and every deliverable status is typed in by hand.',
         },
         {
-          title: 'A dedicated rank-tracking tool alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is the ranking report, and everything else happens over email.',
+          title: 'A dedicated rank tracking tool alone',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is the ranking report, and everything else happens over email.',
           cost: 'Roughly $29 to $130 a month depending on the tool and keyword volume.',
           tradeoff:
             'It is built for one job. Proposals, contracts, deliverable status, and invoicing all live somewhere else, which puts you back into the fragmented stack you were trying to avoid.',
         },
         {
-          title: 'An off-the-shelf portal, paired with your rank tracker',
+          title: 'An off the shelf portal, paired with your rank tracker',
           bestFor: 'A growing roster of SEO retainers where proposals, onboarding, deliverable visibility, and invoicing all need one home.',
           cost: 'About $12 to $200 a month for the portal layer alone, depending on whether the tool charges per seat or per client, on top of your rank tracker.',
           tradeoff:
             'A recurring cost and someone else\'s roadmap, plus you are still paying for a rank tracker separately. What you get back is hosting, updates and uptime taken off your team, so none of it competes with audits and content work.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Agencies with in-house developers and an onboarding or reporting flow that no packaged tool supports.',
+          title: 'A custom built portal',
+          bestFor: 'Agencies with in house developers and an onboarding or reporting flow that no packaged tool supports.',
           cost: 'A custom build means building onboarding, deliverable tracking, report sharing and invoicing yourself. Allow for a bill far beyond a subscription and months of building before the first client logs in.',
           tradeoff:
             'Your developers end up running a second product, and each hour spent on it is an hour away from client work. The build is easy to budget; the second year of upkeep is what gets missed.',
@@ -4382,8 +4382,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not a rank-tracking tool, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Rank tracking'],
+      text: 'Taskip is not a rank tracking tool, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Rank tracking'],
       rows: [
         {
           tool: 'Taskip',
@@ -4398,23 +4398,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SE Ranking',
-          cells: ['Agencies managing 5-20 clients wanting accurate rank tracking with white-label reports', 'Tiered, from $129/mo billed monthly, white-label add-on $69/mo', 'Yes, via Agency Pack add-on', 'No', 'Yes, this is its core'],
+          cells: ['Agencies managing 5-20 clients wanting accurate rank tracking with white label reports', 'Tiered, from $129/mo billed monthly, white label addon $69/mo', 'Yes, via Agency Pack addon', 'No', 'Yes, this is its core'],
         },
         {
           tool: 'SEOptimer',
-          cells: ['Agencies wanting fast prospecting audits and lead-capture forms', 'Flat tiers', 'From the White Label tier up', 'No', 'Yes, audits and reporting'],
+          cells: ['Agencies wanting fast prospecting audits and lead capture forms', 'Flat tiers', 'From the White Label tier up', 'No', 'Yes, audits and reporting'],
         },
         {
           tool: 'AgencyAnalytics',
-          cells: ['Agencies whose main client-facing deliverable is the reporting dashboard itself', 'Per client', 'Yes, custom domain', 'No', 'Yes, this is its core'],
+          cells: ['Agencies whose main client facing deliverable is the reporting dashboard itself', 'Per client', 'Yes, custom domain', 'No', 'Yes, this is its core'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Broad white-label and automation, though setup takes longer before the first SEO retainer is running', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Broad white label and automation, though setup takes longer before the first SEO retainer is running', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
         {
-          tool: 'A free rank-tracking tool',
-          cells: ['One or two clients, comfortable tracking everything else by hand', 'Free to low-cost tiers', 'No', 'No', 'Yes, basic'],
+          tool: 'A free rank tracking tool',
+          cells: ['One or two clients, comfortable tracking everything else by hand', 'Free to low cost tiers', 'No', 'No', 'Yes, basic'],
         },
       ],
       note:
@@ -4430,7 +4430,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'The client view mirrors your task list rather than their decisions',
-          fix: 'Keep the client screen to the stage the campaign is in, the access or approval you need from them, and the content or technical change awaiting sign-off. Task-level detail stays internal.',
+          fix: 'Keep the client screen to the stage the campaign is in, the access or approval you need from them, and the content or technical change awaiting sign off. Task level detail stays internal.',
         },
         {
           problem: 'Deliverable status is stale, so the client checks the tracker instead',
@@ -4448,11 +4448,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           label: 'Each client scoped to their own workspace',
-          desc: 'Role-based permissions decide exactly what each client and team member can see, so one client can never see another client\'s campaign, deliverables, or reports.',
+          desc: 'Role based permissions decide exactly what each client and team member can see, so one client can never see another client\'s campaign, deliverables, or reports.',
         },
         {
           label: 'Encryption in transit and at rest',
-          desc: 'Client data is encrypted end-to-end, so credentials and brand assets sitting in the portal are protected the same way they are in transit.',
+          desc: 'Client data is encrypted end to end, so credentials and brand assets sitting in the portal are protected the same way they are in transit.',
         },
         {
           label: 'Embeds assigned per client, revocable anytime',
@@ -4471,11 +4471,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control the whole sales process, from the first audit to a signed retainer or a packaged service a client buys outright.',
         bullets: [
           'Custom pipeline stages from audit to signed client',
-          'Drag-and-drop deal management with deal value',
-          'Audit-based proposals and contracts sent from the same workspace as onboarding',
-          'Publish fixed-scope SEO packages clients can order and pay for without a call',
+          'Drag and drop deal management with deal value',
+          'Audit based proposals and contracts sent from the same workspace as onboarding',
+          'Publish fixed scope SEO packages clients can order and pay for without a call',
           'Sell monthly retainers as recurring subscription packages, not a fresh quote every time',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -4489,7 +4489,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Deliverables Your Client Can Actually See',
-        desc: 'Client-visible progress in a fully white-labeled portal, without exposing your internal task board.',
+        desc: 'Client visible progress in a fully white labeled portal, without exposing your internal task board.',
         bullets: [
           'A deliverables board per client, laid out for the client and not for your content team',
           'Audit, onboarding, and campaign stages the client can follow',
@@ -4502,8 +4502,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'One repeating cycle the client can follow every month: brief in, work delivered, report shared, invoice paid.',
         bullets: [
           'The month opens with an intake form for priorities, target pages, and any new locations',
-          'Deliverables move across a client-visible board as content, technical fixes, and links ship',
-          'The live rank-tracking report sits in the portal as an embed, updated by the tool that owns the numbers',
+          'Deliverables move across a client visible board as content, technical fixes, and links ship',
+          'The live rank tracking report sits in the portal as an embed, updated by the tool that owns the numbers',
           'A monthly recap lands on the client thread, and the retainer invoice follows on its own schedule',
         ],
       },
@@ -4519,8 +4519,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'discussion', 'projects', 'workflow', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
-      text: 'Most disputes with an SEO client are about what was promised, not what was delivered. Taskip stores the audit-based proposal, each approved deliverable, and the fee that went with it.',
+      heading: 'How Client Sign Off Works in Taskip',
+      text: 'Most disputes with an SEO client are about what was promised, not what was delivered. Taskip stores the audit based proposal, each approved deliverable, and the fee that went with it.',
       steps: [
         { title: 'Propose', desc: 'Scope and pricing go out as a signable proposal from the portal the client will use for the whole relationship.' },
         { title: 'Onboard', desc: 'Intake forms collect site access, brand guidelines, and target locations before the first deliverable gets built.' },
@@ -4529,14 +4529,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The retainer invoice goes out on schedule, referencing the work period it covers.' },
       ],
       boundary:
-        'Put simply, Taskip keeps the proposal, the campaign thread, the approvals and the invoice that belongs to each. It does not track keyword rankings or organic traffic the way a dedicated rank-tracking tool does. Agencies pair Taskip with a rank tracker for the numbers, and keep the relationship, the approvals, and the billing here.',
+        'Put simply, Taskip keeps the proposal, the campaign thread, the approvals and the invoice that belongs to each. It does not track keyword rankings or organic traffic the way a dedicated rank tracking tool does. Agencies pair Taskip with a rank tracker for the numbers, and keep the relationship, the approvals, and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip name removed from client-facing screens (included on Growing Agency and Agency Pro, paid add-on on Freelancer and Startup Team)',
+          'Taskip name removed from client facing screens (included on Growing Agency and Agency Pro, paid addon on Freelancer and Startup Team)',
           'SEO clients sign in on your agency\'s address, not on a vendor\'s',
         ],
       },
@@ -4544,23 +4544,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Client Intake Without the Back and Forth',
         bullets: [
           'Forms for site access, brand guidelines, and target locations',
-          'Collect everything at onboarding, not mid-campaign',
+          'Collect everything at onboarding, not mid campaign',
           'Everything filed against the right client automatically',
         ],
       },
       {
         title: 'Proposals and Contracts Before Kickoff',
         bullets: [
-          'Send an audit-backed proposal, then convert it to an invoice once accepted',
+          'Send an audit backed proposal, then convert it to an invoice once accepted',
           'Signed SEO contract and first invoice in one step',
-          'Scope changes mid-campaign become a new quote with its own paper trail',
+          'Scope changes mid campaign become a new quote with its own paper trail',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for strategists, content writers, and link builders',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for strategists, content writers, and link builders',
+          'Internal discussion separate from client facing threads',
           'Hours tracked per client, whether you bill by the hour or measure effort against a retainer',
         ],
       },
@@ -4568,7 +4568,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools an SEO agency can replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools an SEO agency can replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
     testimonials: [
@@ -4577,7 +4577,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Founder, QuomodoSoft',
         photo: '/images/abdur-rahman.jpg',
         quote:
-          'Moving under one roof from managing multiple tools is life-saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
+          'Moving under one roof from managing multiple tools is life saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
       },
       {
         name: 'Karlo R.',
@@ -4590,30 +4590,30 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for an SEO agency?',
-        a: 'A client portal for SEO agencies is a branded workspace where each client follows their campaign from onboarding to results. They see deliverable status, review and approve work, sign proposals, and pay invoices, alongside a rank-tracking tool for keyword and traffic data. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most SEO retainers get managed with.',
+        a: 'A client portal for SEO agencies is a branded workspace where each client follows their campaign from onboarding to results. They see deliverable status, review and approve work, sign proposals, and pay invoices, alongside a rank tracking tool for keyword and traffic data. For the agency, it replaces the mix of email, spreadsheets, chat apps, and a separate invoicing tool most SEO retainers get managed with.',
       },
       {
-        q: 'Is a client portal the same as a rank-tracking tool?',
-        a: 'No, and a product that sells itself as both usually tracks rankings or runs the client side poorly. A rank-tracking tool like SE Ranking or SEOptimer shows keyword positions and organic traffic pulled from search engines. A client portal is the workspace for everything around the campaign: proposals, onboarding, deliverable status, and invoicing. SEO agencies that need rankings and a client workspace generally run a rank tracker and a portal side by side.',
+        q: 'Is a client portal the same as a rank tracking tool?',
+        a: 'No, and a product that sells itself as both usually tracks rankings or runs the client side poorly. A rank tracking tool like SE Ranking or SEOptimer shows keyword positions and organic traffic pulled from search engines. A client portal is the workspace for everything around the campaign: proposals, onboarding, deliverable status, and invoicing. SEO agencies that need rankings and a client workspace generally run a rank tracker and a portal side by side.',
       },
       {
         q: 'What should an SEO agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before onboarding, intake forms for site access and brand guidelines, client-visible deliverable status, a record of approved work, retainer invoicing on a schedule, and support requests for ad-hoc work. Taskip covers all six, and pairs with whatever rank-tracking tool already covers keyword and traffic data.',
+        a: 'Six things, at minimum: a proposal and contract flow before onboarding, intake forms for site access and brand guidelines, client visible deliverable status, a record of approved work, retainer invoicing on a schedule, and support requests for ad hoc work. Taskip covers all six, and pairs with whatever rank tracking tool already covers keyword and traffic data.',
       },
       {
         q: 'Can my SEO clients log in on our agency\'s own domain?',
-        a: 'Yes. On any paid plan the portal runs on your custom domain with your logo and colors, so audits, access requests and the monthly report all sit on your address. Removing Taskip branding altogether is included on Growing Agency ($59/month) and Agency Pro, and is a paid add-on on Freelancer and Startup Team.',
+        a: 'Yes. On any paid plan the portal runs on your custom domain with your logo and colors, so audits, access requests and the monthly report all sit on your address. Removing Taskip branding altogether is included on Growing Agency ($59/month) and Agency Pro, and is a paid addon on Freelancer and Startup Team.',
       },
       {
         q: 'How do retainers work after the first campaign launches?',
-        a: 'The same portal carries on through the retainer. Recurring invoices go out monthly on schedule, automated reminders keep payments from sitting, and ad-hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread.',
+        a: 'The same portal carries on through the retainer. Recurring invoices go out monthly on schedule, automated reminders keep payments from sitting, and ad hoc requests come in as [support tickets](/features/support-tickets/) instead of a separate email thread.',
       },
       {
         q: 'How much does a client portal for SEO agencies cost?',
-        a: 'Onboarding, deliverable tracking and retainer invoicing start at [$12/mo flat](/price-plan/), with no per-client fee. A client portal for SEO agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for rank tracking. The bigger variable is the pricing model: flat-rate tools charge the same whether you have three retainers or thirty, while per-client or per-seat tools multiply as your roster grows. Proposals, intake forms, the deliverables board, invoices and support tickets share one workspace, which would otherwise take 8+ tools.',
+        a: 'Onboarding, deliverable tracking and retainer invoicing start at [$12/mo flat](/price-plan/), with no per client fee. A client portal for SEO agencies generally runs from around $12 to $200 a month, separate from whatever you already pay for rank tracking. The bigger variable is the pricing model: flat rate tools charge the same whether you have three retainers or thirty, while per client or per seat tools multiply as your roster grows. Proposals, intake forms, the deliverables board, invoices and support tickets share one workspace, which would otherwise take 8+ tools.',
       },
       {
-        q: 'Should I just use a rank-tracking tool instead of a full portal?',
+        q: 'Should I just use a rank tracking tool instead of a full portal?',
         a: 'Yes, if the only thing your client ever looks at is the ranking report. At that point a rank tracker alone is enough, and a full portal is overhead. Once proposals, onboarding, deliverable visibility, or retainer invoicing start creating real friction, that is the point to add a dedicated portal alongside the rank tracker, not instead of it.',
       },
       {
@@ -4622,7 +4622,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does this work alongside SE Ranking, SEOptimer, or AgencyAnalytics?',
-        a: 'Yes. Taskip does not track keyword rankings or organic traffic, so agencies pair it with a dedicated rank-tracking tool for that and use Taskip for the proposal, the deliverable, the client thread, and the invoice around it.',
+        a: 'Yes. Taskip does not track keyword rankings or organic traffic, so agencies pair it with a dedicated rank tracking tool for that and use Taskip for the proposal, the deliverable, the client thread, and the invoice around it.',
       },
       {
         q: 'Can clients see their SEO reports inside Taskip?',
@@ -4630,7 +4630,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for SEO agencies?',
-        a: 'There are free tiers and free rank-tracking tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white-labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a scope gets disputed. If you are running several concurrent retainers, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
+        a: 'There are free tiers and free rank tracking tools for one or two clients, and they can be enough at that scale. The usual limits on the portal side are no white labeling, no invoicing, caps on clients, and no approval record, which is the piece that matters most when a scope gets disputed. If you are running several concurrent retainers, the cost of a paid portal is typically less than one unbilled hour a month spent chasing approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -4669,7 +4669,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             dot: '#1DB894', bar: '#1DB894',
             cards: [
               { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'Enterprise SEO, FinancePro', initial: 'R', person: 'Ravi Patel', amount: '$4,200' },
-              { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'E-commerce SEO, ShopWave', initial: 'L', person: 'Lena Ford', amount: '$3,000' },
+              { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'Ecommerce SEO, ShopWave', initial: 'L', person: 'Lena Ford', amount: '$3,000' },
             ],
           },
         ],
@@ -4705,7 +4705,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           {
             name: 'In Progress',
             dot: '#F59E0B',
-            tasks: ['On-page fixes, SaaSly', 'Content calendar, HomeGoods'],
+            tasks: ['On page fixes, SaaSly', 'Content calendar, HomeGoods'],
             done: false,
             bg: '#FFFBEB',
             border: '#FDE68A',
@@ -4732,7 +4732,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         steps: [
           { n: 1, label: 'Month Opens', desc: 'Intake form collects priorities and target pages', emoji: '\ud83d\udcdd', iconBg: '#EDE9FE', borderColor: '#C4B5FD' },
           { n: 2, label: 'Deliverables Assigned', desc: 'Content, technical fixes and links land on the client board', emoji: '\u2705', iconBg: '#DBEAFE', borderColor: '#93C5FD' },
-          { n: 3, label: 'Report Link Embedded', desc: 'Live rank-tracking report sits in their portal', emoji: '\ud83d\udcca', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
+          { n: 3, label: 'Report Link Embedded', desc: 'Live rank tracking report sits in their portal', emoji: '\ud83d\udcca', iconBg: '#FCE7F3', borderColor: '#F9A8D4' },
           { n: 4, label: 'Monthly Recap Sent', desc: 'Summary posted to the client thread, not a separate email', emoji: '\u2709\ufe0f', iconBg: '#FEF3C7', borderColor: '#FDE68A' },
           { n: 5, label: 'Retainer Invoice Goes Out', desc: 'Recurring invoice issued, reminders if it sits unpaid', emoji: '\ud83d\udcb3', iconBg: '#D1FAE5', borderColor: '#6EE7B7' },
         ],
@@ -4741,7 +4741,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         invoices: [
           { id: 'INV-201', name: 'DentalCo, local SEO retainer', amount: '$3,800', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
           { id: 'INV-202', name: 'FinancePro, enterprise SEO monthly', amount: '$4,200', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
-          { id: 'INV-203', name: 'ShopWave, e-commerce SEO retainer', amount: '$3,000', status: 'Sent', sBg: '#FEF3C7', sCol: '#92400E' },
+          { id: 'INV-203', name: 'ShopWave, ecommerce SEO retainer', amount: '$3,000', status: 'Sent', sBg: '#FEF3C7', sCol: '#92400E' },
         ],
         outstanding: '$3,000',
       },
@@ -4765,26 +4765,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           { title: 'Google Ads', text: 'Accept your manager (MCC) link request so you can manage the account without sharing logins.' },
           { title: 'Meta Business Manager', text: 'Add your agency as a partner on the ad account, page and pixel, with the right permission level.' },
           { title: 'Analytics & Tag Manager', text: 'Grant edit access to GA4 and Google Tag Manager so conversion tracking can be set up and checked.' },
-          { title: 'Landing pages', text: 'Give CMS or landing-page builder access, or name who on the client side will ship page changes.' },
+          { title: 'Landing pages', text: 'Give CMS or landing page builder access, or name who on the client side will ship page changes.' },
           { title: 'Billing on the platforms', text: 'Confirm whose card pays the ad platforms, so media spend never runs through your management invoice by surprise.' },
           { title: 'Goals and brand rules', text: 'Collect target CPA or ROAS, conversion definitions and brand guidelines before the first ad copy is written.' },
         ],
       },
     ],
     seoTitle: 'Client Portal for PPC Agencies | Taskip',
-    metaDescription: 'Collect ad-account access, approve ad copy before launch and bill management fees separately from ad spend, all in one branded PPC client portal.',
+    metaDescription: 'Collect ad account access, approve ad copy before launch and bill management fees separately from ad spend, all in one branded PPC client portal.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-09-27',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for PPC agencies is a branded workspace where each paid media client grants ad account access, approves ad copy and creative before launch, follows the campaign work, and pays their management fee. It sits alongside the reporting platform that pulls live ad performance, because those are two different jobs. Taskip runs the access checklist, the approvals, the client thread, and the management-fee invoice in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
+      'A client portal for PPC agencies is a branded workspace where each paid media client grants ad account access, approves ad copy and creative before launch, follows the campaign work, and pays their management fee. It sits alongside the reporting platform that pulls live ad performance, because those are two different jobs. Taskip runs the access checklist, the approvals, the client thread, and the management fee invoice in one workspace instead of email threads, spreadsheets, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for PPC Agencies',
-      sub: 'Best for PPC agencies that want ad account onboarding, creative approvals, client comms and management-fee invoicing in one tool, flat from $12/mo, working alongside AgencyAnalytics or Looker Studio for ad performance reporting.',
+      sub: 'Best for PPC agencies that want ad account onboarding, creative approvals, client comms and management fee invoicing in one tool, flat from $12/mo, working alongside AgencyAnalytics or Looker Studio for ad performance reporting.',
     },
     intro: {
       heading: 'What PPC Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for PPC agencies that want ad account onboarding, creative approvals, client comms and management-fee invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Ask any paid media team what actually delays a launch and nobody says the campaign build. They say the Google Ads access never arrived, the conversion tag was never placed, or the client approved three headlines and then changed their mind the morning of go-live. Taskip runs the [onboarding form](/features/form-builder/), the approval trail, and the [management-fee invoice](/features/invoicing-software/) in one place your client can log into with a single magic link, while your reporting platform keeps doing what it is built for. If your agency sells paid media alongside SEO, social, and content, the broader [client portal for digital marketing agencies](/client-portal/agencies/digital-marketing-agencies/) page covers that wider mix.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for PPC agencies that want ad account onboarding, creative approvals, client comms and management fee invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Ask any paid media team what actually delays a launch and nobody says the campaign build. They say the Google Ads access never arrived, the conversion tag was never placed, or the client approved three headlines and then changed their mind the morning of go live. Taskip runs the [onboarding form](/features/form-builder/), the approval trail, and the [management fee invoice](/features/invoicing-software/) in one place your client can log into with a single magic link, while your reporting platform keeps doing what it is built for. If your agency sells paid media alongside SEO, social, and content, the broader [client portal for digital marketing agencies](/client-portal/agencies/digital-marketing-agencies/) page covers that wider mix.',
     },
     pipeline: {
       heading: 'Built Around How a Paid Media Account Actually Gets Launched',
@@ -4794,7 +4794,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { name: 'Access and Tracking', desc: 'Intake forms request Google Ads, Meta Business Manager, Analytics, and Merchant Center access, and the outstanding items stay visible to the client until every one is granted.' },
         { name: 'Build and Approval', desc: 'Ad copy, creative, and landing pages go to the client for approval on one thread, timestamped, before anything goes live.' },
         { name: 'Live Campaign', desc: 'Optimisation work moves across a board the client can follow, while the reporting platform carries spend, conversions, and ROAS.' },
-        { name: 'Monthly Fee and Review', desc: 'The management-fee invoice goes out on its own schedule, separate from whatever the client pays the ad platforms directly.' },
+        { name: 'Monthly Fee and Review', desc: 'The management fee invoice goes out on its own schedule, separate from whatever the client pays the ad platforms directly.' },
       ],
     },
     buyerChecklist: {
@@ -4812,7 +4812,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'A growth lead approving headlines between meetings will not set up a new password for it. Look for a magic link or single-click sign-in so the approval gets done the same hour.',
+          desc: 'A growth lead approving headlines between meetings will not set up a new password for it. Look for a magic link or single click sign in so the approval gets done the same hour.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -4824,12 +4824,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'Your client pays Google and Meta directly, and pays you a management fee. A portal that cannot express that difference on an invoice creates a monthly conversation you should not be having.',
         },
         {
-          title: 'Real white-label, not a logo slot',
-          desc: 'Ask whether the address bar shows your domain, not only whether your logo appears. A client who spots a third-party name while approving ad copy starts wondering what the management fee is paying for.',
+          title: 'Real white label, not a logo slot',
+          desc: 'Ask whether the address bar shows your domain, not only whether your logo appears. A client who spots a third party name while approving ad copy starts wondering what the management fee is paying for.',
         },
         {
           title: 'Pricing that does not punish growth',
-          desc: 'Per-client pricing scales with your roster, and paid media rosters churn. For an agency carrying a growing number of accounts, a flat rate is usually cheaper by the third or fourth client.',
+          desc: 'Per client pricing scales with your roster, and paid media rosters churn. For an agency carrying a growing number of accounts, a flat rate is usually cheaper by the third or fourth client.',
         },
         {
           title: 'A clean offboarding path',
@@ -4837,7 +4837,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Know which tool owns budget pacing',
-          desc: 'Learning on the 20th that an account is 40% underspent is worth more than a flawless end-of-month report. Client portals do not pace budgets, because they cannot see the spend, so decide up front which tool in your stack raises that alert. Reporting platforms cover it: ReportGarden lists $75 a month for up to five clients, and AgencyAnalytics tracks goals and budgets on its per-client plan.',
+          desc: 'Learning on the 20th that an account is 40% underspent is worth more than a flawless end of month report. Client portals do not pace budgets, because they cannot see the spend, so decide up front which tool in your stack raises that alert. Reporting platforms cover it: ReportGarden lists $75 a month for up to five clients, and AgencyAnalytics tracks goals and budgets on its per client plan.',
           source: { label: 'ReportGarden pricing', url: 'https://reportgarden.com/pricing/' },
         },
       ],
@@ -4858,18 +4858,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'You already pay for ClickUp, Monday, or Asana and just want the client to see task status next to their dashboard.',
           cost: 'Often free. Most project tools include guest or viewer seats, or add them cheaply, so PPC agencies share campaign status without a new subscription.',
           tradeoff:
-            'Your client lands inside your ClickUp or Asana workspace with internal task names showing, and no management-fee invoice or signed proposal sits behind it. A single mis-set guest permission and they can start moving cards on your media team\'s board.',
+            'Your client lands inside your ClickUp or Asana workspace with internal task names showing, and no management fee invoice or signed proposal sits behind it. A single misset guest permission and they can start moving cards on your media team\'s board.',
         },
         {
           title: 'A dedicated PPC reporting platform alone',
-          bestFor: 'Agencies whose main client-facing deliverable genuinely is the live performance dashboard.',
-          cost: 'AgencyAnalytics lists $20 per client per month billed annually, with a white-label client portal and 85+ integrations included.',
+          bestFor: 'Agencies whose main client facing deliverable genuinely is the live performance dashboard.',
+          cost: 'AgencyAnalytics lists $20 per client per month billed annually, with a white label client portal and 85+ integrations included.',
           tradeoff:
-            'It is built around the numbers, and it is very good at them. Ad account access requests, creative approvals, contracts, and management-fee invoicing all live somewhere else.',
+            'It is built around the numbers, and it is very good at them. Ad account access requests, creative approvals, contracts, and management fee invoicing all live somewhere else.',
           source: { label: 'AgencyAnalytics pricing', url: 'https://agencyanalytics.com/pricing' },
         },
         {
-          title: 'A dedicated access-onboarding tool',
+          title: 'A dedicated access onboarding tool',
           bestFor: 'Agencies whose biggest bottleneck is purely the ad account permission step, across a lot of new accounts.',
           cost: 'Free tier, with paid plans above it.',
           tradeoff:
@@ -4877,14 +4877,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'AgencyAccess for PPC agencies', url: 'https://www.agencyaccess.co/solutions/ppc-agencies' },
         },
         {
-          title: 'An off-the-shelf portal, paired with your reporting platform',
-          bestFor: 'A growing roster of paid media accounts where onboarding, approvals, and management-fee invoicing all need one home.',
+          title: 'An off the shelf portal, paired with your reporting platform',
+          bestFor: 'A growing roster of paid media accounts where onboarding, approvals, and management fee invoicing all need one home.',
           cost: 'Portals that sit beside a reporting tool run from about $12 to $200 a month, and the bill depends on whether the tool counts seats or client accounts.',
           tradeoff:
             'You add another monthly line next to AgencyAnalytics or Looker Studio, and the product roadmap is not yours. What you get back is hosting, patching and uptime handled for you, so your media buyers stay on campaigns.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'A paid media shop big enough to employ its own developers, with a requirement no portal on the market meets.',
           cost: 'Building it yourself means writing the ad account access requests, creative approvals, client login and fee invoicing from scratch. Expect the bill to dwarf a subscription and the first usable version to arrive months after the decision.',
           tradeoff:
@@ -4892,18 +4892,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       verdict:
-        'Rough rule: if the only thing your client ever opens is the performance dashboard, a reporting platform alone is enough and a portal is overhead. Once ad account access, creative approvals, or management-fee billing start delaying launches, pair a portal with the reporting platform that already owns the numbers, rather than asking either tool to do both jobs.',
+        'Rough rule: if the only thing your client ever opens is the performance dashboard, a reporting platform alone is enough and a portal is overhead. Once ad account access, creative approvals, or management fee billing start delaying launches, pair a portal with the reporting platform that already owns the numbers, rather than asking either tool to do both jobs.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip does not connect to Google Ads or Meta and does not report ad spend, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Live ad performance data'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Live ad performance data'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'PPC agencies wanting ad account onboarding, creative approvals, client comms and management-fee invoicing in one tool, flat from $12/mo',
+            'PPC agencies wanting ad account onboarding, creative approvals, client comms and management fee invoicing in one tool, flat from $12/mo',
             'Flat, from $12/mo, not per client',
             'Yes, custom domain',
             'Yes',
@@ -4912,15 +4912,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'AgencyAnalytics',
-          cells: ['Agencies whose main client-facing deliverable is the live performance dashboard', 'Per client', 'Yes, custom domain included', 'No', 'Yes, 85+ integrations including Google Ads and Meta Ads'],
+          cells: ['Agencies whose main client facing deliverable is the live performance dashboard', 'Per client', 'Yes, custom domain included', 'No', 'Yes, 85+ integrations including Google Ads and Meta Ads'],
         },
         {
           tool: 'Looker Studio',
-          cells: ['Budget-conscious teams working mainly inside the Google ecosystem', 'Free', 'No native gated client login', 'No', 'Yes, strongest on Google Ads'],
+          cells: ['Budget conscious teams working mainly inside the Google ecosystem', 'Free', 'No native gated client login', 'No', 'Yes, strongest on Google Ads'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
-          cells: ['A premium client experience with custom client-facing apps', 'Tiered, from $29/mo billed annually, by contacts and internal users', 'Yes, from the Professional tier up', 'Yes', 'No, embeds external dashboards'],
+          cells: ['A premium client experience with custom client facing apps', 'Tiered, from $29/mo billed annually, by contacts and internal users', 'Yes, from the Professional tier up', 'Yes', 'No, embeds external dashboards'],
         },
         {
           tool: 'AgencyAccess',
@@ -4928,7 +4928,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SuiteDash',
-          cells: ['Deep white-label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Deep white label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
       ],
       note:
@@ -4936,10 +4936,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at PPC Agencies',
-      text: 'The common objection is "my client only cares about ROAS," and it is usually half right. In paid media the usual killer is an access request or budget sign-off buried in email, and three other habits sink portals just as reliably. Each comes with its fix below.',
+      text: 'The common objection is "my client only cares about ROAS," and it is usually half right. In paid media the usual killer is an access request or budget sign off buried in email, and three other habits sink portals just as reliably. Each comes with its fix below.',
       items: [
         {
-          problem: 'It tries to re-create the performance dashboard',
+          problem: 'It tries to recreate the performance dashboard',
           fix: 'Do not rebuild spend and conversion charts inside the portal. Embed the live dashboard from the platform that owns the data, and use the portal for the things that platform has no opinion about: access, approvals, and the fee.',
         },
         {
@@ -4962,7 +4962,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           label: 'Their portal access ends when you remove them',
-          desc: 'Role-based permissions decide what each client and team member can see, and removing a client from your workspace ends their login along with everything that was shared to it.',
+          desc: 'Role based permissions decide what each client and team member can see, and removing a client from your workspace ends their login along with everything that was shared to it.',
         },
         {
           label: 'Embeds are assigned, never published',
@@ -4974,7 +4974,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           label: 'Encryption in transit and at rest, and GDPR',
-          desc: 'Client data is encrypted end-to-end. Taskip is GDPR compliant, and agencies serving advertisers in the EU can choose EU data hosting.',
+          desc: 'Client data is encrypted end to end. Taskip is GDPR compliant, and agencies serving advertisers in the EU can choose EU data hosting.',
         },
       ],
       source: { label: 'GDPR.eu, What Is GDPR?', url: 'https://gdpr.eu/what-is-gdpr/' },
@@ -4985,10 +4985,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control the whole sales process, from the first account audit to a signed management retainer.',
         bullets: [
           'Custom pipeline stages from audit to active account',
-          'Drag-and-drop deal management with monthly fee value',
+          'Drag and drop deal management with monthly fee value',
           'Proposals and contracts sent from the same workspace',
           'Management fee and expected ad budget quoted as separate lines',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -5003,12 +5003,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         title: 'Approve Ad Copy Before It Goes Live',
-        desc: 'Every conversation about a campaign lives on one client thread, so sign-off is a record rather than a memory.',
+        desc: 'Every conversation about a campaign lives on one client thread, so sign off is a record rather than a memory.',
         bullets: [
           'One thread per account, not one per channel',
           'Headlines, creative, and landing pages approved with a timestamp',
-          'Internal media team discussion stays separate from client-facing threads',
-          'Scope changes mid-flight become a new quote with their own paper trail',
+          'Internal media team discussion stays separate from client facing threads',
+          'Scope changes mid flight become a new quote with their own paper trail',
         ],
       },
       {
@@ -5018,7 +5018,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Embed a live AgencyAnalytics, Looker Studio, or Whatagraph report in the client portal',
           'The client needs no account on the reporting tool to open it',
           'Assigned per client and revocable from the embeds list at any time',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
         ],
       },
       {
@@ -5034,24 +5034,24 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'workflow', 'discussion', 'clientPortal', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a PPC client are about what was approved and what the fee covered, not about the campaign itself. Taskip keeps that record.',
       steps: [
         { title: 'Propose', desc: 'Scope, management fee, and expected ad budget go out as a signable proposal, with the fee and the budget stated as separate numbers.' },
         { title: 'Request Access', desc: 'Intake forms ask for Google Ads, Meta Business Manager, Analytics, and Merchant Center access, and the outstanding items stay visible to the client.' },
         { title: 'Approve', desc: 'Ad copy, creative, and landing pages are approved on one thread before launch, each with a timestamp against the asset.' },
         { title: 'Launch', desc: 'Optimisation work moves across a board the client can follow, while the reporting platform carries the performance numbers.' },
-        { title: 'Invoice', desc: 'The management-fee invoice goes out on schedule, referencing the period it covers and nothing the client pays the ad platforms for.' },
+        { title: 'Invoice', desc: 'The management fee invoice goes out on schedule, referencing the period it covers and nothing the client pays the ad platforms for.' },
       ],
       boundary:
-        'For a paid media account, Taskip keeps the signed proposal, the access checklist, the approval trail, the client thread and the management-fee invoice. It does not connect to Google Ads or Meta, does not report ad spend, conversions, ROAS, or budget pacing, and does not grant ad account access on your behalf the way a dedicated tool such as AgencyAccess does. Agencies pair Taskip with a reporting platform for the numbers, request access through each platform\'s own permission screens, and keep the relationship, the approvals, and the billing here.',
+        'For a paid media account, Taskip keeps the signed proposal, the access checklist, the approval trail, the client thread and the management fee invoice. It does not connect to Google Ads or Meta, does not report ad spend, conversions, ROAS, or budget pacing, and does not grant ad account access on your behalf the way a dedicated tool such as AgencyAccess does. Agencies pair Taskip with a reporting platform for the numbers, request access through each platform\'s own permission screens, and keep the relationship, the approvals, and the billing here.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
           'Clients log into your agency, not into someone else\'s software',
         ],
       },
@@ -5060,22 +5060,22 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Forms for ad account IDs, business manager access, and tracking setup',
           'Collect everything before launch, not the week after',
-          'Ad-hoc requests come in as support tickets instead of a new email thread',
+          'Ad hoc requests come in as support tickets instead of a new email thread',
         ],
       },
       {
         title: 'Proposals and Contracts Before Spend Starts',
         bullets: [
           'Send a proposal, convert it to an invoice when accepted',
-          'E-signature contracts and first-month fee invoices in one step',
-          'Budget changes mid-quarter become a new quote with its own record',
+          'eSignature contracts and first month fee invoices in one step',
+          'Budget changes mid quarter become a new quote with its own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Media Team',
         bullets: [
-          'Role-based permissions for media buyers, analysts, and creative',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for media buyers, analysts, and creative',
+          'Internal discussion separate from client facing threads',
           'Time tracking per account when you bill hourly on top of a retainer',
         ],
       },
@@ -5083,7 +5083,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most agencies replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most agencies replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per client' },
     ],
     testimonials: [
@@ -5092,14 +5092,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Chief Executive Officer',
         photo: '/images/subrata.png',
         quote:
-          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game-changer, streamlining my entire workflow.',
+          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game changer, streamlining my entire workflow.',
       },
       {
         name: 'Bulbul Ahmed',
         role: 'Founder, BinaryFusion',
         photo: '/images/bulbul.png',
         quote:
-          'This serves as an all-in-one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
+          'This serves as an all in one agency management solution for me. I enjoy communicating with clients and team members directly within this app.',
       },
     ],
     faqs: [
@@ -5117,7 +5117,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'How do I collect Google Ads and Meta Business Manager access from a client?',
-        a: 'In Taskip, through an intake form and a visible checklist. You request the account IDs and permissions you need, and the outstanding items stay visible to the client until each one is granted. The grant itself always happens on the ad platform\'s own permission screens, never by sharing a password. If the access step is your single biggest bottleneck across many new accounts, a purpose-built tool like AgencyAccess automates that handshake, and Taskip handles everything after it.',
+        a: 'In Taskip, through an intake form and a visible checklist. You request the account IDs and permissions you need, and the outstanding items stay visible to the client until each one is granted. The grant itself always happens on the ad platform\'s own permission screens, never by sharing a password. If the access step is your single biggest bottleneck across many new accounts, a purpose built tool like AgencyAccess automates that handshake, and Taskip handles everything after it.',
       },
       {
         q: 'Does Taskip show budget pacing or ad spend against allocation?',
@@ -5129,27 +5129,27 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Can my paid media clients sign in on the agency\'s own domain instead of a Taskip address?',
-        a: 'Yes. The portal runs on your own domain with your logo and colors on any paid plan, and full white label, which hides Taskip branding entirely, is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on for Freelancer and Startup Team. For a paid media client that means the access checklist, the headline approvals and the fee invoice all arrive from your agency\'s address, and the AgencyAnalytics or Looker Studio dashboard you embed sits under your name too.',
+        a: 'Yes. The portal runs on your own domain with your logo and colors on any paid plan, and full white label, which hides Taskip branding entirely, is included on Growing Agency ($59/month) and Agency Pro, with a paid addon for Freelancer and Startup Team. For a paid media client that means the access checklist, the headline approvals and the fee invoice all arrive from your agency\'s address, and the AgencyAnalytics or Looker Studio dashboard you embed sits under your name too.',
       },
       {
         q: 'What should a PPC agency client portal include?',
-        a: 'Six things, at minimum: a proposal and contract flow before spend starts, an ad account access checklist the client can see, an approval record on ad copy and creative, client-visible campaign status, recurring management-fee invoicing, and support requests for ad-hoc work. Taskip covers all six and pairs with whatever reporting platform already covers live performance data.',
+        a: 'Six things, at minimum: a proposal and contract flow before spend starts, an ad account access checklist the client can see, an approval record on ad copy and creative, client visible campaign status, recurring management fee invoicing, and support requests for ad hoc work. Taskip covers all six and pairs with whatever reporting platform already covers live performance data.',
       },
       {
         q: 'How much does a client portal for PPC agencies cost?',
-        a: '[From $12/mo, flat](/price-plan/), so the price stays put when you sign your tenth ad account. A client portal for PPC agencies generally runs from around $12 to $200 a month, separate from what you already pay for reporting. The bigger variable is the pricing model: flat-rate tools charge the same whether you run three accounts or thirty, while per-client tools multiply with your roster. AgencyAnalytics, for comparison, lists $20 per client per month billed annually. Access checklists, creative approvals, quotes, management-fee invoices, forms, e-signatures and support tickets share one Taskip workspace, which is work that otherwise needs 8+ tools.',
+        a: '[From $12/mo, flat](/price-plan/), so the price stays put when you sign your tenth ad account. A client portal for PPC agencies generally runs from around $12 to $200 a month, separate from what you already pay for reporting. The bigger variable is the pricing model: flat rate tools charge the same whether you run three accounts or thirty, while per client tools multiply with your roster. AgencyAnalytics, for comparison, lists $20 per client per month billed annually. Access checklists, creative approvals, quotes, management fee invoices, forms, eSignatures and support tickets share one Taskip workspace, which is work that otherwise needs 8+ tools.',
       },
       {
         q: 'What happens to a client\'s access when they leave?',
         a: 'Removing the client from your workspace ends their portal login and everything shared to it, including any embedded dashboard, which was assigned to them rather than published at a public URL. Your proposals, approvals, and invoices stay in your workspace. Access to the ad accounts themselves is revoked on Google or Meta, since those permissions were never held by Taskip in the first place.',
       },
       {
-        q: 'Will an e-commerce owner or growth lead really open the portal, or keep asking for the report by email?',
+        q: 'Will an ecommerce owner or growth lead really open the portal, or keep asking for the report by email?',
         a: 'Only if you remove the friction. Portals fail here for four predictable reasons: they duplicate the performance dashboard the client already checks, the access checklist lives in your inbox instead of the portal, approvals happen in chat so nothing is on the record, and the invoice reads as though it covers ad spend. Fix those four and adoption follows.',
       },
       {
         q: 'Is there a free client portal for PPC agencies?',
-        a: 'There are free tiers, and Looker Studio itself is free, so at one or two accounts you can get by. The usual limits are no gated client login, no white-labeling, no invoicing, and no approval record, which is the piece that matters most the first time a campaign underperforms and the client asks who approved the creative. Once you are running several live accounts, a paid portal typically costs less than one unbilled hour a month spent chasing access and approvals across email.',
+        a: 'There are free tiers, and Looker Studio itself is free, so at one or two accounts you can get by. The usual limits are no gated client login, no white labeling, no invoicing, and no approval record, which is the piece that matters most the first time a campaign underperforms and the client asks who approved the creative. Once you are running several live accounts, a paid portal typically costs less than one unbilled hour a month spent chasing access and approvals across email.',
       },
     ],
     relatedFeatures: [
@@ -5178,7 +5178,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             dot: '#3B82F6', bar: '#3B82F6',
             cards: [
               { temp: 'Hot', tBg: '#FEE2E2', tCol: '#991B1B', name: 'Search + Shopping, DentalCo', initial: 'D', person: 'David Kim', amount: '$4,200/mo', highlight: true },
-              { temp: 'Hot', tBg: '#FEE2E2', tCol: '#991B1B', name: 'Meta Ads scale-up, SaaSly', initial: 'A', person: 'Anna Reyes', amount: '$4,700/mo' },
+              { temp: 'Hot', tBg: '#FEE2E2', tCol: '#991B1B', name: 'Meta Ads scale up, SaaSly', initial: 'A', person: 'Anna Reyes', amount: '$4,700/mo' },
               { temp: 'Warm', tBg: '#FEF3C7', tCol: '#92400E', name: 'Local search, HomeGoods', initial: 'T', person: 'Tara West', amount: '$3,000/mo' },
             ],
           },
@@ -5203,7 +5203,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       discussion: {
         activeChannel: 'Search + Shopping, DentalCo',
-        channels: ['Search + Shopping, DentalCo', 'Meta Ads scale-up, SaaSly', 'Local search, HomeGoods'],
+        channels: ['Search + Shopping, DentalCo', 'Meta Ads scale up, SaaSly', 'Local search, HomeGoods'],
         messages: [
           { initial: 'D', bg: '#3B82F6', name: 'David Kim', time: 'Today 9:40 am', content: 'Headlines look good. Approving all three variants so you can launch Monday.' },
           { initial: 'Y', bg: '#1DB894', name: 'You', time: '9:48 am', content: 'Logged against the creative set, thanks. Conversion tag is confirmed on the booking page too.', reactions: { emoji: '🚀', count: 1 } },
@@ -5242,7 +5242,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for social media agencies that want content approvals, client comms and retainer invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. The work that eats a social team is not making the posts. It is getting forty of them approved before the first of the month, across three platforms, from a client who answers some comments and ignores others. Most agencies run that on a shared spreadsheet and a group chat, and the record of what was actually approved evaporates the moment somebody asks for it. Taskip keeps the [content brief](/features/form-builder/), the approval record, and the [retainer invoice](/features/invoicing-software/) in one place your client can log into with a single magic link, while your scheduler keeps publishing and your reporting tool keeps counting. If your agency sells social alongside paid media, SEO and content, the broader [client portal for digital marketing agencies](/client-portal/agencies/digital-marketing-agencies/) page covers that wider mix.',
     },
     pipeline: {
-      heading: 'Built Around the Monthly Content Cycle, Not a One-Off Project',
+      heading: 'Built Around the Monthly Content Cycle, Not a One Off Project',
       text: 'Five stages that repeat every month, one workspace, and a client who can see exactly which posts are still waiting on them.',
       stages: [
         { name: 'Strategy and Brief', desc: 'Intake forms collect the month\'s goals, campaigns, promotions, and any dates that cannot move, before anyone opens a design file.' },
@@ -5254,7 +5254,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     buyerChecklist: {
       heading: 'What to Look For in a Client Portal for Social Media Agencies',
-      text: 'Most portal tools look identical on a feature list. These are the nine things that actually decide whether it survives a forty-post month, whichever tool you end up choosing.',
+      text: 'Most portal tools look identical on a feature list. These are the nine things that actually decide whether it survives a forty post month, whichever tool you end up choosing.',
       items: [
         {
           title: 'Approval that works in batches, not one file at a time',
@@ -5270,7 +5270,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'Every extra login step costs you adoption, and social clients are rarely the most patient logins in your roster. Look for magic-link or single-click access rather than forcing them to create an account.',
+          desc: 'Every extra login step costs you adoption, and social clients are rarely the most patient logins in your roster. Look for magic link or single click access rather than forcing them to create an account.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -5283,7 +5283,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'AgencyAnalytics pricing', url: 'https://agencyanalytics.com/pricing' },
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Look at the address in the browser, not only the logo in the corner. A brand that sees someone else\'s name while approving its own captions has little reason to value the retainer you invoice.',
         },
         {
@@ -5316,8 +5316,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'Notion, client portal for social media managers template', url: 'https://www.notion.com/templates/client-portal-for-social-media-managers' },
         },
         {
-          title: 'Your scheduler\'s built-in approval workflow',
-          bestFor: 'Teams whose approvals are internal, between a writer and an account manager, rather than client-facing.',
+          title: 'Your scheduler\'s built in approval workflow',
+          bestFor: 'Teams whose approvals are internal, between a writer and an account manager, rather than client facing.',
           cost: 'Buffer gates approval workflows to its Team plan at $10 per channel per month. Five clients on four channels each works out around $200 a month.',
           tradeoff:
             'It is priced per channel and built around team roles, so bringing the client in means paying for another channel seat and giving them access inside your publishing tool. No invoicing, no contracts, no CRM.',
@@ -5332,14 +5332,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'AgencyAnalytics pricing', url: 'https://agencyanalytics.com/pricing' },
         },
         {
-          title: 'An off-the-shelf portal, paired with your scheduler',
+          title: 'An off the shelf portal, paired with your scheduler',
           bestFor: 'A growing roster where content approval, client comms, and retainer invoicing all need one home in front of the scheduler.',
           cost: 'Expect about $12 to $200 a month, with the spread coming from whether the tool bills by seat or by client account, on top of what Buffer or Later already costs you.',
           tradeoff:
             'One more subscription beside your scheduler and reporting tool, and a roadmap you do not steer. The return is that hosting, patching and uptime are no longer something your content team has to think about.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'A social agency large enough to keep developers on staff, with a need no portal on sale covers.',
           cost: 'Going custom means coding the content calendar, batch post approvals, client login and retainer billing yourself. The price runs well past a subscription, and the first month of real client use comes months after you start.',
           tradeoff:
@@ -5352,7 +5352,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip does not publish to Instagram, TikTok, or LinkedIn, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Publishes to social'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Publishes to social'],
       rows: [
         {
           tool: 'Taskip',
@@ -5375,15 +5375,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Notion template',
-          cells: ['Solo managers and boutique agencies who maintain the structure by hand', 'One-time template fee, runs on a free Notion account', 'Limited, no custom domain', 'No', 'No'],
+          cells: ['Solo managers and boutique agencies who maintain the structure by hand', 'One time template fee, runs on a free Notion account', 'Limited, no custom domain', 'No', 'No'],
         },
         {
           tool: 'OneSuite',
-          cells: ['A centralized agency workspace with structured creative approval layouts', 'Per-user tiers', 'Yes', 'Yes', 'No'],
+          cells: ['A centralized agency workspace with structured creative approval layouts', 'Per user tiers', 'Yes', 'Yes', 'No'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Deep white-label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Deep white label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
       ],
       note:
@@ -5391,7 +5391,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Social Media Agencies',
-      text: 'The common objection is "we already have a content calendar," and it is usually half right. On social accounts the biggest cause is a batch approved in DMs, where nothing ties a thumbs-up to a post, and three other causes follow it.',
+      text: 'The common objection is "we already have a content calendar," and it is usually half right. On social accounts the biggest cause is a batch approved in DMs, where nothing ties a thumbs up to a post, and three other causes follow it.',
       items: [
         {
           problem: 'It asks the client to approve posts one at a time',
@@ -5417,10 +5417,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control the whole sales process, from the first audit of their feed to a signed monthly retainer.',
         bullets: [
           'Custom pipeline stages from enquiry to active account',
-          'Drag-and-drop deal management with monthly retainer value',
+          'Drag and drop deal management with monthly retainer value',
           'Proposals and contracts sent from the same workspace',
           'Packaged content retainers clients can order without a call',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -5429,7 +5429,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'The month\'s posts go to the client as one batch, not forty notifications',
           'Draft, internal review, client approval and scheduled as visible stages',
-          'Each post is approved on its own, so one revision does not hold up the other thirty-nine',
+          'Each post is approved on its own, so one revision does not hold up the other thirty nine',
           'Outstanding approvals stay visible, so the client knows what is waiting on them',
         ],
       },
@@ -5439,8 +5439,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'One thread per client account, not one per channel',
           'Comments and approvals timestamped against the specific post',
-          'Internal team discussion stays separate from client-facing threads',
-          'Extra requests mid-month become a new quote with their own paper trail',
+          'Internal team discussion stays separate from client facing threads',
+          'Extra requests mid month become a new quote with their own paper trail',
         ],
       },
       {
@@ -5460,13 +5460,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Recurring monthly invoices tied to the retainer schedule',
           'Automated reminders so retainer payments never sit unanswered',
           'Clients pay by card or PayPal without leaving the portal',
-          'Ad-hoc requests come in as support tickets instead of a new email thread',
+          'Ad hoc requests come in as support tickets instead of a new email thread',
         ],
       },
     ],
     mockupKeys: ['pipeline', 'projects', 'discussion', 'clientPortal', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a social client are about what was approved, not about the content itself. Taskip keeps that record.',
       steps: [
         { title: 'Brief', desc: 'An intake form collects the month\'s goals, campaigns, promotions, and any fixed dates before production starts.' },
@@ -5476,14 +5476,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Invoice', desc: 'The retainer invoice goes out on schedule, referencing the period it covers.' },
       ],
       boundary:
-        'On a social account, Taskip stores the brief, the content board, the per-post approval record, the client thread and the retainer invoice. It does not publish or schedule posts to Instagram, TikTok, LinkedIn, or anywhere else, and it does not pull follower counts, reach, or engagement. It also does not surface comments or direct messages from the networks, so community management stays in your scheduler\'s inbox or on the platforms themselves. Agencies keep publishing in Buffer, Later, Hootsuite, or Sprout Social, keep the numbers in a reporting platform, and use Taskip for the approval and the billing around them.',
+        'On a social account, Taskip stores the brief, the content board, the per post approval record, the client thread and the retainer invoice. It does not publish or schedule posts to Instagram, TikTok, LinkedIn, or anywhere else, and it does not pull follower counts, reach, or engagement. It also does not surface comments or direct messages from the networks, so community management stays in your scheduler\'s inbox or on the platforms themselves. Agencies keep publishing in Buffer, Later, Hootsuite, or Sprout Social, keep the numbers in a reporting platform, and use Taskip for the approval and the billing around them.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
           'Clients log into your agency, not into someone else\'s software',
         ],
       },
@@ -5499,15 +5499,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Proposals and Contracts Before Production Starts',
         bullets: [
           'Send a proposal, convert it to an invoice when accepted',
-          'E-signature contracts and first-month invoices in one step',
-          'Scope changes mid-month become a new quote with its own record',
+          'eSignature contracts and first month invoices in one step',
+          'Scope changes mid month become a new quote with its own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Content Team',
         bullets: [
-          'Role-based permissions for strategists, writers, designers, and community managers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for strategists, writers, designers, and community managers',
+          'Internal discussion separate from client facing threads',
           'Time tracking per account when you bill hourly on top of a retainer',
         ],
       },
@@ -5515,7 +5515,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most agencies replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most agencies replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per client or per channel' },
     ],
     testimonials: [
@@ -5545,19 +5545,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'How do clients approve a month of content in Taskip?',
-        a: 'As one batch, on a board. The month\'s posts move through draft, internal review, and client approval as visible stages, and your client works through them in one sitting rather than opening forty notifications. Each post is approved on its own, so a single revision does not hold up the other thirty-nine, and anything still waiting on the client stays visible to them.',
+        a: 'As one batch, on a board. The month\'s posts move through draft, internal review, and client approval as visible stages, and your client works through them in one sitting rather than opening forty notifications. Each post is approved on its own, so a single revision does not hold up the other thirty nine, and anything still waiting on the client stays visible to them.',
       },
       {
         q: 'Can clients see their social analytics inside Taskip?',
         a: 'Yes, as an embed. Paste the share link from AgencyAnalytics, Looker Studio, Whatagraph, or whatever reporting tool you already run, assign it to that client, and it opens inside your branded frame with no account needed on the reporting tool. Taskip does not pull reach or engagement itself, so the numbers stay owned and refreshed by the platform that produces them.',
       },
       {
-        q: 'Should I just use my scheduler\'s built-in approval workflow?',
-        a: 'If your approvals are internal, yes. Buffer, Later, and Sprout Social all handle a writer sending a draft to an account manager. Client-facing approval is where it gets awkward: Buffer gates approval workflows to its Team plan at $10 per channel per month, and bringing the client in means giving them access inside your publishing tool. There is also no invoicing, no contracts, and no CRM alongside it.',
+        q: 'Should I just use my scheduler\'s built in approval workflow?',
+        a: 'If your approvals are internal, yes. Buffer, Later, and Sprout Social all handle a writer sending a draft to an account manager. Client facing approval is where it gets awkward: Buffer gates approval workflows to its Team plan at $10 per channel per month, and bringing the client in means giving them access inside your publishing tool. There is also no invoicing, no contracts, and no CRM alongside it.',
       },
       {
         q: 'Is a Notion template enough for a social media client portal?',
-        a: 'For a solo manager or a boutique agency, often yes. The template ranking for this term is thorough, covering nine platforms, post templates, and both onboarding and offboarding, for $15.90 on a free Notion account. The limits show up as you grow: there is no gated client login, no invoicing or e-signature, and every status change is one you type by hand, so it drifts stale the same way a spreadsheet does. The approval record is the piece that matters most the first time a client disputes what they signed off.',
+        a: 'For a solo manager or a boutique agency, often yes. The template ranking for this term is thorough, covering nine platforms, post templates, and both onboarding and offboarding, for $15.90 on a free Notion account. The limits show up as you grow: there is no gated client login, no invoicing or eSignature, and every status change is one you type by hand, so it drifts stale the same way a spreadsheet does. The approval record is the piece that matters most the first time a client disputes what they signed off.',
       },
       {
         q: 'Does Taskip handle community management, comments, or DMs?',
@@ -5569,15 +5569,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Can my social media clients approve posts on a portal that carries our domain and branding?',
-        a: 'Yes. Your own domain, logo and colors work on any paid plan, and full white label, which takes Taskip branding off every client-facing screen, comes with Growing Agency ($59/month) and Agency Pro, with a paid add-on for Freelancer and Startup Team. For a brand owner reviewing next month\'s posts, the batch arrives under your agency\'s name, so the approval feels like part of your service and not a link to some other software.',
+        a: 'Yes. Your own domain, logo and colors work on any paid plan, and full white label, which takes Taskip branding off every client facing screen, comes with Growing Agency ($59/month) and Agency Pro, with a paid addon for Freelancer and Startup Team. For a brand owner reviewing next month\'s posts, the batch arrives under your agency\'s name, so the approval feels like part of your service and not a link to some other software.',
       },
       {
         q: 'What should a social media agency client portal include?',
-        a: 'Six things, at minimum: a content brief form before production starts, batch approval that a client can work through in one sitting, feedback attached to the individual post, a record of what was approved and when, recurring retainer invoicing, and support requests for ad-hoc work. Taskip covers all six, and pairs with whatever scheduler publishes the posts and whatever platform reports the numbers.',
+        a: 'Six things, at minimum: a content brief form before production starts, batch approval that a client can work through in one sitting, feedback attached to the individual post, a record of what was approved and when, recurring retainer invoicing, and support requests for ad hoc work. Taskip covers all six, and pairs with whatever scheduler publishes the posts and whatever platform reports the numbers.',
       },
       {
         q: 'How much does a client portal for social media agencies cost?',
-        a: '[From $12/mo, flat](/price-plan/), with no extra charge per client or per channel. A client portal for social media agencies generally runs from around $12 to $200 a month, separate from your scheduler and your reporting tool. The pricing model matters more than the headline number here, because schedulers already charge per channel: four platforms across a growing roster compounds fast, and a portal that also charges per client compounds it twice. Content briefs, batch approvals, quotes, retainer invoices, forms, e-signatures and support tickets live in one Taskip workspace, which is work that otherwise needs 8+ tools.',
+        a: '[From $12/mo, flat](/price-plan/), with no extra charge per client or per channel. A client portal for social media agencies generally runs from around $12 to $200 a month, separate from your scheduler and your reporting tool. The pricing model matters more than the headline number here, because schedulers already charge per channel: four platforms across a growing roster compounds fast, and a portal that also charges per client compounds it twice. Content briefs, batch approvals, quotes, retainer invoices, forms, eSignatures and support tickets live in one Taskip workspace, which is work that otherwise needs 8+ tools.',
       },
       {
         q: 'Will a brand owner approve forty posts in the portal, or keep replying to the batch in Instagram DMs?',
@@ -5585,7 +5585,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for social media agencies?',
-        a: 'There are free tiers, and a shared spreadsheet costs nothing at all, so at one or two clients you can get by. The usual limits are no client login, no white-labeling, no invoicing, and no approval record, which is the piece that matters most the first time a post goes out and somebody asks who signed it off. Once you are running several accounts across several platforms, a paid portal typically costs less than one unbilled hour a month spent chasing approvals in a group chat.',
+        a: 'There are free tiers, and a shared spreadsheet costs nothing at all, so at one or two clients you can get by. The usual limits are no client login, no white labeling, no invoicing, and no approval record, which is the piece that matters most the first time a post goes out and somebody asks who signed it off. Once you are running several accounts across several platforms, a paid portal typically costs less than one unbilled hour a month spent chasing approvals in a group chat.',
       },
     ],
     relatedFeatures: [
@@ -5622,7 +5622,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             name: 'Active Retainer', count: 2, total: '$6,900/mo contracted',
             dot: '#1DB894', bar: '#1DB894',
             cards: [
-              { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'Multi-channel, FinancePro', initial: 'R', person: 'Ravi Patel', amount: '$3,900/mo' },
+              { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'Multichannel, FinancePro', initial: 'R', person: 'Ravi Patel', amount: '$3,900/mo' },
               { temp: 'On Track', tBg: '#F0FAF7', tCol: '#065F46', name: 'Instagram + TikTok, ShopWave', initial: 'L', person: 'Lena Ford', amount: '$3,000/mo' },
             ],
           },
@@ -5677,7 +5677,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       billing: {
         invoices: [
           { id: 'INV-401', name: 'DentalCo, October social retainer', amount: '$3,200', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
-          { id: 'INV-402', name: 'FinancePro, October multi-channel', amount: '$3,900', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
+          { id: 'INV-402', name: 'FinancePro, October multichannel', amount: '$3,900', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
           { id: 'INV-403', name: 'ShopWave, October Instagram + TikTok', amount: '$3,000', status: 'Sent', sBg: '#FEF3C7', sCol: '#92400E' },
         ],
         outstanding: '$3,000',
@@ -5696,7 +5696,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       { href: '/templates/agency-retainer-agreement/', label: 'Agency retainer agreement' },
     ],
     seoTitle: 'Client Portal for Content Marketing Agencies | Taskip',
-    metaDescription: 'Approve outlines before drafting, run multi-reviewer sign-off and bill the content retainer from one branded client portal. Free plan available.',
+    metaDescription: 'Approve outlines before drafting, run multireviewer sign off and bill the content retainer from one branded client portal. Free plan available.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-09-27',
     updatedAt: '2026-10-19',
@@ -5704,21 +5704,21 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       'A client portal for content marketing agencies is a branded workspace where each client approves the outline before anyone drafts, reviews the draft with everyone who needs a say, signs off, and pays the retainer. It sits in front of the CMS the content is published to and alongside the tool that reports traffic, because those are separate jobs. Taskip holds the brief, the review rounds, and the approval record, not the publish button, in one workspace instead of a shared folder, a comment thread on a document, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Content Marketing Agencies',
-      sub: 'Best for content marketing agencies that want outline approvals, multi-reviewer sign-off, client comms and retainer invoicing in one tool, flat from $12/mo, working alongside whatever CMS the content gets published to.',
+      sub: 'Best for content marketing agencies that want outline approvals, multireviewer sign off, client comms and retainer invoicing in one tool, flat from $12/mo, working alongside whatever CMS the content gets published to.',
     },
     intro: {
       heading: 'What Content Marketing Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for content marketing agencies that want outline approvals, multi-reviewer sign-off, client comms and retainer invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Content work does not stall on the writing. It stalls because the piece went to draft on the wrong angle, because the subject matter expert took nine days to reply, or because three people at the client left contradictory comments and nobody decided which one wins. Taskip keeps the [content brief](/features/form-builder/), every review round, and the [retainer invoice](/features/invoicing-software/) in one place your client can log into with a single magic link, while the writing itself stays wherever your team already does it. If your content is built mainly for rankings, the [client portal for SEO agencies](/client-portal/agencies/seo-agencies/) page covers that instead, and if it is mainly social posts, the [client portal for social media agencies](/client-portal/agencies/social-media-agencies/) page covers approval at volume.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for content marketing agencies that want outline approvals, multireviewer sign off, client comms and retainer invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Content work does not stall on the writing. It stalls because the piece went to draft on the wrong angle, because the subject matter expert took nine days to reply, or because three people at the client left contradictory comments and nobody decided which one wins. Taskip keeps the [content brief](/features/form-builder/), every review round, and the [retainer invoice](/features/invoicing-software/) in one place your client can log into with a single magic link, while the writing itself stays wherever your team already does it. If your content is built mainly for rankings, the [client portal for SEO agencies](/client-portal/agencies/seo-agencies/) page covers that instead, and if it is mainly social posts, the [client portal for social media agencies](/client-portal/agencies/social-media-agencies/) page covers approval at volume.',
     },
     pipeline: {
       heading: 'Built Around the Editorial Pipeline, Not a Generic Task Board',
       text: 'Five stages per piece, one workspace, and a client who can see which draft is waiting on which person.',
       stages: [
         { name: 'Brief and Angle', desc: 'An intake form captures the audience, the theme or keyword, the angle, and the one thing the piece has to achieve, before a writer is assigned.' },
-        { name: 'Outline Approved', desc: 'The outline goes to the client first. Approving a structure takes an hour. Rewriting a finished two-thousand-word article takes a day.' },
+        { name: 'Outline Approved', desc: 'The outline goes to the client first. Approving a structure takes an hour. Rewriting a finished two thousand word article takes a day.' },
         { name: 'Draft and Review', desc: 'The draft goes to everyone who needs a say, the subject matter expert, the editor, and where it applies a compliance reviewer, with their comments in one place.' },
         { name: 'Revision Rounds', desc: 'Each round is numbered and recorded, so the rounds you contracted for and the ones that were extra are never in doubt.' },
-        { name: 'Approved and Handed Off', desc: 'Sign-off is recorded against the piece, the finished draft goes to the client\'s CMS, and the retainer invoice follows on its own schedule.' },
+        { name: 'Approved and Handed Off', desc: 'Sign off is recorded against the piece, the finished draft goes to the client\'s CMS, and the retainer invoice follows on its own schedule.' },
       ],
     },
     buyerChecklist: {
@@ -5739,11 +5739,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Feedback where your writers already work',
-          desc: 'Most content is drafted in Google Docs. A portal that forces every comment into a separate system adds a copy-paste step to every round, which is exactly the kind of friction that sends people back to email.',
+          desc: 'Most content is drafted in Google Docs. A portal that forces every comment into a separate system adds a copy paste step to every round, which is exactly the kind of friction that sends people back to email.',
         },
         {
           title: 'Access without another password',
-          desc: 'Every extra login step costs you adoption, and the subject matter expert you need a reply from is the least motivated login in the chain. Look for magic-link or single-click access.',
+          desc: 'Every extra login step costs you adoption, and the subject matter expert you need a reply from is the least motivated login in the chain. Look for magic link or single click access.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -5751,12 +5751,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'No client portal publishes to WordPress, Webflow, or HubSpot, and one that claims to is usually weak at both jobs. The portal is where a piece gets approved, the CMS is where it goes live.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Confirm the portal can sit on your own domain rather than only carry your logo. When a marketing lead reviews a draft under a vendor\'s name, your agency starts to look like a reseller of someone else\'s process.',
         },
         {
           title: 'Watch the pricing unit, not the headline number',
-          desc: 'Per-internal-user pricing looks cheap until an editor, two writers, and a strategist all need seats. One well-regarded portal in this category lists $29 per internal user per month, which is $174 for a team of six before you have added a single client.',
+          desc: 'Per internal user pricing looks cheap until an editor, two writers, and a strategist all need seats. One well regarded portal in this category lists $29 per internal user per month, which is $174 for a team of six before you have added a single client.',
           source: { label: 'Kitchen pricing', url: 'https://www.kitchen.co/pricing' },
         },
       ],
@@ -5777,7 +5777,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           bestFor: 'Solo strategists and small teams comfortable maintaining the structure by hand.',
           cost: 'Free. The template ranking first for this term costs nothing, and is well liked at 4.9 from 173 ratings.',
           tradeoff:
-            'It is a tidy document rather than a system: no gated client login, no invoicing or e-signature, and every status change is one you type. Most public templates are written for marketing agencies generally, not for an editorial pipeline.',
+            'It is a tidy document rather than a system: no gated client login, no invoicing or eSignature, and every status change is one you type. Most public templates are written for marketing agencies generally, not for an editorial pipeline.',
           source: { label: 'Notion, ultimate client portal for marketing agencies template', url: 'https://www.notion.com/templates/ultimate-client-portal-for-marketing-agencies' },
         },
         {
@@ -5788,41 +5788,41 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'Your client sees your editorial board with its internal labels, and the retainer invoice, the signed proposal and the round count live somewhere else. If a guest is given the wrong role they can reorder or edit the pieces your writers are working on.',
         },
         {
-          title: 'A workflow platform built for multi-step approvals',
-          bestFor: 'Regulated clients where every sign-off needs a formal audit trail, and the process matters as much as the content.',
-          cost: 'Moxo lists its Team tier at $5,000 a year. A custom domain requires the Scale tier, which is quote-only.',
+          title: 'A workflow platform built for multistep approvals',
+          bestFor: 'Regulated clients where every sign off needs a formal audit trail, and the process matters as much as the content.',
+          cost: 'Moxo lists its Team tier at $5,000 a year. A custom domain requires the Scale tier, which is quote only.',
           tradeoff:
             'It is genuinely strong at formal approval chains and audit trails, and it is priced for the enterprises that need them. For a content agency running a monthly editorial calendar it is a great deal more process, and cost, than the work calls for.',
           source: { label: 'Moxo pricing', url: 'https://www.moxo.com/pricing' },
         },
         {
-          title: 'An off-the-shelf portal, paired with your CMS',
+          title: 'An off the shelf portal, paired with your CMS',
           bestFor: 'A growing roster where briefs, outline approvals, review rounds, and retainer invoicing all need one home in front of the CMS.',
           cost: 'Roughly $12 to $200 a month depending on the tool and whether it charges per seat, per client, or a flat rate.',
           tradeoff:
             'You pay monthly and take whatever features the vendor ships next. In return the hosting is handled, and the approval trail for each piece builds itself without an editor keeping a spreadsheet.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'A content agency with developers on payroll and a sign-off rule that no off-the-shelf tool can express.',
-          cost: 'Building your own means writing outline and draft approvals, multi-reviewer sign-off, client login and billing from nothing. Budget well above a subscription, and plan for it to be months before an editor can use it on a live piece.',
+          title: 'A custom built portal',
+          bestFor: 'A content agency with developers on payroll and a sign off rule that no off the shelf tool can express.',
+          cost: 'Building your own means writing outline and draft approvals, multireviewer sign off, client login and billing from nothing. Budget well above a subscription, and plan for it to be months before an editor can use it on a live piece.',
           tradeoff:
             'Your developers now carry a product that sits between your writers and their clients, and the hours they spend on it do not bill. Year two is where it bites, when reviewers ask for new rules and the portal needs them.',
         },
       ],
       verdict:
-        'Rough rule: while one person at the client approves everything and nobody is counting revision rounds, a Drive folder and a spreadsheet are enough. Once a piece has three reviewers on it, or somebody has asked whether a rewrite was round two or round four, put the outline, the rounds, and the sign-off somewhere both sides can see, and leave publishing to the CMS.',
+        'Rough rule: while one person at the client approves everything and nobody is counting revision rounds, a Drive folder and a spreadsheet are enough. Once a piece has three reviewers on it, or somebody has asked whether a rewrite was round two or round four, put the outline, the rounds, and the sign off somewhere both sides can see, and leave publishing to the CMS.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip does not publish to a CMS and is not a writing tool, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Publishes to your CMS'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Publishes to your CMS'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'Content marketing agencies wanting outline approvals, multi-reviewer sign-off, client comms and retainer invoicing in one tool, flat from $12/mo',
+            'Content marketing agencies wanting outline approvals, multireviewer sign off, client comms and retainer invoicing in one tool, flat from $12/mo',
             'Flat, from $12/mo, not per client or per user',
             'Yes, custom domain',
             'Yes',
@@ -5831,7 +5831,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Moxo',
-          cells: ['Regulated clients whose sign-offs need a formal audit trail', 'Tiered, see vendor site', 'Custom domain from the Scale tier up', 'Not listed on its pricing page', 'No'],
+          cells: ['Regulated clients whose sign offs need a formal audit trail', 'Tiered, see vendor site', 'Custom domain from the Scale tier up', 'Not listed on its pricing page', 'No'],
         },
         {
           tool: 'Kitchen',
@@ -5843,11 +5843,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Notion template',
-          cells: ['Solo strategists maintaining the structure by hand', 'Free or a one-time template fee', 'Limited, no custom domain', 'No', 'No'],
+          cells: ['Solo strategists maintaining the structure by hand', 'Free or a one time template fee', 'Limited, no custom domain', 'No', 'No'],
         },
         {
           tool: 'SuiteDash',
-          cells: ['Deep white-label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Deep white label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
       ],
       note:
@@ -5881,10 +5881,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control the whole sales process, from the first content audit to a signed monthly retainer.',
         bullets: [
           'Custom pipeline stages from audit to active retainer',
-          'Drag-and-drop deal management with monthly retainer value',
+          'Drag and drop deal management with monthly retainer value',
           'Proposals and contracts sent from the same workspace',
           'Included revision rounds written into the proposal, not agreed verbally',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -5904,7 +5904,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'One thread per piece, not one per reviewer',
           'Subject matter expert, editor and compliance comments in the same place',
           'Approvals timestamped against the draft they belong to',
-          'Internal team discussion stays separate from client-facing threads',
+          'Internal team discussion stays separate from client facing threads',
         ],
       },
       {
@@ -5930,24 +5930,24 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     ],
     mockupKeys: ['pipeline', 'projects', 'discussion', 'clientPortal', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with a content client are about the angle or the round count, not the writing. Taskip keeps that record.',
       steps: [
         { title: 'Brief', desc: 'An intake form captures audience, theme, angle, and the outcome the piece has to achieve, before a writer is assigned.' },
         { title: 'Outline', desc: 'The structure goes to the client for approval first, which is where revisions are cheapest to make.' },
         { title: 'Review', desc: 'The draft goes to every reviewer who needs a say, with their comments landing on the piece rather than in four separate inboxes.' },
         { title: 'Rounds', desc: 'Each revision round is numbered against the piece, so the included rounds and the billable ones stay clear to both sides.' },
-        { title: 'Approve and Invoice', desc: 'Sign-off is recorded, the approved draft is handed to the client\'s CMS, and the retainer invoice goes out on schedule.' },
+        { title: 'Approve and Invoice', desc: 'Sign off is recorded, the approved draft is handed to the client\'s CMS, and the retainer invoice goes out on schedule.' },
       ],
       boundary:
-        'For each piece, Taskip keeps the brief, the outline approval, every review round, the sign-off record and the retainer invoice. It does not publish to WordPress, Webflow, HubSpot, or any other CMS, it is not a writing or editing tool, and it does not report organic traffic or conversions. Agencies draft where they already draft, publish in the client\'s CMS, keep the numbers in an analytics tool, and use Taskip for the approvals and the billing around them.',
+        'For each piece, Taskip keeps the brief, the outline approval, every review round, the sign off record and the retainer invoice. It does not publish to WordPress, Webflow, HubSpot, or any other CMS, it is not a writing or editing tool, and it does not report organic traffic or conversions. Agencies draft where they already draft, publish in the client\'s CMS, keep the numbers in an analytics tool, and use Taskip for the approvals and the billing around them.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
           'Clients log into your agency, not into someone else\'s software',
         ],
       },
@@ -5963,15 +5963,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Proposals and Contracts Before the First Brief',
         bullets: [
           'Send a proposal, convert it to an invoice when accepted',
-          'E-signature contracts stating the included revision rounds',
-          'Extra rounds mid-retainer become a new quote with their own record',
+          'eSignature contracts stating the included revision rounds',
+          'Extra rounds mid retainer become a new quote with their own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Editorial Team',
         bullets: [
-          'Role-based permissions for strategists, writers, editors, and designers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for strategists, writers, editors, and designers',
+          'Internal discussion separate from client facing threads',
           'Time tracking per client when you bill hourly on top of a retainer',
         ],
       },
@@ -5979,7 +5979,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most agencies replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most agencies replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per client or per user' },
     ],
     testimonials: [
@@ -5988,7 +5988,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Founder, QuomodoSoft',
         photo: '/images/abdur-rahman.jpg',
         quote:
-          'Moving under one roof from managing multiple tools is life-saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
+          'Moving under one roof from managing multiple tools is life saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
       },
       {
         name: 'Mahmudul Hasan',
@@ -6005,7 +6005,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does Taskip publish content to WordPress, Webflow, or HubSpot?',
-        a: 'No. Taskip has no CMS integration and does not publish anything. It is also not a writing or editing tool. What it holds is the brief, the outline approval, the review rounds, the sign-off record, and the invoice. Your approved draft still goes into the client\'s CMS the way it does today.',
+        a: 'No. Taskip has no CMS integration and does not publish anything. It is also not a writing or editing tool. What it holds is the brief, the outline approval, the review rounds, the sign off record, and the invoice. Your approved draft still goes into the client\'s CMS the way it does today.',
       },
       {
         q: 'How do multiple reviewers approve one piece?',
@@ -6021,19 +6021,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does it handle compliance or legal review on content?',
-        a: 'Partly, and it is worth being precise about the limit. Taskip records who reviewed a draft, what they said, and who approved it, which covers most agencies working with a client legal or brand team. What it is not is a regulated-industry workflow engine with branching business rules and formal audit logs. If your clients need that, Moxo is built for it, and its Team tier lists $5,000 a year.',
+        a: 'Partly, and it is worth being precise about the limit. Taskip records who reviewed a draft, what they said, and who approved it, which covers most agencies working with a client legal or brand team. What it is not is a regulated industry workflow engine with branching business rules and formal audit logs. If your clients need that, Moxo is built for it, and its Team tier lists $5,000 a year.',
       },
       {
         q: 'Can our content clients review drafts on a portal at our own domain, with no Taskip name on it?',
-        a: 'Yes. Any paid plan lets the portal run on your domain with your logo and colors, and full white label, which hides Taskip branding from clients altogether, is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on for Freelancer and Startup Team. For a content lead who gets an outline to approve every week, that means the brief, the draft thread and the retainer invoice all look like they came from your editorial team.',
+        a: 'Yes. Any paid plan lets the portal run on your domain with your logo and colors, and full white label, which hides Taskip branding from clients altogether, is included on Growing Agency ($59/month) and Agency Pro, with a paid addon for Freelancer and Startup Team. For a content lead who gets an outline to approve every week, that means the brief, the draft thread and the retainer invoice all look like they came from your editorial team.',
       },
       {
         q: 'What should a content marketing agency client portal include?',
-        a: 'Six things, at minimum: a brief form before a writer is assigned, outline approval before drafting starts, a review thread that holds more than one reviewer, a numbered revision round count, a recorded sign-off per piece, and recurring retainer invoicing. Taskip covers all six, and hands the approved draft off to whatever CMS publishes it.',
+        a: 'Six things, at minimum: a brief form before a writer is assigned, outline approval before drafting starts, a review thread that holds more than one reviewer, a numbered revision round count, a recorded sign off per piece, and recurring retainer invoicing. Taskip covers all six, and hands the approved draft off to whatever CMS publishes it.',
       },
       {
         q: 'How much does a client portal for content marketing agencies cost?',
-        a: '[From $12/mo, flat](/price-plan/), with no per-client or per-user charge on top. The range across this category is wide, and the pricing unit matters more than the headline: one well-regarded option lists $29 per internal user per month, which is $174 for an editorial team of six, and the workflow platform most often recommended for complex editorial sign-offs lists $5,000 a year. Briefs, outline approvals, quotes, retainer invoicing, forms, e-signatures and support tickets all sit in one Taskip workspace, which is work that otherwise needs 8+ tools.',
+        a: '[From $12/mo, flat](/price-plan/), with no per client or per user charge on top. The range across this category is wide, and the pricing unit matters more than the headline: one well regarded option lists $29 per internal user per month, which is $174 for an editorial team of six, and the workflow platform most often recommended for complex editorial sign offs lists $5,000 a year. Briefs, outline approvals, quotes, retainer invoicing, forms, eSignatures and support tickets all sit in one Taskip workspace, which is work that otherwise needs 8+ tools.',
       },
       {
         q: 'Will the content lead and the subject matter expert both open the portal, or will they keep commenting in three different places?',
@@ -6041,7 +6041,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for content marketing agencies?',
-        a: 'There are free tiers, and the Notion template ranking first for this term costs nothing, so at a few pieces a month you can get by. The usual limits are no gated client login, no invoicing, no e-signature, and no automatic record of rounds or approvals. That record is the piece that matters most the first time a client asks whether a rewrite was inside the retainer or billable on top of it.',
+        a: 'There are free tiers, and the Notion template ranking first for this term costs nothing, so at a few pieces a month you can get by. The usual limits are no gated client login, no invoicing, no eSignature, and no automatic record of rounds or approvals. That record is the piece that matters most the first time a client asks whether a rewrite was inside the retainer or billable on top of it.',
       },
     ],
     relatedFeatures: [
@@ -6152,7 +6152,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       { href: '/templates/app-maintenance-update-agreement-template/', label: 'App maintenance & update agreement' },
     ],
     seoTitle: 'Client Portal for App Development Agencies | Taskip',
-    metaDescription: 'Share beta builds for sign-off, show where each release sits in store review and bill by milestone, from one branded portal for app agencies.',
+    metaDescription: 'Share beta builds for sign off, show where each release sits in store review and bill by milestone, from one branded portal for app agencies.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-09-27',
     updatedAt: '2026-10-19',
@@ -6160,19 +6160,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       'A client portal for app development agencies is a branded workspace where each client follows their app from wireframes through beta builds to release. They sign off on designs and on each build, see where a submission sits in store review, approve milestones, and pay against them. It sits in front of the issue tracker your engineers work in and alongside the developer accounts the app ships from, because those are separate jobs. Taskip holds the approvals, the milestone record, and the invoice attached to each one, in a single workspace instead of an email thread, a spreadsheet, and a separate billing tool.',
     hero: {
       headline: 'Client Portal for App Development Agencies',
-      sub: 'Best for app development agencies that want build sign-off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo, working alongside the issue tracker your engineers already live in.',
+      sub: 'Best for app development agencies that want build sign off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo, working alongside the issue tracker your engineers already live in.',
     },
     intro: {
       heading: 'What App Development Agencies Actually Need From a Client Portal',
-      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for app development agencies that want build sign-off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. App projects rarely slip because of the code. They slip because the client never installed the TestFlight build, because the Play Console invite went to somebody who has since left, or because review rejected the binary over a privacy string and nobody had warned the client that the launch date was never yours to promise. Taskip keeps the [milestone](/features/project-management/), the sign-off, and the [invoice](/features/invoicing-software/) attached to it in one place your client can log into with a single magic link, while your engineers stay in whatever tracker they already use. If the project is a website rather than an app, the [client portal for web development agencies](/client-portal/agencies/web-development-agencies/) page covers staging reviews and launch sign-off instead.',
+      text: 'Taskip, [client portal software for agencies](/features/client-portal/), is best for app development agencies that want build sign off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. App projects rarely slip because of the code. They slip because the client never installed the TestFlight build, because the Play Console invite went to somebody who has since left, or because review rejected the binary over a privacy string and nobody had warned the client that the launch date was never yours to promise. Taskip keeps the [milestone](/features/project-management/), the sign off, and the [invoice](/features/invoicing-software/) attached to it in one place your client can log into with a single magic link, while your engineers stay in whatever tracker they already use. If the project is a website rather than an app, the [client portal for web development agencies](/client-portal/agencies/web-development-agencies/) page covers staging reviews and launch sign off instead.',
     },
     pipeline: {
       heading: 'Built Around the Release Cycle, Not a Generic Project Board',
       text: 'Five stages, one workspace, and a client who can see which build they are meant to be testing and what happens after they approve it.',
       stages: [
         { name: 'Scope and Accounts', desc: 'Intake forms collect the app concept, the platforms, and the developer account access the project needs, Apple Developer and Google Play Console, before the first sprint starts.' },
-        { name: 'Design Sign-Off', desc: 'Wireframes and UI go to the client for approval on one thread, so the build starts from something signed rather than something discussed on a call.' },
-        { name: 'Beta Builds', desc: 'Each TestFlight or internal-testing build is posted to the portal with what changed and what to test, and feedback comes back against that build number.' },
+        { name: 'Design Sign Off', desc: 'Wireframes and UI go to the client for approval on one thread, so the build starts from something signed rather than something discussed on a call.' },
+        { name: 'Beta Builds', desc: 'Each TestFlight or internal testing build is posted to the portal with what changed and what to test, and feedback comes back against that build number.' },
         { name: 'Store Review', desc: 'The submission is a stage the client can watch, with its own status, because app review is a gate neither of you controls.' },
         { name: 'Release and Iterate', desc: 'The version ships, the milestone closes, its invoice goes out, and the next release cycle starts from the same board.' },
       ],
@@ -6182,7 +6182,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       text: 'Most portal tools look identical on a feature list. These are the checks that actually decide whether it survives a release cycle, whichever tool you end up choosing.',
       items: [
         {
-          title: 'It makes sense to a non-technical client',
+          title: 'It makes sense to a nontechnical client',
           desc: 'Your client is not reading your sprint board. They want to know which build to install, what to test on it, and when it ships. A portal that exposes engineering detail generates questions rather than answering them.',
         },
         {
@@ -6200,7 +6200,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'Every extra login step costs you adoption, and the stakeholder you most need to test a build is rarely the most patient one. Look for magic-link or single-click access.',
+          desc: 'Every extra login step costs you adoption, and the stakeholder you most need to test a build is rarely the most patient one. Look for magic link or single click access.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -6208,7 +6208,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'App projects get billed in stages. If the invoice is not attached to the milestone that triggered it, somebody on your team reconciles a spreadsheet against a contract every month, and the client queries it anyway.',
         },
         {
-          title: 'Real white-label, not a logo slot',
+          title: 'Real white label, not a logo slot',
           desc: 'Find out if a build page opens on your own domain, not only whether your logo is on it. A founder who sees a vendor\'s name next to your release notes has less reason to think of you as the team that owns the product.',
         },
         {
@@ -6223,10 +6223,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       options: [
         {
           title: 'A guest seat in Jira, Linear, or ClickUp',
-          bestFor: 'A genuinely technical client who wants ticket-level detail and will not touch anything.',
-          cost: 'Often free, or a per-user seat on a plan you already pay for.',
+          bestFor: 'A genuinely technical client who wants ticket level detail and will not touch anything.',
+          cost: 'Often free, or a per user seat on a plan you already pay for.',
           tradeoff:
-            'Most clients do not want ticket-level detail, and the few who do start reassigning tickets and reopening things. Your brand is absent, there is no invoicing or e-signature, and one permission mistake exposes your internal estimates.',
+            'Most clients do not want ticket level detail, and the few who do start reassigning tickets and reopening things. Your brand is absent, there is no invoicing or eSignature, and one permission mistake exposes your internal estimates.',
         },
         {
           title: 'TestFlight or internal testing, plus an email thread',
@@ -6237,30 +6237,30 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'A shared Drive folder and a milestone spreadsheet',
-          bestFor: 'A small team tracking two or three milestones against a fixed-price contract.',
+          bestFor: 'A small team tracking two or three milestones against a fixed price contract.',
           cost: 'Free, or whatever you already pay for Google Workspace.',
           tradeoff:
             'No client login, no record of which design was approved, and an invoice schedule that only exists because somebody remembers to check it. It drifts out of date within a sprint.',
         },
         {
-          title: 'A no-code portal built on your own data',
+          title: 'A no code portal built on your own data',
           bestFor: 'Agencies already keeping project data in Airtable or a database who want the portal shaped exactly around it.',
           cost: 'Tiered by plan, and typically priced partly on the number of client logins, which is the part that surprises people as the roster grows.',
           tradeoff:
-            'You are now building and maintaining a second product alongside your client work, and billing usually still lives somewhere else. Check the client-login pricing before committing.',
+            'You are now building and maintaining a second product alongside your client work, and billing usually still lives somewhere else. Check the client login pricing before committing.',
           source: { label: 'Softr pricing', url: 'https://www.softr.io/pricing' },
         },
         {
-          title: 'An off-the-shelf portal, paired with your tracker',
-          bestFor: 'A growing roster where design approvals, build sign-off, and milestone invoicing all need one home in front of the tracker.',
+          title: 'An off the shelf portal, paired with your tracker',
+          bestFor: 'A growing roster where design approvals, build sign off, and milestone invoicing all need one home in front of the tracker.',
           cost: 'Roughly $12 to $200 a month depending on the tool and whether it charges per seat, per client, or a flat rate.',
           tradeoff:
             'You carry a monthly fee and follow a roadmap you do not set. The upside is that build approvals and milestone billing keep their own record, with nobody on the team updating a sheet after each sprint demo.',
         },
         {
-          title: 'A custom-built portal',
+          title: 'A custom built portal',
           bestFor: 'An app studio with engineers free between client projects and a workflow no existing portal handles.',
-          cost: 'Writing your own means coding release visibility, build sign-off, client login and milestone billing alongside paid client work. Expect a bill well beyond a subscription, and a first release that lands months after you begin.',
+          cost: 'Writing your own means coding release visibility, build sign off, client login and milestone billing alongside paid client work. Expect a bill well beyond a subscription, and a first release that lands months after you begin.',
           tradeoff:
             'You are an app agency, so you can absolutely build this, which is exactly the trap. Every hour spent on an internal product is an hour not billed, and the maintenance never ends.',
         },
@@ -6271,13 +6271,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip is not an issue tracker and does not ship builds, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Replaces your issue tracker'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Replaces your issue tracker'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'App development agencies wanting build sign-off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo',
+            'App development agencies wanting build sign off, release visibility, client comms and milestone invoicing in one tool, flat from $12/mo',
             'Flat, from $12/mo, not per client or per user',
             'Yes, custom domain',
             'Yes, tied to milestones',
@@ -6286,7 +6286,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Jira or Linear guest seats',
-          cells: ['Technical clients who genuinely want ticket-level detail', 'Per user, on a plan you already hold', 'No', 'No', 'It is the tracker'],
+          cells: ['Technical clients who genuinely want ticket level detail', 'Per user, on a plan you already hold', 'No', 'No', 'It is the tracker'],
         },
         {
           tool: 'Softr',
@@ -6294,7 +6294,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'Noloco',
-          cells: ['Fully custom client-facing workflows without writing code', 'Tiered, priced partly on users', 'Yes', 'No', 'No, it is a portal builder'],
+          cells: ['Fully custom client facing workflows without writing code', 'Tiered, priced partly on users', 'Yes', 'No', 'No, it is a portal builder'],
         },
         {
           tool: 'Assembly (formerly Copilot)',
@@ -6302,11 +6302,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           tool: 'SuiteDash',
-          cells: ['Deep white-label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
+          cells: ['Deep white label and automation, at the cost of a steeper setup', 'Flat tiers', 'Yes, extensive', 'Yes', 'No'],
         },
       ],
       note:
-        PRICES_NOTE + ' The no-code builders are shown by pricing model rather than a headline figure on purpose: their cost moves with client logins, so the number on the pricing page is rarely the number you end up paying.',
+        PRICES_NOTE + ' The no code builders are shown by pricing model rather than a headline figure on purpose: their cost moves with client logins, so the number on the pricing page is rarely the number you end up paying.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at App Development Agencies',
@@ -6314,7 +6314,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           problem: 'The client is looking at your sprint board',
-          fix: 'Give them a view built for their questions, not yours: which build to install, what to test, what is waiting on them, and what ships next. Keep ticket-level detail on your side of the wall.',
+          fix: 'Give them a view built for their questions, not yours: which build to install, what to test, what is waiting on them, and what ships next. Keep ticket level detail on your side of the wall.',
         },
         {
           problem: 'Bug reports arrive with no build number',
@@ -6336,10 +6336,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         desc: 'Control the whole sales process, from first scoping call to a signed, staged contract.',
         bullets: [
           'Custom pipeline stages from enquiry to active build',
-          'Drag-and-drop deal management with project value',
+          'Drag and drop deal management with project value',
           'Proposals and contracts sent from the same workspace',
           'Payment milestones written into the proposal, not agreed on a call',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -6358,8 +6358,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'One thread per client app, not one per channel',
           'Comments and approvals timestamped against the specific build',
-          'Internal team discussion stays separate from client-facing threads',
-          'Out-of-scope requests become a new quote with their own paper trail',
+          'Internal team discussion stays separate from client facing threads',
+          'Out of scope requests become a new quote with their own paper trail',
         ],
       },
       {
@@ -6369,7 +6369,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Submission shown as its own stage with its own status',
           'Rejections and resubmissions recorded against the release',
           'Release notes and version history the client can look back through',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
         ],
       },
       {
@@ -6378,14 +6378,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'Invoices raised against the milestone they belong to',
           'Automated reminders so stage payments never sit unanswered',
-          'Out-of-scope work quoted separately with its own record',
+          'Out of scope work quoted separately with its own record',
           'Clients pay by card or PayPal without leaving the portal',
         ],
       },
     ],
     mockupKeys: ['pipeline', 'projects', 'discussion', 'clientPortal', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with an app client are about what was approved and which milestone it belonged to, not about the code. Taskip keeps that record.',
       steps: [
         { title: 'Scope', desc: 'Scope, platforms, and payment milestones go out as a signable proposal from the portal the client will use for the whole build.' },
@@ -6399,10 +6399,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'No Taskip branding anywhere the client can see (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
           'Clients log into your agency, not into someone else\'s software',
         ],
       },
@@ -6410,7 +6410,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Project Intake Without the Back and Forth',
         bullets: [
           'Forms for app concept, target platforms, and required integrations',
-          'Developer account access requested once at kickoff, not mid-sprint',
+          'Developer account access requested once at kickoff, not mid sprint',
           'Everything filed against the right client automatically',
         ],
       },
@@ -6418,15 +6418,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Proposals and Contracts Before the First Sprint',
         bullets: [
           'Send a proposal, convert it to an invoice when accepted',
-          'E-signature contracts with the payment milestones written in',
-          'Scope changes mid-build become a new quote with their own record',
+          'eSignature contracts with the payment milestones written in',
+          'Scope changes mid build become a new quote with their own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Team',
         bullets: [
-          'Role-based permissions for developers, designers, and QA',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for developers, designers, and QA',
+          'Internal discussion separate from client facing threads',
           'Time tracking per project when you bill hourly on top of milestones',
         ],
       },
@@ -6434,7 +6434,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most agencies replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most agencies replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per client or per user' },
     ],
     testimonials: [
@@ -6443,14 +6443,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         role: 'Chief Executive Officer',
         photo: '/images/subrata.png',
         quote:
-          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game-changer, streamlining my entire workflow.',
+          'My day used to be a constant juggle between deep coding sessions and urgent client updates. Taskip has been a game changer, streamlining my entire workflow.',
       },
       {
         name: 'Abdur Rahman',
         role: 'Founder, QuomodoSoft',
         photo: '/images/abdur-rahman.jpg',
         quote:
-          'Moving under one roof from managing multiple tools is life-saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
+          'Moving under one roof from managing multiple tools is life saving for me. I am using this for my agency and my team can also contribute and help me to manage business and clients.',
       },
     ],
     faqs: [
@@ -6460,11 +6460,11 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Does Taskip replace Jira, Linear, or GitHub?',
-        a: 'No, and it should not. Those tools are where your engineers work, and moving them into a client-facing portal makes both jobs worse. Taskip is the layer your client sees: designs approved, builds to test, release status, milestones, and invoices. The tickets stay where they are.',
+        a: 'No, and it should not. Those tools are where your engineers work, and moving them into a client facing portal makes both jobs worse. Taskip is the layer your client sees: designs approved, builds to test, release status, milestones, and invoices. The tickets stay where they are.',
       },
       {
         q: 'Does Taskip integrate with GitHub or Jira?',
-        a: 'Not natively. There is no built-in GitHub or Jira integration, so the connection is through [Zapier](/integrations/zapier/) or [Activepieces](/integrations/activepieces/), which covers the common cases like raising a Taskip task when an issue is labelled for client review. If a deep two-way sync with your tracker is a hard requirement, check that carefully before choosing any portal, including this one.',
+        a: 'Not natively. There is no built in GitHub or Jira integration, so the connection is through [Zapier](/integrations/zapier/) or [Activepieces](/integrations/activepieces/), which covers the common cases like raising a Taskip task when an issue is labelled for client review. If a deep two way sync with your tracker is a hard requirement, check that carefully before choosing any portal, including this one.',
       },
       {
         q: 'Can I distribute beta builds through Taskip?',
@@ -6472,23 +6472,23 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'How should I handle Apple Developer and Play Console access?',
-        a: 'Through the platforms\' own role systems, and never by sharing a password. Ask the client to invite your team into their Apple Developer account and Play Console with the roles you actually need, then track those invitations as their own onboarding tasks in the portal so nobody discovers the gap mid-sprint. Signing certificates, keystores, and API keys belong in a secrets manager, not in a client portal, and that includes this one.',
+        a: 'Through the platforms\' own role systems, and never by sharing a password. Ask the client to invite your team into their Apple Developer account and Play Console with the roles you actually need, then track those invitations as their own onboarding tasks in the portal so nobody discovers the gap mid sprint. Signing certificates, keystores, and API keys belong in a secrets manager, not in a client portal, and that includes this one.',
       },
       {
         q: 'How does milestone invoicing work?',
-        a: 'Each payment milestone is written into the signed proposal, and the invoice is raised against the milestone that triggered it. When design sign-off closes, that stage payment goes out referencing the milestone by name, with automated reminders if it sits unpaid. Out-of-scope work becomes its own quote rather than a line item nobody agreed to.',
+        a: 'Each payment milestone is written into the signed proposal, and the invoice is raised against the milestone that triggered it. When design sign off closes, that stage payment goes out referencing the milestone by name, with automated reminders if it sits unpaid. Out of scope work becomes its own quote rather than a line item nobody agreed to.',
       },
       {
         q: 'Can a startup founder test our beta builds on a portal at our own domain, not a Taskip address?',
-        a: 'Yes. Your domain, logo and colors are available on any paid plan, and full white label, which strips Taskip branding from every client-facing page, comes with Growing Agency ($59/month) and Agency Pro, with a paid add-on for Freelancer and Startup Team. For a product owner checking release notes before a sprint demo, the build list, the sign-off and the milestone invoice all read as your agency\'s own system.',
+        a: 'Yes. Your domain, logo and colors are available on any paid plan, and full white label, which strips Taskip branding from every client facing page, comes with Growing Agency ($59/month) and Agency Pro, with a paid addon for Freelancer and Startup Team. For a product owner checking release notes before a sprint demo, the build list, the sign off and the milestone invoice all read as your agency\'s own system.',
       },
       {
         q: 'What should an app development agency client portal include?',
-        a: 'Six things, at minimum: a scoping form and signable proposal with payment milestones, design sign-off before the build starts, builds posted with version numbers and release notes, store submission as a visible stage, milestone invoicing attached to the milestone, and support requests for post-launch work. Taskip covers all six and sits in front of whatever tracker your engineers use.',
+        a: 'Six things, at minimum: a scoping form and signable proposal with payment milestones, design sign off before the build starts, builds posted with version numbers and release notes, store submission as a visible stage, milestone invoicing attached to the milestone, and support requests for post launch work. Taskip covers all six and sits in front of whatever tracker your engineers use.',
       },
       {
         q: 'How much does a client portal for app development agencies cost?',
-        a: '[From $12/mo, flat](/price-plan/), so adding another app client or another engineer does not raise it. The range across this category runs from around $12 to $200 a month, and the pricing unit matters more than the headline number. No-code portal builders are priced partly on client logins, which grows with your roster, and guest seats in your tracker are per user. Build sign-off, release status, quotes, milestone invoices, forms, e-signatures and support tickets run in one Taskip workspace, which is work that otherwise needs 8+ tools.',
+        a: '[From $12/mo, flat](/price-plan/), so adding another app client or another engineer does not raise it. The range across this category runs from around $12 to $200 a month, and the pricing unit matters more than the headline number. No code portal builders are priced partly on client logins, which grows with your roster, and guest seats in your tracker are per user. Build sign off, release status, quotes, milestone invoices, forms, eSignatures and support tickets run in one Taskip workspace, which is work that otherwise needs 8+ tools.',
       },
       {
         q: 'Will a product owner open the portal to test each build, or keep asking in chat which version to install?',
@@ -6496,7 +6496,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for app development agencies?',
-        a: 'There are free tiers, and a guest seat in your tracker plus TestFlight costs nothing extra, so on one app with one client contact you can get by. The usual limits are no white-labeling, no invoicing, no e-signature, and no record of which design or build was approved. That record is the piece that matters most the first time a client says the app does not do what they signed off on.',
+        a: 'There are free tiers, and a guest seat in your tracker plus TestFlight costs nothing extra, so on one app with one client contact you can get by. The usual limits are no white labeling, no invoicing, no eSignature, and no record of which design or build was approved. That record is the piece that matters most the first time a client says the app does not do what they signed off on.',
       },
     ],
     relatedFeatures: [
@@ -6587,9 +6587,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       billing: {
         invoices: [
-          { id: 'INV-601', name: 'DentalCo, milestone 2, design sign-off', amount: '$18,600', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
+          { id: 'INV-601', name: 'DentalCo, milestone 2, design sign off', amount: '$18,600', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
           { id: 'INV-602', name: 'FinancePro, milestone 3, beta release', amount: '$21,300', status: 'Paid', sBg: '#DCFCE7', sCol: '#166534' },
-          { id: 'INV-603', name: 'ShopWave, milestone 2, design sign-off', amount: '$14,100', status: 'Sent', sBg: '#FEF3C7', sCol: '#92400E' },
+          { id: 'INV-603', name: 'ShopWave, milestone 2, design sign off', amount: '$14,100', status: 'Sent', sBg: '#FEF3C7', sCol: '#92400E' },
         ],
         outstanding: '$14,100',
       },
@@ -6608,19 +6608,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       { href: '/integrations/xero/', label: 'Xero integration' },
     ],
     seoTitle: 'Client Portal for Accountants & Accounting Firms | Taskip',
-    metaDescription: 'A secure client portal for accountants: collect documents, e-sign engagement letters and bill recurring work, with invoices synced to QuickBooks or Xero.',
+    metaDescription: 'A secure client portal for accountants: collect documents, eSign engagement letters and bill recurring work, with invoices synced to QuickBooks or Xero.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-09-27',
     updatedAt: '2026-11-14',
     definition:
-      'A client portal for accounting firms is a branded workspace where each client uploads documents, signs engagement letters, follows the work, and pays. Taskip covers the advisory and recurring-services side of a firm: onboarding, document collection, engagement letters, and billing, with invoices syncing to QuickBooks or Xero. It is not tax practice management software and does not carry the knowledge-based authentication the IRS requires to e-sign a tax return, so firms doing tax work pair it with TaxDome, Canopy, or SmartVault for that part.',
+      'A client portal for accounting firms is a branded workspace where each client uploads documents, signs engagement letters, follows the work, and pays. Taskip covers the advisory and recurring services side of a firm: onboarding, document collection, engagement letters, and billing, with invoices syncing to QuickBooks or Xero. It is not tax practice management software and does not carry the knowledge based authentication the IRS requires to eSign a tax return, so firms doing tax work pair it with TaxDome, Canopy, or SmartVault for that part.',
     hero: {
       headline: 'Client Portal for Accountants and Accounting Firms',
-      sub: 'Best for the advisory and recurring-services side of a firm: onboarding, document collection, engagement letters and billing that syncs to QuickBooks or Xero, flat from $12/mo, working alongside your tax software.',
+      sub: 'Best for the advisory and recurring services side of a firm: onboarding, document collection, engagement letters and billing that syncs to QuickBooks or Xero, flat from $12/mo, working alongside your tax software.',
     },
     intro: {
       heading: 'What Accounting Firms Actually Need From a Client Portal',
-      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for accounting firms that want onboarding, document collection, engagement letters and recurring billing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Start with the part most vendors leave until the footnotes: if your firm e-signs tax returns, you need knowledge-based authentication, and Taskip does not have it. TaxDome, Canopy and SmartVault are built for that workflow and Taskip is not trying to replace them. Where it does fit is everything around the return: the advisory retainer, the monthly close, the document chase that starts every January, the [engagement letter](/features/e-signatures/), and the [invoice](/features/invoicing-software/) that syncs to [QuickBooks](/integrations/quickbooks/) or [Xero](/integrations/xero/). If your firm is mainly bookkeeping rather than tax, the [client portal for bookkeeping firms](/client-portal/professional-services/bookkeeping-firms/) page covers the monthly cycle in more detail.',
+      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for accounting firms that want onboarding, document collection, engagement letters and recurring billing in one tool, flat from $12/mo, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. Start with the part most vendors leave until the footnotes: if your firm eSigns tax returns, you need knowledge based authentication, and Taskip does not have it. TaxDome, Canopy and SmartVault are built for that workflow and Taskip is not trying to replace them. Where it does fit is everything around the return: the advisory retainer, the monthly close, the document chase that starts every January, the [engagement letter](/features/e-signatures/), and the [invoice](/features/invoicing-software/) that syncs to [QuickBooks](/integrations/quickbooks/) or [Xero](/integrations/xero/). If your firm is mainly bookkeeping rather than tax, the [client portal for bookkeeping firms](/client-portal/professional-services/bookkeeping-firms/) page covers the monthly cycle in more detail.',
     },
     pipeline: {
       heading: 'Built Around the Recurring Engagement, Not the Tax Return',
@@ -6638,9 +6638,9 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       text: 'Feature lists blur together, but a tax season exposes the differences quickly. These are the checks that actually decide whether it survives a tax season, whichever tool you end up choosing.',
       items: [
         {
-          title: 'Decide first whether you need KBA e-signature',
-          desc: 'If your firm e-signs tax returns, the IRS requires knowledge-based authentication on Form 8879, and a general-purpose portal will not have it. This one question rules most tools in or out before you look at anything else, so ask it first and ask it plainly.',
-          source: { label: 'IRS, Form 8879 e-file signature authorization', url: 'https://www.irs.gov/forms-pubs/about-form-8879' },
+          title: 'Decide first whether you need KBA eSignature',
+          desc: 'If your firm eSigns tax returns, the IRS requires knowledge based authentication on Form 8879, and a general purpose portal will not have it. This one question rules most tools in or out before you look at anything else, so ask it first and ask it plainly.',
+          source: { label: 'IRS, Form 8879 eFile signature authorization', url: 'https://www.irs.gov/forms-pubs/about-form-8879' },
         },
         {
           title: 'Document collection that chases for you',
@@ -6664,12 +6664,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'Your least technical client is the one holding up the engagement. Look for magic-link or single-click access rather than forcing them to create and remember an account.',
+          desc: 'Your least technical client is the one holding up the engagement. Look for magic link or single click access rather than forcing them to create and remember an account.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
           title: 'Pricing that does not punish seasonal staff',
-          desc: 'Per-seat pricing bites hardest in this profession, because January to April you need more people. Check what a temporary preparer costs before you commit, and compare that against a flat rate.',
+          desc: 'Per seat pricing bites hardest in this profession, because January to April you need more people. Check what a temporary preparer costs before you commit, and compare that against a flat rate.',
         },
       ],
     },
@@ -6685,26 +6685,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'It is the default and it is also the weak point. Financial documents as email attachments, no record of what was requested, and a January spent chasing statements by hand. It does not fail loudly, it just costs you a week a year.',
         },
         {
-          title: 'A document-collection specialist',
+          title: 'A document collection specialist',
           bestFor: 'Firms whose single biggest pain is the recurring document chase rather than the portal itself.',
           cost: 'Tiered, and usually the cheapest dedicated tool on this list.',
           tradeoff:
-            'Content Snare is genuinely good at exactly one thing: structured intake with automated follow-ups, so you stop writing reminder emails. It is not a portal, has no billing, and does not sign engagement letters.',
+            'Content Snare is genuinely good at exactly one thing: structured intake with automated follow ups, so you stop writing reminder emails. It is not a portal, has no billing, and does not sign engagement letters.',
         },
         {
           title: 'A full tax practice management suite',
           bestFor: 'Firms where tax return preparation is the core of the business and the portal is one module of it.',
           cost: 'TaxDome is priced per active client, from 150 clients, with 20 seats included and billing annually.',
           tradeoff:
-            'These are the right tools for tax work, with KBA e-signature and integrations into Lacerte, ProSeries and the rest. Pricing starts at 150 active clients, so a small advisory practice pays for a suite sized for a larger tax firm, and Canopy and SmartVault price per user instead.',
+            'These are the right tools for tax work, with KBA eSignature and integrations into Lacerte, ProSeries and the rest. Pricing starts at 150 active clients, so a small advisory practice pays for a suite sized for a larger tax firm, and Canopy and SmartVault price per user instead.',
           source: { label: 'TaxDome pricing', url: 'https://taxdome.com/pricing/' },
         },
         {
-          title: 'A general-purpose client portal',
-          bestFor: 'The advisory, CFO-services, and recurring-engagement side of a firm, where the deliverable is not a signed tax return.',
+          title: 'A general purpose client portal',
+          bestFor: 'The advisory, CFO services, and recurring engagement side of a firm, where the deliverable is not a signed tax return.',
           cost: 'Roughly $12 to $200 a month depending on the tool and whether it charges per seat or a flat rate.',
           tradeoff:
-            'You get onboarding, engagement letters, document requests, client comms and billing at a fraction of per-seat pricing, and no KBA e-signature. Firms that do both usually run this alongside their tax software rather than instead of it.',
+            'You get onboarding, engagement letters, document requests, client comms and billing at a fraction of per seat pricing, and no KBA eSignature. Firms that do both usually run this alongside their tax software rather than instead of it.',
         },
         {
           title: 'A document management platform',
@@ -6714,26 +6714,26 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'SmartVault and similar tools are strong on folder templates and tax software integration. They are built around documents rather than around the engagement, so CRM, proposals and recurring billing usually live elsewhere.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger firms with IT resource and requirements no off-the-shelf tool covers.',
+          title: 'A custom built portal',
+          bestFor: 'Larger firms with IT resource and requirements no off the shelf tool covers.',
           cost: 'A custom build means building secure document collection, engagement letters, client login and recurring billing yourself, then keeping it secure. A client would be waiting months to upload a first bank statement through it, and the bill lands well above a monthly subscription.',
           tradeoff:
             'You now own a product that handles client financial data, which means you own its security patching forever. Very few firms of any size should choose this.',
         },
       ],
       verdict:
-        'Rough rule: if you e-sign tax returns, a suite with KBA is not optional, so start there and treat everything else as an add-on. If your growth is in advisory, bookkeeping and recurring engagements, a general-purpose portal covers onboarding, documents, engagement letters and billing at a fraction of per-seat pricing. Plenty of firms run one of each, and that is a reasonable answer rather than a failure to choose.',
+        'Rough rule: if you eSign tax returns, a suite with KBA is not optional, so start there and treat everything else as an addon. If your growth is in advisory, bookkeeping and recurring engagements, a general purpose portal covers onboarding, documents, engagement letters and billing at a fraction of per seat pricing. Plenty of firms run one of each, and that is a reasonable answer rather than a failure to choose.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
-      text: 'Taskip is not tax practice management software and cannot e-sign a tax return, and pretending otherwise would waste your time and possibly your compliance. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'KBA e-signature for tax returns'],
+      text: 'Taskip is not tax practice management software and cannot eSign a tax return, and pretending otherwise would waste your time and possibly your compliance. Here is where each option genuinely fits.',
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'KBA eSignature for tax returns'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'The advisory and recurring-services side of a firm: onboarding, documents, engagement letters and billing, flat from $12/mo',
+            'The advisory and recurring services side of a firm: onboarding, documents, engagement letters and billing, flat from $12/mo',
             'Flat, from $12/mo, not per seat',
             'Yes, custom domain',
             'Yes, syncs to QuickBooks and Xero',
@@ -6744,7 +6744,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'TaxDome',
           source: { label: 'taxdome.com/pricing', url: 'https://taxdome.com/pricing' },
           checked: 'November 2026',
-          cells: ['Firms where tax preparation is the core of the business', 'Per active client, from 150 clients at $0.83 per client a month ($1,500 billed annually), 20 seats included', 'White-labeled client app in Custom pricing only', 'Yes, proposals and payments', 'Yes, with IRS transcripts and tax software integrations'],
+          cells: ['Firms where tax preparation is the core of the business', 'Per active client, from 150 clients at $0.83 per client a month ($1,500 billed annually), 20 seats included', 'White labeled client app in Custom pricing only', 'Yes, proposals and payments', 'Yes, with IRS transcripts and tax software integrations'],
         },
         {
           tool: 'SmartVault',
@@ -6762,17 +6762,17 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Content Snare',
           source: { label: 'contentsnare.com/pricing', url: 'https://contentsnare.com/pricing/' },
           checked: 'November 2026',
-          cells: ['Structured document collection with automated chasing, nothing else', 'Active-request tiers, from $42 a month billed monthly ($35 annual)', 'Not listed', 'Not listed', 'No, it is an intake tool'],
+          cells: ['Structured document collection with automated chasing, nothing else', 'Active request tiers, from $42 a month billed monthly ($35 annual)', 'Not listed', 'Not listed', 'No, it is an intake tool'],
         },
         {
           tool: 'Client Hub',
           source: { label: 'clienthub.app/pricing', url: 'https://www.clienthub.app/pricing' },
           checked: 'November 2026',
-          cells: ['Real-time client collaboration with a mobile-first experience', 'Per user: Solopreneur $49 (single user), Practice Manager $59 and Plus $79 per firm user per month, billed annually. Unlimited clients on every plan', 'Not listed', 'Not listed', 'eSignature listed, KBA not listed'],
+          cells: ['Real time client collaboration with a mobile first experience', 'Per user: Solopreneur $49 (single user), Practice Manager $59 and Plus $79 per firm user per month, billed annually. Unlimited clients on every plan', 'Not listed', 'Not listed', 'eSignature listed, KBA not listed'],
         },
       ],
       note:
-        PRICES_NOTE + ' The column that matters most here is the last one: if you e-sign tax returns, it decides your shortlist before any other feature does.',
+        PRICES_NOTE + ' The column that matters most here is the last one: if you eSign tax returns, it decides your shortlist before any other feature does.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Accounting Firms',
@@ -6788,7 +6788,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'It was bought for tax season and ignored the rest of the year',
-          fix: 'A portal the client opens once a year is one they have to be reintroduced to every January. Give it a year-round reason to exist: the recurring invoice, the monthly report, the advisory thread.',
+          fix: 'A portal the client opens once a year is one they have to be reintroduced to every January. Give it a year round reason to exist: the recurring invoice, the monthly report, the advisory thread.',
         },
         {
           problem: 'It duplicates the tax software',
@@ -6805,12 +6805,12 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           desc: 'Data is encrypted in transit and at rest, so a statement sitting in the portal is protected while it is uploaded and while it is stored, which is the main thing an email attachment is not.',
         },
         {
-          label: 'Role-based permission controls',
+          label: 'Role based permission controls',
           desc: 'Granular permissions decide exactly what each client and team member can see, so one client can never see another client\'s documents, and a seasonal preparer sees only the engagements they are working on.',
         },
         {
-          label: 'Two-factor authentication, SSO and IP whitelisting',
-          desc: 'Two-factor authentication is available on every plan. IP whitelisting and SSO are available on Agency Pro only.',
+          label: 'Two factor authentication, SSO and IP whitelisting',
+          desc: 'Two factor authentication is available on every plan. IP whitelisting and SSO are available on Agency Pro only.',
         },
         {
           label: 'GDPR compliance with EU data hosting',
@@ -6831,7 +6831,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Custom pipeline stages from enquiry to active client',
           'Engagement letters sent and signed from the same workspace',
           'Scope and fees agreed in writing before work starts',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
@@ -6850,8 +6850,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         bullets: [
           'One thread per client engagement, not per email chain',
           'Preparers and reviewers can talk through a client file without that chat appearing on the client\'s thread',
-          'Ad-hoc questions come in as support tickets rather than new threads',
-          'A year-round reason for the client to log in, not just a tax-season tool',
+          'Ad hoc questions come in as support tickets rather than new threads',
+          'A year round reason for the client to log in, not just a tax season tool',
         ],
       },
       {
@@ -6861,13 +6861,13 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Recurring monthly or quarterly invoices for advisory retainers',
           'Invoices and contacts sync to QuickBooks Online or Xero',
           'Automated reminders so fees never sit unanswered',
-          'Recurring fees and one-off advisory invoices can be paid by card or PayPal from the portal',
+          'Recurring fees and one off advisory invoices can be paid by card or PayPal from the portal',
         ],
       },
     ],
     mockupKeys: ['pipeline', 'projects', 'discussion', 'billing'],
     approval: {
-      heading: 'How Client Sign-Off Works in Taskip',
+      heading: 'How Client Sign Off Works in Taskip',
       text: 'Most disputes with an accounting client are about what the engagement covered, not about the numbers. Taskip keeps that record.',
       steps: [
         { title: 'Scope', desc: 'Services, fees, and terms go out as a signable engagement letter from the portal the client will use all year.' },
@@ -6877,14 +6877,14 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Bill', desc: 'The recurring invoice goes out on schedule and syncs through to QuickBooks or Xero.' },
       ],
       boundary:
-        'To be clear about what this is, because in this profession the limit matters more than the feature list: Taskip holds the engagement letter, the document requests, the client thread, the deliverable record, and the recurring invoice. It does not carry knowledge-based authentication, so it cannot be used to e-sign Form 8879 or a tax return. It does not integrate with Lacerte, Drake, UltraTax, or ProConnect, and it is not tax preparation or tax resolution software. Firms that prepare returns keep that workflow in TaxDome, Canopy, or SmartVault and use Taskip for the advisory engagements, the document collection, and the billing around them.',
+        'To be clear about what this is, because in this profession the limit matters more than the feature list: Taskip holds the engagement letter, the document requests, the client thread, the deliverable record, and the recurring invoice. It does not carry knowledge based authentication, so it cannot be used to eSign Form 8879 or a tax return. It does not integrate with Lacerte, Drake, UltraTax, or ProConnect, and it is not tax preparation or tax resolution software. Firms that prepare returns keep that workflow in TaxDome, Canopy, or SmartVault and use Taskip for the advisory engagements, the document collection, and the billing around them.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from everything an accounting client sees (included on Growing Agency and Agency Pro, a paid add-on on Freelancer and Startup Team)',
+          'Taskip branding removed from everything an accounting client sees (included on Growing Agency and Agency Pro, a paid addon on Freelancer and Startup Team)',
           'A client opening the portal in March sees your firm\'s name, not a software vendor\'s',
         ],
       },
@@ -6900,15 +6900,15 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Engagement Letters and Proposals',
         bullets: [
           'Send an advisory proposal and convert it to the first invoice once the client accepts',
-          'E-signature engagement letters with scope and fees stated',
-          'Out-of-scope work becomes a new quote with its own record',
+          'eSignature engagement letters with scope and fees stated',
+          'Out of scope work becomes a new quote with its own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Firm',
         bullets: [
-          'Role-based permissions for partners, preparers, and seasonal staff',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for partners, preparers, and seasonal staff',
+          'Internal discussion separate from client facing threads',
           'Time tracking per client when you bill hourly rather than on a retainer',
         ],
       },
@@ -6916,7 +6916,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most firms replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most firms replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per seat' },
     ],
     testimonials: [
@@ -6941,22 +6941,22 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         heading: 'Tax professionals: what Taskip does and does not do',
         intro: 'Taskip suits the advisory and recurring side of a practice. It is not tax software, and the difference matters.',
         items: [
-          { title: 'What Taskip does well', text: 'Collect documents from clients, send engagement letters for e-signature, track the work in projects, and bill monthly or recurring services. Invoices sync to QuickBooks Online and Xero.' },
-          { title: 'What it does not do', text: 'Taskip has no knowledge-based authentication, so it cannot e-sign IRS Form 8879 tax return authorizations. It also has no tax organizers and no integration with tax preparation software.' },
-          { title: 'When to choose a tax tool', text: 'If your firm files returns and needs 8879 e-file signatures or tax organizers, a tax-specific platform is the better fit for that work. Many firms run one for returns and Taskip for advisory and bookkeeping clients.' },
+          { title: 'What Taskip does well', text: 'Collect documents from clients, send engagement letters for eSignature, track the work in projects, and bill monthly or recurring services. Invoices sync to QuickBooks Online and Xero.' },
+          { title: 'What it does not do', text: 'Taskip has no knowledge based authentication, so it cannot eSign IRS Form 8879 tax return authorizations. It also has no tax organizers and no integration with tax preparation software.' },
+          { title: 'When to choose a tax tool', text: 'If your firm files returns and needs 8879 eFile signatures or tax organizers, a tax specific platform is the better fit for that work. Many firms run one for returns and Taskip for advisory and bookkeeping clients.' },
           { title: 'Bookkeeping clients', text: 'Monthly bookkeeping needs recurring requests and recurring invoices more than tax features. See the [client portal for bookkeeping firms](/client-portal/professional-services/bookkeeping-firms/) page for that workflow.' },
         ],
       },
     ],
     faqs: [
-      { q: 'Does Taskip support two-factor authentication?', a: 'Yes. Two-factor authentication (2FA) is available on every Taskip plan, so a stolen password alone cannot open your firm\'s workspace. Agency Pro adds IP whitelisting and SSO for firms with stricter access rules.' },
+      { q: 'Does Taskip support two factor authentication?', a: 'Yes. Two factor authentication (2FA) is available on every Taskip plan, so a stolen password alone cannot open your firm\'s workspace. Agency Pro adds IP whitelisting and SSO for firms with stricter access rules.' },
       {
         q: 'What is a client portal for an accounting firm?',
-        a: 'A client portal for accounting firms is a branded workspace where each client uploads documents, signs engagement letters, follows the work, and pays. For the firm, it replaces email attachments, a shared drive, and a separate invoicing tool. In this profession the important distinction is whether the portal is part of a tax practice suite or a general-purpose tool used alongside one, because that decides whether it can e-sign returns.',
+        a: 'A client portal for accounting firms is a branded workspace where each client uploads documents, signs engagement letters, follows the work, and pays. For the firm, it replaces email attachments, a shared drive, and a separate invoicing tool. In this profession the important distinction is whether the portal is part of a tax practice suite or a general purpose tool used alongside one, because that decides whether it can eSign returns.',
       },
       {
-        q: 'Can Taskip e-sign tax returns or Form 8879?',
-        a: 'No. The IRS requires knowledge-based authentication for e-signing Form 8879, and Taskip does not have KBA. This is a hard limit, not a roadmap item to work around. Firms that e-sign returns use TaxDome, Canopy, SmartVault, or a comparable suite for that, and Taskip for engagement letters, advisory work, document collection, and billing.',
+        q: 'Can Taskip eSign tax returns or Form 8879?',
+        a: 'No. The IRS requires knowledge based authentication for eSigning Form 8879, and Taskip does not have KBA. This is a hard limit, not a roadmap item to work around. Firms that eSign returns use TaxDome, Canopy, SmartVault, or a comparable suite for that, and Taskip for engagement letters, advisory work, document collection, and billing.',
       },
       {
         q: 'Does Taskip integrate with Lacerte, Drake, UltraTax, or ProConnect?',
@@ -6964,7 +6964,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'So what is Taskip actually for in an accounting firm?',
-        a: 'The recurring relationship rather than the return. Onboarding and engagement letters, the document chase, a year-round client thread, advisory and CFO-services delivery, and recurring invoicing that syncs to your ledger. Firms whose growth is in advisory and bookkeeping get the most from it, and firms whose core is tax preparation should treat it as a companion to their suite, not a replacement.',
+        a: 'The recurring relationship rather than the return. Onboarding and engagement letters, the document chase, a year round client thread, advisory and CFO services delivery, and recurring invoicing that syncs to your ledger. Firms whose growth is in advisory and bookkeeping get the most from it, and firms whose core is tax preparation should treat it as a companion to their suite, not a replacement.',
       },
       {
         q: 'How do I stop clients emailing documents instead of uploading them?',
@@ -6972,19 +6972,19 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is Taskip secure enough for financial documents?',
-        a: 'Client data is encrypted in transit and at rest, permissions are role-based so one client can never see another\'s documents, documents carry a full activity history, and Taskip is GDPR compliant with EU data hosting available. What we will not do is imply certifications we have not named: if your clients or your insurer require something specific such as SOC 2, ask us and every other vendor on your shortlist to confirm it in writing.',
+        a: 'Client data is encrypted in transit and at rest, permissions are role based so one client can never see another\'s documents, documents carry a full activity history, and Taskip is GDPR compliant with EU data hosting available. What we will not do is imply certifications we have not named: if your clients or your insurer require something specific such as SOC 2, ask us and every other vendor on your shortlist to confirm it in writing.',
       },
       {
         q: 'Can my accounting clients use the portal on our firm\'s own domain?',
-        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on on Freelancer and Startup Team. A client chasing a missing statement in January should land on a page that carries your firm\'s name from the first click.',
+        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid addon on Freelancer and Startup Team. A client chasing a missing statement in January should land on a page that carries your firm\'s name from the first click.',
       },
       {
         q: 'How does pricing compare to a practice management suite?',
-        a: 'Differently enough that it changes the maths for seasonal firms. [Taskip is flat from $12/mo](/price-plan/) and is not billed per seat. TaxDome, by comparison, is priced per active client from 150 clients with 20 seats included, while Canopy and SmartVault price per user. Per-user pricing bites hardest in a profession that staffs up between January and April, so work out what temporary preparers cost on any suite before comparing headline numbers.',
+        a: 'Differently enough that it changes the maths for seasonal firms. [Taskip is flat from $12/mo](/price-plan/) and is not billed per seat. TaxDome, by comparison, is priced per active client from 150 clients with 20 seats included, while Canopy and SmartVault price per user. Per user pricing bites hardest in a profession that staffs up between January and April, so work out what temporary preparers cost on any suite before comparing headline numbers.',
       },
       {
         q: 'What should an accounting firm client portal include?',
-        a: 'Six things, at minimum: signable engagement letters, document requests that chase the client for you, secure exchange rather than email attachments, a year-round client thread, recurring invoicing that syncs to your ledger, and permissions that separate seasonal staff from full access. Taskip covers all six. Tax return e-signature is a seventh requirement for some firms and a reason to add a suite alongside.',
+        a: 'Six things, at minimum: signable engagement letters, document requests that chase the client for you, secure exchange rather than email attachments, a year round client thread, recurring invoicing that syncs to your ledger, and permissions that separate seasonal staff from full access. Taskip covers all six. Tax return eSignature is a seventh requirement for some firms and a reason to add a suite alongside.',
       },
       {
         q: 'Will my accounting clients log in outside tax season?',
@@ -6999,8 +6999,8 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         a: 'Yes. Taskip has iOS and Android apps, and the portal also works in a mobile browser, so a client can photograph a receipt or upload a statement without a laptop.',
       },
       {
-        q: 'Can I send engagement letters for e-signature?',
-        a: 'Yes. Send an engagement letter or proposal from the workspace and the client signs it electronically. This is a standard e-signature and not the knowledge-based authentication that IRS Form 8879 requires.',
+        q: 'Can I send engagement letters for eSignature?',
+        a: 'Yes. Send an engagement letter or proposal from the workspace and the client signs it electronically. This is a standard eSignature and not the knowledge based authentication that IRS Form 8879 requires.',
       },
       {
         q: 'Can I bill monthly bookkeeping with recurring invoices?',
@@ -7008,7 +7008,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'Is there a free client portal for accounting firms?',
-        a: 'There are free tiers, and email plus a shared drive costs nothing, so a very small practice can get by. The usual limits are no white-labeling, no engagement letters, no recurring billing, and no record of what was requested or when. The security question is the sharper one though: financial documents moving as email attachments is the most common weak point in a small firm, and it is the one a portal actually fixes.',
+        a: 'There are free tiers, and email plus a shared drive costs nothing, so a very small practice can get by. The usual limits are no white labeling, no engagement letters, no recurring billing, and no record of what was requested or when. The security question is the sharper one though: financial documents moving as email attachments is the most common weak point in a small firm, and it is the one a portal actually fixes.',
       },
     ],
     relatedFeatures: [
@@ -7114,38 +7114,38 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     industry: 'Bookkeeping Firms',
     seoTitle: 'Client Portal for Bookkeeping Firms | Taskip',
     metaDescription:
-      'A client portal for bookkeeping firms. Run the month-end question list, chase documents once, and bill the monthly retainer, with invoices syncing to QuickBooks or Xero.',
+      'A client portal for bookkeeping firms. Run the month end question list, chase documents once, and bill the monthly retainer, with invoices syncing to QuickBooks or Xero.',
     author: { name: 'Sharifur Rahman', role: 'Founder of Taskip' },
     publishedAt: '2026-09-27',
     updatedAt: '2026-10-19',
     definition:
-      'A client portal for bookkeeping firms is a branded workspace where each client answers the month-end questions, uploads the statements and receipts you are missing, follows the close, and pays the monthly fee. It sits alongside QuickBooks or Xero, which stay the system of record for the books themselves. Taskip runs the relationship and the monthly cycle around the ledger, in one workspace instead of a spreadsheet of open questions, a chain of reminder emails, and a separate invoicing tool.',
+      'A client portal for bookkeeping firms is a branded workspace where each client answers the month end questions, uploads the statements and receipts you are missing, follows the close, and pays the monthly fee. It sits alongside QuickBooks or Xero, which stay the system of record for the books themselves. Taskip runs the relationship and the monthly cycle around the ledger, in one workspace instead of a spreadsheet of open questions, a chain of reminder emails, and a separate invoicing tool.',
     hero: {
       headline: 'Client Portal for Bookkeeping Firms',
-      sub: 'Best for bookkeeping firms that want the month-end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo, not per user, working alongside QuickBooks or Xero.',
+      sub: 'Best for bookkeeping firms that want the month end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo, not per user, working alongside QuickBooks or Xero.',
     },
     intro: {
       heading: 'What Bookkeeping Firms Actually Need From a Client Portal',
-      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for bookkeeping firms that want the month-end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo, not per user, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. The work that actually holds up a close is not the bookkeeping. It is the fourteen transactions you cannot categorise, the receipt nobody sent, and the client who answers six of your nine questions and goes quiet. Taskip puts that list somewhere the client can see it, chases it without you writing the email, and carries the [monthly invoice](/features/invoicing-software/) that syncs through to [QuickBooks](/integrations/quickbooks/) or [Xero](/integrations/xero/). Clients get in with a single magic link and no password to create or remember. If your firm also prepares tax returns, the [client portal for accounting firms](/client-portal/professional-services/accounting-firms/) page covers where that boundary sits, because tax return e-signature needs something Taskip does not have.',
+      text: 'Taskip, [secure client portal software](/features/client-portal/), is best for bookkeeping firms that want the month end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo, not per user, the same setup behind 2,100+ workspaces created by agencies and freelancers in 40+ countries. The work that actually holds up a close is not the bookkeeping. It is the fourteen transactions you cannot categorise, the receipt nobody sent, and the client who answers six of your nine questions and goes quiet. Taskip puts that list somewhere the client can see it, chases it without you writing the email, and carries the [monthly invoice](/features/invoicing-software/) that syncs through to [QuickBooks](/integrations/quickbooks/) or [Xero](/integrations/xero/). Clients get in with a single magic link and no password to create or remember. If your firm also prepares tax returns, the [client portal for accounting firms](/client-portal/professional-services/accounting-firms/) page covers where that boundary sits, because tax return eSignature needs something Taskip does not have.',
     },
     pipeline: {
-      heading: 'Built Around the Monthly Close, Not a One-Off Project',
+      heading: 'Built Around the Monthly Close, Not a One Off Project',
       text: 'Five stages that repeat every month, one workspace, and a client who can see exactly what is waiting on them.',
       stages: [
         { name: 'Onboarding', desc: 'Intake forms collect ledger access, bank and card details, the chart of accounts, and who signs off, once, at the start rather than in month three.' },
         { name: 'Documents In', desc: 'Statements, receipts, and payroll reports are requested as visible items that tick off as they arrive, instead of a list buried in an email.' },
         { name: 'Questions Out', desc: 'The transactions you cannot categorise go to the client as a list they can work through, with each answer landing against the transaction it belongs to.' },
         { name: 'Close and Review', desc: 'The close runs in QuickBooks or Xero while the client follows progress in the portal, without a status email from you.' },
-        { name: 'Report and Bill', desc: 'The month-end pack is shared and the recurring invoice goes out on schedule, syncing through to your ledger.' },
+        { name: 'Report and Bill', desc: 'The month end pack is shared and the recurring invoice goes out on schedule, syncing through to your ledger.' },
       ],
     },
     buyerChecklist: {
       heading: 'What to Look For in a Client Portal for Bookkeeping Firms',
-      text: 'Feature lists look the same, but a month-end close shows which tool is actually usable. These are the checks that actually decide whether it survives a month-end close, whichever tool you end up choosing.',
+      text: 'Feature lists look the same, but a month end close shows which tool is actually usable. These are the checks that actually decide whether it survives a month end close, whichever tool you end up choosing.',
       items: [
         {
           title: 'Somewhere for the question list to live',
-          desc: 'Every close generates a list of transactions only the client can explain. If that list lives in an email, you will re-send it twice and still be missing three answers. It needs to be a list they can see, work through, and leave half-finished without losing their place.',
+          desc: 'Every close generates a list of transactions only the client can explain. If that list lives in an email, you will resend it twice and still be missing three answers. It needs to be a list they can see, work through, and leave half finished without losing their place.',
         },
         {
           title: 'Document requests that chase for you',
@@ -7161,7 +7161,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Access without another password',
-          desc: 'Bookkeeping clients are small business owners with no spare attention. A password reset is enough friction to stop an answer arriving that week. Magic-link or single-click access is worth more here than almost any other feature.',
+          desc: 'Bookkeeping clients are small business owners with no spare attention. A password reset is enough friction to stop an answer arriving that week. Magic link or single click access is worth more here than almost any other feature.',
           source: { label: 'Baymard Institute, password requirements research', url: 'https://baymard.com/blog/password-requirements-and-password-reset' },
         },
         {
@@ -7174,7 +7174,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           title: 'Pricing that does not scale with your team',
-          desc: 'Bookkeeping runs on leverage: more clients per staff member, often with contractors. Per-user pricing works directly against that model, so compare a flat rate against your likely headcount in two years, not today.',
+          desc: 'Bookkeeping runs on leverage: more clients per staff member, often with contractors. Per user pricing works directly against that model, so compare a flat rate against your likely headcount in two years, not today.',
         },
       ],
     },
@@ -7190,18 +7190,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             'It is the default, and it works until roughly the point you have more clients than you can hold in your head. Bank statements travel as email attachments, the question list exists in a spreadsheet, and every close starts by working out what you are still waiting for.',
         },
         {
-          title: 'A document-collection specialist',
+          title: 'A document collection specialist',
           bestFor: 'Firms whose single biggest pain is the recurring document chase rather than the client relationship.',
           cost: 'Tiered, and usually the cheapest dedicated tool on this list.',
           tradeoff:
-            'Content Snare does structured intake with automated follow-ups genuinely well, and it is the tool most often named for exactly this job. It is not a portal, has no billing, and does not hold the client relationship between requests.',
+            'Content Snare does structured intake with automated follow ups genuinely well, and it is the tool most often named for exactly this job. It is not a portal, has no billing, and does not hold the client relationship between requests.',
         },
         {
-          title: 'A bookkeeping-native practice platform',
+          title: 'A bookkeeping native practice platform',
           bestFor: 'Firms who want the question list wired directly into the ledger rather than maintained alongside it.',
           cost: 'Client Hub is $49 for a single user, then $59 per firm user per month billed annually. Financial Cents is $19 solo and $49 per user for teams, billed annually.',
           tradeoff:
-            'Client Hub built its portal around clients clearing uncategorised transactions, and Financial Cents is built around recurring bookkeeping work and month-end close, with a QuickBooks Online integration. If a direct sync from the ledger into the question list is what you want, these are the tools that do it, and a general-purpose portal will not match them on that one thing.',
+            'Client Hub built its portal around clients clearing uncategorised transactions, and Financial Cents is built around recurring bookkeeping work and month end close, with a QuickBooks Online integration. If a direct sync from the ledger into the question list is what you want, these are the tools that do it, and a general purpose portal will not match them on that one thing.',
         },
         {
           title: 'A full tax practice management suite',
@@ -7212,33 +7212,33 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           source: { label: 'TaxDome pricing', url: 'https://taxdome.com/pricing/' },
         },
         {
-          title: 'A general-purpose client portal',
-          bestFor: 'Firms who want onboarding, the monthly question list, client comms and recurring billing in one flat-priced tool alongside the ledger.',
+          title: 'A general purpose client portal',
+          bestFor: 'Firms who want onboarding, the monthly question list, client comms and recurring billing in one flat priced tool alongside the ledger.',
           cost: 'Roughly $12 to $200 a month depending on the tool and whether it charges per user or a flat rate.',
           tradeoff:
-            'You maintain the question list yourself rather than having it pulled from the ledger automatically. In exchange you get CRM, proposals, e-signature and recurring billing in the same place, usually at a fraction of per-seat pricing.',
+            'You maintain the question list yourself rather than having it pulled from the ledger automatically. In exchange you get CRM, proposals, eSignature and recurring billing in the same place, usually at a fraction of per seat pricing.',
         },
         {
-          title: 'A custom-built portal',
-          bestFor: 'Larger firms with IT resource and requirements no off-the-shelf tool covers.',
-          cost: 'A custom build means building month-end question lists, document requests, client login and recurring billing yourself. A client would wait months to answer a first month-end question through it, and the bill lands well above a monthly subscription.',
+          title: 'A custom built portal',
+          bestFor: 'Larger firms with IT resource and requirements no off the shelf tool covers.',
+          cost: 'A custom build means building month end question lists, document requests, client login and recurring billing yourself. A client would wait months to answer a first month end question through it, and the bill lands well above a monthly subscription.',
           tradeoff:
             'You now own software that handles client financial data, and its security patching, forever. Very few bookkeeping firms should choose this.',
         },
       ],
       verdict:
-        'Rough rule: if what you want is the uncategorised-transaction list pulled straight out of the ledger, buy the tool built for that and stop reading. If the pain is broader, onboarding, chasing, client comms, proposals and getting paid every month, a flat-priced general portal covers all of it alongside QuickBooks or Xero, and costs less than a per-user suite once you have contractors on the team.',
+        'Rough rule: if what you want is the uncategorised transaction list pulled straight out of the ledger, buy the tool built for that and stop reading. If the pain is broader, onboarding, chasing, client comms, proposals and getting paid every month, a flat priced general portal covers all of it alongside QuickBooks or Xero, and costs less than a per user suite once you have contractors on the team.',
     },
     comparison: {
       heading: 'How the Main Options Compare',
       text: 'Taskip does not categorise transactions, reconcile accounts, or pull bank feeds, and pretending otherwise wastes your time. Here is where each option genuinely fits.',
-      columns: ['Best for', 'Pricing model', 'White-label', 'Invoicing built in', 'Pulls uncategorised transactions from the ledger'],
+      columns: ['Best for', 'Pricing model', 'White label', 'Invoicing built in', 'Pulls uncategorised transactions from the ledger'],
       rows: [
         {
           tool: 'Taskip',
           highlight: true,
           cells: [
-            'Bookkeeping firms wanting the month-end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo',
+            'Bookkeeping firms wanting the month end question list, document chasing, client comms and recurring billing in one tool, flat from $12/mo',
             'Flat, from $12/mo, not per user',
             'Yes, custom domain',
             'Yes, syncs to QuickBooks and Xero',
@@ -7255,7 +7255,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           tool: 'Financial Cents',
           source: { label: 'financial-cents.com/pricing', url: 'https://financial-cents.com/pricing/' },
           checked: 'November 2026',
-          cells: ['Recurring bookkeeping work and month-end close management', 'Per user: Solo $19, Team $49 and Scale $69 per month, billed annually, 12-month agreement', 'Branded client portal listed', 'Yes, invoicing and billing', 'QuickBooks Online integration listed, workflow-led'],
+          cells: ['Recurring bookkeeping work and month end close management', 'Per user: Solo $19, Team $49 and Scale $69 per month, billed annually, 12 month agreement', 'Branded client portal listed', 'Yes, invoicing and billing', 'QuickBooks Online integration listed, workflow led'],
         },
         {
           tool: 'Content Snare',
@@ -7271,7 +7271,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
       ],
       note:
-        PRICES_NOTE + ' The last column is the honest dividing line: if a direct ledger sync into the question list is your main requirement, a bookkeeping-native tool will beat a general-purpose portal on it, and this table is not trying to argue otherwise.',
+        PRICES_NOTE + ' The last column is the honest dividing line: if a direct ledger sync into the question list is your main requirement, a bookkeeping native tool will beat a general purpose portal on it, and this table is not trying to argue otherwise.',
     },
     pitfalls: {
       heading: 'Why Client Portals Fail at Bookkeeping Firms',
@@ -7291,7 +7291,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         },
         {
           problem: 'The portal only appears at month end',
-          fix: 'Give it a continuous reason to exist: the recurring invoice, the shared month-end pack, the open question list that never fully empties. Bookkeeping has a monthly rhythm that tax work does not, and it is the single biggest adoption advantage in this profession.',
+          fix: 'Give it a continuous reason to exist: the recurring invoice, the shared month end pack, the open question list that never fully empties. Bookkeeping has a monthly rhythm that tax work does not, and it is the single biggest adoption advantage in this profession.',
         },
       ],
     },
@@ -7301,10 +7301,10 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       items: [
         {
           label: 'Encryption in transit and at rest',
-          desc: 'Client data is encrypted end-to-end, so a bank statement sitting in the portal is protected the same way it is while being uploaded, which is the main thing an email attachment is not.',
+          desc: 'Client data is encrypted end to end, so a bank statement sitting in the portal is protected the same way it is while being uploaded, which is the main thing an email attachment is not.',
         },
         {
-          label: 'Role-based permission controls',
+          label: 'Role based permission controls',
           desc: 'Granular permissions decide exactly what each client and team member can see, so a contractor bookkeeper can be scoped to the clients they work on and nothing else.',
         },
         {
@@ -7326,17 +7326,17 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
           'Custom pipeline stages from enquiry to active monthly client',
           'Proposals and engagement letters signed from the same workspace',
           'Fixed monthly packages clients can review and accept without a call',
-          'Automated follow-up tasks and reminders',
+          'Automated follow up tasks and reminders',
         ],
       },
       {
-        title: 'The Month-End Question List, Somewhere They Can See It',
+        title: 'The Month End Question List, Somewhere They Can See It',
         desc: 'The part of the close that actually takes two weeks, turned into a list the client can work through.',
         bullets: [
           'Open questions listed item by item, not buried in an email',
           'Each answer lands against the item it belongs to',
           'Outstanding items stay visible with automated reminders',
-          'Half-finished is fine, the client picks up where they left off',
+          'Half finished is fine, the client picks up where they left off',
         ],
       },
       {
@@ -7353,7 +7353,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         title: 'Recurring Billing That Syncs to Your Ledger',
         desc: 'You sell clean books. Your own billing should not create reconciliation work.',
         bullets: [
-          'Recurring monthly invoices for fixed-fee bookkeeping',
+          'Recurring monthly invoices for fixed fee bookkeeping',
           'Invoices and contacts sync to QuickBooks Online or Xero',
           'Automated reminders so fees never sit unanswered',
           'Recurring bookkeeping fees can be paid by card or PayPal from the portal',
@@ -7369,18 +7369,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         { title: 'Request', desc: 'Statements, receipts and reports are requested as tracked items that tick off as they arrive.' },
         { title: 'Ask', desc: 'Transactions you cannot categorise go over as a list the client works through, with each answer attached to its item.' },
         { title: 'Close', desc: 'The close runs in QuickBooks or Xero while the client follows progress in the portal.' },
-        { title: 'Bill', desc: 'The month-end pack is shared and the recurring invoice goes out, syncing through to your ledger.' },
+        { title: 'Bill', desc: 'The month end pack is shared and the recurring invoice goes out, syncing through to your ledger.' },
       ],
       boundary:
-        'To be clear about what this is: Taskip holds the engagement, the document requests, the question list, the client thread, and the recurring invoice. It is not bookkeeping software. It does not categorise transactions, reconcile accounts, or connect to bank feeds, and it does not pull uncategorised transactions out of QuickBooks or Xero the way a bookkeeping-native portal such as Client Hub does, so the question list is one you create rather than one that syncs. The ledger stays the system of record. Taskip is where the client answers, uploads, and pays.',
+        'To be clear about what this is: Taskip holds the engagement, the document requests, the question list, the client thread, and the recurring invoice. It is not bookkeeping software. It does not categorise transactions, reconcile accounts, or connect to bank feeds, and it does not pull uncategorised transactions out of QuickBooks or Xero the way a bookkeeping native portal such as Client Hub does, so the question list is one you create rather than one that syncs. The ledger stays the system of record. Taskip is where the client answers, uploads, and pays.',
     },
     extraFeatures: [
       {
-        title: 'White-Label the Whole Experience',
+        title: 'White Label the Whole Experience',
         bullets: [
           'Your logo, your colors, your custom domain',
-          'Taskip branding removed from everything a bookkeeping client sees (included on Growing Agency and Agency Pro, a paid add-on on Freelancer and Startup Team)',
-          'A client answering the month-end list is on your firm\'s own domain, not a vendor\'s',
+          'Taskip branding removed from everything a bookkeeping client sees (included on Growing Agency and Agency Pro, a paid addon on Freelancer and Startup Team)',
+          'A client answering the month end list is on your firm\'s own domain, not a vendor\'s',
         ],
       },
       {
@@ -7392,18 +7392,18 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
         ],
       },
       {
-        title: 'Fixed-Fee Packages Clients Can Buy',
+        title: 'Fixed Fee Packages Clients Can Buy',
         bullets: [
           'Publish monthly bookkeeping packages with clear scope',
           'Clients review and accept without a discovery call',
-          'Out-of-scope work becomes a new quote with its own record',
+          'Out of scope work becomes a new quote with its own record',
         ],
       },
       {
         title: 'One Workspace for the Whole Firm',
         bullets: [
-          'Role-based permissions for staff and contractor bookkeepers',
-          'Internal discussion separate from client-facing threads',
+          'Role based permissions for staff and contractor bookkeepers',
+          'Internal discussion separate from client facing threads',
           'Time tracking per client to check your fixed fees still work',
         ],
       },
@@ -7411,7 +7411,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     stats: [
       { value: '2,100+', label: 'workspaces created by agencies and freelancers in 40+ countries' },
       { value: SITE_STATS.g2Rating, label: `from ${SITE_STATS.g2ReviewsCount} reviews on G2` },
-      { value: '8+', label: 'tools most firms replace with one flat-fee workspace' },
+      { value: '8+', label: 'tools most firms replace with one flat fee workspace' },
       { value: '$12/mo', label: 'flat starting price, not billed per user' },
     ],
     testimonials: [
@@ -7433,7 +7433,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
     faqs: [
       {
         q: 'What is a client portal for a bookkeeping firm?',
-        a: 'A client portal for bookkeeping firms is a branded workspace where each client answers the month-end questions, uploads the statements and receipts you are missing, follows the close, and pays the monthly fee. For the firm, it replaces the spreadsheet of open questions, the chain of reminder emails, and a separate invoicing tool. QuickBooks or Xero stays the system of record for the books themselves.',
+        a: 'A client portal for bookkeeping firms is a branded workspace where each client answers the month end questions, uploads the statements and receipts you are missing, follows the close, and pays the monthly fee. For the firm, it replaces the spreadsheet of open questions, the chain of reminder emails, and a separate invoicing tool. QuickBooks or Xero stays the system of record for the books themselves.',
       },
       {
         q: 'Does Taskip pull uncategorised transactions from QuickBooks or Xero?',
@@ -7445,35 +7445,35 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       {
         q: 'How does the invoice sync to QuickBooks or Xero work?',
-        a: 'Invoices and client contacts sync both ways rather than exporting as a file. [QuickBooks Online](/integrations/quickbooks/) also supports a reviewable one-time import to bring across what you already have, and [Xero](/integrations/xero/) syncs invoices and contacts in real time. The point is that billing your own clients should not create the reconciliation work you sell as a service.',
+        a: 'Invoices and client contacts sync both ways rather than exporting as a file. [QuickBooks Online](/integrations/quickbooks/) also supports a reviewable one time import to bring across what you already have, and [Xero](/integrations/xero/) syncs invoices and contacts in real time. The point is that billing your own clients should not create the reconciliation work you sell as a service.',
       },
       {
-        q: 'Can Taskip e-sign tax returns?',
-        a: 'No. Tax return e-signature needs knowledge-based authentication under IRS rules and Taskip does not have it. For pure bookkeeping this never comes up, which is why this page exists separately. If your firm also prepares returns, the [client portal for accounting firms](/client-portal/professional-services/accounting-firms/) page sets out exactly where that boundary sits.',
+        q: 'Can Taskip eSign tax returns?',
+        a: 'No. Tax return eSignature needs knowledge based authentication under IRS rules and Taskip does not have it. For pure bookkeeping this never comes up, which is why this page exists separately. If your firm also prepares returns, the [client portal for accounting firms](/client-portal/professional-services/accounting-firms/) page sets out exactly where that boundary sits.',
       },
       {
-        q: 'How do I get clients to answer the month-end questions faster?',
-        a: 'Change the format before you change the wording. Nine questions in one email reliably gets four answers, because the client opens it, answers what is easy, and intends to come back. Nine separate items, each answerable in ten seconds, with visible progress and reminders that go out on their schedule rather than yours, gets you nine. Magic-link access matters here too, since a password reset is enough friction to lose a week.',
+        q: 'How do I get clients to answer the month end questions faster?',
+        a: 'Change the format before you change the wording. Nine questions in one email reliably gets four answers, because the client opens it, answers what is easy, and intends to come back. Nine separate items, each answerable in ten seconds, with visible progress and reminders that go out on their schedule rather than yours, gets you nine. Magic link access matters here too, since a password reset is enough friction to lose a week.',
       },
       {
         q: 'Can bookkeeping clients open the portal on our firm\'s own domain?',
-        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid add-on on Freelancer and Startup Team. A business owner who gets a month-end question list should see your firm\'s name on the page, not a software vendor\'s.',
+        a: 'Yes. A custom domain, your logo and your colors come with any paid plan, and full white label is included on Growing Agency ($59/month) and Agency Pro, with a paid addon on Freelancer and Startup Team. A business owner who gets a month end question list should see your firm\'s name on the page, not a software vendor\'s.',
       },
       {
         q: 'How does pricing compare to bookkeeping practice platforms?',
-        a: '[Taskip is flat from $12/mo](/price-plan/) and is not billed per user, which matters in a profession built on leverage. Most bookkeeping-native platforms are priced per user, and TaxDome is priced per active client from 150 clients. If you work with contractor bookkeepers, run the numbers on your likely headcount in two years rather than today, because that is where per-user pricing actually bites.',
+        a: '[Taskip is flat from $12/mo](/price-plan/) and is not billed per user, which matters in a profession built on leverage. Most bookkeeping native platforms are priced per user, and TaxDome is priced per active client from 150 clients. If you work with contractor bookkeepers, run the numbers on your likely headcount in two years rather than today, because that is where per user pricing actually bites.',
       },
       {
         q: 'What should a bookkeeping firm client portal include?',
-        a: 'Six things, at minimum: onboarding forms that collect ledger access once, document requests that chase on their own, a month-end question list the client can work through item by item, a client thread that stays in one place, recurring invoicing that syncs to your ledger, and permissions that scope contractors to their own clients. Taskip covers all six.',
+        a: 'Six things, at minimum: onboarding forms that collect ledger access once, document requests that chase on their own, a month end question list the client can work through item by item, a client thread that stays in one place, recurring invoicing that syncs to your ledger, and permissions that scope contractors to their own clients. Taskip covers all six.',
       },
       {
-        q: 'Will clients answer the month-end question list inside the portal?',
+        q: 'Will clients answer the month end question list inside the portal?',
         a: 'Bookkeeping has the best odds of any profession here, and firms often waste the advantage. You have a monthly rhythm, so the client has a reason to return twelve times a year rather than once. Portals still fail for four reasons: the question list arrives as a wall of text, answers are still accepted by email, the portal duplicates the ledger, and it only appears at month end. Fix those and the monthly cycle does the rest.',
       },
       {
         q: 'Is there a free client portal for bookkeeping firms?',
-        a: 'There are free tiers, and QuickBooks plus email costs nothing extra, so a very small practice gets by. The limits show up as you grow: no white-labeling, no recurring billing, no record of what was asked or answered, and bank statements travelling as email attachments. That last one is the most common weak point in a small firm and the one a portal genuinely fixes.',
+        a: 'There are free tiers, and QuickBooks plus email costs nothing extra, so a very small practice gets by. The limits show up as you grow: no white labeling, no recurring billing, no record of what was asked or answered, and bank statements travelling as email attachments. That last one is the most common weak point in a small firm and the one a portal genuinely fixes.',
       },
     ],
     relatedFeatures: [
@@ -7503,7 +7503,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             cards: [
               { temp: 'Hot', tBg: '#FEE2E2', tCol: '#991B1B', name: 'Monthly close, DentalCo', initial: 'D', person: 'David Kim', amount: '$850/mo', highlight: true },
               { temp: 'Hot', tBg: '#FEE2E2', tCol: '#991B1B', name: 'Books + payroll, SaaSly', initial: 'A', person: 'Anna Reyes', amount: '$750/mo' },
-              { temp: 'Warm', tBg: '#FEF3C7', tCol: '#92400E', name: 'Catch-up + monthly, HomeGoods', initial: 'T', person: 'Tara West', amount: '$500/mo' },
+              { temp: 'Warm', tBg: '#FEF3C7', tCol: '#92400E', name: 'Catch up + monthly, HomeGoods', initial: 'T', person: 'Tara West', amount: '$500/mo' },
             ],
           },
           {
@@ -7544,7 +7544,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
             border: '#BFDBFE',
           },
           {
-            name: 'Month-End Pack Sent',
+            name: 'Month End Pack Sent',
             dot: '#8B5CF6',
             tasks: ['September pack', 'August pack'],
             done: true,
@@ -7555,7 +7555,7 @@ export const CLIENT_PORTAL_NICHES: ClientPortalNiche[] = [
       },
       discussion: {
         activeChannel: 'Monthly close, DentalCo',
-        channels: ['Monthly close, DentalCo', 'Books + payroll, SaaSly', 'Catch-up + monthly, HomeGoods'],
+        channels: ['Monthly close, DentalCo', 'Books + payroll, SaaSly', 'Catch up + monthly, HomeGoods'],
         messages: [
           { initial: 'D', bg: '#3B82F6', name: 'David Kim', time: 'Today 9:40 am', content: 'Answered 11 of the 14. The $340 one was a supplier deposit, receipt is uploaded.' },
           { initial: 'Y', bg: '#1DB894', name: 'You', time: '9:48 am', content: 'Got it, categorised. Three left and they are all the same vendor, so one answer clears them.', reactions: { emoji: '✅', count: 1 } },

@@ -166,7 +166,7 @@ export default function InvoiceScreen() {
               </div>
             ))}
             <div className="rounded-[6px] border px-[10px] py-[8px] leading-[1.55]" style={{ borderColor: T.line, background: T.bg, color: T.text }}>
-              Hi Olivia, here is the invoice for milestone 2 of the e-commerce build. You can pay online by card or PayPal. Thank you!
+              Hi Olivia, here is the invoice for milestone 2 of the ecommerce build. You can pay online by card or PayPal. Thank you!
             </div>
             <p className="flex items-center gap-[6px] text-[12px]" style={{ color: T.muted }}>
               <span className="flex size-[14px] items-center justify-center rounded-[3px]" style={{ background: T.blueHi }}>

@@ -109,11 +109,11 @@ const CONTRACTS = [
   'Contract: Website Development Agreement',
   'Contract: Software Development Services Agreement',
   'Contract: API Integration Contract',
-  'Contract: E-Commerce Development Agreement',
+  'Contract: Ecommerce Development Agreement',
   'Contract: SaaS Platform Development Contract',
   'Contract: CRM/ERP System Development Agreement',
 ];
-const SOWS = ['Create New', 'SOW: Design and Development One', 'SOW: Mobile App Development One', 'SOW: Digital Marketing Campaign', 'SOW: Brand Identity & Graphic Design', 'SOW: Software Maintenance & Support', 'SOW: E-commerce Website Development', 'SOW: Content Writing & Blog Strategy', 'SOW: SEO Audit & Optimization'];
+const SOWS = ['Create New', 'SOW: Design and Development One', 'SOW: Mobile App Development One', 'SOW: Digital Marketing Campaign', 'SOW: Brand Identity & Graphic Design', 'SOW: Software Maintenance & Support', 'SOW: Ecommerce Website Development', 'SOW: Content Writing & Blog Strategy', 'SOW: SEO Audit & Optimization'];
 export const PICKED = CONTRACTS[0];
 
 export type Create = { step: 1 | 2 | 3; kind?: boolean; sign?: boolean; who?: boolean; tab: 'Upload PDF' | 'Use Template'; busy?: boolean; q: string; typing?: boolean; pick?: boolean; name: string };
@@ -313,7 +313,7 @@ export function Contract({ title, sel, typing, plain }: { title: string; sel?: b
       <div className={`mt-[22px] mb-2 text-[24px] ${h}`} style={heavy}>
         2. Project Scope
       </div>
-      <p className="mb-[3px]">The Developer shall design, develop, and deploy a fully functional mobile application for the Client. The application shall be compatible with both iOS and Android platforms and will include both front-end and back-end components as required.</p>
+      <p className="mb-[3px]">The Developer shall design, develop, and deploy a fully functional mobile application for the Client. The application shall be compatible with both iOS and Android platforms and will include both front end and back end components as required.</p>
       <p className="mb-[3px]">The scope includes initial planning, wireframing, UI/UX design, backend development, API integration, testing, and deployment to app stores. Maintenance, support, or future upgrades are not included unless explicitly agreed upon in a separate agreement.</p>
       {['Platform Compatibility: iOS and Android (latest 2 major versions)', 'Core Features: User authentication, push notifications, dashboard, settings', 'Admin Panel: Basic control panel for managing users and content'].map((t) => (
         <p key={t} className="mb-[2px]">
@@ -629,7 +629,7 @@ export function SignaturePad({ p }: { p: Pad }) {
           Signature
         </At>
         <At x={25} y={60} className="text-[14px] leading-5" style={muted}>
-          Secure and legally binding e-signatures.
+          Secure and legally binding eSignatures.
         </At>
         <At x={25} y={139} w={447} h={2} style={{ background: K.line }} />
         {(
@@ -677,7 +677,7 @@ export function SignaturePad({ p }: { p: Pad }) {
           )}
         </At>
         <At x={25} y={169 + h} w={447} className="text-[14px] leading-5" style={muted}>
-          To learn more about Taskip e-sign uses information. Please See our <span style={{ color: P }}>Privacy Policy</span>
+          To learn more about Taskip eSign uses information. Please See our <span style={{ color: P }}>Privacy Policy</span>
         </At>
         <FootBtn x={25} y={233 + h} w={80.5}>
           Cancel

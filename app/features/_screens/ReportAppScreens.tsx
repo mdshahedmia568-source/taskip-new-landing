@@ -830,10 +830,10 @@ export const Health = ({ tip = null }: { tip?: string | null }) => (
       />
     </At>
     <Title x={RIGHT} y={174.5}>
-      On-Time Delivery Rate
+      On Time Delivery Rate
     </Title>
     <At x={RIGHT} y={214.5} w={HALF} className="flex flex-col gap-3">
-      <Rate l="On-Time Delivery" v={91} c={GREEN} />
+      <Rate l="On Time Delivery" v={91} c={GREEN} />
       <Rate l="Completion Rate" v={38} c={INDIGO} />
     </At>
     <Title y={430.5}>By Status</Title>

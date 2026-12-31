@@ -783,7 +783,7 @@ function Insights() {
               { l: 'Profit', v: usd(PROFIT), c: GREEN, hint: `${pct(PROFIT / total('rev'))} margin` },
               { l: 'Billable ratio', v: '86%' },
               { l: 'Avg. bill rate', v: usd(Math.round(total('rev') / total('hours'))) },
-              { l: 'On-time delivery', v: '92%' },
+              { l: 'On time delivery', v: '92%' },
             ]}
           />
           <Panel
@@ -888,7 +888,7 @@ function Insights() {
           >
             {[
               ['Tasks completed', '27'],
-              ['On-time delivery', '92%'],
+              ['On time delivery', '92%'],
               ['Avg. cycle time', '3.4 days'],
               ['Overdue share of open tasks', '7.7%'],
             ].map(([l, v]) => (

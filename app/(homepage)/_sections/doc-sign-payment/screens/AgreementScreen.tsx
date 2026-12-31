@@ -69,7 +69,7 @@ export default function AgreementScreen() {
   return (
     <div ref={ref}>
       <ScaleFrame w={W} h={H}>
-        <AppShell w={W} h={H} active="docs" crumbs={['Documents', 'SOW: E-commerce Build']}>
+        <AppShell w={W} h={H} active="docs" crumbs={['Documents', 'SOW: Ecommerce Build']}>
           <DocumentPage s={s} />
         </AppShell>
         <Toast on={toast === 'sent'} style={{ right: 28, bottom: 28 }}>

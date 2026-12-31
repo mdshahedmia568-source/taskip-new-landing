@@ -33,7 +33,7 @@ export type ProjectRow = { id: string; name: string; client: string; contact: Fa
 export const PROJECTS: ProjectRow[] = [
   { id: 'web', name: 'Website redesign', client: 'Northwind Studio', contact: F.M, pri: 'High', progress: 92, status: 'Review', health: 'On track', team: [F.R, F.E] },
   { id: 'app', name: 'Mobile app MVP', client: 'Orbit Systems', contact: F.K, pri: 'High', progress: 64, status: 'Working', health: 'On track', team: [F.P, F.E] },
-  { id: 'shop', name: 'E-commerce build', client: 'Meadowlane Wellness', contact: F.O, pri: 'Medium', progress: 48, status: 'Working', health: 'At risk', team: [F.E, F.R] },
+  { id: 'shop', name: 'Ecommerce build', client: 'Meadowlane Wellness', contact: F.O, pri: 'Medium', progress: 48, status: 'Working', health: 'At risk', team: [F.E, F.R] },
   { id: 'land', name: 'Landing page sprint', client: 'Brightpath', contact: F.B, pri: 'Medium', progress: 86, status: 'Review', health: 'On track', team: [F.R] },
   { id: 'brand', name: 'Brand refresh', client: 'Juniper Works', contact: F.T, pri: 'Medium', progress: 100, status: 'Completed', health: 'On track', team: [F.R, F.P] },
   { id: 'seo', name: 'SEO retainer · December', client: 'Fieldstone', contact: F.I, pri: 'Low', progress: 35, status: 'Working', health: 'On track', team: [F.P] },

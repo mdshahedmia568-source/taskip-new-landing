@@ -9,11 +9,11 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: 'ESIGN Act Compliant (US)',
-    desc: 'Meets the US Electronic Signatures in Global and National Commerce Act, giving e-signatures the same legal weight as ink.',
+    desc: 'Meets the US Electronic Signatures in Global and National Commerce Act, giving eSignatures the same legal weight as ink.',
   },
   {
     icon: Lock,
-    title: 'Tamper-Evident Sealing',
+    title: 'Tamper Evident Sealing',
     desc: 'Every completed document is sealed with a SHA-256 cryptographic hash. Any edit after signing invalidates the seal.',
   },
   {
@@ -38,7 +38,7 @@ export default function EidasComplianceSection() {
             Every Signature Is eIDAS &amp; ESIGN Certified
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-gray-500">
-            Taskip Documents meets the EU&rsquo;s eIDAS Regulation and the US ESIGN Act for legally binding electronic signatures, so contracts signed with agencies and clients anywhere hold up in court, no notary or wet-ink signature required.
+            Taskip Documents meets the EU&rsquo;s eIDAS Regulation and the US ESIGN Act for legally binding electronic signatures, so contracts signed with agencies and clients anywhere hold up in court, no notary or wet ink signature required.
           </p>
         </div>
 

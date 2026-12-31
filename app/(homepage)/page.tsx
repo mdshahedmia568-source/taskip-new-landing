@@ -23,7 +23,7 @@ const APP_SCHEMA = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, iOS, Android',
   description:
-    'AI-first client portal software for agencies: manage clients, projects, invoicing, and support with a built-in AI agent and MCP server.',
+    'AI first client portal software for agencies: manage clients, projects, invoicing, and support with a built in AI agent and MCP server.',
   url: 'https://taskip.net/',
   offers: {
     '@type': 'Offer',

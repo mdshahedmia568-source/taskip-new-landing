@@ -411,7 +411,7 @@ const Summary = ({ st }: { st: 'open' | 'busy' | 'done' }) => (
   <div className="flex flex-col gap-3">
     <span data-t="sum" className="flex h-9 items-center justify-center gap-2 rounded-lg text-[14px] font-medium" style={st === 'busy' ? { ...muted, background: K.soft } : { background: VIOLET, color: '#fff' }}>
       {st === 'busy' ? <Spinner size={15} /> : <Sparkles size={16} />}
-      {st === 'busy' ? 'Summarizing…' : st === 'done' ? 'Re-summarize' : 'Generate Summary'}
+      {st === 'busy' ? 'Summarizing…' : st === 'done' ? 'Resummarize' : 'Generate Summary'}
     </span>
     {st === 'busy' && (
       <div className="rounded-lg border p-3 text-[14px] leading-5" style={{ ...VIOLET_CARD, ...muted }}>

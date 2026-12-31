@@ -64,12 +64,12 @@ export const FEATURES: Feature[] = [
       },
     ],
     seoTitle: 'Sales Pipeline Software for Agencies & Freelancers | Taskip',
-    metaDescription: 'Track every deal from lead to won in a visual pipeline built for service businesses: proposals, AI deal summaries and one-click quote to invoice.',
-    definition: 'Taskip Deals is a visual deal-tracking system built for agencies and freelancers. It replaces scattered spreadsheets and inboxes with drag-and-drop Kanban stages, deal timelines, AI-generated descriptions, and team-wide visibility into every opportunity, from first contact to closed won.',
+    metaDescription: 'Track every deal from lead to won in a visual pipeline built for service businesses: proposals, AI deal summaries and one click quote to invoice.',
+    definition: 'Taskip Deals is a visual deal tracking system built for agencies and freelancers. It replaces scattered spreadsheets and inboxes with drag and drop Kanban stages, deal timelines, AI generated descriptions, and team wide visibility into every opportunity, from first contact to closed won.',
     authorityLink: { label: 'Learn about the sales process on Wikipedia', url: 'https://en.wikipedia.org/wiki/Sales_process' },
     hero: {
       headline: 'Close More Deals with a Visual Sales Pipeline',
-      sub: 'Track every opportunity from first contact to closed deal with drag-and-drop stages, automated follow-ups, and AI-powered deal summaries.',
+      sub: 'Track every opportunity from first contact to closed deal with drag and drop stages, automated follow ups, and AI powered deal summaries.',
     },
     intro: {
       heading: 'Never Let a Deal Slip Through the Cracks Again',
@@ -82,15 +82,15 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Tracking deals', without: 'Deal info scattered across spreadsheets and email threads', with: 'Visual Kanban deals board with every deal in one place' },
-      { aspect: 'Follow-ups', without: 'Manual reminders, easy to forget a lead', with: 'AI-generated summaries and an activity timeline keep every deal on track' },
-      { aspect: 'Reporting', without: 'No visibility into total deal value', with: 'Real-time deal value and stage totals at a glance' },
+      { aspect: 'Follow ups', without: 'Manual reminders, easy to forget a lead', with: 'AI generated summaries and an activity timeline keep every deal on track' },
+      { aspect: 'Reporting', without: 'No visibility into total deal value', with: 'Real time deal value and stage totals at a glance' },
     ],
     featureSections: [
       {
         title: 'Create Deals That Match Your Exact Sales Process',
-        desc: 'Build from scratch or use prebuilt templates. Define your own stages, such as Qualification, Proposal, Negotiation, and Closed Won, whatever fits your workflow. Most agencies run two: one deals board for new-business deals, another for active-client upsells and renewals.',
+        desc: 'Build from scratch or use prebuilt templates. Define your own stages, such as Qualification, Proposal, Negotiation, and Closed Won, whatever fits your workflow. Most agencies run two: one deals board for new business deals, another for active client upsells and renewals.',
         bullets: [
-          'Start from scratch or use ready-made templates',
+          'Start from scratch or use ready made templates',
           'Custom open and closed stages to match your process',
           'Manage multiple deal boards for different workflows and teams',
           'Drag and reorder stages anytime',
@@ -100,7 +100,7 @@ export const FEATURES: Feature[] = [
         title: 'See Every Deal at a Glance with Kanban & List Views',
         desc: 'Drag deals on a visual Kanban board or manage them in a detailed list. Hot, warm, and cold badges help you prioritize at a glance.',
         bullets: [
-          'Drag-and-drop Kanban board for visual tracking',
+          'Drag and drop Kanban board for visual tracking',
           'Detailed list view with sorting and filtering',
           'Instant lead priority with temperature badges',
           'Track deal value across every stage in real time',
@@ -112,7 +112,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Company & contact linking',
           'Deal amount & currency tracking',
-          'AI-powered deal descriptions',
+          'AI powered deal descriptions',
           'Custom fields for your workflow',
         ],
       },
@@ -122,7 +122,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Complete activity timeline',
           'Schedule meetings & calls from the deal',
-          'AI-generated deal summaries',
+          'AI generated deal summaries',
           'Filter timeline by activity type',
         ],
       },
@@ -168,7 +168,7 @@ export const FEATURES: Feature[] = [
     stats: [
       { value: '3x', label: 'faster deal closing with a visual deals board' },
       { value: '100%', label: 'deal visibility across the whole team' },
-      { value: '60%', label: 'more deals closed with timely follow-ups' },
+      { value: '60%', label: 'more deals closed with timely follow ups' },
       { value: '100%', label: 'team alignment on who owns what deal' },
     ],
     extraFeatures: [
@@ -187,14 +187,14 @@ export const FEATURES: Feature[] = [
           'Schedule meetings and calls directly from deals',
           'Assign multiple team members to a deal',
           'Upload files or connect Google Drive',
-          'Rich-text notes with attachments',
+          'Rich text notes with attachments',
         ],
       },
     ],
     faqs: [
-      { q: 'What is the Deals feature?', a: 'Deals is a visual deal-tracking system that helps you manage opportunities from first contact to closed won. You can create custom stages, track deal values, assign team members, and manage all activities in one place.' },
+      { q: 'What is the Deals feature?', a: 'Deals is a visual deal tracking system that helps you manage opportunities from first contact to closed won. You can create custom stages, track deal values, assign team members, and manage all activities in one place.' },
       { q: 'Can I create multiple deal boards for different workflows?', a: 'Yes. You can create unlimited deal boards for different sales processes, project types, or teams. Each deal board can have its own custom stages and settings.' },
-      { q: 'What AI features are included in Deals?', a: 'Taskip’s AI helps you write deal descriptions, generate task lists from deal context, and provides smart summaries of deal activity, saving hours of manual work while keeping your deals well-documented.' },
+      { q: 'What AI features are included in Deals?', a: 'Taskip’s AI helps you write deal descriptions, generate task lists from deal context, and provides smart summaries of deal activity, saving hours of manual work while keeping your deals well documented.' },
       { q: 'How does team collaboration work on deals?', a: 'You can assign multiple team members to any deal, track who did what in the timeline, share notes and files, and coordinate activities. Everyone stays aligned with complete visibility into deal progress.' },
       { q: 'Can I attach files from Google Drive to a deal?', a: 'Yes. You can upload files directly, connect your Google Drive to attach files, or add external links. All files are organized per deal for easy access.' },
     ],
@@ -206,12 +206,12 @@ export const FEATURES: Feature[] = [
     category: 'Sales & CRM',
     related: ['quotation-software', 'sales-pipeline', 'e-signatures', 'reporting-analytics', 'project-budget-approval'],
     seoTitle: 'Invoicing Software for Agencies: 6 Payment Gateways | Taskip',
-    metaDescription: 'Invoicing software for agencies & freelancers: get paid via Stripe, PayPal & 4 more gateways, recurring or partial billing. 7 templates, multi-currency.',
-    definition: 'Taskip Invoices is a professional invoicing tool that helps agencies and freelancers create, send, and track invoices. It includes custom branding, multiple templates, automatic tax and discount calculations, online payments, and real-time payment status, all inside the same workspace as your clients, projects, and deals.',
+    metaDescription: 'Invoicing software for agencies & freelancers: get paid via Stripe, PayPal & 4 more gateways, recurring or partial billing. 7 templates, multicurrency.',
+    definition: 'Taskip Invoices is a professional invoicing tool that helps agencies and freelancers create, send, and track invoices. It includes custom branding, multiple templates, automatic tax and discount calculations, online payments, and real time payment status, all inside the same workspace as your clients, projects, and deals.',
     authorityLink: { label: 'Learn about invoices on Wikipedia', url: 'https://en.wikipedia.org/wiki/Invoice' },
     hero: {
       headline: 'Get Paid Faster with Professional Invoicing Software',
-      sub: 'Create branded invoices with customizable templates, online payments, recurring billing, and real-time payment tracking.',
+      sub: 'Create branded invoices with customizable templates, online payments, recurring billing, and real time payment tracking.',
     },
     intro: {
       heading: 'Send Invoices, Get Paid, Grow Your Business',
@@ -226,12 +226,12 @@ export const FEATURES: Feature[] = [
     comparisonRows: [
       { aspect: 'Creating invoices', without: 'Formatting in Word or Excel, different every time', with: 'Branded templates with automatic tax and discount calculations' },
       { aspect: 'Getting paid', without: 'Manual bank transfers and payment chasing', with: 'Card and bank transfer payments online, one click' },
-      { aspect: 'Status tracking', without: 'No idea what\'s paid, pending, or overdue', with: 'Real-time payment status dashboard' },
+      { aspect: 'Status tracking', without: 'No idea what\'s paid, pending, or overdue', with: 'Real time payment status dashboard' },
     ],
     featureSections: [
       {
         title: 'Publish & Send Invoices in One Click',
-        desc: 'Every invoice gets its own secure public link. Share the URL or email it to your client in one click, no PDF attachments, no back-and-forth.',
+        desc: 'Every invoice gets its own secure public link. Share the URL or email it to your client in one click, no PDF attachments, no back and forth.',
         bullets: [
           'Each invoice publishes to a secure public URL',
           'Send to the client with a single click',
@@ -256,27 +256,27 @@ export const FEATURES: Feature[] = [
           'Accept partial payments and deposits',
           'Split a large invoice into instalments',
           'Set up recurring invoices for retainers',
-          'Auto-bill on a weekly, monthly, or custom cycle',
+          'Auto bill on a weekly, monthly, or custom cycle',
         ],
       },
       {
         title: 'Get Paid Through Any Gateway',
-        desc: 'Connect the payment gateway your clients already use, not the one processor a single-gateway tool locks you into. Taskip supports six major providers plus a manual option, so you can collect payments anywhere, any way.',
+        desc: 'Connect the payment gateway your clients already use, not the one processor a single gateway tool locks you into. Taskip supports six major providers plus a manual option, so you can collect payments anywhere, any way.',
         bullets: [
           'Every client picks their own gateway, most invoicing tools force one processor on everyone',
           'PayPal, Stripe, Razorpay, Mollie, Paytm & FastSpring',
           'Manual payment: add your own instructions and verify offline payments yourself',
-          'Online payments auto-marked as received on your dashboard',
-          'Secure, PCI-compliant processing with local & international coverage',
+          'Online payments auto marked as received on your dashboard',
+          'Secure, PCI compliant processing with local & international coverage',
         ],
       },
       {
         title: 'Choose From Multiple Invoice Templates',
-        desc: 'Pick from 7 professionally designed invoice templates. Set your theme color and currency to match your brand, switch anytime, no re-entering data.',
+        desc: 'Pick from 7 professionally designed invoice templates. Set your theme color and currency to match your brand, switch anytime, no reentering data.',
         bullets: [
           '7 professionally designed templates to choose from',
           'Set theme color and currency per invoice',
-          'Switch layouts without re-entering data',
+          'Switch layouts without reentering data',
           'Preview before you send',
         ],
       },
@@ -312,14 +312,14 @@ export const FEATURES: Feature[] = [
         title: 'Payments & Tracking',
         bullets: [
           'Accept card and bank transfer payments online',
-          'Real-time payment status, paid, pending, overdue',
-          'Multi-currency invoicing with automatic tax adjustment',
+          'Real time payment status, paid, pending, overdue',
+          'Multicurrency invoicing with automatic tax adjustment',
           'Download as PDF, print, or share via payment link',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Invoices?', a: 'Taskip Invoices is a professional invoicing tool that helps you create, send, and track invoices. It includes custom branding, templates, automatic calculations, online payments, and real-time payment tracking.' },
+      { q: 'What is Taskip Invoices?', a: 'Taskip Invoices is a professional invoicing tool that helps you create, send, and track invoices. It includes custom branding, templates, automatic calculations, online payments, and real time payment tracking.' },
       { q: 'Can I accept online payments?', a: 'Yes. Clients can pay your invoices online via credit card, debit card, or bank transfer. Payments are processed securely and automatically marked as received in your dashboard.' },
       { q: 'Can I customize invoices with my branding?', a: 'Yes. Upload your company logo, choose custom theme colors, add your digital signature, and pick from multiple templates. Every invoice looks professionally branded.' },
       { q: 'How do I send invoices to clients?', a: 'You can send invoices directly via email from Taskip, generate a shareable payment link, or download as PDF to send manually. You can also print invoices if needed.' },
@@ -328,7 +328,7 @@ export const FEATURES: Feature[] = [
       { q: 'Does it support multiple currencies?', a: 'Yes. Taskip supports multiple currencies, so you can invoice international clients in their preferred currency. Tax calculations adjust automatically based on your settings.' },
       { q: 'Which payment gateways does Taskip support?', a: 'Taskip supports six online payment gateways, PayPal, Stripe, Razorpay, Mollie, Paytm, and FastSpring, plus a manual payment option. With manual payment you add your own instructions (such as bank transfer details) and verify offline payments yourself once received.' },
       { q: 'Does Taskip support recurring and partial payments?', a: 'Yes. You can set invoices to recur automatically on a weekly, monthly, or custom cycle, ideal for retainers. You can also accept partial payments, letting clients pay a deposit or split a large invoice into instalments with the balance due later.' },
-      { q: 'How many invoice templates does Taskip offer?', a: 'Taskip includes seven professionally designed invoice templates. You can set a theme color and currency per invoice to match your brand, preview exactly what the client sees, and switch layouts anytime without re-entering any data.' },
+      { q: 'How many invoice templates does Taskip offer?', a: 'Taskip includes seven professionally designed invoice templates. You can set a theme color and currency per invoice to match your brand, preview exactly what the client sees, and switch layouts anytime without reentering any data.' },
       { q: 'Can I share an invoice with a public link?', a: 'Yes. Every invoice publishes to its own secure public URL. You can copy the link or send it to your client in one click, no PDF attachments needed. Clients open, review, and pay directly from the link without logging in.' },
     ],
   },
@@ -339,12 +339,12 @@ export const FEATURES: Feature[] = [
     category: 'Sales & CRM',
     related: ['sales-pipeline', 'whatsapp', 'email-management', 'workflow-automation'],
     seoTitle: 'Lead Management Software for Agencies & Freelancers | Taskip',
-    metaDescription: 'Capture, track & convert leads with Taskip’s CRM, featuring email, SMS & WhatsApp outreach, activity timeline, meeting scheduling, and one-click conversion.',
-    definition: 'Taskip Leads is a CRM built for agencies and freelancers to capture, track, and nurture prospects from first contact to signed client. Every lead gets a complete profile, contact info, activity timeline, files, and scheduled meetings, with one-click conversion to a client when they’re ready, no re-entering data.',
+    metaDescription: 'Capture, track & convert leads with Taskip’s CRM, featuring email, SMS & WhatsApp outreach, activity timeline, meeting scheduling, and one click conversion.',
+    definition: 'Taskip Leads is a CRM built for agencies and freelancers to capture, track, and nurture prospects from first contact to signed client. Every lead gets a complete profile, contact info, activity timeline, files, and scheduled meetings, with one click conversion to a client when they’re ready, no reentering data.',
     authorityLink: { label: 'Learn about lead generation on Wikipedia', url: 'https://en.wikipedia.org/wiki/Lead_generation' },
     hero: {
       headline: 'Lead Management That Turns Every Lead Into a Loyal Client',
-      sub: 'Capture, organize, and nurture leads with custom pipelines, activity tracking, and automated follow-ups from one CRM.',
+      sub: 'Capture, organize, and nurture leads with custom pipelines, activity tracking, and automated follow ups from one CRM.',
     },
     intro: {
       heading: 'From Lead to Client in 4 Simple Steps',
@@ -357,8 +357,8 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Capturing leads', without: 'Contact info scattered across emails and sticky notes', with: 'Every lead in one CRM profile with custom fields' },
-      { aspect: 'Follow-ups', without: 'Hot leads go cold, no reminders', with: 'Visual timeline with scheduled meetings and calls' },
-      { aspect: 'Converting', without: 'Re-entering all info when a lead becomes a client', with: 'One-click conversion, all history carries over' },
+      { aspect: 'Follow ups', without: 'Hot leads go cold, no reminders', with: 'Visual timeline with scheduled meetings and calls' },
+      { aspect: 'Converting', without: 'Reentering all info when a lead becomes a client', with: 'One click conversion, all history carries over' },
     ],
     featureSections: [
       {
@@ -386,7 +386,7 @@ export const FEATURES: Feature[] = [
         title: 'Schedule Meetings & Calls Right From the Lead',
         desc: 'Book calls and meetings, set reminders, invite participants, and assign priorities, all without leaving the lead profile.',
         bullets: [
-          'Built-in meeting scheduler',
+          'Built in meeting scheduler',
           'Call scheduling with reminders',
           'Invite team members & participants',
           'Priority levels for activities',
@@ -394,19 +394,19 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Convert Leads to Clients Instantly',
-        desc: 'When a lead is ready, convert them to a client with one click. All history, notes, and files transfer automatically, no re-entry needed.',
+        desc: 'When a lead is ready, convert them to a client with one click. All history, notes, and files transfer automatically, no reentry needed.',
         bullets: [
-          'One-click conversion',
+          'One click conversion',
           'All history transfers automatically',
           'Notes & files preserved',
-          'No data re-entry needed',
+          'No data reentry needed',
         ],
       },
     ],
     mockupKeys: ['leadCapture', 'leadTimeline', 'leadSchedule', 'leadConvert'],
     stats: [
       { value: '42%', label: 'higher conversion rate' },
-      { value: '60%', label: 'faster follow-up time' },
+      { value: '60%', label: 'faster follow up time' },
       { value: '0', label: 'leads lost to scattered spreadsheets' },
       { value: '12hrs', label: 'saved per week on lead admin' },
     ],
@@ -426,18 +426,18 @@ export const FEATURES: Feature[] = [
           'Book calls & meetings with reminders',
           'Invite team members & participants',
           'Upload files or connect Google Drive',
-          'One-click lead-to-client conversion',
+          'One click lead to client conversion',
         ],
       },
     ],
     faqs: [
       { q: 'What is Taskip Lead Management?', a: 'Taskip Lead Management is a CRM that helps you capture, track, nurture, and convert leads into clients, all in one intuitive dashboard.' },
       { q: 'Can I track all interactions with a lead?', a: 'Yes. Taskip logs calls, meetings, notes, and file uploads in a visual timeline for easy tracking and team collaboration.' },
-      { q: 'Can I schedule meetings and calls within Taskip?', a: 'Yes. Built-in scheduling lets you book calls and meetings, set reminders, invite participants, and assign priorities in one place.' },
+      { q: 'Can I schedule meetings and calls within Taskip?', a: 'Yes. Built in scheduling lets you book calls and meetings, set reminders, invite participants, and assign priorities in one place.' },
       { q: 'How do I manage files and documents for a lead?', a: 'Upload proposals, contracts, and other files directly to a lead. Connect Google Drive or add links, everything stays centralized and secure.' },
-      { q: 'How do I convert a lead into a client?', a: 'Qualified leads are converted into clients in one click. All history and notes transfer automatically with no re-entry needed.' },
+      { q: 'How do I convert a lead into a client?', a: 'Qualified leads are converted into clients in one click. All history and notes transfer automatically with no reentry needed.' },
       { q: 'Can I email, text, or WhatsApp a lead from Taskip?', a: 'Yes. You can reach leads over email, SMS, and WhatsApp directly from their profile, and every message is logged automatically to the lead’s activity timeline alongside calls and meetings, so your whole team sees the full conversation history in one place.' },
-      { q: 'Can I import my existing leads into Taskip?', a: 'Yes. Add leads manually or bulk-import them from a CSV or spreadsheet. Each lead gets a complete profile with contact details, company info, custom fields, and lead-source tracking, so nothing is lost when you move your pipeline into Taskip.' },
+      { q: 'Can I import my existing leads into Taskip?', a: 'Yes. Add leads manually or bulk import them from a CSV or spreadsheet. Each lead gets a complete profile with contact details, company info, custom fields, and lead source tracking, so nothing is lost when you move your pipeline into Taskip.' },
     ],
   },
   {
@@ -459,16 +459,16 @@ export const FEATURES: Feature[] = [
       },
     ],
     seoTitle: 'Quotation Software: Quote to Invoice in One Click | Taskip',
-    metaDescription: 'Quotation software for agencies & freelancers: send branded quotes, collect e-signatures, convert accepted quotes to invoices in one click. Multi-currency.',
-    definition: 'Taskip Quotations lets agencies and freelancers generate branded, professional quotes in minutes and convert accepted quotes into invoices with a single click. Templates, automatic tax and discount calculations, and a public shareable link replace unprofessional Word-doc quotes and manual re-entry into invoicing.',
+    metaDescription: 'Quotation software for agencies & freelancers: send branded quotes, collect eSignatures, convert accepted quotes to invoices in one click. Multicurrency.',
+    definition: 'Taskip Quotations lets agencies and freelancers generate branded, professional quotes in minutes and convert accepted quotes into invoices with a single click. Templates, automatic tax and discount calculations, and a public shareable link replace unprofessional Word doc quotes and manual reentry into invoicing.',
     authorityLink: { label: 'Learn about requests for quotation on Wikipedia', url: 'https://en.wikipedia.org/wiki/Request_for_quotation' },
     hero: {
       headline: 'Professional Quotation Software That Wins Clients',
-      sub: 'Create professional quotations with reusable templates, flexible pricing, and one-click conversion to invoices after approval.',
+      sub: 'Create professional quotations with reusable templates, flexible pricing, and one click conversion to invoices after approval.',
     },
     intro: {
       heading: 'Create Stunning Quotes, Close More Deals',
-      text: 'Close the deal, then make it official. Quotes that win over every client, one click to add a signature, and one click to convert to an invoice, no more ugly Word documents or manual re-creation.',
+      text: 'Close the deal, then make it official. Quotes that win over every client, one click to add a signature, and one click to convert to an invoice, no more ugly Word documents or manual rebuilding.',
     },
     contextualLinks: [
       { term: 'deal', slug: 'sales-pipeline' },
@@ -479,12 +479,12 @@ export const FEATURES: Feature[] = [
     comparisonRows: [
       { aspect: 'Creating quotes', without: 'Ugly Word documents, hours of formatting', with: '9+ branded templates with automatic calculations' },
       { aspect: 'Sending', without: 'Email attachments with no view tracking', with: 'Shareable link with read receipts' },
-      { aspect: 'Closing', without: 'Re-creating the invoice from scratch after acceptance', with: 'One-click quote-to-invoice conversion' },
+      { aspect: 'Closing', without: 'Recreating the invoice from scratch after acceptance', with: 'One click quote to invoice conversion' },
     ],
     featureSections: [
       {
         title: 'Manage All Your Quotations in One Place',
-        desc: 'See all your quotes at a glance. Filter by date, status, or client, know exactly which quotes are pending, sent, or need follow-up.',
+        desc: 'See all your quotes at a glance. Filter by date, status, or client, know exactly which quotes are pending, sent, or need follow up.',
         bullets: [
           'Single dashboard for every quote',
           'Filter by date, status, or client',
@@ -498,7 +498,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Line items, quantities & rates',
           'Automatic tax and discount calculations',
-          'Multi-currency support for international clients',
+          'Multicurrency support for international clients',
           'Duplicate quotes for similar projects',
         ],
       },
@@ -516,10 +516,10 @@ export const FEATURES: Feature[] = [
         title: 'Convert Accepted Quotes to Invoices Instantly',
         desc: 'When your client says yes, convert the quotation to an invoice with one click. All line items, pricing, and client details transfer automatically.',
         bullets: [
-          'One-click quote-to-invoice conversion',
+          'One click quote to invoice conversion',
           'All line items & pricing transfer automatically',
           'Share via email, PDF, or public link',
-          'No manual re-entry into invoicing',
+          'No manual reentry into invoicing',
         ],
       },
     ],
@@ -554,14 +554,14 @@ export const FEATURES: Feature[] = [
         title: 'Pricing & Conversion',
         bullets: [
           'Automatic tax & discount calculations',
-          'Multi-currency support for international clients',
+          'Multicurrency support for international clients',
           'Public shareable URL with view tracking',
           'Convert accepted quotes to invoices in one click',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Quotations?', a: 'Taskip Quotations is a professional quoting tool that helps you create, customize, and send beautiful quotes to clients. It includes templates, custom branding, automatic calculations, and one-click invoice conversion.' },
+      { q: 'What is Taskip Quotations?', a: 'Taskip Quotations is a professional quoting tool that helps you create, customize, and send beautiful quotes to clients. It includes templates, custom branding, automatic calculations, and one click invoice conversion.' },
       { q: 'Can I add my own branding to quotes?', a: 'Yes. You can upload your company logo, choose custom theme colors, and add your digital signature. Every quote looks like it came directly from your brand.' },
       { q: 'How many templates are available?', a: 'Taskip includes 9+ professionally designed quotation templates. Each template can be customized with your branding, and you can switch templates at any time.' },
       { q: 'Can I convert a quote to an invoice?', a: 'Yes. When a client accepts your quote, you can convert it to an invoice with one click. All line items, pricing, and client details transfer automatically.' },
@@ -579,7 +579,7 @@ export const FEATURES: Feature[] = [
     related: ['quotation-software', 'client-portal', 'project-management', 'workflow-automation'],
     seoTitle: 'Service Catalog Software for Agencies & Freelancers | Taskip',
     metaDescription: 'Turn your services into sellable products with tiered packages, custom intake forms, and 24/7 client checkout, no sales calls needed.',
-    definition: 'Taskip’s Service Catalog turns your agency’s services into sellable products with their own page, featuring tiered pricing, a custom intake form, and instant checkout. Clients browse, self-select a package, and pay, while the intake form collects everything you need to start work with full context, no discovery call required.',
+    definition: 'Taskip’s Service Catalog turns your agency’s services into sellable products with their own page, featuring tiered pricing, a custom intake form, and instant checkout. Clients browse, self select a package, and pay, while the intake form collects everything you need to start work with full context, no discovery call required.',
     authorityLink: { label: 'Learn about service catalogs on Wikipedia', url: 'https://en.wikipedia.org/wiki/Service_catalog' },
     hero: {
       headline: 'A Service Catalog That Turns Your Services Into Sellable Products',
@@ -587,7 +587,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'From Idea to First Sale in 4 Simple Steps',
-      text: 'The moment a client orders, Taskip auto-creates the project, generates the invoice, sends a portal invite, and kicks off the right automation workflow, no manual setup, no back-and-forth emails.',
+      text: 'The moment a client orders, Taskip auto creates the project, generates the invoice, sends a portal invite, and kicks off the right automation workflow, no manual setup, no back and forth emails.',
     },
     contextualLinks: [
       { term: 'project', slug: 'project-management' },
@@ -597,16 +597,16 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Selling', without: 'Custom proposals written from scratch for every lead', with: 'One service page, published once, sold repeatedly' },
-      { aspect: 'Scoping', without: 'Back-and-forth emails to clarify requirements', with: 'Custom intake form collects everything upfront' },
+      { aspect: 'Scoping', without: 'Back and forth emails to clarify requirements', with: 'Custom intake form collects everything upfront' },
       { aspect: 'Payment', without: 'Manual invoicing after a verbal agreement', with: 'Instant checkout, client pays on the spot' },
-      { aspect: 'Onboarding', without: 'Manually create the project, invoice, and portal login', with: 'Project, invoice, and portal invite auto-created on order' },
+      { aspect: 'Onboarding', without: 'Manually create the project, invoice, and portal login', with: 'Project, invoice, and portal invite auto created on order' },
     ],
     featureSections: [
       {
         title: 'Build Tiered Packages That Sell Themselves',
         desc: 'Create Basic, Standard, and Premium tiers with clear pricing and inclusions so clients can choose the best value without a call.',
         bullets: [
-          'One-time or subscription-based pricing',
+          'One time or subscription based pricing',
           'Unlimited packages per service',
           'Clear feature checklist per tier',
           'Cover image and detailed description',
@@ -614,21 +614,21 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Collect Everything You Need Before Work Begins',
-        desc: 'Custom intake forms collect all requirements upfront, so every project starts with clarity, no back-and-forth emails.',
+        desc: 'Custom intake forms collect all requirements upfront, so every project starts with clarity, no back and forth emails.',
         bullets: [
           '13+ field types, text, dropdowns, file uploads, and more',
-          'Required fields and drag-and-drop reordering',
+          'Required fields and drag and drop reordering',
           'Requirements attached directly to the order',
           'Projects start automatically with full context',
         ],
       },
       {
-        title: 'Present Your Services With Portfolio-Quality Showcases',
-        desc: 'Add cover images, descriptions, FAQs, and past-work portfolios to each service so clients trust you before they buy.',
+        title: 'Present Your Services With Portfolio Quality Showcases',
+        desc: 'Add cover images, descriptions, FAQs, and past work portfolios to each service so clients trust you before they buy.',
         bullets: [
           'Portfolio section with project examples',
           'FAQs answer objections before they book',
-          'Mobile-optimized service pages',
+          'Mobile optimized service pages',
           'Share a single link, embed or send in proposals',
         ],
       },
@@ -646,8 +646,8 @@ export const FEATURES: Feature[] = [
         title: 'Automate Client Onboarding From the First Order',
         desc: 'The moment a client pays, Taskip kicks off everything, no manual setup. A project is created, an invoice is issued, and the client is invited to their portal automatically.',
         bullets: [
-          'Auto-create the project with intake answers attached',
-          'Auto-generate and send the invoice for the package',
+          'Auto create the project with intake answers attached',
+          'Autogenerate and send the invoice for the package',
           'Instantly invite the client to their branded portal',
           'Notify the assigned owner and collaborators',
         ],
@@ -656,7 +656,7 @@ export const FEATURES: Feature[] = [
     mockupKeys: ['servicePackages', 'serviceIntake', 'serviceShowcase', 'serviceCheckout', 'workflow'],
     stats: [
       { value: '3x', label: 'faster client onboarding' },
-      { value: '60%', label: 'less back-and-forth before work starts' },
+      { value: '60%', label: 'less back and forth before work starts' },
       { value: '24/7', label: 'clients can order anytime, no sales call' },
       { value: '100%', label: 'secure payment on every order' },
     ],
@@ -667,7 +667,7 @@ export const FEATURES: Feature[] = [
           'Portfolio image galleries per service',
           'Recurring/subscription billing for retainers',
           'Draft & publish workflow, archive old services',
-          'Mobile-optimized browsing and checkout',
+          'Mobile optimized browsing and checkout',
         ],
       },
       {
@@ -681,14 +681,14 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'What is a service catalog?', a: 'A service catalog is a centralized page where an agency showcases every service it sells with clear pricing, tiered packages, delivery timelines, FAQs, and instant checkout. Clients browse the catalog, self-select the package that fits, and order 24/7, no proposal, sales call, or back-and-forth email required to buy.' },
+      { q: 'What is a service catalog?', a: 'A service catalog is a centralized page where an agency showcases every service it sells with clear pricing, tiered packages, delivery timelines, FAQs, and instant checkout. Clients browse the catalog, self select the package that fits, and order 24/7, no proposal, sales call, or back and forth email required to buy.' },
       { q: 'How do I create a service catalog in Taskip?', a: 'Creating a service catalog takes four steps and only a few minutes. First, add a service with a name, description, cover image, and price. Second, build tiered packages (Basic, Standard, Premium) with inclusions and delivery times. Third, add an intake form, FAQs, and portfolio, then set automations. Fourth, publish. Your service page gets a shareable link clients can order from immediately.' },
-      { q: 'What is a service intake form?', a: 'A service intake form is a custom questionnaire attached to a service that collects everything you need before work begins, project goals, budget, brand assets, and timelines. Taskip’s builder offers 13+ field types (text, dropdowns, checkboxes, file uploads), required fields, and drag-and-drop ordering. Answers attach directly to the order, so every project starts with full context and no discovery call.' },
+      { q: 'What is a service intake form?', a: 'A service intake form is a custom questionnaire attached to a service that collects everything you need before work begins, project goals, budget, brand assets, and timelines. Taskip’s builder offers 13+ field types (text, dropdowns, checkboxes, file uploads), required fields, and drag and drop ordering. Answers attach directly to the order, so every project starts with full context and no discovery call.' },
       { q: 'Can clients order and pay without creating an account?', a: 'Yes. Clients can browse a published service, choose a package, fill out the intake form, and pay through secure checkout without signing up first. After payment, Taskip automatically invites them to their branded client portal, so the account is created for them as part of onboarding.' },
-      { q: 'Does Taskip automate client onboarding after an order?', a: 'Yes. The moment a client pays, Taskip runs onboarding automatically, it creates the project with the intake-form answers attached, generates and sends the first invoice, invites the client to their branded portal, and notifies the assigned owner and team. The whole handoff happens in seconds with zero manual setup.' },
-      { q: 'Can I sell one-time and subscription services?', a: 'Yes. You can offer one-time services or recurring subscription plans with flexible billing, and choose whether new subscriptions create orders with or without existing tasks. Packages are unlimited per service, so a single catalog can mix project work and monthly retainers.' },
-      { q: 'How does package-based pricing work?', a: 'You can create multiple service packages, for example Basic, Standard, and Premium, each with its own custom pricing, delivery timeline, number of revisions, and feature checklist. There is no limit on packages per service, so clients can compare tiers side by side and self-select the best value without a sales call.' },
-      { q: 'What payment options are supported?', a: 'Clients can pay using Stripe, PayPal, or bank transfer, and you can accept full or partial payments on any order. Taskip also lets clients upload payment receipts and add payment notes for manual methods, so every transaction stays tracked against the order and its auto-generated invoice.' },
+      { q: 'Does Taskip automate client onboarding after an order?', a: 'Yes. The moment a client pays, Taskip runs onboarding automatically, it creates the project with the intake form answers attached, generates and sends the first invoice, invites the client to their branded portal, and notifies the assigned owner and team. The whole handoff happens in seconds with zero manual setup.' },
+      { q: 'Can I sell one time and subscription services?', a: 'Yes. You can offer one time services or recurring subscription plans with flexible billing, and choose whether new subscriptions create orders with or without existing tasks. Packages are unlimited per service, so a single catalog can mix project work and monthly retainers.' },
+      { q: 'How does package based pricing work?', a: 'You can create multiple service packages, for example Basic, Standard, and Premium, each with its own custom pricing, delivery timeline, number of revisions, and feature checklist. There is no limit on packages per service, so clients can compare tiers side by side and self select the best value without a sales call.' },
+      { q: 'What payment options are supported?', a: 'Clients can pay using Stripe, PayPal, or bank transfer, and you can accept full or partial payments on any order. Taskip also lets clients upload payment receipts and add payment notes for manual methods, so every transaction stays tracked against the order and its autogenerated invoice.' },
     ],
   },
   {
@@ -696,15 +696,15 @@ export const FEATURES: Feature[] = [
     name: 'Client Portal',
     category: 'Client Delivery',
     related: ['service-catalog', 'invoicing-software', 'e-signatures', 'embed-widgets', 'project-budget-approval'],
-    eyebrow: 'Client Portal · White-label · Unlimited clients',
+    eyebrow: 'Client Portal · White label · Unlimited clients',
     updatedAt: '2026-11-14',
     relatedComparisons: ['taskip-vs-suitedash', 'taskip-vs-wayfront', 'taskip-vs-manyrequests', 'taskip-vs-agencyhandy'],
-    seoTitle: 'White-Label Client Portal Software | Taskip',
-    metaDescription: 'White-label client portal software: projects, files, invoices, e-sign and chat on your own domain, with unlimited client accounts. Free plan available.',
-    definition: 'Taskip’s Client Portal is a fully white-labeled hub where clients track project progress, message your team, view and pay invoices, and approve deliverables, all under your own logo, colors, and custom domain, with no Taskip branding visible on the Growing Agency plan and up. Clients log in through a secure link with zero setup on their end, and a single portal scales to unlimited client accounts.',
+    seoTitle: 'White Label Client Portal Software | Taskip',
+    metaDescription: 'White label client portal software: projects, files, invoices, eSign and chat on your own domain, with unlimited client accounts. Free plan available.',
+    definition: 'Taskip’s Client Portal is a fully white labeled hub where clients track project progress, message your team, view and pay invoices, and approve deliverables, all under your own logo, colors, and custom domain, with no Taskip branding visible on the Growing Agency plan and up. Clients log in through a secure link with zero setup on their end, and a single portal scales to unlimited client accounts.',
     hero: {
       headline: 'Client Portal Software Your Clients Will Actually Use',
-      sub: 'A secure, white-label client portal for agencies and freelancers. Each client gets one login for projects, files, invoices, approvals and messages, on your own domain.',
+      sub: 'A secure, white label client portal for agencies and freelancers. Each client gets one login for projects, files, invoices, approvals and messages, on your own domain.',
     },
     intro: {
       heading: 'Turn Chaos Into Clarity in 4 Simple Steps',
@@ -717,16 +717,16 @@ export const FEATURES: Feature[] = [
       { term: 'embed', slug: 'embed-widgets' },
     ],
     comparisonRows: [
-      { aspect: 'Status updates', without: '\'Can you email me an update?\' every few days', with: 'Real-time project status clients check themselves' },
+      { aspect: 'Status updates', without: '\'Can you email me an update?\' every few days', with: 'Real time project status clients check themselves' },
       { aspect: 'Files', without: 'Digging through email threads for attachments', with: 'Every file organized by project, one click away' },
-      { aspect: 'Branding', without: 'Generic tools with someone else\'s logo', with: 'Fully white-labeled, your logo, colors, domain' },
-      { aspect: 'Approvals', without: 'Sign-off buried in email replies and chat screenshots', with: 'One-click approvals on each deliverable, with a timestamped record' },
+      { aspect: 'Branding', without: 'Generic tools with someone else\'s logo', with: 'Fully white labeled, your logo, colors, domain' },
+      { aspect: 'Approvals', without: 'Sign off buried in email replies and chat screenshots', with: 'One click approvals on each deliverable, with a timestamped record' },
       { aspect: 'Payments', without: 'Chasing invoices by email and waiting on bank transfers', with: 'Clients view and pay invoices online by card, PayPal or bank transfer' },
     ],
     featureSections: [
       {
         title: 'Clients Track Project Progress Without Asking',
-        desc: 'No more “where are we at” emails. Clients log in to see real-time status, upcoming milestones, and completed tasks, automatically updated.',
+        desc: 'No more “where are we at” emails. Clients log in to see real time status, upcoming milestones, and completed tasks, automatically updated.',
         bullets: [
           'Live project status and progress tracking',
           'Milestone and deadline visibility',
@@ -738,10 +738,10 @@ export const FEATURES: Feature[] = [
         title: 'All Communication in One Place, No More Email Threads',
         desc: 'Clients message you directly in the portal, with full conversation history and context always available.',
         bullets: [
-          'Real-time chat with instant notifications',
+          'Real time chat with instant notifications',
           'Reply via email, messages sync to the portal',
           'Full conversation history, searchable',
-          'Team-wide visibility for multi-stakeholder accounts',
+          'Team wide visibility for multistakeholder accounts',
         ],
       },
       {
@@ -756,12 +756,12 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Your Brand, Your Domain, No Taskip Branding',
-        desc: 'Custom domain, your logo everywhere, brand colors, and emails from your domain. Unlike client-portal tools that keep clients on someone else\'s domain, your clients never see any URL but your own.',
+        desc: 'Custom domain, your logo everywhere, brand colors, and emails from your domain. Unlike client portal tools that keep clients on someone else\'s domain, your clients never see any URL but your own.',
         bullets: [
           'Custom domain (portal.youragency.com), not a customized URL slug on someone else\'s domain',
           'Your logo, colors, and custom favicon',
           'Emails sent from your own domain',
-          'Taskip branding removed (included on Growing Agency and Agency Pro, add-on on Freelancer and Startup Team)',
+          'Taskip branding removed (included on Growing Agency and Agency Pro, addon on Freelancer and Startup Team)',
         ],
       },
     ],
@@ -774,13 +774,13 @@ export const FEATURES: Feature[] = [
           'Personal dashboard, projects, activity, invoices at a glance',
           'Full activity timeline, zero confusion',
           'Instant notifications on updates, files, and approvals',
-          'One-click approval workflow with feedback threads',
+          'One click approval workflow with feedback threads',
         ],
       },
       {
         title: 'Control & Scale',
         bullets: [
-          'Role-based permissions for what clients can view and do',
+          'Role based permissions for what clients can view and do',
           'Unlimited clients, scales with your business',
           'Meeting scheduling and document signing built in',
           'Global search across all clients instantly',
@@ -791,7 +791,7 @@ export const FEATURES: Feature[] = [
       { src: '/images/client-portal/client-portal-dashboard.webp', alt: 'Taskip client portal dashboard showing projects, tickets and invoices for a client', width: 1568, height: 688, caption: 'The client dashboard: balance, projects, files, tickets and invoices at a glance.' },
       { src: '/images/client-portal/client-portal-project-board.webp', alt: 'Client portal project board with tasks grouped by stage and assigned team members', width: 1568, height: 688, caption: 'A project board where clients follow task progress without asking for updates.' },
       { src: '/images/client-portal/client-portal-invoice-payment.webp', alt: 'Client paying an invoice with Stripe inside the Taskip client portal', width: 1568, height: 688, caption: 'An invoice page where clients pay online with Stripe.' },
-      { src: '/images/client-portal/client-portal-custom-domain.webp', alt: 'Custom domain settings for a white-label client portal', width: 1568, height: 643, caption: 'Custom domain settings: serve the portal from your own domain.' },
+      { src: '/images/client-portal/client-portal-custom-domain.webp', alt: 'Custom domain settings for a white label client portal', width: 1568, height: 643, caption: 'Custom domain settings: serve the portal from your own domain.' },
       { src: '/images/client-portal/client-portal-menu-visibility.webp', alt: 'Client portal menu visibility settings choosing which modules clients see in the sidebar', width: 1158, height: 578, caption: 'Menu visibility: choose which modules appear in the portal sidebar for clients.' },
     ],
     extraSections: [
@@ -800,42 +800,42 @@ export const FEATURES: Feature[] = [
         intro: 'A client portal holds contracts, invoices and project files, so access control matters. This is what Taskip does today.',
         items: [
           { title: 'Each client sees only their own work', text: 'Clients log in to a personal dashboard that shows only their own projects, files and invoices. Other clients and your internal work stay hidden.' },
-          { title: 'Role-based client permissions', text: 'The Client role controls what clients can view and do in each module, such as invoices, tasks and tickets. Changes apply to every client at once.' },
-          { title: 'Encrypted and backed up', text: 'Data is encrypted in transit and at rest, protected with role-based access controls, and backed up regularly.' },
+          { title: 'Role based client permissions', text: 'The Client role controls what clients can view and do in each module, such as invoices, tasks and tickets. Changes apply to every client at once.' },
+          { title: 'Encrypted and backed up', text: 'Data is encrypted in transit and at rest, protected with role based access controls, and backed up regularly.' },
           { title: 'GDPR compliance with EU data hosting', text: 'Taskip is GDPR compliant and offers EU data hosting. Read the details on our [GDPR compliance](/legal/gdpr-compliance/) page.' },
         ],
       },
       {
-        heading: 'White-Label Client Portal on Your Own Domain',
-        intro: 'A white-label client portal means clients see your agency, not ours. New to the idea? Read [what a white label client portal is](/what-is-a-white-label-client-portal/). Custom domain and emails from your own domain are included on every paid plan, and full white label is included on the Growing Agency and Agency Pro plans. Freelancer and Startup Team can add it with a paid add-on.',
+        heading: 'White Label Client Portal on Your Own Domain',
+        intro: 'A white label client portal means clients see your agency, not ours. New to the idea? Read [what a white label client portal is](/what-is-a-white-label-client-portal/). Custom domain and emails from your own domain are included on every paid plan, and full white label is included on the Growing Agency and Agency Pro plans. Freelancer and Startup Team can add it with a paid addon.',
         items: [
           { title: 'Custom domain', text: 'Serve the portal from an address like portal.youragency.com so clients never see a Taskip URL. A custom domain is available on every plan. Here is [how to set up a white label client portal](/how-to-set-up-a-white-label-client-portal/).' },
           { title: 'Your logo, colors and favicon', text: 'Match the portal to your brand so it feels like part of your own product. Clients see your logo on the login page, the dashboard and every screen they open.' },
           { title: 'Branded email and your own SMTP', text: 'Invitations, notifications and invoice emails can be sent from your own domain through your own SMTP server, so messages arrive from your agency and not from a shared sender. Custom email and SMTP are available on every plan.' },
-          { title: 'Portal SEO and custom sign-in', text: 'Set the sign-in experience and the page details clients see, so the login page reads as your agency, not a generic tool. Portal SEO and custom sign-in are available on every plan.' },
-          { title: 'Remove Taskip branding', text: 'White-label branding removes Taskip branding from the portal. It is included on Growing Agency and Agency Pro, and available as a paid add-on on Freelancer and Startup Team.' },
-          { title: 'Client portal customization', text: 'Go beyond a logo and change the colors, layout and copy clients see. Portal customization is included on Growing Agency and Agency Pro, and available as a paid add-on on Freelancer and Startup Team.' },
+          { title: 'Portal SEO and custom sign in', text: 'Set the sign in experience and the page details clients see, so the login page reads as your agency, not a generic tool. Portal SEO and custom sign in are available on every plan.' },
+          { title: 'Remove Taskip branding', text: 'White label branding removes Taskip branding from the portal. It is included on Growing Agency and Agency Pro, and available as a paid addon on Freelancer and Startup Team.' },
+          { title: 'Client portal customization', text: 'Go beyond a logo and change the colors, layout and copy clients see. Portal customization is included on Growing Agency and Agency Pro, and available as a paid addon on Freelancer and Startup Team.' },
           { title: 'What clients see', text: 'Each client sees only their own projects, files, invoices and messages, under your brand. They log in from an emailed invitation link, they never pay Taskip anything, and you do not pay per client.' },
-          { title: 'What you control', text: 'You choose which menu items clients can open, what each project shares and which invoices are visible. Role-based permissions on the Client role apply to every client at once, so one change updates the whole client list.' },
+          { title: 'What you control', text: 'You choose which menu items clients can open, what each project shares and which invoices are visible. Role based permissions on the Client role apply to every client at once, so one change updates the whole client list.' },
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip’s Client Portal?', a: 'A branded hub where your clients log in to track project progress, browse files, view and pay invoices, and message your team directly, all in one professional, white-labeled interface. Instead of scattered emails and shared drives, every client gets a single organized dashboard that reflects your agency’s brand, not Taskip’s.' },
-      { q: 'Is the Taskip client portal white-label?', a: 'Yes. Clients see your logo, colors and custom domain, and portal email can go out from your own domain and SMTP server. A custom domain and custom email are on every plan. Full white-label branding, which removes Taskip branding, and portal customization are included on Growing Agency and Agency Pro, and available as paid add-ons on Freelancer and Startup Team.' },
-      { q: 'Can I use my own domain and branding?', a: 'Yes. Connect your own custom domain (like portal.youragency.com), upload your logo, set your brand colors, and send emails from your own domain on any paid plan. Full white label, which removes Taskip branding, is included on Growing Agency and Agency Pro, and Freelancer and Startup Team can add it with a paid add-on. Clients experience the portal as if your agency built it in-house.' },
+      { q: 'What is Taskip’s Client Portal?', a: 'A branded hub where your clients log in to track project progress, browse files, view and pay invoices, and message your team directly, all in one professional, white labeled interface. Instead of scattered emails and shared drives, every client gets a single organized dashboard that reflects your agency’s brand, not Taskip’s.' },
+      { q: 'Is the Taskip client portal white label?', a: 'Yes. Clients see your logo, colors and custom domain, and portal email can go out from your own domain and SMTP server. A custom domain and custom email are on every plan. Full white label branding, which removes Taskip branding, and portal customization are included on Growing Agency and Agency Pro, and available as paid addons on Freelancer and Startup Team.' },
+      { q: 'Can I use my own domain and branding?', a: 'Yes. Connect your own custom domain (like portal.youragency.com), upload your logo, set your brand colors, and send emails from your own domain on any paid plan. Full white label, which removes Taskip branding, is included on Growing Agency and Agency Pro, and Freelancer and Startup Team can add it with a paid addon. Clients experience the portal as if your agency built it in house.' },
       { q: 'How do clients access the portal?', a: 'Clients receive an email invitation with a secure login link, or they’re registered automatically the moment they purchase a service through your catalog. There’s no app to download and no setup required on their end; they click the link, set a password, and land on their personal dashboard.' },
-      { q: 'Can I control what each client sees?', a: 'Yes. Role-based permissions on the Client role control what clients can view and do in each module, such as invoices, tasks and tickets, and clients only see their own projects and files. Changes to the role apply to every client at once.' },
+      { q: 'Can I control what each client sees?', a: 'Yes. Role based permissions on the Client role control what clients can view and do in each module, such as invoices, tasks and tickets, and clients only see their own projects and files. Changes to the role apply to every client at once.' },
       { q: 'Is there a limit to how many clients I can add?', a: 'No. You can add as many clients as you need; the portal scales from a handful of clients to hundreds without extra setup, migration, or slowdown. Whether you’re a freelancer with three clients or an agency managing a hundred accounts, every client gets the same branded, organized experience.' },
-      { q: 'Is Client Portal included in my plan, or is it an extra cost?', a: 'The Client Portal itself is included on every Taskip plan, starting at $12/month; there’s no separate add-on fee. A custom portal domain and emails from your own domain are included on every paid plan. Full white-label branding, which removes Taskip branding, is included on Growing Agency ($59/month) and Agency Pro, and available as a paid add-on on Freelancer and Startup Team. See the pricing page for the full breakdown by plan.' },
+      { q: 'Is Client Portal included in my plan, or is it an extra cost?', a: 'The Client Portal itself is included on every Taskip plan, starting at $12/month; there’s no separate addon fee. A custom portal domain and emails from your own domain are included on every paid plan. Full white label branding, which removes Taskip branding, is included on Growing Agency ($59/month) and Agency Pro, and available as a paid addon on Freelancer and Startup Team. See the pricing page for the full breakdown by plan.' },
       { q: 'Which industries use Taskip’s client portal?', a: 'Agencies and professional service firms of every kind, including web development, digital marketing, SEO, PPC, advertising, content and design agencies, plus consulting, accounting, bookkeeping and law firms. Each industry page below shows the portal set up for that kind of client work.' },
-      { q: 'Can clients pay invoices and sign documents inside the portal?', a: 'Yes. Clients can view and pay invoices online, sign proposals and contracts with e-signatures, and approve deliverables without leaving the portal, so the whole engagement stays in one branded place.' },
+      { q: 'Can clients pay invoices and sign documents inside the portal?', a: 'Yes. Clients can view and pay invoices online, sign proposals and contracts with eSignatures, and approve deliverables without leaving the portal, so the whole engagement stays in one branded place.' },
       { q: 'Can clients approve extra project hours or see project finances?', a: 'Yes, when you allow it. A project’s client can approve or decline a request for more budget in a Budget approval card on their project Overview. Showing finances to the client is off by default and set per project: when on, the client sees what has been invoiced and paid, never your costs or profit. See [Budget Approval](/features/project-budget-approval/) and [Project Profitability](/features/project-profitability/).' },
-      { q: 'Is Taskip white-label client portal software?', a: 'Yes. The portal runs on your domain on every plan, with your logo and colors. Full white-label, which removes Taskip branding, is included on Growing Agency and Agency Pro and is a paid add-on on lower plans. It covers projects, files, invoices, e-sign and chat, with unlimited client accounts. See [client portal for agencies](/client-portal/agencies/) for the agency workflow, and [compare Taskip](/comparison/) if you are choosing a product.' },
-      { q: 'Is there a free client portal software?', a: 'Yes. Taskip has a free Starter plan with no credit card required, and every paid plan starts with a 7-day trial of premium features. White-label branding and larger limits come with the paid plans. See the [pricing page](/price-plan/) for what each plan includes.' },
+      { q: 'Is Taskip white label client portal software?', a: 'Yes. The portal runs on your domain on every plan, with your logo and colors. Full white label, which removes Taskip branding, is included on Growing Agency and Agency Pro and is a paid addon on lower plans. It covers projects, files, invoices, eSign and chat, with unlimited client accounts. See [client portal for agencies](/client-portal/agencies/) for the agency workflow, and [compare Taskip](/comparison/) if you are choosing a product.' },
+      { q: 'Is there a free client portal software?', a: 'Yes. Taskip has a free Starter plan with no credit card required, and every paid plan starts with a 7 day trial of premium features. White label branding and larger limits come with the paid plans. See the [pricing page](/price-plan/) for what each plan includes.' },
       { q: 'Is there a client portal app?', a: 'Yes. Your clients can use the web portal in any browser, and there are official mobile apps for iOS and Android. Get [Client Portal by Taskip on the App Store](https://apps.apple.com/us/app/client-portal-by-taskip/id6755669555) or on [Google Play](https://play.google.com/store/apps/details?id=com.taskip). Clients do not need to install anything to get started.' },
-      { q: 'Is a client portal secure?', a: 'A good client portal keeps each client in their own workspace, uses role-based permissions, and encrypts data. Taskip encrypts data in transit and at rest, backs it up regularly, is GDPR compliant and offers EU data hosting. Read more in the security section above.' },
-      { q: 'What is a client portal?', a: 'A client portal is a private, login-protected place where a business shares projects, files, invoices and messages with its clients, instead of using scattered email threads and shared drives.' },
+      { q: 'Is a client portal secure?', a: 'A good client portal keeps each client in their own workspace, uses role based permissions, and encrypts data. Taskip encrypts data in transit and at rest, backs it up regularly, is GDPR compliant and offers EU data hosting. Read more in the security section above.' },
+      { q: 'What is a client portal?', a: 'A client portal is a private, login protected place where a business shares projects, files, invoices and messages with its clients, instead of using scattered email threads and shared drives.' },
     ],
   },
   {
@@ -845,8 +845,8 @@ export const FEATURES: Feature[] = [
     category: 'Client Delivery',
     related: ['project-management', 'workflow-automation', 'reporting-analytics', 'team-chat'],
     seoTitle: 'Team Management & Workload Software for Agencies | Taskip',
-    metaDescription: 'Build organized teams by department, assign tasks, and track workload and billable time with Taskip. Role-based permissions, invoice team time to clients.',
-    definition: 'Taskip Teams lets agencies organize members into departments, such as Design, Development, Marketing, or any structure, with role-based permissions (Administrator, Manager, Team Member), real-time activity tracking, workload visibility across the team, and time tracking that can be invoiced directly to clients for full billing transparency.',
+    metaDescription: 'Build organized teams by department, assign tasks, and track workload and billable time with Taskip. Role based permissions, invoice team time to clients.',
+    definition: 'Taskip Teams lets agencies organize members into departments, such as Design, Development, Marketing, or any structure, with role based permissions (Administrator, Manager, Team Member), real time activity tracking, workload visibility across the team, and time tracking that can be invoiced directly to clients for full billing transparency.',
     authorityLink: { label: 'Learn about teams on Wikipedia', url: 'https://en.wikipedia.org/wiki/Team' },
     hero: {
       headline: 'Team Management for Agencies That Deliver Better Work',
@@ -854,7 +854,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'From Chaos to Clarity in 4 Simple Steps',
-      text: 'See who\'s overloaded before a project slips, chat with your team without leaving the workspace, and turn tracked hours into a client-ready report, no more spreadsheets, Slack threads, or guesswork.',
+      text: 'See who\'s overloaded before a project slips, chat with your team without leaving the workspace, and turn tracked hours into a client ready report, no more spreadsheets, Slack threads, or guesswork.',
     },
     contextualLinks: [
       { term: 'project', slug: 'project-management' },
@@ -879,11 +879,11 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Add Team Members & Manage Permissions',
-        desc: 'Invite members via email, assign them to specific teams, and control what they can see and do. Unlike tools built for a single freelancer, structure teams the way your agency actually works, by department, with real per-role access control.',
+        desc: 'Invite members via email, assign them to specific teams, and control what they can see and do. Unlike tools built for a single freelancer, structure teams the way your agency actually works, by department, with real per role access control.',
         bullets: [
           'Invite members via email',
           'Assign to multiple teams',
-          'Role-based permissions, Administrator, Manager, Team Member',
+          'Role based permissions, Administrator, Manager, Team Member',
           'Member profiles and details',
         ],
       },
@@ -891,7 +891,7 @@ export const FEATURES: Feature[] = [
         title: 'Stay on Top of Team Activity',
         desc: 'See every action your team takes, logged in real time, with a daily digest so you never miss what changed.',
         bullets: [
-          'Real-time activity log per team',
+          'Real time activity log per team',
           'Daily summary digest',
           'Track who did what, and when',
           'Full audit trail for accountability',
@@ -963,11 +963,11 @@ export const FEATURES: Feature[] = [
     related: ['team-management', 'form-builder', 'reporting-analytics', 'workflow-automation', 'time-tracking', 'project-profitability', 'project-budget-approval'],
     seoTitle: 'Project Management Software for Agencies | Taskip',
     metaDescription: 'Plan, track, and deliver projects on time with Taskip. Kanban, list, timeline & calendar views, task dependencies, project inbox, and time tracking.',
-    definition: 'Taskip Project Management gives agencies a single workspace to plan, assign, and track work, Kanban boards, lists, timelines, and calendars, task dependencies, a project-specific inbox for context-attached discussion, and time tracking that connects directly to quotations, invoices, and client communication.',
+    definition: 'Taskip Project Management gives agencies a single workspace to plan, assign, and track work, Kanban boards, lists, timelines, and calendars, task dependencies, a project specific inbox for context attached discussion, and time tracking that connects directly to quotations, invoices, and client communication.',
     authorityLink: { label: 'Learn about project management on Wikipedia', url: 'https://en.wikipedia.org/wiki/Project_management' },
     hero: {
       headline: 'Project Management for Client Work, Deadlines and Delivery',
-      sub: 'Plan, manage, and deliver projects with task management, real-time collaboration, milestones, and deadline tracking.',
+      sub: 'Plan, manage, and deliver projects with task management, real time collaboration, milestones, and deadline tracking.',
     },
     intro: {
       heading: 'Get Started in Minutes, Not Months',
@@ -981,15 +981,15 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Visibility', without: 'Files in Dropbox, tasks in spreadsheets, chat in Slack', with: 'One dashboard for every project' },
-      { aspect: 'Communication', without: 'Context lost switching between apps', with: 'Project-specific inbox attached to the right tasks' },
+      { aspect: 'Communication', without: 'Context lost switching between apps', with: 'Project specific inbox attached to the right tasks' },
       { aspect: 'Views', without: 'Locked into one way of viewing work', with: 'Kanban, list, timeline, and calendar views' },
-      { aspect: 'File Management', without: 'Files scattered across Dropbox, Drive, and email attachments', with: 'Every file lives inside its project, no folder-digging' },
+      { aspect: 'File Management', without: 'Files scattered across Dropbox, Drive, and email attachments', with: 'Every file lives inside its project, no folder digging' },
       { aspect: 'Time & Billing', without: 'Manual timesheets that never make it into invoices', with: 'Time tracked per task, connected straight to invoicing' },
     ],
     featureSections: [
       {
         title: 'Navigate Every Project From One Dashboard',
-        desc: 'Get a bird’s-eye view of every project in your workspace. Filter by status, team, or deadline, and switch between projects instantly.',
+        desc: 'Get a bird’s eye view of every project in your workspace. Filter by status, team, or deadline, and switch between projects instantly.',
         bullets: [
           'Unified project dashboard',
           'Quick search and filters',
@@ -1001,7 +1001,7 @@ export const FEATURES: Feature[] = [
         title: 'Create and Manage Tasks With Powerful Flexibility',
         desc: 'Break down complex projects into actionable tasks. Add subtasks, set priorities, assign team members, and track everything in real time.',
         bullets: [
-          'Drag-and-drop task boards',
+          'Drag and drop task boards',
           'Custom fields and tags',
           'Task dependencies and blockers',
           'Time tracking and estimates',
@@ -1029,7 +1029,7 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Communicate in Context With the Project Inbox',
-        desc: 'Stop switching between apps. Use the built-in inbox for project-specific discussions, file sharing, and real-time updates, all attached to relevant tasks.',
+        desc: 'Stop switching between apps. Use the built in inbox for project specific discussions, file sharing, and real time updates, all attached to relevant tasks.',
         bullets: [
           'Threaded conversations',
           '@mentions and notifications',
@@ -1039,22 +1039,22 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Switch Between Kanban, List, Gantt & Calendar',
-        desc: 'Work the way you prefer. Real-time dashboards show project health, team velocity, and deadline risk at a glance.',
+        desc: 'Work the way you prefer. Real time dashboards show project health, team velocity, and deadline risk at a glance.',
         bullets: [
           'Kanban boards, lists, Gantt charts, and calendar views',
-          'Real-time progress dashboards',
-          'Deadline-risk indicators',
+          'Real time progress dashboards',
+          'Deadline risk indicators',
           'Team analytics and bottleneck detection',
         ],
       },
       {
         title: 'Keep Every File in Context',
-        desc: 'Stop hunting through Dropbox or Drive for the right version. Every file lives inside the project it belongs to, with instant previews and no folder-digging.',
+        desc: 'Stop hunting through Dropbox or Drive for the right version. Every file lives inside the project it belongs to, with instant previews and no folder digging.',
         bullets: [
           'Centralized file storage per project',
-          'In-app previews for documents and images',
+          'In app previews for documents and images',
           'Full file history, name, size, upload date, who uploaded it',
-          'One-click download and sharing',
+          'One click download and sharing',
         ],
       },
       {
@@ -1079,11 +1079,11 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'See Team Performance at a Glance',
-        desc: 'Spot bottlenecks before deadlines slip. A per-project overview breaks down work by stage and shows exactly how each teammate is performing.',
+        desc: 'Spot bottlenecks before deadlines slip. A per project overview breaks down work by stage and shows exactly how each teammate is performing.',
         bullets: [
-          'Stage-by-stage project breakdown (To Do, In Progress, Review, Done)',
-          'Per-assignee performance rings',
-          'Assigned vs. in-progress vs. completed at a glance',
+          'Stage by stage project breakdown (To Do, In Progress, Review, Done)',
+          'Per assignee performance rings',
+          'Assigned vs. in progress vs. completed at a glance',
           'Spot overloaded teammates before deadlines slip',
         ],
       },
@@ -1101,14 +1101,14 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Project creation from templates or scratch',
           'Kanban, list, timeline & calendar views',
-          'File management with in-project previews',
+          'File management with in project previews',
           'Custom workflows and permissions per project',
         ],
       },
       {
         title: 'Tracking & Collaboration',
         bullets: [
-          'Real-time progress and deadline-risk dashboards',
+          'Real time progress and deadline risk dashboards',
           'Team analytics and productivity reports',
           'Client collaboration without exposing internal threads',
           'Time tracking connected to billing',
@@ -1116,16 +1116,16 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'What is Project Management in Taskip?', a: 'Taskip Project Management is a single workspace where agencies plan, assign, and track work from start to finish. It combines Kanban boards, lists, timelines, and calendars with task dependencies, file storage, time tracking, and a project-specific inbox, so your team, your files, and your client communication never live in five different tools.' },
-      { q: 'How is Taskip different from tools like Asana or Trello?', a: 'Unlike general task tools, Taskip is built specifically for agencies and client-based teams. Every project connects directly to quotations, invoices, support tickets, and client communication, plus built-in time tracking that feeds straight into billing and an activity log that keeps your whole team accountable, without needing a separate app for each piece.' },
-      { q: 'Is there built-in team communication?', a: 'Yes. Each project includes a dedicated inbox where your team can start threaded discussions, use @mentions, share files, and see real-time updates, all attached to the relevant tasks. Every message and file lives inside the project it belongs to, so nothing gets lost in a general team chat.' },
-      { q: 'Can clients access project updates?', a: 'Yes. You can invite clients to collaborate, review progress, and leave feedback directly inside their project, without exposing your team’s internal discussions, activity log, or time-tracking data. Clients see exactly what you choose to share, keeping collaboration transparent and your internal workflow private.' },
+      { q: 'What is Project Management in Taskip?', a: 'Taskip Project Management is a single workspace where agencies plan, assign, and track work from start to finish. It combines Kanban boards, lists, timelines, and calendars with task dependencies, file storage, time tracking, and a project specific inbox, so your team, your files, and your client communication never live in five different tools.' },
+      { q: 'How is Taskip different from tools like Asana or Trello?', a: 'Unlike general task tools, Taskip is built specifically for agencies and client based teams. Every project connects directly to quotations, invoices, support tickets, and client communication, plus built in time tracking that feeds straight into billing and an activity log that keeps your whole team accountable, without needing a separate app for each piece.' },
+      { q: 'Is there built in team communication?', a: 'Yes. Each project includes a dedicated inbox where your team can start threaded discussions, use @mentions, share files, and see real time updates, all attached to the relevant tasks. Every message and file lives inside the project it belongs to, so nothing gets lost in a general team chat.' },
+      { q: 'Can clients access project updates?', a: 'Yes. You can invite clients to collaborate, review progress, and leave feedback directly inside their project, without exposing your team’s internal discussions, activity log, or time tracking data. Clients see exactly what you choose to share, keeping collaboration transparent and your internal workflow private.' },
       { q: 'Does Taskip offer time tracking?', a: 'Yes. Every task supports automatic or manual time tracking, logging the start time, end time, and duration for each entry. Tracked time is tied to the team member who logged it and connects directly to invoicing, so billable hours turn into client invoices without a spreadsheet in between.' },
-      { q: 'Does time tracking connect to invoicing?', a: 'Yes. Every time entry logged against a task, automatic or manual, feeds directly into Taskip’s invoicing system. You can bill clients for the exact hours worked without exporting timesheets or re-entering data into a separate billing tool.' },
+      { q: 'Does time tracking connect to invoicing?', a: 'Yes. Every time entry logged against a task, automatic or manual, feeds directly into Taskip’s invoicing system. You can bill clients for the exact hours worked without exporting timesheets or reentering data into a separate billing tool.' },
       { q: 'Can clients see the project’s activity log?', a: 'No, by default. The activity log tracks internal changes (task creation, edits, status updates) for your team’s accountability. Clients only see what you explicitly share with them, keeping your internal workflow visible to your team without exposing it externally.' },
-      { q: 'Is there a limit on file storage per project?', a: 'File storage limits depend on your plan. All plans include in-app file previews, upload history, and centralized storage per project, so your team always knows where the latest version of a document lives without digging through shared drives.' },
+      { q: 'Is there a limit on file storage per project?', a: 'File storage limits depend on your plan. All plans include in app file previews, upload history, and centralized storage per project, so your team always knows where the latest version of a document lives without digging through shared drives.' },
       { q: 'Can I see whether a project makes money?', a: 'Yes. Each project has a Finance tab, for people who are allowed to see it, showing revenue, labor, expenses, profit and margin, and the budget used. Expenses and profit across projects are in the Expense tracker and the Profit tracker. See [Project Profitability](/features/project-profitability/), and [Budget Approval](/features/project-budget-approval/) for what happens when a project reaches its budget.' },
-      { q: 'How does team performance tracking work?', a: 'Each project includes an overview showing tasks broken down by stage (To Do, In Progress, Review, Done) alongside per-assignee performance rings. You can see at a glance how many tasks each teammate has assigned, in progress, and completed, helping you spot overloaded team members before deadlines slip.' },
+      { q: 'How does team performance tracking work?', a: 'Each project includes an overview showing tasks broken down by stage (To Do, In Progress, Review, Done) alongside per assignee performance rings. You can see at a glance how many tasks each teammate has assigned, in progress, and completed, helping you spot overloaded team members before deadlines slip.' },
     ],
   },
   {
@@ -1134,17 +1134,17 @@ export const FEATURES: Feature[] = [
     category: 'Client Delivery',
     related: ['invoicing-software', 'quotation-software', 'client-portal', 'form-builder'],
     updatedAt: '2026-10-15',
-    seoTitle: 'E-Signature Software for Agencies & Freelancers | Taskip',
-    metaDescription: 'Send contracts, NDAs and proposals for legally binding e-signature from your client portal. Track status, auto-remind signers and store signed copies.',
-    definition: 'Taskip Documents lets agencies get contracts, NDAs, proposals, and agreements signed electronically in minutes. Upload a file or start from a template, add signers, send, and track signature status automatically. Every e-signature is time-stamped, tamper-evident, and legally binding under the US ESIGN Act, EU eIDAS regulation, and equivalent laws worldwide.',
+    seoTitle: 'eSignature Software for Agencies & Freelancers | Taskip',
+    metaDescription: 'Send contracts, NDAs and proposals for legally binding eSignature from your client portal. Track status, auto remind signers and store signed copies.',
+    definition: 'Taskip Documents lets agencies get contracts, NDAs, proposals, and agreements signed electronically in minutes. Upload a file or start from a template, add signers, send, and track signature status automatically. Every eSignature is time stamped, tamper evident, and legally binding under the US ESIGN Act, EU eIDAS regulation, and equivalent laws worldwide.',
     authorityLink: { label: 'Learn about the eIDAS Regulation (EU) on Wikipedia', url: 'https://en.wikipedia.org/wiki/EIDAS' },
     hero: {
-      headline: 'E-Signatures That Get Documents Signed in Minutes, Not Days',
-      sub: 'Send documents for legally binding e-signatures, track signing progress, and manage approvals without external tools.',
+      headline: 'eSignatures That Get Documents Signed in Minutes, Not Days',
+      sub: 'Send documents for legally binding eSignatures, track signing progress, and manage approvals without external tools.',
     },
     intro: {
-      heading: 'From Upload to E-Signature in 5 Simple Steps',
-      text: 'Send a quote or invoice for signature, let clients sign right from their portal, and start from a ready-made template instead of building a form from scratch, no printing, scanning, or chasing signatures.',
+      heading: 'From Upload to eSignature in 5 Simple Steps',
+      text: 'Send a quote or invoice for signature, let clients sign right from their portal, and start from a ready made template instead of building a form from scratch, no printing, scanning, or chasing signatures.',
     },
     contextualLinks: [
       { term: 'quote', slug: 'quotation-software' },
@@ -1160,21 +1160,21 @@ export const FEATURES: Feature[] = [
     featureSections: [
       {
         title: 'Get Documents Signed in Minutes, Not Days',
-        desc: 'Upload from your PC or Google Drive, then drag signature, date, and checkbox fields exactly where you need them, no printer, scanner, or back-and-forth email required.',
+        desc: 'Upload from your PC or Google Drive, then drag signature, date, and checkbox fields exactly where you need them, no printer, scanner, or back and forth email required.',
         bullets: [
           'Upload from PC or import from Google Drive',
           'Drag signature, date & checkbox fields onto the page',
-          'Fields auto-assign to the right signer',
+          'Fields auto assign to the right signer',
           'Get notified the instant a document is opened or signed',
         ],
       },
       {
         title: 'Legally Binding Everywhere You Do Business',
-        desc: 'Every signature is time-stamped, IP-logged, and sealed the moment it’s completed, so you have real legal proof, not just a checkbox.',
+        desc: 'Every signature is time stamped, IP logged, and sealed the moment it’s completed, so you have real legal proof, not just a checkbox.',
         bullets: [
           'Compliant with the US ESIGN Act and EU eIDAS regulation',
-          'Every signature is time-stamped and IP-logged',
-          'Documents are cryptographically sealed, tamper-evident after signing',
+          'Every signature is time stamped and IP logged',
+          'Documents are cryptographically sealed, tamper evident after signing',
           'Download a signature certificate as legal proof for every document',
         ],
       },
@@ -1182,7 +1182,7 @@ export const FEATURES: Feature[] = [
         title: 'Start From Professional Templates',
         desc: 'Contracts, NDAs, proposals, and more, edit and customize, then save your own templates for consistent branding on repeat sends.',
         bullets: [
-          'Ready-made contract & NDA templates',
+          'Ready made contract & NDA templates',
           'Edit and customize template content',
           'Save your own custom templates',
           'Reuse for consistent branding',
@@ -1200,9 +1200,9 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Never Chase a Signature Again',
-        desc: 'Real-time status on every document, see who’s opened it, who’s signed, and who still needs a nudge, with reminders sent automatically.',
+        desc: 'Real time status on every document, see who’s opened it, who’s signed, and who still needs a nudge, with reminders sent automatically.',
         bullets: [
-          'Real-time status, pending, viewed, signed, expired',
+          'Real time status, pending, viewed, signed, expired',
           'Automatic reminders sent until the document is signed',
           'Full audit trail and activity history per document',
           'Search, filter, and download signed copies anytime',
@@ -1231,17 +1231,17 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Email notifications the moment a document is signed',
           'File attachment requests from signers',
-          'Legally binding e-signatures (ESIGN, eIDAS & equivalent)',
+          'Legally binding eSignatures (ESIGN, eIDAS & equivalent)',
           'Full document status history',
         ],
       },
     ],
     faqs: [
-      { q: 'Are e-signatures legally binding?', a: 'Yes. E-signatures created in Taskip are legally binding in most countries, including the US under the ESIGN Act, the EU under the eIDAS Regulation, and equivalent laws in the UK, Canada, and Australia. Each signature is time-stamped and IP-logged at the moment of signing, and both parties automatically receive a copy of the completed document as their legal record.' },
-      { q: 'Is there proof a document wasn’t altered after signing?', a: 'Yes. Once every signer has completed a document, Taskip seals it with a tamper-evident cryptographic hash, any change to the file after that point invalidates the seal. You can also download a signature certificate for each document showing every signer, their timestamp, and IP address as legal proof of completion.' },
+      { q: 'Are eSignatures legally binding?', a: 'Yes. eSignatures created in Taskip are legally binding in most countries, including the US under the ESIGN Act, the EU under the eIDAS Regulation, and equivalent laws in the UK, Canada, and Australia. Each signature is time stamped and IP logged at the moment of signing, and both parties automatically receive a copy of the completed document as their legal record.' },
+      { q: 'Is there proof a document wasn’t altered after signing?', a: 'Yes. Once every signer has completed a document, Taskip seals it with a tamper evident cryptographic hash, any change to the file after that point invalidates the seal. You can also download a signature certificate for each document showing every signer, their timestamp, and IP address as legal proof of completion.' },
       { q: 'What signature options do signers have?', a: 'Signers can type their name and choose from several signature fonts, draw their signature by hand with a mouse or touchscreen, or upload an image of their existing signature. Whichever method they choose, the signature is embedded into the document and locked in place once the document is fully signed.' },
       { q: 'Can I upload documents from Google Drive?', a: 'Yes. You can upload documents directly from your computer or import them straight from Google Drive without downloading a local copy first. PDF and other common document formats are supported, and the file is converted into a signable document automatically once uploaded.' },
-      { q: 'Can I create and save my own templates?', a: 'Yes. Start from a ready-made contract, NDA, or proposal template, or build your own from scratch. Edit the content, placeholders, and signature fields to match how you work, then save it as a reusable template so every future send keeps the same structure and branding.' },
+      { q: 'Can I create and save my own templates?', a: 'Yes. Start from a ready made contract, NDA, or proposal template, or build your own from scratch. Edit the content, placeholders, and signature fields to match how you work, then save it as a reusable template so every future send keeps the same structure and branding.' },
       { q: 'How do I know when a document is signed?', a: 'You’ll receive an email notification the instant a document is opened and again the moment it’s fully signed, so you’re never left guessing. You can also check live status anytime from your document list (pending, viewed, signed, or expired), and both parties automatically receive a copy of the signed document.' },
     ],
   },
@@ -1252,12 +1252,12 @@ export const FEATURES: Feature[] = [
     category: 'Client Delivery',
     related: ['lead-management', 'e-signatures', 'project-management', 'service-catalog'],
     seoTitle: 'Custom Form Builder for Agencies | Taskip',
-    metaDescription: 'Build drag-and-drop forms to collect client information, briefs, and files, no coding required. 13+ field types, public links, real-time responses.',
-    definition: 'Taskip Forms is a drag-and-drop form builder for collecting client information, project briefs, and files without email back-and-forth. Share a public link or embed the form, and responses, including uploaded files, flow into one organized dashboard in real time.',
+    metaDescription: 'Build drag and drop forms to collect client information, briefs, and files, no coding required. 13+ field types, public links, real time responses.',
+    definition: 'Taskip Forms is a drag and drop form builder for collecting client information, project briefs, and files without email back and forth. Share a public link or embed the form, and responses, including uploaded files, flow into one organized dashboard in real time.',
     authorityLink: { label: 'Learn about web forms on Wikipedia', url: 'https://en.wikipedia.org/wiki/Web_form' },
     hero: {
       headline: 'A Form Builder That Creates Beautiful Forms in Minutes',
-      sub: 'Build custom forms with drag-and-drop fields, conditional logic, and automated submissions to collect client information and feedback.',
+      sub: 'Build custom forms with drag and drop fields, conditional logic, and automated submissions to collect client information and feedback.',
     },
     intro: {
       heading: 'From Empty Screen to Collecting Data in 5 Steps',
@@ -1270,13 +1270,13 @@ export const FEATURES: Feature[] = [
       { term: 'service catalog', slug: 'service-catalog' },
     ],
     comparisonRows: [
-      { aspect: 'Building', without: 'Clunky generic forms that don\'t match your brand', with: 'Drag-and-drop builder with custom branding' },
-      { aspect: 'Collecting', without: 'Email back-and-forth for basic contact info', with: 'One link, structured fields, required-field validation' },
+      { aspect: 'Building', without: 'Clunky generic forms that don\'t match your brand', with: 'Drag and drop builder with custom branding' },
+      { aspect: 'Collecting', without: 'Email back and forth for basic contact info', with: 'One link, structured fields, required field validation' },
       { aspect: 'Files', without: 'Email attachments are a nightmare to organize', with: 'File upload field built into the form' },
     ],
     featureSections: [
       {
-        title: 'Drag-and-Drop Form Building',
+        title: 'Drag and Drop Form Building',
         desc: 'Build forms visually on a live canvas. Click a field type to add it, drag to reorder, and mark anything required, changes save instantly, no code required.',
         bullets: [
           'Click any field type in the palette to drop it onto the canvas',
@@ -1287,12 +1287,12 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Every Field Type You Need',
-        desc: '13+ field types cover contact info, choices, content, and files, everything from a one-line question to a full document upload.',
+        desc: '13+ field types cover contact info, choices, content, and files, everything from a one line question to a full document upload.',
         bullets: [
           'Contact fields, Name, Email, Phone, Address',
           'Choice fields, Radio Group, Checkbox, Checkbox Multiple, Dropdown',
           'Content fields, Single/Multiple Line Text, Number, Date Picker, File Upload',
-          'Built-in Recaptcha blocks spam submissions automatically',
+          'Built in Recaptcha blocks spam submissions automatically',
         ],
       },
       {
@@ -1300,7 +1300,7 @@ export const FEATURES: Feature[] = [
         desc: 'See every form you’ve built, its response count, and its status at a glance, no digging through folders or email threads.',
         bullets: [
           'Response count and Publish/Draft status on every row',
-          'Duplicate a high-performing form instead of rebuilding it',
+          'Duplicate a high performing form instead of rebuilding it',
           'Edit, share, or archive a form from the same row menu',
           'Search and filter as your form library grows',
         ],
@@ -1309,9 +1309,9 @@ export const FEATURES: Feature[] = [
         title: 'Every Submission Organized Automatically',
         desc: 'Client answers and uploaded files land in one place the moment they submit, view each response, or export the whole set in one click.',
         bullets: [
-          'Real-time notification the instant a client submits',
+          'Real time notification the instant a client submits',
           'Every answer and uploaded file stored per response',
-          'Required-field validation guarantees complete submissions',
+          'Required field validation guarantees complete submissions',
           'Export all responses to CSV whenever you need them',
         ],
       },
@@ -1322,7 +1322,7 @@ export const FEATURES: Feature[] = [
           'Share via a public link or embed directly on your website',
           'Match your brand, button color, background, and cover image',
           'Custom submit message tells clients exactly what happens next',
-          'Route new-response notifications to the right team inbox',
+          'Route new response notifications to the right team inbox',
         ],
       },
     ],
@@ -1330,7 +1330,7 @@ export const FEATURES: Feature[] = [
     stats: [
       { value: '5x', label: 'faster data collection' },
       { value: '90%', label: 'complete submissions' },
-      { value: '0', label: 'email back-and-forth for basic info' },
+      { value: '0', label: 'email back and forth for basic info' },
       { value: '3hrs', label: 'saved per week on data collection' },
     ],
     extraFeatures: [
@@ -1346,7 +1346,7 @@ export const FEATURES: Feature[] = [
       {
         title: 'Responses & Notifications',
         bullets: [
-          'Real-time notifications on new submissions',
+          'Real time notifications on new submissions',
           'Export responses to CSV',
           'Download uploaded files directly',
           'Required fields ensure complete submissions',
@@ -1354,10 +1354,10 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'Do I need any coding experience to use the Form Builder?', a: 'No. The builder is completely drag-and-drop, create, customize, and publish forms without writing a single line of code.' },
+      { q: 'Do I need any coding experience to use the Form Builder?', a: 'No. The builder is completely drag and drop, create, customize, and publish forms without writing a single line of code.' },
       { q: 'Can I customize the look of my forms?', a: 'Yes. Add your logo and adjust branding elements to create forms that match your business identity.' },
       { q: 'How do I share my form with clients?', a: 'Generate a public link, send the form directly via email, or embed it on your website.' },
-      { q: 'Will I be notified when someone submits a form?', a: 'Yes. You’ll receive real-time notifications whenever a new response is submitted.' },
+      { q: 'Will I be notified when someone submits a form?', a: 'Yes. You’ll receive real time notifications whenever a new response is submitted.' },
       { q: 'Can clients upload files through a form?', a: 'Yes. The file upload field lets clients attach logos, briefs, or documents directly to their submission, no separate email needed.' },
     ],
   },
@@ -1368,7 +1368,7 @@ export const FEATURES: Feature[] = [
     category: 'Communication',
     related: ['lead-management', 'team-chat', 'email-management', 'taspi-ai-agent'],
     seoTitle: 'WhatsApp CRM Integration for Agencies | Taskip',
-    metaDescription: 'Manage every WhatsApp chat inside Taskip. Team inbox, AI-drafted replies, and one-click chat-to-lead conversion, personal or business WhatsApp.',
+    metaDescription: 'Manage every WhatsApp chat inside Taskip. Team inbox, AI drafted replies, and one click chat to lead conversion, personal or business WhatsApp.',
     definition: 'Taskip’s WhatsApp integration connects a personal or business WhatsApp account to a shared team inbox. Conversations get assigned, tagged, and summarized by AI, and any chat converts to a CRM lead or contact in one click, with full conversation history attached.',
     authorityLink: { label: 'Learn about WhatsApp on Wikipedia', url: 'https://en.wikipedia.org/wiki/WhatsApp' },
     hero: {
@@ -1377,7 +1377,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'Up and Running in 4 Steps',
-      text: 'Connect WhatsApp in minutes, no technical setup, no WhatsApp Business API, no per-message billing. Scan a QR code, your team inbox goes live, AI drafts replies, and any chat becomes a lead in one click.',
+      text: 'Connect WhatsApp in minutes, no technical setup, no WhatsApp Business API, no per message billing. Scan a QR code, your team inbox goes live, AI drafts replies, and any chat becomes a lead in one click.',
     },
     contextualLinks: [
       { term: 'team inbox', slug: 'team-chat' },
@@ -1393,7 +1393,7 @@ export const FEATURES: Feature[] = [
     comparisonRows: [
       { aspect: 'Access', without: 'One shared phone, one person can reply at a time', with: 'Shared team inbox, everyone sees every conversation' },
       { aspect: 'Context', without: 'No record of who said what to a client', with: 'Assigned conversations with private internal notes' },
-      { aspect: 'Follow-up', without: 'High-intent chats buried in message history', with: 'One-click convert any chat to a CRM lead' },
+      { aspect: 'Follow up', without: 'High intent chats buried in message history', with: 'One click convert any chat to a CRM lead' },
     ],
     featureSections: [
       {
@@ -1418,10 +1418,10 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'AI Writes Replies and Summarizes Every Conversation',
-        desc: 'AI-generated summaries give anyone instant context. AI-assisted writing drafts replies in your tone, so you respond faster.',
+        desc: 'AI generated summaries give anyone instant context. AI assisted writing drafts replies in your tone, so you respond faster.',
         bullets: [
           'Instant AI conversation summaries',
-          'AI-drafted replies in your tone',
+          'AI drafted replies in your tone',
           'You stay in control before sending',
           'Faster responses without sacrificing quality',
         ],
@@ -1430,14 +1430,14 @@ export const FEATURES: Feature[] = [
         title: 'Turn Chat Into Leads With One Click',
         desc: 'Convert any WhatsApp conversation into a CRM lead or contact instantly, with notes, tags, and history already attached.',
         bullets: [
-          'One-click chat-to-lead conversion',
+          'One click chat to lead conversion',
           'Notes, tags & history carried over automatically',
           'Voice, images, docs & video supported natively',
           'Stop losing warm leads to chat history',
         ],
       },
       {
-        title: "The Real Game-Changer, Your Team Never Touches Your Phone",
+        title: "The Real Game Changer, Your Team Never Touches Your Phone",
         desc: 'Give teammates full WhatsApp access without ever handing over your device, your login, or your personal chats.',
         bullets: [
           'Only your phone ever scans the QR code, once',
@@ -1450,7 +1450,7 @@ export const FEATURES: Feature[] = [
     mockupKeys: ['waTeamInbox', 'waAssignTag', 'waAiSummary', 'waConvert', 'waTeamAccess'],
     stats: [
       { value: '$5', label: 'first payment, then $10/mo or $19/quarter' },
-      { value: '1-click', label: 'chat-to-lead conversion' },
+      { value: '1 click', label: 'chat to lead conversion' },
       { value: '100%', label: 'invisible to contacts, no Taskip branding' },
       { value: '4 steps', label: 'from activation to a live team inbox' },
     ],
@@ -1467,20 +1467,20 @@ export const FEATURES: Feature[] = [
       {
         title: 'AI & CRM',
         bullets: [
-          'AI-generated conversation summaries',
-          'AI-assisted reply drafting',
+          'AI generated conversation summaries',
+          'AI assisted reply drafting',
           'Convert any chat to a CRM lead in one click',
-          'QR-code setup, live in minutes',
+          'QR code setup, live in minutes',
         ],
       },
     ],
     faqs: [
-      { q: 'How much does the WhatsApp integration cost?', a: 'It’s a paid add-on you can attach to any Taskip plan: $5 for your first payment, then $10/month for unlimited messages and unlimited conversations, with your whole team sharing one inbox. Prefer to pay less often? Choose quarterly billing instead, still $5 for your first payment, then $19 every 3 months. There’s no separate app to buy and no per-message fees. Add it anytime from Settings after you sign up, or activate it during checkout, either way, it’s live within minutes.' },
-      { q: 'Personal or Business WhatsApp, which can I connect?', a: 'Either works. At activation, choose whichever fits how your agency already operates: a personal WhatsApp number or a registered WhatsApp Business account. Taskip connects the same way either way, over a standard QR-code link, so there’s no extra approval process or setup difference for Business accounts. One WhatsApp number connects per subscription, and you can switch which number is linked at any time.' },
+      { q: 'How much does the WhatsApp integration cost?', a: 'It’s a paid addon you can attach to any Taskip plan: $5 for your first payment, then $10/month for unlimited messages and unlimited conversations, with your whole team sharing one inbox. Prefer to pay less often? Choose quarterly billing instead, still $5 for your first payment, then $19 every 3 months. There’s no separate app to buy and no per message fees. Add it anytime from Settings after you sign up, or activate it during checkout, either way, it’s live within minutes.' },
+      { q: 'Personal or Business WhatsApp, which can I connect?', a: 'Either works. At activation, choose whichever fits how your agency already operates: a personal WhatsApp number or a registered WhatsApp Business account. Taskip connects the same way either way, over a standard QR code link, so there’s no extra approval process or setup difference for Business accounts. One WhatsApp number connects per subscription, and you can switch which number is linked at any time.' },
       { q: 'How does the QR code setup work?', a: 'After payment, you’re redirected straight to a QR code screen, no waiting, no manual provisioning. Open WhatsApp on your phone, go to Settings → Linked Devices, tap “Link a Device,” and scan the code on screen. Your team inbox goes live immediately, with your existing conversation history already visible. No developer, no IT ticket, no separate app download.' },
-      { q: 'Does my phone need to stay connected?', a: 'Your phone needs an internet connection from time to time to keep the link active, the same way WhatsApp Web or any Linked Device works. It doesn’t need to stay unlocked, open, or on-screen; WhatsApp just needs to sync in the background periodically. If your phone stays offline for an extended stretch, simply reopen WhatsApp to resync the connection.' },
+      { q: 'Does my phone need to stay connected?', a: 'Your phone needs an internet connection from time to time to keep the link active, the same way WhatsApp Web or any Linked Device works. It doesn’t need to stay unlocked, open, or on screen; WhatsApp just needs to sync in the background periodically. If your phone stays offline for an extended stretch, simply reopen WhatsApp to resync the connection.' },
       { q: 'Will my contacts know I’m using Taskip?', a: 'No. Every message your team sends still arrives as a normal WhatsApp message, same app, same number, same formatting your contacts already recognize. Taskip adds no watermark, no “sent via” label, and no visible branding anywhere in the conversation. Clients experience it exactly like texting you directly, even though your whole team is managing the inbox behind the scenes.' },
-      { q: 'Can my whole team use the same inbox?', a: 'Yes. Every team member on your Taskip account can access the same WhatsApp inbox, no extra per-seat license, no separate login to manage. They can assign conversations to each other, leave private internal notes the client never sees, tag chats, and track Open, Pending, and Closed status together, so nothing falls through the cracks when work changes hands.' },
+      { q: 'Can my whole team use the same inbox?', a: 'Yes. Every team member on your Taskip account can access the same WhatsApp inbox, no extra per seat license, no separate login to manage. They can assign conversations to each other, leave private internal notes the client never sees, tag chats, and track Open, Pending, and Closed status together, so nothing falls through the cracks when work changes hands.' },
     ],
   },
   {
@@ -1491,11 +1491,11 @@ export const FEATURES: Feature[] = [
     related: ['whatsapp', 'lead-management', 'support-tickets', 'taspi-ai-agent'],
     seoTitle: 'Unified Email Inbox for Agencies | Taskip',
     metaDescription: 'Connect Gmail, Outlook, IMAP, or webmail into one unified inbox with AI summaries, smart replies, multiple accounts, aliases & activity timeline.',
-    definition: 'Taskip Emails connects your business webmail (DNS-verified) or Gmail, Outlook, and other IMAP accounts into one CRM-style unified inbox. AI summarizes threads and drafts replies, multiple accounts and aliases route into one place, and every message is matched to the right contact, replacing scattered inboxes with one organized view.',
+    definition: 'Taskip Emails connects your business webmail (DNS verified) or Gmail, Outlook, and other IMAP accounts into one CRM style unified inbox. AI summarizes threads and drafts replies, multiple accounts and aliases route into one place, and every message is matched to the right contact, replacing scattered inboxes with one organized view.',
     authorityLink: { label: 'Learn about IMAP on Wikipedia', url: 'https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol' },
     hero: {
       headline: 'Email Management That Puts Every Message in One Unified Inbox',
-      sub: 'Connect your business email to manage conversations with AI-powered summaries, reply suggestions, and a centralized inbox.',
+      sub: 'Connect your business email to manage conversations with AI powered summaries, reply suggestions, and a centralized inbox.',
     },
     intro: {
       heading: 'Smarter Email Communication, All in One Place',
@@ -1513,8 +1513,8 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Inbox', without: 'Separate inbox per team member, no shared visibility', with: 'One unified inbox across every alias' },
-      { aspect: 'Replying', without: 'Writing every reply from scratch', with: 'AI-drafted replies and instant thread summaries' },
-      { aspect: 'Sending', without: 'Locked to one provider, no mixing accounts', with: 'Webmail (DNS-verified) plus Gmail, Outlook & IMAP, any mix, any number' },
+      { aspect: 'Replying', without: 'Writing every reply from scratch', with: 'AI drafted replies and instant thread summaries' },
+      { aspect: 'Sending', without: 'Locked to one provider, no mixing accounts', with: 'Webmail (DNS verified) plus Gmail, Outlook & IMAP, any mix, any number' },
     ],
     featureSections: [
       {
@@ -1529,10 +1529,10 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'AI Email Summary & Smart Reply',
-        desc: 'Instant thread summaries and AI-powered reply suggestions mean less time reading and writing every message from scratch.',
+        desc: 'Instant thread summaries and AI powered reply suggestions mean less time reading and writing every message from scratch.',
         bullets: [
           'Instant thread summaries',
-          'AI-powered reply suggestions',
+          'AI powered reply suggestions',
           'Quick reply templates',
           'Priority detection',
         ],
@@ -1554,14 +1554,14 @@ export const FEATURES: Feature[] = [
           'Activity timeline per contact',
           'Custom labels and filters',
           'File management within threads',
-          'Team-wide visibility on ownership',
+          'Team wide visibility on ownership',
         ],
       },
     ],
     mockupKeys: ['emailContext', 'emailAiSummary', 'emailDomains', 'emailTimeline'],
     stats: [
       { value: '3x', label: 'faster client onboarding' },
-      { value: '60%', label: 'less back-and-forth' },
+      { value: '60%', label: 'less back and forth' },
       { value: '85%', label: 'time saved on email' },
       { value: '99.9%', label: 'delivery rate' },
     ],
@@ -1578,7 +1578,7 @@ export const FEATURES: Feature[] = [
       {
         title: 'Sending & Organization',
         bullets: [
-          'Webmail (DNS-verified) or Gmail, Outlook & IMAP',
+          'Webmail (DNS verified) or Gmail, Outlook & IMAP',
           'Multiple accounts and aliases in one inbox',
           'Custom labels and filters',
           'Activity timeline and file management',
@@ -1588,20 +1588,20 @@ export const FEATURES: Feature[] = [
         title: 'Signatures & Automation',
         bullets: [
           'Custom email signature per account',
-          'Automatic reply / out-of-office responses',
+          'Automatic reply / out of office responses',
           'Incoming emails can trigger workflow automations',
-          'Auto-assign, tag, or kick off a sequence from a new message',
+          'Auto assign, tag, or kick off a sequence from a new message',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Unified Email?', a: 'A CRM-style email platform that helps you capture, track, and manage client emails in one dashboard, combining AI-powered summaries, smart replies, and team collaboration.' },
+      { q: 'What is Taskip Unified Email?', a: 'A CRM style email platform that helps you capture, track, and manage client emails in one dashboard, combining AI powered summaries, smart replies, and team collaboration.' },
       { q: 'Can I connect Gmail, Outlook, or other providers?', a: 'Yes. Connect Gmail or Outlook directly, or add any other provider over IMAP. You can also add your own domain as webmail, it just needs a quick DNS verification to confirm ownership before it can send.' },
-      { q: 'Is it safe to connect my Gmail or Outlook account?', a: 'Yes. Gmail and Outlook connect through their official OAuth sign-in; Taskip never sees or stores your password. Only your team can access a connected inbox; see our Privacy Policy for full details on how email data is handled.' },
+      { q: 'Is it safe to connect my Gmail or Outlook account?', a: 'Yes. Gmail and Outlook connect through their official OAuth sign in; Taskip never sees or stores your password. Only your team can access a connected inbox; see our Privacy Policy for full details on how email data is handled.' },
       { q: 'How does AI email summary work?', a: 'Taskip’s AI reads email threads and extracts key points, action items, and deadlines. Summaries appear instantly when you open an email.' },
       { q: 'Can I connect multiple email addresses?', a: 'Yes. Add multiple business aliases plus multiple accounts of the same provider, several Gmail inboxes, for example, and every one routes into one unified inbox.' },
-      { q: 'What does DNS verification involve?', a: 'For webmail on your own domain, you add a DNS record we provide (via your domain registrar) to prove ownership. It\'s a one-time step, once verified, that domain and any alias on it can send and receive through Taskip.' },
-      { q: 'Can I set a signature or auto-reply, and trigger automations?', a: 'Yes. Each connected account can have its own signature and an automatic reply for when you\'re out, and incoming emails can trigger your workflow automations, auto-assign, tag, or start a sequence without lifting a finger.' },
+      { q: 'What does DNS verification involve?', a: 'For webmail on your own domain, you add a DNS record we provide (via your domain registrar) to prove ownership. It\'s a one time step, once verified, that domain and any alias on it can send and receive through Taskip.' },
+      { q: 'Can I set a signature or auto reply, and trigger automations?', a: 'Yes. Each connected account can have its own signature and an automatic reply for when you\'re out, and incoming emails can trigger your workflow automations, auto assign, tag, or start a sequence without lifting a finger.' },
     ],
   },
   {
@@ -1615,24 +1615,24 @@ export const FEATURES: Feature[] = [
         heading: 'Taskip Team Chat vs Slack for Client Work',
         intro: 'Slack is built for internal company chat. Client work needs a place where clients can join safely and conversations sit next to the projects and invoices they are about.',
         items: [
-          { title: 'Clients join without guest seats', text: 'Add a client to a channel the moment you need to, with no IT approval and no guest-account limits.' },
+          { title: 'Clients join without guest seats', text: 'Add a client to a channel the moment you need to, with no IT approval and no guest account limits.' },
           { title: 'Internal and client talk stay apart', text: 'Team channels and client channels are separate, so clients only ever see the client channel they belong to.' },
           { title: 'Chat lives next to the work', text: 'Channels sit in the same workspace as projects, tickets and invoices, so you stop copying messages between tools.' },
-          { title: 'AI-assisted replies', text: 'AI reads the conversation context and suggests a reply you can send as-is, edit or ignore.' },
+          { title: 'AI assisted replies', text: 'AI reads the conversation context and suggests a reply you can send as is, edit or ignore.' },
         ],
       },
     ],
     seoTitle: 'Team Chat & Client Messaging for Agencies | Taskip',
-    metaDescription: 'Team chat and client channels in one workspace: AI-assisted replies, file sharing and internal threads, so client talk stops living in Slack and email.',
-    definition: 'Taskip Discussion is a channel-based communication hub for agencies, separate team channels for internal work and client channels for external communication, with AI-assisted reply suggestions and full privacy controls on who sees what.',
+    metaDescription: 'Team chat and client channels in one workspace: AI assisted replies, file sharing and internal threads, so client talk stops living in Slack and email.',
+    definition: 'Taskip Discussion is a channel based communication hub for agencies, separate team channels for internal work and client channels for external communication, with AI assisted reply suggestions and full privacy controls on who sees what.',
     authorityLink: { label: 'Learn about collaborative software on Wikipedia', url: 'https://en.wikipedia.org/wiki/Collaborative_software' },
     hero: {
       headline: 'Team Chat That Keeps Your Team & Clients Connected',
-      sub: 'Team chat and client messaging in one workspace: Slack-style channels for your team, separate client channels, and Notion-style editing.',
+      sub: 'Team chat and client messaging in one workspace: Slack style channels for your team, separate client channels, and Notion style editing.',
     },
     intro: {
       heading: 'Team Chat and Client Messaging, From Chaos to Clarity',
-      text: 'Taskip organizes your team and client communication so everyone stays aligned, no more jumping to WhatsApp or your project tool for every quick question. Add a client to a channel the moment you need to, no IT approval, no guest-account limits, and control exactly which team members can manage it.',
+      text: 'Taskip organizes your team and client communication so everyone stays aligned, no more jumping to WhatsApp or your project tool for every quick question. Add a client to a channel the moment you need to, no IT approval, no guest account limits, and control exactly which team members can manage it.',
     },
     contextualLinks: [
       { term: 'WhatsApp', slug: 'whatsapp' },
@@ -1643,11 +1643,11 @@ export const FEATURES: Feature[] = [
       { name: 'Create a channel', text: 'Set up a team channel for internal work or a client channel for external communication.' },
       { name: 'Add members', text: 'Add team members and/or clients, they\'re labeled differently so everyone knows who\'s who.' },
       { name: 'Set visibility', text: 'Choose public or private, and control who can manage or delete the channel.' },
-      { name: 'Start messaging', text: 'Send messages, share files, and use AI-suggested replies to respond faster.' },
+      { name: 'Start messaging', text: 'Send messages, share files, and use AI suggested replies to respond faster.' },
     ],
     comparisonRows: [
       { aspect: 'Structure', without: 'Team and client messages mixed in the same thread', with: 'Separate channels, clearly labeled who\'s who' },
-      { aspect: 'Response time', without: 'Messages sit unanswered for hours', with: 'AI-suggested replies speed up responses' },
+      { aspect: 'Response time', without: 'Messages sit unanswered for hours', with: 'AI suggested replies speed up responses' },
       { aspect: 'History', without: 'Decisions lost in scattered DMs', with: 'Full searchable history per channel' },
     ],
     featureSections: [
@@ -1687,7 +1687,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Edit channel settings',
           'Manage channel members',
-          'Role-based permissions',
+          'Role based permissions',
           'Public & private visibility',
         ],
       },
@@ -1713,19 +1713,19 @@ export const FEATURES: Feature[] = [
         title: 'Messaging',
         bullets: [
           'Private direct messages',
-          'AI-assisted smart replies',
+          'AI assisted smart replies',
           'File attachments and link sharing',
           'Message reactions and threaded replies',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Discussion?', a: 'A communication hub for teams and clients, create channels, send messages, share links, and collaborate using AI-powered assistance, all in one organized place.' },
+      { q: 'What is Taskip Discussion?', a: 'A communication hub for teams and clients, create channels, send messages, share links, and collaborate using AI powered assistance, all in one organized place.' },
       { q: 'Can I add both team members and clients?', a: 'Yes. When creating or managing a channel, you can add both team members and clients, they’re labeled differently so you always know who’s who.' },
-      { q: 'How does AI assistance work?', a: 'AI analyzes the conversation context and suggests relevant replies. You can use the suggestion as-is, edit it, or ignore it.' },
+      { q: 'How does AI assistance work?', a: 'AI analyzes the conversation context and suggests relevant replies. You can use the suggestion as is, edit it, or ignore it.' },
       { q: 'Can I edit or delete a channel?', a: 'Yes. Go to channel settings to edit the name and description, view members, or delete the channel. Only creators and admins can delete channels.' },
       { q: 'Can clients see internal team discussions?', a: 'No. Team channels and client channels are kept separate, clients only ever see the client channel they’re added to.' },
-      { q: 'Does Taskip team chat replace Slack?', a: 'For client work, it does for most agencies: team and client channels, file sharing and AI-assisted replies live in the same workspace as your projects and invoices. If your company relies on Slack for company-wide chat and its app ecosystem, keep it for internal talk and use Taskip for client conversations.' },
+      { q: 'Does Taskip team chat replace Slack?', a: 'For client work, it does for most agencies: team and client channels, file sharing and AI assisted replies live in the same workspace as your projects and invoices. If your company relies on Slack for company wide chat and its app ecosystem, keep it for internal talk and use Taskip for client conversations.' },
     ],
   },
   {
@@ -1735,12 +1735,12 @@ export const FEATURES: Feature[] = [
     related: ['lead-management', 'team-chat', 'whatsapp', 'workflow-automation'],
     updatedAt: '2026-12-27',
     seoTitle: 'Client Meeting Scheduling Software for Agencies | Taskip',
-    metaDescription: 'Let clients book meetings instantly with auto-generated Zoom/Meet links, timezone detection, and automated reminders. Cut no-shows by 85%.',
-    definition: 'Taskip’s Meeting Scheduler (called "Booking Calendar" inside the app) creates shareable booking pages so clients can self-schedule meetings against your real-time availability, with auto-generated video links, automatic timezone conversion, custom drag-and-drop intake questions, branded booking pages, and reminders that cut no-shows by 85%.',
+    metaDescription: 'Let clients book meetings instantly with autogenerated Zoom/Meet links, timezone detection, and automated reminders. Cut no shows by 85%.',
+    definition: 'Taskip’s Meeting Scheduler (called "Booking Calendar" inside the app) creates shareable booking pages so clients can self schedule meetings against your real time availability, with autogenerated video links, automatic timezone conversion, custom drag and drop intake questions, branded booking pages, and reminders that cut no shows by 85%.',
     authorityLink: { label: 'Learn about time zones on Wikipedia', url: 'https://en.wikipedia.org/wiki/Time_zone' },
     howToSteps: [
       { name: 'Set your availability', text: 'Define your weekly working hours, buffer times, and daily booking limits for each calendar.' },
-      { name: 'Share your booking link', text: 'Send your personalized booking-page URL by email, on your site, or on social profiles.' },
+      { name: 'Share your booking link', text: 'Send your personalized booking page URL by email, on your site, or on social profiles.' },
       { name: 'Client picks a time', text: 'The client sees your live availability converted to their own timezone and books instantly.' },
       { name: 'Automatic confirmation & reminders', text: 'Taskip generates the video link and sends confirmation and reminder emails automatically.' },
     ],
@@ -1750,7 +1750,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'Scheduling Made Effortless',
-      text: 'Set up your meeting scheduler in minutes and start booking appointments immediately, no more 5-email chains to find a time that works. Reminders send automatically, and a booked call can kick off a lead the moment it’s confirmed.',
+      text: 'Set up your meeting scheduler in minutes and start booking appointments immediately, no more 5 email chains to find a time that works. Reminders send automatically, and a booked call can kick off a lead the moment it’s confirmed.',
     },
     contextualLinks: [
       { term: 'automatically', slug: 'workflow-automation' },
@@ -1759,14 +1759,14 @@ export const FEATURES: Feature[] = [
     comparisonRows: [
       { aspect: 'Booking', without: '5+ emails just to find a time that works', with: 'Clients pick a time from your live availability' },
       { aspect: 'Time zones', without: 'Manual conversions, missed meetings', with: 'Automatic timezone detection for every attendee' },
-      { aspect: 'No-shows', without: 'No reminders, clients forget', with: 'Automated reminders cut no-shows by 85%' },
+      { aspect: 'No shows', without: 'No reminders, clients forget', with: 'Automated reminders cut no shows by 85%' },
     ],
     featureSections: [
       {
         title: 'Spend Time Connecting, Not Coordinating',
-        desc: 'Show your real-time calendar and let clients book instantly, so scheduling stops living in email.',
+        desc: 'Show your real time calendar and let clients book instantly, so scheduling stops living in email.',
         bullets: [
-          'Real-time availability, no manual updates',
+          'Real time availability, no manual updates',
           'Clients book directly, no email chain',
           'One link works everywhere, email, site, socials',
           'Buffer times and daily booking limits',
@@ -1783,20 +1783,20 @@ export const FEATURES: Feature[] = [
         ],
       },
       {
-        title: 'Reduce No-Shows by 85%',
+        title: 'Reduce No Shows by 85%',
         desc: 'Automated email reminders keep everyone on track, with all the details they need, video links, agendas, and prep materials.',
         bullets: [
-          'Auto-generated Google Meet or Zoom links',
-          'Custom reminder timing (5 min to 2 hours before) with editable merge-tag email content',
+          'Autogenerated Google Meet or Zoom links',
+          'Custom reminder timing (5 min to 2 hours before) with editable merge tag email content',
           'Easy rescheduling and cancellation for clients',
           'Custom cancellation/reschedule policies',
         ],
       },
       {
         title: 'Collect Information Before Meetings Start',
-        desc: 'A drag-and-drop form builder collects what you need upfront, so you never walk into a meeting blind.',
+        desc: 'A drag and drop form builder collects what you need upfront, so you never walk into a meeting blind.',
         bullets: [
-          'Drag-and-drop custom fields, phone, email, name, address, and more',
+          'Drag and drop custom fields, phone, email, name, address, and more',
           'Required or optional per question',
           'Full meeting details view, attendee, time, answers',
           'Invitees can add additional attendees',
@@ -1804,9 +1804,9 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Make Every Booking Page Feel Like Yours',
-        desc: 'Choose a layout, set your accent color, and preview it live, clients book on a page that looks like your brand, not a generic scheduling tool. No Taskip branding or watermark, unlike free-tier schedulers that lock custom branding behind a paid upgrade.',
+        desc: 'Choose a layout, set your accent color, and preview it live, clients book on a page that looks like your brand, not a generic scheduling tool. No Taskip branding or watermark, unlike free tier schedulers that lock custom branding behind a paid upgrade.',
         bullets: [
-          '3 booking-page templates, Classic, Modern, Minimal',
+          '3 booking page templates, Classic, Modern, Minimal',
           'Custom accent color to match your brand',
           'Live preview before you publish',
           'Personalized link, book.yourbrand.com/your-slug',
@@ -1816,7 +1816,7 @@ export const FEATURES: Feature[] = [
     mockupKeys: ['bookingCalendar', 'bookingTimezones', 'bookingReminders', 'bookingIntake', 'bookingBranding'],
     stats: [
       { value: '5+', label: 'hours reclaimed weekly, no more email chains' },
-      { value: '85%', label: 'fewer no-shows with automated reminders' },
+      { value: '85%', label: 'fewer no shows with automated reminders' },
       { value: '0', label: 'manual timezone conversion errors' },
       { value: '1', label: 'link for every booking type you offer' },
     ],
@@ -1833,30 +1833,30 @@ export const FEATURES: Feature[] = [
       {
         title: 'Reminders & Locations',
         bullets: [
-          'Google Meet or Zoom auto-generated links',
-          'Phone and in-person meeting support',
-          'Automatic email reminders to reduce no-shows',
-          'Timezone-smart scheduling for global clients',
+          'Google Meet or Zoom autogenerated links',
+          'Phone and in person meeting support',
+          'Automatic email reminders to reduce no shows',
+          'Timezone smart scheduling for global clients',
         ],
       },
       {
         title: 'Branding & Guest Insights',
         bullets: [
-          '3 booking-page templates plus custom accent color',
+          '3 booking page templates plus custom accent color',
           'See guest device, browser, and country on every booking',
-          'Personalized booking-page URL per calendar',
+          'Personalized booking page URL per calendar',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Meeting Scheduler?', a: 'Meeting Scheduler (called "Booking Calendar" inside the app) creates shareable booking pages where clients can schedule meetings with you directly. Set your weekly availability, choose a meeting type (Google Meet, Zoom, phone, or in-person), and share one link. Clients pick an open slot from your real-time calendar, and the meeting is confirmed instantly with no email back-and-forth required.' },
-      { q: 'What meeting locations are supported?', a: 'Four location types: Google Meet and Zoom, both with an auto-generated video link created the moment a booking is confirmed; phone calls, where the client provides a number; and in-person meetings, where you set a custom physical address. Each calendar can be configured with a different default meeting method to match how you actually work.' },
-      { q: 'Can I add custom questions to bookings?', a: 'Yes. A drag-and-drop form builder lets you add custom fields to any booking calendar (phone, email, name, address, dropdowns, checkboxes, and more), each one marked required or optional. Answers are collected before the meeting and appear on the booking\'s detail page, so you walk into every call already knowing what the client needs.' },
+      { q: 'What is Taskip Meeting Scheduler?', a: 'Meeting Scheduler (called "Booking Calendar" inside the app) creates shareable booking pages where clients can schedule meetings with you directly. Set your weekly availability, choose a meeting type (Google Meet, Zoom, phone, or in person), and share one link. Clients pick an open slot from your real time calendar, and the meeting is confirmed instantly with no email back and forth required.' },
+      { q: 'What meeting locations are supported?', a: 'Four location types: Google Meet and Zoom, both with an autogenerated video link created the moment a booking is confirmed; phone calls, where the client provides a number; and in person meetings, where you set a custom physical address. Each calendar can be configured with a different default meeting method to match how you actually work.' },
+      { q: 'Can I add custom questions to bookings?', a: 'Yes. A drag and drop form builder lets you add custom fields to any booking calendar (phone, email, name, address, dropdowns, checkboxes, and more), each one marked required or optional. Answers are collected before the meeting and appear on the booking\'s detail page, so you walk into every call already knowing what the client needs.' },
       { q: 'Can clients reschedule or cancel?', a: 'Yes. Every confirmed booking includes a confirmation email with direct links to reschedule or cancel, clients don\'t need to contact you to make a change. You control how much flexibility is allowed by setting a custom cancellation and reschedule policy, such as blocking changes within a set number of hours of the meeting.' },
-      { q: 'How do I see my booked meetings?', a: 'The Schedules tab lists every meeting under Upcoming, Past, and Canceled filters, grouped by date. Each row shows the meeting title, attendee, time, and location, with a one-click join button for video meetings. Opening any booking shows the full submission, guest contact details, device and browser info, and any custom question answers.' },
+      { q: 'How do I see my booked meetings?', a: 'The Schedules tab lists every meeting under Upcoming, Past, and Canceled filters, grouped by date. Each row shows the meeting title, attendee, time, and location, with a one click join button for video meetings. Opening any booking shows the full submission, guest contact details, device and browser info, and any custom question answers.' },
       { q: 'Can I customize how my booking page looks?', a: 'Yes. Pick from 3 layout templates (Classic, Modern, and Minimal) and set a custom accent color to match your brand. Changes apply per calendar, so different meeting types can have different looks, and you can preview the public page live before publishing so clients never see a generic, unbranded scheduling page.' },
       { q: 'Can I customize the reminder emails?', a: 'Yes. Choose exactly when reminders go out, anywhere from 5 minutes to 2 hours before the meeting, with multiple reminder times allowed per calendar, and edit the email subject and message using merge tags like the invitee\'s name, the meeting title, and the meeting link, instead of relying on a fixed default template.' },
-      { q: 'Is Meeting Scheduler included in my plan?', a: 'Yes. Meeting Scheduler is included on every Taskip plan at no extra cost; there\'s no separate add-on fee or usage limit to unlock booking calendars, custom intake forms, reminders, or branding. It ships alongside the rest of Taskip\'s client-portal and CRM tools from the Freelancer tier up.' },
+      { q: 'Is Meeting Scheduler included in my plan?', a: 'Yes. Meeting Scheduler is included on every Taskip plan at no extra cost; there\'s no separate addon fee or usage limit to unlock booking calendars, custom intake forms, reminders, or branding. It ships alongside the rest of Taskip\'s client portal and CRM tools from the Freelancer tier up.' },
     ],
   },
   {
@@ -1873,21 +1873,21 @@ export const FEATURES: Feature[] = [
           { title: 'Tickets next to the client work', text: 'Each ticket sits beside the client’s projects, invoices and messages, so your team has the full context without switching tools.' },
           { title: 'No separate helpdesk seats', text: 'Support Tickets is included on every Taskip plan, so you are not paying per agent for a second tool.' },
           { title: 'Portal and email intake', text: 'Clients open tickets from their branded portal or by emailing your workspace support address.' },
-          { title: 'When a full helpdesk fits better', text: 'If you run high-volume support for thousands of end customers with call centers and knowledge bases, a dedicated helpdesk is the stronger choice.' },
+          { title: 'When a full helpdesk fits better', text: 'If you run high volume support for thousands of end customers with call centers and knowledge bases, a dedicated helpdesk is the stronger choice.' },
         ],
       },
     ],
     seoTitle: 'Client Support Ticket System for Agencies | Taskip',
-    metaDescription: 'Let clients raise and track tickets from their portal or by email. Priorities, AI-assisted replies, private notes and a full timeline, no extra helpdesk.',
-    definition: 'Taskip Support Tickets lets clients create and track issues directly from their client portal, or by simply emailing your support address, which auto-converts into a ticket. Priority levels, built-in messaging, private internal notes, an AI-assisted reply draft, and a full activity timeline replace scattered support requests across email and chat.',
+    metaDescription: 'Let clients raise and track tickets from their portal or by email. Priorities, AI assisted replies, private notes and a full timeline, no extra helpdesk.',
+    definition: 'Taskip Support Tickets lets clients create and track issues directly from their client portal, or by simply emailing your support address, which auto converts into a ticket. Priority levels, built in messaging, private internal notes, an AI assisted reply draft, and a full activity timeline replace scattered support requests across email and chat.',
     authorityLink: { label: 'Learn about issue tracking systems on Wikipedia', url: 'https://en.wikipedia.org/wiki/Issue_tracking_system' },
     hero: {
       headline: 'Support Tickets That Turn Every Issue Into a Resolved Client',
-      sub: 'Resolve customer issues with organized support tickets, priority levels, status tracking, internal collaboration, and AI-powered assistance.',
+      sub: 'Resolve customer issues with organized support tickets, priority levels, status tracking, internal collaboration, and AI powered assistance.',
     },
     intro: {
       heading: 'From Issue to Resolution in 4 Simple Steps',
-      text: 'Without a proper system, support issues get lost across email, chat, and calls, clients have no portal to check status, and your team has no central place to track them. Support Tickets is included on every plan, no per-ticket fee and no premium tier required.',
+      text: 'Without a proper system, support issues get lost across email, chat, and calls, clients have no portal to check status, and your team has no central place to track them. Support Tickets is included on every plan, no per ticket fee and no premium tier required.',
     },
     contextualLinks: [
       { term: 'email', slug: 'email-management' },
@@ -1896,18 +1896,18 @@ export const FEATURES: Feature[] = [
     howToSteps: [
       { name: 'Client opens a ticket', text: 'A client raises an issue from their client portal, or simply sends an email to your dedicated support address, either way, a ticket is created instantly.' },
       { name: 'Team triages by priority', text: 'Your team assigns a priority level (Urgent, High, Medium, or Low) and an owner, so it is clear what needs attention first.' },
-      { name: 'Reply from the thread', text: 'Messages go back and forth in the ticket itself, with AI-drafted reply suggestions and private internal notes your team can add without the client seeing them.' },
+      { name: 'Reply from the thread', text: 'Messages go back and forth in the ticket itself, with AI drafted reply suggestions and private internal notes your team can add without the client seeing them.' },
       { name: 'Resolve and log', text: 'Every reply, status change, and assignment is timestamped on the ticket\'s activity timeline, so nothing is lost once the issue is resolved.' },
     ],
     comparisonRows: [
       { aspect: 'Intake', without: 'Issues reported via email, chat, and calls with no record', with: 'Clients submit tickets from their portal, or by just sending an email' },
       { aspect: 'Prioritizing', without: 'Working through requests in random order', with: 'Four priority levels, Urgent to Low' },
-      { aspect: 'Context', without: 'Re-explaining the issue every time', with: 'Full activity timeline attached to every ticket' },
+      { aspect: 'Context', without: 'Reexplaining the issue every time', with: 'Full activity timeline attached to every ticket' },
     ],
     featureSections: [
       {
         title: 'Every Ticket Captures Full Context at a Glance',
-        desc: 'Total, Pending, Solved, and Non-Replied counts sit above a live list, client, priority, and status visible without opening a single ticket.',
+        desc: 'Total, Pending, Solved, and Nonreplied counts sit above a live list, client, priority, and status visible without opening a single ticket.',
         bullets: [
           'Complete ticket & requester information in one row',
           'Subject, client, priority, status, and last activity at a glance',
@@ -1927,10 +1927,10 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Communicate, and Keep Notes Private, Without Leaving the Ticket',
-        desc: 'Built-in messaging keeps every reply attached to the ticket, with AI-drafted responses and internal notes your client never sees.',
+        desc: 'Built in messaging keeps every reply attached to the ticket, with AI drafted responses and internal notes your client never sees.',
         bullets: [
-          'Built-in messaging per ticket, no email required',
-          'AI-powered reply suggestions drafted from the thread',
+          'Built in messaging per ticket, no email required',
+          'AI powered reply suggestions drafted from the thread',
           'Private internal notes visible only to your team',
           'File uploads attached directly to the ticket',
         ],
@@ -1950,7 +1950,7 @@ export const FEATURES: Feature[] = [
         desc: 'Give clients one support address. Every email that lands there becomes a ticket automatically, and every reply from their inbox attaches to the same thread, no portal login required on either side.',
         bullets: [
           'Dedicated support email address per workspace',
-          'Incoming emails auto-convert into tickets instantly',
+          'Incoming emails auto convert into tickets instantly',
           'Client inbox replies attach to the existing ticket',
           'Automatic email reply confirms receipt the moment a ticket is created',
         ],
@@ -1967,7 +1967,7 @@ export const FEATURES: Feature[] = [
       {
         title: 'Ticket Management',
         bullets: [
-          'Drag-and-drop ticket board',
+          'Drag and drop ticket board',
           'Custom fields and tags per workflow',
           'Four priority levels for triage',
           'Complete activity timeline',
@@ -1976,8 +1976,8 @@ export const FEATURES: Feature[] = [
       {
         title: 'Communication & AI',
         bullets: [
-          'Built-in messaging attached to each ticket',
-          'AI-powered reply suggestions',
+          'Built in messaging attached to each ticket',
+          'AI powered reply suggestions',
           'Private internal notes hidden from clients',
           'File uploads on every ticket',
         ],
@@ -1986,22 +1986,22 @@ export const FEATURES: Feature[] = [
         title: 'Email Intake',
         bullets: [
           'Dedicated support email address per workspace',
-          'Incoming emails auto-convert into tickets',
+          'Incoming emails auto convert into tickets',
           'Client inbox replies attach to the existing ticket',
           'No portal login required on either side',
         ],
       },
     ],
     faqs: [
-      { q: 'What is Taskip Support Tickets?', a: 'A built-in system that helps you manage every client issue in one organized place. Clients open tickets from their portal or by email, your team assigns a priority and replies from the same thread, and a complete activity timeline tracks every status change, message, and assignment through to resolution, no more issues scattered across inboxes and chat apps.' },
-      { q: 'Can clients create support tickets on their own?', a: 'Yes. Clients can submit support tickets directly from their client portal, filling in a subject, description, and priority, without needing any pre-existing order or service tied to the account. The ticket appears in your team\'s queue instantly with the client\'s full contact details attached.' },
+      { q: 'What is Taskip Support Tickets?', a: 'A built in system that helps you manage every client issue in one organized place. Clients open tickets from their portal or by email, your team assigns a priority and replies from the same thread, and a complete activity timeline tracks every status change, message, and assignment through to resolution, no more issues scattered across inboxes and chat apps.' },
+      { q: 'Can clients create support tickets on their own?', a: 'Yes. Clients can submit support tickets directly from their client portal, filling in a subject, description, and priority, without needing any preexisting order or service tied to the account. The ticket appears in your team\'s queue instantly with the client\'s full contact details attached.' },
       { q: 'Is there an activity log for each ticket?', a: 'Yes. Every ticket includes a complete, timestamped activity timeline showing every reply, status change, priority update, and assignment. Anyone on your team can open a ticket and see exactly what has happened and who did it, without needing to ask a teammate for context.' },
-      { q: 'Does Taskip offer AI assistance for replies?', a: 'Yes. AI-powered suggestions draft a reply based on the ticket\'s full thread, so your team can respond faster without retyping the same explanations. You can send the suggestion as-is or edit it before replying, it never sends automatically without a team member reviewing it first.' },
+      { q: 'Does Taskip offer AI assistance for replies?', a: 'Yes. AI powered suggestions draft a reply based on the ticket\'s full thread, so your team can respond faster without retyping the same explanations. You can send the suggestion as is or edit it before replying, it never sends automatically without a team member reviewing it first.' },
       { q: 'Can clients open a ticket by just sending an email?', a: 'Yes. Every workspace gets a dedicated support email address, any message sent to it is converted into a ticket instantly, and when your client replies to the notification email, that reply attaches to the same ticket automatically. Neither side needs to log into the portal.' },
-      { q: 'Can my team leave notes the client can\'t see?', a: 'Yes. Private internal notes sit alongside the client-facing thread on every ticket, marked clearly as private and never delivered to the client. Use them to flag account context, plan a fix internally, or hand a ticket off to a teammate without any of it reaching the client\'s side of the conversation.' },
-      { q: 'Can I customize ticket fields or tags?', a: 'Yes. You can add custom fields and tags based on your own support workflow, so tickets carry exactly the information your team needs, beyond the built-in subject, priority, status, and description fields, and stay organized by issue type as your ticket volume grows.' },
-      { q: 'Is Support Tickets included in my plan, or is it an extra add-on?', a: 'Support Tickets is included on every Taskip plan, from the Freelancer tier up, at no extra cost. Unlike WhatsApp, which is a separate paid add-on, there is no per-ticket fee or usage cap to unlock ticket creation, priority levels, private notes, AI reply suggestions, or email-to-ticket conversion.' },
-      { q: 'Do I need Zendesk or Freshdesk if I use Taskip?', a: 'Not for client support in most agencies. Taskip tickets cover portal and email intake, priorities, AI-assisted replies, private notes and a full timeline. A dedicated helpdesk makes sense when you support thousands of end customers and need features like call centers and public knowledge bases.' },
+      { q: 'Can my team leave notes the client can\'t see?', a: 'Yes. Private internal notes sit alongside the client facing thread on every ticket, marked clearly as private and never delivered to the client. Use them to flag account context, plan a fix internally, or hand a ticket off to a teammate without any of it reaching the client\'s side of the conversation.' },
+      { q: 'Can I customize ticket fields or tags?', a: 'Yes. You can add custom fields and tags based on your own support workflow, so tickets carry exactly the information your team needs, beyond the built in subject, priority, status, and description fields, and stay organized by issue type as your ticket volume grows.' },
+      { q: 'Is Support Tickets included in my plan, or is it an extra addon?', a: 'Support Tickets is included on every Taskip plan, from the Freelancer tier up, at no extra cost. Unlike WhatsApp, which is a separate paid addon, there is no per ticket fee or usage cap to unlock ticket creation, priority levels, private notes, AI reply suggestions, or email to ticket conversion.' },
+      { q: 'Do I need Zendesk or Freshdesk if I use Taskip?', a: 'Not for client support in most agencies. Taskip tickets cover portal and email intake, priorities, AI assisted replies, private notes and a full timeline. A dedicated helpdesk makes sense when you support thousands of end customers and need features like call centers and public knowledge bases.' },
     ],
   },
   {
@@ -2013,34 +2013,34 @@ export const FEATURES: Feature[] = [
     extraSections: [
       {
         heading: '10 Agency Automation Recipes',
-        intro: 'Ready-made patterns built from Taskip triggers, conditions, delays and actions. Start from one and adjust it to your process.',
+        intro: 'Ready made patterns built from Taskip triggers, conditions, delays and actions. Start from one and adjust it to your process.',
         items: [
-          { title: 'Form submitted → create lead', text: 'Map each form field into a new lead so enquiries land in your pipeline with no copy-paste.' },
+          { title: 'Form submitted → create lead', text: 'Map each form field into a new lead so enquiries land in your pipeline with no copy paste.' },
           { title: 'New lead → welcome email', text: 'Send a personal welcome email the moment a lead is created, while interest is high.' },
-          { title: 'New lead → follow-up after 3 days', text: 'Add a delay, then send a follow-up email so no lead goes cold waiting for a reply.' },
+          { title: 'New lead → follow up after 3 days', text: 'Add a delay, then send a follow up email so no lead goes cold waiting for a reply.' },
           { title: 'Quote accepted → convert to invoice', text: 'Turn the accepted quote into an invoice automatically so billing starts the same day.' },
           { title: 'Invoice paid → notify the team', text: 'Alert the account owner and project lead the moment a client pays.' },
-          { title: 'Invoice paid → thank-you email', text: 'Send the client a thank-you and next-steps email right after payment.' },
+          { title: 'Invoice paid → thank you email', text: 'Send the client a thank you and next steps email right after payment.' },
           { title: 'New client → onboarding checklist', text: 'Send every new client the same onboarding checklist and welcome resources.' },
-          { title: 'New client → 30-day check-in', text: 'Wait 30 days, then send a check-in email asking how the engagement is going.' },
-          { title: 'Ticket created → auto-assign', text: 'Route every new support ticket to the right agent without manual triage.' },
-          { title: 'High-priority ticket → alert a manager', text: 'Use a condition on ticket priority to notify a manager only when it matters.' },
+          { title: 'New client → 30 day check in', text: 'Wait 30 days, then send a check in email asking how the engagement is going.' },
+          { title: 'Ticket created → auto assign', text: 'Route every new support ticket to the right agent without manual triage.' },
+          { title: 'High priority ticket → alert a manager', text: 'Use a condition on ticket priority to notify a manager only when it matters.' },
         ],
       },
     ],
     seoTitle: 'Workflow Automation Software for Agencies | Taskip',
-    metaDescription: 'Automate agency busywork with no-code workflows: triggers, conditions, delays and actions across leads, projects and invoices. See 10 ready recipes.',
-    definition: 'Taskip Workflow Automation lets agencies build automated processes without code, triggers, conditions, delays, and actions connected visually on a drag-and-drop canvas. Every execution is logged to a full timeline, failed actions can auto-retry automatically, and webhooks connect workflows to external tools, replacing manual busywork with a reliable, repeatable process your whole team can trust.',
+    metaDescription: 'Automate agency busywork with no code workflows: triggers, conditions, delays and actions across leads, projects and invoices. See 10 ready recipes.',
+    definition: 'Taskip Workflow Automation lets agencies build automated processes without code, triggers, conditions, delays, and actions connected visually on a drag and drop canvas. Every execution is logged to a full timeline, failed actions can auto retry automatically, and webhooks connect workflows to external tools, replacing manual busywork with a reliable, repeatable process your whole team can trust.',
     authorityLink: { label: 'Learn about business process automation on Wikipedia', url: 'https://en.wikipedia.org/wiki/Business_process_automation' },
     howToSteps: [
-      { name: 'Start a workflow', text: 'Build one from scratch, or pick a pre-built workflow from the template library and adjust it to fit.' },
+      { name: 'Start a workflow', text: 'Build one from scratch, or pick a prebuilt workflow from the template library and adjust it to fit.' },
       { name: 'Add a trigger', text: 'Choose the event that starts the workflow, a form submission, a new lead, a ticket, or any other change in Taskip.' },
       { name: 'Connect the logic', text: 'Drag in condition, delay, and action nodes and connect them visually to define exactly what happens and when.' },
       { name: 'Save and monitor', text: 'Activate the workflow and track every run in the execution timeline, with automatic retry if any action fails.' },
     ],
     hero: {
       headline: 'Workflow Automation for Every Manual, Repetitive Task',
-      sub: 'Automate repetitive work with a drag-and-drop workflow builder featuring triggers, conditions, delays, and custom actions.',
+      sub: 'Automate repetitive work with a drag and drop workflow builder featuring triggers, conditions, delays, and custom actions.',
     },
     intro: {
       heading: 'From Manual to Automated in 4 Steps',
@@ -2051,19 +2051,19 @@ export const FEATURES: Feature[] = [
       { term: 'ticket', slug: 'support-tickets' },
     ],
     comparisonRows: [
-      { aspect: 'Repetitive tasks', without: 'Copy-paste, status updates, reminders, done manually every day', with: 'Triggers and actions run automatically' },
+      { aspect: 'Repetitive tasks', without: 'Copy paste, status updates, reminders, done manually every day', with: 'Triggers and actions run automatically' },
       { aspect: 'Reliability', without: 'One missed step breaks the process', with: 'Retry on failure with configurable attempts' },
       { aspect: 'Debugging', without: 'No idea what happened or why something failed', with: 'Full execution timeline for every run' },
     ],
     featureSections: [
       {
         title: 'Build Workflows With Complete Information',
-        desc: 'Configure each action node in full, map form fields straight into lead, contact, or deal fields with no manual re-entry.',
+        desc: 'Configure each action node in full, map form fields straight into lead, contact, or deal fields with no manual reentry.',
         bullets: [
           'Map form fields directly to lead fields, First Name, Email, and more',
           'Required fields flagged automatically so nothing gets missed',
-          'Same field-mapping works across every action type, Create Lead, Contact, Deal',
-          'Bulk import from a pre-built template library',
+          'Same field mapping works across every action type, Create Lead, Contact, Deal',
+          'Bulk import from a prebuilt template library',
         ],
       },
       {
@@ -2092,7 +2092,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Webhooks & API for external services',
           'See exactly what your webhook receives back',
-          'Auto-retry failed actions for reliability',
+          'Auto retry failed actions for reliability',
           'Scales from one workflow to dozens',
         ],
       },
@@ -2100,17 +2100,17 @@ export const FEATURES: Feature[] = [
     mockupKeys: ['workflowBuilder', 'workflowNodeTypes', 'workflowTimeline', 'workflowIntegrations'],
     stats: [
       { value: 'Every', label: 'plan includes workflow automation' },
-      { value: '60%', label: 'faster follow-up time' },
-      { value: '0', label: 'missed follow-ups with automated triggers' },
+      { value: '60%', label: 'faster follow up time' },
+      { value: '0', label: 'missed follow ups with automated triggers' },
       { value: '95%', label: 'process consistency across the team' },
     ],
     extraFeatures: [
       {
         title: 'Workflow Builder',
         bullets: [
-          'Visual drag-and-drop workflow creation',
+          'Visual drag and drop workflow creation',
           'Four node types, trigger, condition, delay, action',
-          'Pre-built workflow template library',
+          'Prebuilt workflow template library',
           'Turn workflows on or off anytime',
         ],
       },
@@ -2125,13 +2125,13 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'What is Taskip Workflow Automation?', a: 'It lets you build automated processes without writing any code, workflows made of triggers, conditions, delays, and actions, connected visually on a drag-and-drop canvas. Use it to automate repetitive tasks like sending emails, updating records, assigning leads, or notifying your team, so your team spends less time on manual busywork and more time on real client work.' },
+      { q: 'What is Taskip Workflow Automation?', a: 'It lets you build automated processes without writing any code, workflows made of triggers, conditions, delays, and actions, connected visually on a drag and drop canvas. Use it to automate repetitive tasks like sending emails, updating records, assigning leads, or notifying your team, so your team spends less time on manual busywork and more time on real client work.' },
       { q: 'Can I track all workflow executions?', a: 'Yes. Every workflow run is logged automatically to a complete visual timeline, you can see each trigger fired, condition checked, delay completed, and action performed, along with clear status indicators for success or failure. You can also filter the timeline by workflow type, making it easy to debug exactly what happened and why on any specific run.' },
       { q: 'What types of nodes are available?', a: 'Four node types cover every scenario: Trigger (starts the workflow, e.g. a form submission or new lead), Condition (branches the flow with if/then logic), Delay (pauses for a set amount of time before continuing), and Action (performs a task, including sending emails and alerts). Each node type has its own full configuration options, and you can track node status as active, inactive, or in error.' },
       { q: 'What happens if an action fails?', a: 'Enable Retry on Failure on any action node and set how many times it should retry automatically before giving up. Every attempt, successful or failed, is recorded on the workflow\'s execution timeline, so you can see exactly which run failed, how many retries happened, and whether it eventually succeeded, without having to dig through logs manually.' },
-      { q: 'Do I need to code to build a workflow?', a: 'No coding is required. Workflows are built visually by dragging trigger, condition, delay, and action nodes onto a canvas and connecting them, the same way you\'d sketch a flowchart. You can start from a blank canvas or bulk-import a workflow from the pre-built template library and customize it from there, without touching a single line of code.' },
-      { q: 'Is Workflow Automation included in my plan, or does it cost extra?', a: 'Workflow Automation is included on every Taskip plan, from the Freelancer tier up, at no extra cost. Unlike WhatsApp, which is a separate paid add-on, there\'s no per-workflow fee or usage cap, you can build and run as many automated workflows as you need without upgrading or paying anything beyond your regular plan.' },
-      { q: 'How is Taskip Workflow Automation different from Zapier or Activepieces?', a: 'Taskip workflows run inside Taskip on its own events, such as new leads, accepted quotes, paid invoices and new tickets, and are included in your plan within its monthly run limit. Zapier and Activepieces connect thousands of outside apps. Taskip integrates with both, so use native workflows for in-app steps and Zapier or Activepieces when a workflow has to reach other tools.' },
+      { q: 'Do I need to code to build a workflow?', a: 'No coding is required. Workflows are built visually by dragging trigger, condition, delay, and action nodes onto a canvas and connecting them, the same way you\'d sketch a flowchart. You can start from a blank canvas or bulk import a workflow from the prebuilt template library and customize it from there, without touching a single line of code.' },
+      { q: 'Is Workflow Automation included in my plan, or does it cost extra?', a: 'Workflow Automation is included on every Taskip plan, from the Freelancer tier up, at no extra cost. Unlike WhatsApp, which is a separate paid addon, there\'s no per workflow fee or usage cap, you can build and run as many automated workflows as you need without upgrading or paying anything beyond your regular plan.' },
+      { q: 'How is Taskip Workflow Automation different from Zapier or Activepieces?', a: 'Taskip workflows run inside Taskip on its own events, such as new leads, accepted quotes, paid invoices and new tickets, and are included in your plan within its monthly run limit. Zapier and Activepieces connect thousands of outside apps. Taskip integrates with both, so use native workflows for in app steps and Zapier or Activepieces when a workflow has to reach other tools.' },
     ],
   },
   {
@@ -2140,9 +2140,9 @@ export const FEATURES: Feature[] = [
     name: 'Taspi (AI Agent)',
     category: 'Automation & AI',
     related: ['mcp-server', 'workflow-automation', 'email-management', 'whatsapp'],
-    seoTitle: 'Taspi, Taskip’s Built-In AI Agent for Agencies',
-    metaDescription: 'Taspi is Taskip’s built-in AI agent, create invoices, add leads, draft replies, and summarize conversations, right inside your workspace.',
-    definition: 'Taspi is Taskip’s built-in AI agent. It works inside your workspace to create invoices, add leads, draft client responses, summarize conversations, generate task lists, and answer questions about your workspace, part of what makes Taskip an AI-first client portal.',
+    seoTitle: 'Taspi, Taskip’s Built In AI Agent for Agencies',
+    metaDescription: 'Taspi is Taskip’s built in AI agent, create invoices, add leads, draft replies, and summarize conversations, right inside your workspace.',
+    definition: 'Taspi is Taskip’s built in AI agent. It works inside your workspace to create invoices, add leads, draft client responses, summarize conversations, generate task lists, and answer questions about your workspace, part of what makes Taskip an AI first client portal.',
     authorityLink: { label: 'Learn about intelligent agents on Wikipedia', url: 'https://en.wikipedia.org/wiki/Intelligent_agent' },
     howToSteps: [
       { name: 'Open the Taspi panel', text: 'Open the Taspi AI agent panel from anywhere in your Taskip workspace.' },
@@ -2192,14 +2192,14 @@ export const FEATURES: Feature[] = [
         title: 'Drafts and Summarizes Across Every Channel',
         desc: 'Taspi reads the full context of a client thread and drafts a reply in your tone, or gives you the summary instantly, email, WhatsApp, or a support ticket.',
         bullets: [
-          'AI-drafted client responses in your tone',
+          'AI drafted client responses in your tone',
           'Instant summaries of long conversations',
           'You review and send, always in control',
           'Works across email, WhatsApp, and support tickets',
         ],
       },
       {
-        title: 'Ask Anything, Get Cross-Module Answers',
+        title: 'Ask Anything, Get Cross Module Answers',
         desc: 'Get answers that pull from invoices, tickets, and pipeline at once, no dashboards to build first, no menus to dig through.',
         bullets: [
           '"How\'s the business looking this week?", one answer',
@@ -2237,13 +2237,13 @@ export const FEATURES: Feature[] = [
       },
     ],
     faqs: [
-      { q: 'What is Taspi?', a: 'Taspi is Taskip’s built-in AI agent, built directly into your workspace rather than bolted on as a separate app. It can create invoices, add leads, move pipeline deals, assign project tasks, close support tickets, draft client responses, summarize conversations, and answer questions about your data, all from one chat panel inside Taskip.' },
+      { q: 'What is Taspi?', a: 'Taspi is Taskip’s built in AI agent, built directly into your workspace rather than bolted on as a separate app. It can create invoices, add leads, move pipeline deals, assign project tasks, close support tickets, draft client responses, summarize conversations, and answer questions about your data, all from one chat panel inside Taskip.' },
       { q: 'Does Taspi work with real data or generic answers?', a: 'Taspi works with your actual workspace data, deals, clients, projects, invoices, and support tickets, not generic responses. Every answer and action is grounded in what’s already in your Taskip account, so a summary or invoice it prepares reflects your real records, not a guess.' },
       { q: 'Will Taspi send messages without my approval?', a: 'No. Taspi drafts responses, summaries, and action cards, but nothing is sent or created until you review it and confirm. For actions like invoices or leads, it shows a summary card first; for client replies, you always approve the draft before it goes out.' },
-      { q: 'Is Taspi included in every plan, and are there usage limits?', a: 'Taspi is included on every paid Taskip plan, with a monthly AI-token allowance that scales by tier, 200 on Freelancer, 1,000 on Startup Team, 4,000 on Growing Agency, and 10,000 on Agency Pro. Each reply, summary, or action Taspi takes uses tokens, which reset monthly.' },
+      { q: 'Is Taspi included in every plan, and are there usage limits?', a: 'Taspi is included on every paid Taskip plan, with a monthly AI token allowance that scales by tier, 200 on Freelancer, 1,000 on Startup Team, 4,000 on Growing Agency, and 10,000 on Agency Pro. Each reply, summary, or action Taspi takes uses tokens, which reset monthly.' },
       { q: 'Can Taspi work across WhatsApp and email?', a: 'Yes. Taspi can read and draft across email, WhatsApp, discussion channels, and support tickets, summarizing a busy thread or drafting a reply in your tone, no matter which channel the client messaged you on.' },
       { q: 'Can Taspi work with modules beyond invoices and leads?', a: 'Yes. Taspi reaches across your whole workspace, invoices, leads, pipeline deals, projects and tasks, support tickets, email, and WhatsApp are all the same chat. You’re not switching to a different bot for each part of the platform.' },
-      { q: 'What’s the difference between Taspi and the MCP Server?', a: 'Taspi is the AI agent built into your Taskip workspace. You chat with it directly inside the app to create invoices, add leads, or draft replies. The MCP Server is different: it lets an external AI assistant, like Claude, connect to Taskip from outside and act on your data through its own interface. Use Taspi day-to-day inside Taskip; use the MCP Server if you already work from an AI assistant.' },
+      { q: 'What’s the difference between Taspi and the MCP Server?', a: 'Taspi is the AI agent built into your Taskip workspace. You chat with it directly inside the app to create invoices, add leads, or draft replies. The MCP Server is different: it lets an external AI assistant, like Claude, connect to Taskip from outside and act on your data through its own interface. Use Taspi day to day inside Taskip; use the MCP Server if you already work from an AI assistant.' },
     ],
   },
   {
@@ -2258,24 +2258,24 @@ export const FEATURES: Feature[] = [
     authorityLink: { label: 'Read the Model Context Protocol specification', url: 'https://modelcontextprotocol.io/' },
     hero: {
       headline: 'Taskip’s MCP Server Connects Any AI Assistant to Your Workspace',
-      sub: 'Connect Claude Code, Claude Desktop, Cursor, ChatGPT, or any other MCP-compatible AI to your Taskip workspace through a secure MCP server with controlled access to business data.',
+      sub: 'Connect Claude Code, Claude Desktop, Cursor, ChatGPT, or any other MCP compatible AI to your Taskip workspace through a secure MCP server with controlled access to business data.',
     },
     intro: {
       heading: 'A Standardized Way for AI to Work Inside Taskip',
-      text: 'Model Context Protocol (MCP) is an open standard for connecting AI assistants to real applications. Taskip runs a native MCP server that works alongside Taspi, giving any MCP-compatible AI tool you already use, not just the one built into Taskip, full read and write access to your workspace with no custom integration code, unlike client-portal tools that have no first-party MCP server at all.',
+      text: 'Model Context Protocol (MCP) is an open standard for connecting AI assistants to real applications. Taskip runs a native MCP server that works alongside Taspi, giving any MCP compatible AI tool you already use, not just the one built into Taskip, full read and write access to your workspace with no custom integration code, unlike client portal tools that have no first party MCP server at all.',
     },
     contextualLinks: [
       { term: 'Taspi', slug: 'taspi-ai-agent' },
     ],
     comparisonRows: [
-      { aspect: 'AI access', without: 'Copy-pasting data between Taskip and your AI assistant', with: 'AI assistants read your workspace directly' },
+      { aspect: 'AI access', without: 'Copy pasting data between Taskip and your AI assistant', with: 'AI assistants read your workspace directly' },
       { aspect: 'Actions', without: 'Manually creating tasks and invoices after an AI conversation', with: 'AI assistants create and update records for you' },
       { aspect: 'Integration effort', without: 'Custom integration code to build and maintain', with: 'Open MCP standard, no code required' },
     ],
     featureSections: [
       {
         title: 'Let Claude and Other AI Tools Read Your Workspace',
-        desc: 'Connect any MCP-compatible AI assistant and it can query your workspace in plain language: contacts, leads, sales pipeline deals, projects and tasks, invoices and quotations, support tickets, inbox and WhatsApp threads, even time tracking and the billable ledger, no copy-pasting data back and forth.',
+        desc: 'Connect any MCP compatible AI assistant and it can query your workspace in plain language: contacts, leads, sales pipeline deals, projects and tasks, invoices and quotations, support tickets, inbox and WhatsApp threads, even time tracking and the billable ledger, no copy pasting data back and forth.',
         bullets: [
           'Look up clients, leads, deals, and projects by name',
           'Check invoice and quotation status, or payment history',
@@ -2286,7 +2286,7 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Let AI Take Action on Your Behalf',
-        desc: "Beyond reading data, MCP-connected assistants can create and update records directly: drafting an invoice, creating a task, moving a deal to the next pipeline stage, or logging billable time. Each action lands in your workspace exactly as if you'd done it yourself.",
+        desc: "Beyond reading data, MCP connected assistants can create and update records directly: drafting an invoice, creating a task, moving a deal to the next pipeline stage, or logging billable time. Each action lands in your workspace exactly as if you'd done it yourself.",
         bullets: [
           'Create tasks, leads, and contacts from a conversation',
           'Draft invoices and quotations for review before sending',
@@ -2297,13 +2297,13 @@ export const FEATURES: Feature[] = [
       },
       {
         title: 'Standardized, Secure Connection',
-        desc: 'MCP is an open protocol, not a Taskip-specific hack, so the exact same connection works with any assistant that supports the standard. Each AI client gets its own unique connection token, scoped to your workspace, that you can revoke independently at any time.',
+        desc: 'MCP is an open protocol, not a Taskip specific hack, so the exact same connection works with any assistant that supports the standard. Each AI client gets its own unique connection token, scoped to your workspace, that you can revoke independently at any time.',
         bullets: [
           'Open Model Context Protocol standard, not proprietary',
-          'Per-app connection tokens, never a shared password',
+          'Per app connection tokens, never a shared password',
           'Revoke any single connection without affecting the others',
           'Every tool call is logged for audit',
-          'Works alongside Taspi, Taskip’s built-in AI agent',
+          'Works alongside Taspi, Taskip’s built in AI agent',
         ],
       },
       {
@@ -2311,7 +2311,7 @@ export const FEATURES: Feature[] = [
         desc: "If your team already works inside Claude, ChatGPT, Cursor, or another AI assistant, MCP means Taskip becomes part of that workflow instead of a separate app to switch to. Set the connection up once and it's available across your whole team.",
         bullets: [
           'Fits into your existing AI assistant workflow',
-          'Reduces app-switching for routine lookups and updates',
+          'Reduces app switching for routine lookups and updates',
           'Connect from Settings → Integrations → AI (MCP) in minutes',
           'One connection per AI client, set up once per person',
           'No proprietary integration code to maintain',
@@ -2320,7 +2320,7 @@ export const FEATURES: Feature[] = [
     ],
     stats: [
       { value: '190+', label: 'tools AI assistants can call across your workspace' },
-      { value: '1', label: 'connection, works with any MCP-compatible AI' },
+      { value: '1', label: 'connection, works with any MCP compatible AI' },
       { value: '0', label: 'manual data exports needed' },
       { value: 'Secure', label: 'permissioned access to your workspace' },
     ],
@@ -2338,17 +2338,17 @@ export const FEATURES: Feature[] = [
         title: 'Setup',
         bullets: [
           'Open standard, not a proprietary API to learn',
-          'Works with Claude Code, Claude Desktop, Cursor, ChatGPT, and other MCP-compatible tools',
+          'Works with Claude Code, Claude Desktop, Cursor, ChatGPT, and other MCP compatible tools',
           'No integration code to maintain on your end',
           'Connect from Settings → Integrations → AI (MCP)',
         ],
       },
     ],
     faqs: [
-      { q: "Is the MCP server available in Taskip yet?", a: "Yes. Taskip’s MCP server is live today. Generate a connection from Settings → Integrations → AI (MCP) in your workspace and connect any MCP-compatible AI assistant." },
+      { q: "Is the MCP server available in Taskip yet?", a: "Yes. Taskip’s MCP server is live today. Generate a connection from Settings → Integrations → AI (MCP) in your workspace and connect any MCP compatible AI assistant." },
       { q: 'What is the Taskip MCP server?', a: 'Taskip runs an MCP (Model Context Protocol) server, so AI assistants like Claude connect directly to your workspace, looking up clients, creating tasks, drafting invoices, and managing projects on your behalf.' },
       { q: 'What is Model Context Protocol?', a: 'MCP is an open standard for connecting AI assistants to real applications through a secure, standardized connection, instead of a custom integration per tool.' },
-      { q: "Which AI assistants work with Taskip’s MCP server?", a: "Claude Code, Claude Desktop, Cursor, and ChatGPT (via a lightweight bridge) all connect today, along with any other MCP-compatible AI assistant. See the setup guide at docs.taskip.net for step-by-step instructions per client." },
+      { q: "Which AI assistants work with Taskip’s MCP server?", a: "Claude Code, Claude Desktop, Cursor, and ChatGPT (via a lightweight bridge) all connect today, along with any other MCP compatible AI assistant. See the setup guide at docs.taskip.net for step by step instructions per client." },
       { q: 'Is the MCP connection secure?', a: 'Yes. Each AI client gets its own unique connection token, scoped to your workspace, you can revoke any connection at any time from Settings, and it immediately disconnects that client.' },
       { q: "Do I need to write code to set this up?", a: "No custom integration code is required. Generate a connection in Settings, paste the config into your AI client, and follow the standard MCP setup for that tool." },
     ],
@@ -2369,7 +2369,7 @@ export const FEATURES: Feature[] = [
     },
     intro: {
       heading: 'One Flow From Logged Hours to a Paid Invoice',
-      text: 'Without built-in time tracking, billable hours live in a separate timer app and get re-typed into an invoice later. Taskip runs the whole cycle in one place: a team member logs time on a project task and submits the week, a manager approves it (or rejects it with a reason) individually or in bulk, and approved hours land in the Billable Ledger ready to become an invoice, so logged time and client billing never drift apart.',
+      text: 'Without built in time tracking, billable hours live in a separate timer app and get retyped into an invoice later. Taskip runs the whole cycle in one place: a team member logs time on a project task and submits the week, a manager approves it (or rejects it with a reason) individually or in bulk, and approved hours land in the Billable Ledger ready to become an invoice, so logged time and client billing never drift apart.',
     },
     contextualLinks: [
       { term: 'project', slug: 'project-management' },
@@ -2377,8 +2377,8 @@ export const FEATURES: Feature[] = [
     ],
     comparisonRows: [
       { aspect: 'Logging hours', without: 'Separate timer app disconnected from tasks and projects', with: 'Start a timer or log hours directly on the task' },
-      { aspect: 'Reviewing time', without: 'Manual timesheets collected at month-end', with: 'Submitted weeks queue for approval, bulk-approve or reject with a reason' },
-      { aspect: 'Billing', without: 'Re-typing hours into an invoice by hand', with: 'Approved hours sit in the Billable Ledger, ready to generate an invoice' },
+      { aspect: 'Reviewing time', without: 'Manual timesheets collected at month end', with: 'Submitted weeks queue for approval, bulk approve or reject with a reason' },
+      { aspect: 'Billing', without: 'Retyping hours into an invoice by hand', with: 'Approved hours sit in the Billable Ledger, ready to generate an invoice' },
     ],
     featureSections: [
       {
@@ -2387,7 +2387,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Start/stop timer or manual entry directly on a task',
           'Global Track time button starts a timer from anywhere: pick a project, an optional task, mark it billable',
-          'Seven-day grid of hours logged, with billable totals',
+          'Seven day grid of hours logged, with billable totals',
           'Flags any past weekday under the expected daily hours',
           'Submit the whole week for approval in one action',
         ],
@@ -2407,7 +2407,7 @@ export const FEATURES: Feature[] = [
         desc: 'The Billable Ledger tracks every billable hour across every project, from available to invoiced, and generates the invoice from selected rows.',
         bullets: [
           'Every billable row: available, reserved, invoiced, or written off',
-          'Totals split invoiced vs. not-yet-invoiced at a glance',
+          'Totals split invoiced vs. not yet invoiced at a glance',
           'Assign a client to unassigned rows, individually or per project',
           'Generate an invoice straight from the selected rows',
         ],
@@ -2417,7 +2417,7 @@ export const FEATURES: Feature[] = [
     stats: [
       { value: '4', label: 'statuses tracked from logged hour to invoice' },
       { value: '1', label: 'queue for every submitted timesheet' },
-      { value: '0', label: 'hours re-typed into an invoice by hand' },
+      { value: '0', label: 'hours retyped into an invoice by hand' },
       { value: '1', label: 'reason required on every rejected entry' },
     ],
     extraFeatures: [
@@ -2426,7 +2426,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Start/stop timers or manual entry on tasks',
           'Weekly grid flags days under expected hours',
-          'Bulk-approve, or reject with a required reason',
+          'Bulk approve, or reject with a required reason',
           'Group approvals by team member or project',
         ],
       },
@@ -2442,11 +2442,11 @@ export const FEATURES: Feature[] = [
     ],
     faqs: [
       { q: 'Is Time Tracking available in Taskip?', a: 'Yes. Team members log time on tasks and submit weekly timesheets from My Week, managers approve or reject submissions from the Approvals queue, and approved hours land in the Billable Ledger ready to invoice.' },
-      { q: 'Will time tracking connect to invoicing?', a: 'Yes. Approved hours sit in the Billable Ledger with a status of available, reserved, invoiced, or written off, and you can generate an invoice directly from the rows you select, no re-typing hours by hand.' },
+      { q: 'Will time tracking connect to invoicing?', a: 'Yes. Approved hours sit in the Billable Ledger with a status of available, reserved, invoiced, or written off, and you can generate an invoice directly from the rows you select, no retyping hours by hand.' },
       { q: 'Can a manager reject submitted hours?', a: 'Yes. Rejecting a submitted entry requires a reason, which goes back to the person who submitted it, so there are no silent rejections.' },
-      { q: 'Who can see the Approvals queue and Billable Ledger?', a: 'My Week is open to everyone who tracks time. Team Timesheet, Approvals, and the Billable Ledger are restricted to managers and admins, since they carry other people’s hours, rates, and margins. Client-portal users have no access to this area at all.' },
+      { q: 'Who can see the Approvals queue and Billable Ledger?', a: 'My Week is open to everyone who tracks time. Team Timesheet, Approvals, and the Billable Ledger are restricted to managers and admins, since they carry other people’s hours, rates, and margins. Client portal users have no access to this area at all.' },
       { q: 'What happens when a project reaches its time budget?', a: 'It depends on the project’s cap mode: a hard limit refuses new time, a limited overrun allows a set percentage more, and warn only never stops time. A refused team member can send a request to the client for more hours. See [Budget Approval](/features/project-budget-approval/). To see what tracked time costs against what a project earns, see [Project Profitability](/features/project-profitability/).' },
-      { q: 'Is the approval workflow and Billable Ledger included on every plan?', a: 'Yes. Approvals and the Billable Ledger ship on every Taskip plan at one flat price, no per-user fee and no separate tier to unlock manager approvals, unlike tools that charge extra per seat just to review and approve time entries.' },
+      { q: 'Is the approval workflow and Billable Ledger included on every plan?', a: 'Yes. Approvals and the Billable Ledger ship on every Taskip plan at one flat price, no per user fee and no separate tier to unlock manager approvals, unlike tools that charge extra per seat just to review and approve time entries.' },
     ],
   },
   {
@@ -2483,7 +2483,7 @@ export const FEATURES: Feature[] = [
           'Paste any Figma file or prototype link',
           'Client views it inside their portal, no account needed',
           'Zoom and pan controls built into the frame',
-          'Built for design sign-off and feedback rounds',
+          'Built for design sign off and feedback rounds',
         ],
       },
       {
@@ -2503,7 +2503,7 @@ export const FEATURES: Feature[] = [
           'One Title and URL is all it takes to create an embed',
           'Same access controls as every other embed',
           'Great for onboarding docs and internal SOPs',
-          'No Taskip-specific format required on the other end',
+          'No Taskip specific format required on the other end',
         ],
       },
       {
@@ -2513,7 +2513,7 @@ export const FEATURES: Feature[] = [
           'Assign per team member or per client',
           'Revoke access anytime from the Embeds list',
           'No public URL to leak or get indexed',
-          'Works for internal team files too, not just client-facing ones',
+          'Works for internal team files too, not just client facing ones',
         ],
       },
     ],
@@ -2545,7 +2545,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Assign to specific team members or clients',
           'No public link, viewers must be on the list',
-          'Revoke access anytime, no re-sharing needed',
+          'Revoke access anytime, no resharing needed',
           'Every embed listed in one searchable table',
         ],
       },
@@ -2553,11 +2553,11 @@ export const FEATURES: Feature[] = [
     faqs: [
       { q: 'What can I embed?', a: 'Anything with a URL, Figma files and prototypes, Google Docs, Sheets, and Slides, Notion pages, Loom videos, Airtable bases, or internal dashboards. You’re not limited to a fixed list of supported apps: give it a title, paste the link, and it wraps in a frame ready to assign to a team member or client.' },
       { q: 'Does the client need an account on Figma, Notion, or Google?', a: 'No. They open the embed inside their Taskip client portal and view the content directly, no login, no account, and no "request access" screen on the original tool. This is the whole point of Embeds: you keep working in your usual tools, and clients never need credentials for any of them.' },
-      { q: 'Who can see an embed?', a: 'Only the team members and clients you specifically assign to it, one by one, from the Add Embed form. There’s no public link generated; anyone not on that list gets an access-denied screen even if they somehow get hold of the URL, so nothing sits exposed on the open internet.' },
-      { q: 'Can I revoke access later?', a: 'Yes. Open the embed from the Embeds list and remove a team member or client at any time, their access is cut off immediately. There’s no link to rotate or re-share with everyone else still on the list, since access is tracked per person, not per URL.' },
-      { q: 'Does the embedded content stay up to date?', a: 'Yes. The frame loads the live source every time it’s opened, if you edit the Google Doc, update the Figma file, or revise the Notion page, viewers see the current version instantly. There’s nothing to re-upload or re-share after you make a change.' },
-      { q: 'Is this the same as embedding my service catalog on my own website?', a: 'No, that’s a different capability. Embeds is for sharing external files and links with specific people inside Taskip, using per-person access control. Publishing a public service catalog, booking calendar, or form widget on your own website is handled separately and isn’t gated behind a login.' },
-      { q: 'Does Embeds cost extra?', a: 'No. External App Embeds are included on every Taskip plan, from the free Starter tier through Agency Pro, with no add-on fee and no per-embed charge, unlike WhatsApp, which is a separate add-on starting at $5/mo. Create as many embeds as you need at no additional cost.' },
+      { q: 'Who can see an embed?', a: 'Only the team members and clients you specifically assign to it, one by one, from the Add Embed form. There’s no public link generated; anyone not on that list gets an access denied screen even if they somehow get hold of the URL, so nothing sits exposed on the open internet.' },
+      { q: 'Can I revoke access later?', a: 'Yes. Open the embed from the Embeds list and remove a team member or client at any time, their access is cut off immediately. There’s no link to rotate or reshare with everyone else still on the list, since access is tracked per person, not per URL.' },
+      { q: 'Does the embedded content stay up to date?', a: 'Yes. The frame loads the live source every time it’s opened, if you edit the Google Doc, update the Figma file, or revise the Notion page, viewers see the current version instantly. There’s nothing to reupload or reshare after you make a change.' },
+      { q: 'Is this the same as embedding my service catalog on my own website?', a: 'No, that’s a different capability. Embeds is for sharing external files and links with specific people inside Taskip, using per person access control. Publishing a public service catalog, booking calendar, or form widget on your own website is handled separately and isn’t gated behind a login.' },
+      { q: 'Does Embeds cost extra?', a: 'No. External App Embeds are included on every Taskip plan, from the free Starter tier through Agency Pro, with no addon fee and no per embed charge, unlike WhatsApp, which is a separate addon starting at $5/mo. Create as many embeds as you need at no additional cost.' },
     ],
   },
   {
@@ -2567,16 +2567,16 @@ export const FEATURES: Feature[] = [
     category: 'Automation & AI',
     related: ['sales-pipeline', 'invoicing-software', 'project-management', 'support-tickets', 'project-profitability'],
     seoTitle: 'Reporting & Analytics Software for Agencies | Taskip',
-    metaDescription: 'See revenue, project health, service performance, and team workload in one reporting dashboard. Real-time analytics across every part of your agency.',
+    metaDescription: 'See revenue, project health, service performance, and team workload in one reporting dashboard. Real time analytics across every part of your agency.',
     definition: 'Taskip Reporting is a library of 70+ prebuilt reports covering finance, invoicing, projects, leads, deals, clients, service catalog, support, meetings, and team performance, all pulled live from your Taskip data. Instead of a separate spreadsheet you update by hand, every report reflects the current state of your agency in real time.',
     authorityLink: { label: 'Learn about business intelligence on Wikipedia', url: 'https://en.wikipedia.org/wiki/Business_intelligence' },
     hero: {
       headline: 'See Your Whole Agency in One Reporting & Analytics Dashboard',
-      sub: 'Monitor revenue, project performance, team workload, and service delivery with real-time dashboards and reporting.',
+      sub: 'Monitor revenue, project performance, team workload, and service delivery with real time dashboards and reporting.',
     },
     intro: {
       heading: 'Stop Building Reports Manually',
-      text: 'Turn your clients, projects, invoices, services, and workflows into 70+ real-time reports. No spreadsheets, no report builder- included in every plan.',
+      text: 'Turn your clients, projects, invoices, services, and workflows into 70+ real time reports. No spreadsheets, no report builder- included in every plan.',
     },
     contextualLinks: [
       { term: 'invoices', slug: 'invoicing-software' },
@@ -2592,9 +2592,9 @@ export const FEATURES: Feature[] = [
         title: 'Track Revenue as It Happens',
         desc: 'See paid, pending, and overdue revenue in real time, pulled directly from your invoices and quotations, no manual reconciliation.',
         bullets: [
-          'Real-time revenue, paid, pending, overdue',
+          'Real time revenue, paid, pending, overdue',
           'Filter by client, service, or date range',
-          'Quote-to-invoice conversion tracking',
+          'Quote to invoice conversion tracking',
           'Outstanding balance at a glance',
         ],
       },
@@ -2602,7 +2602,7 @@ export const FEATURES: Feature[] = [
         title: 'Monitor Project Health Across the Board',
         desc: 'See every project’s status, deadline risk, and progress in one view instead of opening each project individually.',
         bullets: [
-          'Project health and deadline-risk indicators',
+          'Project health and deadline risk indicators',
           'Progress rollup across every active project',
           'Bottleneck detection from task data',
           'Drill into any project for full detail',
@@ -2612,7 +2612,7 @@ export const FEATURES: Feature[] = [
         title: 'See Which Services Actually Sell',
         desc: 'Service analytics show best sellers, average order value, and conversion rate so you know what to double down on.',
         bullets: [
-          'Best-selling services and packages',
+          'Best selling services and packages',
           'Average order value and conversion rate',
           'Compare tiers, Basic vs Standard vs Premium',
           'Pulled directly from your service catalog',
@@ -2631,7 +2631,7 @@ export const FEATURES: Feature[] = [
     ],
     mockupKeys: ['reportingRevenue', 'reportingProjectHealth', 'reportingServices', 'reportingWorkload'],
     stats: [
-      { value: 'Real-time', label: 'revenue and project data, no manual updates' },
+      { value: 'Real time', label: 'revenue and project data, no manual updates' },
       { value: '70+', label: 'prebuilt reports across finance, projects, services, and team' },
       { value: '0', label: 'spreadsheets to maintain separately' },
       { value: '1', label: 'dashboard for your whole agency' },
@@ -2649,8 +2649,8 @@ export const FEATURES: Feature[] = [
       {
         title: 'Projects & Team',
         bullets: [
-          'Project health and deadline-risk indicators',
-          'Team workload and billable-hour tracking',
+          'Project health and deadline risk indicators',
+          'Team workload and billable hour tracking',
           'Workflow success rates and execution history',
           'Drill into any project, client, or team member',
         ],
@@ -2658,17 +2658,17 @@ export const FEATURES: Feature[] = [
     ],
     faqs: [
       { q: 'How many reports does Taskip Reporting include?', a: '70+ prebuilt reports, organized by category in the Reports sidebar, Finance (revenue summary, invoice summary, MRR/ARR, payment gateway performance, tax, outstanding invoices, cash flow), Projects, Leads, Deals, Clients, Service Catalog, Support, Meetings, Emails, WhatsApp, Forms, Documents, Automation, and Team. There’s no custom report builder to configure, pick a report and it’s already populated with your live data.' },
-      { q: 'What does Taskip Reporting show?', a: 'Revenue (paid, pending, overdue), project health and deadline risk, service performance (best sellers, average order value, conversion rate), and team workload and billable hours, plus dozens more reports across every module in Taskip, from support-ticket SLA compliance to lead-source breakdowns, all pulled directly from your live data.' },
+      { q: 'What does Taskip Reporting show?', a: 'Revenue (paid, pending, overdue), project health and deadline risk, service performance (best sellers, average order value, conversion rate), and team workload and billable hours, plus dozens more reports across every module in Taskip, from support ticket SLA compliance to lead source breakdowns, all pulled directly from your live data.' },
       { q: 'Do I need to set anything up to get reports?', a: 'No. Every one of the 70+ prebuilt reports pulls directly from your invoices, projects, service catalog, support tickets, and workflows as you use Taskip; there’s no separate configuration step, no report builder, and nothing to design from scratch before you can see results.' },
       { q: 'Can I filter reports by client or date range?', a: 'Yes. Revenue, project, and most other reports can be filtered by client, service, or date range so you can answer specific questions quickly, for example, revenue from one client last quarter, or overdue invoices in the last 30 days, without exporting to a spreadsheet.' },
-      { q: 'Does reporting update in real time?', a: 'Yes. Because every report reads directly from live Taskip data, it reflects the current state of your invoices, projects, tickets, and workflows the moment you open it, no manual refresh, no scheduled export, and no stale numbers to double-check before a client call.' },
-      { q: 'Can I see performance for a specific team member?', a: 'Yes. The team workload view breaks down billable hours and task load per member so you can see who’s over or under capacity, and the Member Performance and Agent Performance reports show individual completion rates alongside team-wide totals.' },
+      { q: 'Does reporting update in real time?', a: 'Yes. Because every report reads directly from live Taskip data, it reflects the current state of your invoices, projects, tickets, and workflows the moment you open it, no manual refresh, no scheduled export, and no stale numbers to double check before a client call.' },
+      { q: 'Can I see performance for a specific team member?', a: 'Yes. The team workload view breaks down billable hours and task load per member so you can see who’s over or under capacity, and the Member Performance and Agent Performance reports show individual completion rates alongside team wide totals.' },
       { q: 'Where do I see project profit?', a: 'Revenue, labor, expenses, profit and margin for each project are on the project’s Finance tab, and the Profit tracker compares projects over a period. See [Project Profitability](/features/project-profitability/).' },
     ],
     howToSteps: [
       { name: 'Open Reports from the sidebar', text: 'Click Reports in the main navigation to open the library of 70+ prebuilt reports, organized by category, Finance, Projects, Leads, Deals, Clients, Service Catalog, Support, and more.' },
       { name: 'Pick a report', text: 'Search or browse to the report you need, for example Revenue Summary, Outstanding Invoices, Project Overview, or Support Tickets. Each one opens already populated with your live data.' },
-      { name: 'Filter by client, service, or date range', text: 'Narrow any report to a specific client, service, or time period using the built-in filters and date picker, no export or spreadsheet formulas required.' },
+      { name: 'Filter by client, service, or date range', text: 'Narrow any report to a specific client, service, or time period using the built in filters and date picker, no export or spreadsheet formulas required.' },
       { name: 'Save or export', text: 'Save a filtered view for quick access later, or export it to CSV to share outside Taskip.' },
     ],
   },
@@ -2718,7 +2718,7 @@ export const FEATURES: Feature[] = [
         bullets: [
           'Hourly: approved billable hours that have not been written off',
           'Fixed price and retainer: the amount invoiced on the project',
-          'Non-billable and internal projects count no revenue',
+          'Nonbillable and internal projects count no revenue',
           'Planned (contract value), invoiced and collected sit beside revenue and are never added to it',
           'An invoice raised in advance for extra hours is counted once, and those hours are not billed again',
         ],
@@ -2850,7 +2850,7 @@ export const FEATURES: Feature[] = [
         desc: 'The owner decides who hears about a budget being used up, and how.',
         bullets: [
           'Alert at chosen percentages of a budget (80, 90 and 100 by default)',
-          'Choose who is told, and whether by in-app notification, email or both',
+          'Choose who is told, and whether by in app notification, email or both',
           'Optionally tell them when time is refused',
           'Alerts come from a background check, so they can arrive a little after the time was logged',
         ],

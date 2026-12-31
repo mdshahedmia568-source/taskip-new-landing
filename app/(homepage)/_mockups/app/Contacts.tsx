@@ -273,7 +273,7 @@ export const DETAIL_DONE: DetailState = { briefing: false, brief: BRIEF, insight
 const STEPS = [
   { l: 'Log a first note', I: NotebookPen },
   { l: 'Send a first message', I: Mail },
-  { l: 'Plan a follow-up task', I: ListTodo },
+  { l: 'Plan a follow up task', I: ListTodo },
   { l: 'Book a meeting', I: CalendarCheck },
 ];
 const FEED_NEW = [
@@ -371,7 +371,7 @@ export function ContactDetail({ s, height }: { s: DetailState; height: number })
         {/* Catch-up */}
         <div className="min-w-0 flex-1 overflow-hidden" style={{ background: '#F7F6F4' }}>
           <div className="flex h-[44px] items-end gap-[24px] border-b bg-white px-[20px] text-[13.5px]" style={{ borderColor: T.line }}>
-            {['Catch-up', 'About', 'Activities', 'Conversations'].map((l, i) => (
+            {['Catch up', 'About', 'Activities', 'Conversations'].map((l, i) => (
               <span key={l} className="relative pb-[11px] font-medium" style={{ color: i === 0 ? T.blue : T.muted }}>
                 {l}
                 {i === 0 && <span className="absolute inset-x-0 bottom-[-1px] h-[2px] rounded-full" style={{ background: T.blue }} />}

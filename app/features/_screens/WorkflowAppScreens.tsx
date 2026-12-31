@@ -193,7 +193,7 @@ export function Start() {
           How would you like to get started?
         </div>
         {card(24, 'scratch', PENCIL, 'Start from Scratch', 'Build your workflow step by step')}
-        {card(211, 'template', TEMPLATE, 'Use a Template', 'Start with a pre-built workflow')}
+        {card(211, 'template', TEMPLATE, 'Use a Template', 'Start with a prebuilt workflow')}
         {card(399, 'taspi', BRAIN, 'Build with Taspi', 'Describe it and review the draft', true)}
       </At>
     </>
@@ -235,7 +235,7 @@ const STEPS: [string, string[]][] = [
       'Invoice overdue',
     ],
   ],
-  ['Contact', ['Update contact field', 'Add tag', 'Remove tag', 'Set lifecycle stage', 'Assign owner', 'Add follower', 'Set do-not-disturb', 'Give portal access']],
+  ['Contact', ['Update contact field', 'Add tag', 'Remove tag', 'Set lifecycle stage', 'Assign owner', 'Add follower', 'Set do not disturb', 'Give portal access']],
   ['Pipeline', ['Create deal', 'Move deal to stage', 'Set deal outcome', 'Update deal amount', 'Assign deal owner', 'Add deal follower']],
   ['Tasks', ['Create task', 'Complete open tasks']],
   ['Messaging', ['Send email', 'Send SMS', 'Send WhatsApp message', 'Notify team']],
@@ -675,7 +675,7 @@ function StepPanel({ s, id, h }: { s: S; id: Id; h: number }) {
 
 export function Rest({ h, active, done = 0, errors = 0 }: { h: number; active: number; done?: number; errors?: number }) {
   const rows = [
-    ['Re-entry', 'Never, a contact enters once'],
+    ['Reentry', 'Never, a contact enters once'],
     ['Goal', 'Not set'],
     ['Respect DND', 'Yes'],
     ['Sending window', 'Anytime'],
@@ -941,7 +941,7 @@ const ALL: Id[] = ['start', 'email', 'wait', 'split', 'deal', 'task', 'end1', 'e
 const END: S = {
   view: 'build',
   start: false,
-  title: 'New enquiry follow-up',
+  title: 'New enquiry follow up',
   ids: ALL,
   ok: ALL,
   sel: null,

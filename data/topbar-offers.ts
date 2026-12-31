@@ -35,8 +35,8 @@ export const MONTHLY_OFFERS: TopbarOffer[] = [
   offer('easter', 'Easter Sale', 4),
   offer('may', 'May Sale', 5),
   offer('summer', 'Summer Sale', 6),
-  offer('mid-year', 'Mid-Year Sale', 7),
-  offer('back-to-business', 'Back-to-Business Sale', 8),
+  offer('mid-year', 'Mid Year Sale', 7),
+  offer('back-to-business', 'Back to Business Sale', 8),
   offer('anniversary', 'Anniversary Sale', 9),
   offer('fall', 'Fall Sale', 10),
   offer('black-friday', 'Black Friday Sale', 11),
@@ -111,7 +111,7 @@ const OCCASIONS: Record<OccasionKey, Omit<OfferOccasion, 'endsAt'>> = {
     eyebrow: 'Cyber Monday · Last Chance',
     countdownLabel: 'Cyber Monday deal ends in',
     vars: CYBER_MONDAY_VARS,
-    marquee: { items: ['Cyber Monday', '−70% lifetime', 'Last chance', 'Pay once, use forever', '30-day refund'], sep: '//', bg: '#072019', fg: '#6CDAAA', mono: true },
+    marquee: { items: ['Cyber Monday', '−70% lifetime', 'Last chance', 'Pay once, use forever', '30 day refund'], sep: '//', bg: '#072019', fg: '#6CDAAA', mono: true },
   },
 };
 

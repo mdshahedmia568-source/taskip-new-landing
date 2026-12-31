@@ -83,7 +83,7 @@ function Timesheet({ by, menu }: { by: 'Day' | 'Member'; menu: boolean }) {
     <Page>
       {stat(316, 'Tracked', hm(all))}
       {stat(418, 'Billable', hm(all), K.ok, '100%')}
-      {stat(535, 'Non-billable', '0m', K.muted)}
+      {stat(535, 'Nonbillable', '0m', K.muted)}
       {stat(667, 'Amount', usd(all))}
       {[393, 510, 642].map((x) => (
         <At key={x} x={x} y={201} w={1} h={42} style={{ background: K.line }} />
@@ -1090,9 +1090,9 @@ function Health() {
         }
         b={
           <>
-            <Title>On-Time Delivery Rate</Title>
+            <Title>On Time Delivery Rate</Title>
             <div className="flex flex-col gap-3 pt-2">
-              {bar('On-Time Delivery', 100, GREEN)}
+              {bar('On Time Delivery', 100, GREEN)}
               {bar('Completion Rate', 33, BLUE)}
             </div>
           </>

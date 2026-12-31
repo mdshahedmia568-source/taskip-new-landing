@@ -314,7 +314,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               <Eyebrow>{feature.eyebrow ?? feature.category}</Eyebrow>
               {feature.slug === 'whatsapp' && (
                 <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[13px] leading-[1.4] font-medium text-amber-700">
-                  Paid Add-on · $5 intro, $10/mo or $19/qtr
+                  Paid Addon · $5 intro, $10/mo or $19/qtr
                 </span>
               )}
             </div>
@@ -332,7 +332,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             </div>
             <p className="text-[13px] leading-[1.5] text-home-muted">
               {feature.slug === 'whatsapp'
-                ? '+$5 first payment, then $10/mo or $19 every 3 months · Added anytime from Settings · No per-message fees · Cancel anytime'
+                ? '+$5 first payment, then $10/mo or $19 every 3 months · Added anytime from Settings · No per message fees · Cancel anytime'
                 : 'No credit card required · Cancel anytime · Free migration help'}
             </p>
             <G2Rating label={G2_RATING_TEXT} />
@@ -346,7 +346,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                 Visualize Your Deal, Your Way: <span className="text-home-primary">Kanban or List</span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-home-600 sm:text-[16px]">
-                Track prospects from first touch to closed-won on a visual board. Drag deals across stages, then open any card for the full deal record.
+                Track prospects from first touch to closed won on a visual board. Drag deals across stages, then open any card for the full deal record.
               </p>
             </Reveal>
           </Container>
@@ -714,7 +714,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             <Reveal className="max-w-[760px]">
               <h2 className={H2_SMALL}>Client Portal Software for Agencies, Freelancers and Firms</h2>
               <p className="mt-4 text-[16px] leading-[1.7] text-home-600">
-                Agencies, creative studios, professional services firms and independent freelancers all run the same white-label client portal, set up for how each kind of client work actually runs.
+                Agencies, creative studios, professional services firms and independent freelancers all run the same white label client portal, set up for how each kind of client work actually runs.
               </p>
             </Reveal>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

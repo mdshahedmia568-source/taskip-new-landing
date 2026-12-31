@@ -799,7 +799,7 @@ const MAILS: [string, string, string, boolean][] = [
   ['Emma Davis', 'Feedback on the homepage draft', '5m ago', true],
   ['Liam Carter', 'Logo files for the brand package', '1h ago', true],
   ['Emma Davis', 'Photos for the About page', '3h ago', false],
-  ['Liam Carter', 'Kick-off call notes', 'Yesterday', false],
+  ['Liam Carter', 'Kickoff call notes', 'Yesterday', false],
   ['Sofia Lane', 'SEO audit, first findings', '2 days ago', false],
 ];
 const REPLY = 'Hi Emma, thank you! We will use the lighter green on the button and share the new version today.';
@@ -1669,7 +1669,7 @@ function Appearance({ logo, c, dirty, y }: { logo: boolean; c: string; dirty: bo
           Brightline Studio
         </At>
         <At x={787} y={388} className="text-[12px]" style={{ color: K.muted }}>
-          Shown at the top of the sidebar and on sign-in pages
+          Shown at the top of the sidebar and on sign in pages
         </At>
         <At x={483} y={424} w={958} h={1} style={{ background: K.line }} />
         <Label x={507} y={449} title="Upload Favicon" sub="The icon shown in the browser tab." />

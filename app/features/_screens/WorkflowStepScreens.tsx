@@ -828,7 +828,7 @@ const DOZENS: Row[] = [
   { name: SYNC, cat: 'Invoices', trigger: 'Invoice paid', on: true, enrolled: '0 / 3', last: '28-Dec-2026 10:33:40', total: 3, errors: 1 },
   ...ROWS.slice(0, 4),
   { name: 'New deal to the team chat', cat: 'Deals', trigger: 'Deal created', on: true, enrolled: '0 / 47', last: '26-Dec-2026 11:08:31', total: 47, errors: 0 },
-  { name: 'Website enquiry follow-up', cat: 'Contacts', trigger: 'Form submitted', on: true, enrolled: '3 / 86', last: '26-Dec-2026 09:52:14', total: 89, errors: 0 },
+  { name: 'Website enquiry follow up', cat: 'Contacts', trigger: 'Form submitted', on: true, enrolled: '3 / 86', last: '26-Dec-2026 09:52:14', total: 89, errors: 0 },
   { name: 'Booking to the calendar service', cat: 'Bookings', trigger: 'Appointment booked', on: true, enrolled: '0 / 38', last: '24-Dec-2026 15:20:09', total: 38, errors: 0 },
   { name: 'Portal access, send the guide', cat: 'Contacts', trigger: 'Portal access given', on: true, enrolled: '1 / 25', last: '23-Dec-2026 13:44:27', total: 26, errors: 0 },
   ROWS[4],
