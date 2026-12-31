@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { Container, HRule } from '../../_ui/layout';
 import PillButton from '../../_ui/PillButton';
-import { DashboardStill } from '../../_mockups/app/Stills';
+import CtaTaspi from './CtaTaspi';
 import CtaWaves from './CtaWaves';
 import { ASSETS } from '../../_content/assets';
 import { FOOTER, LINKS } from '../../_content/home';
@@ -23,30 +23,35 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Closing call to action band with the dashboard shot, on a dark field with a ribbon of teal strands. */
+/** Closing call to action band: the pitch on the left and Taspi, the AI agent, at work on the right,
+    on a dark field with a ribbon of teal strands. */
 function CtaBand() {
   const c = FOOTER.cta;
   return (
     <div className="relative overflow-hidden bg-[#03140F] xl:h-[458px]">
       <CtaWaves />
-      <div className="relative flex flex-col gap-10 p-6 sm:p-10 xl:absolute xl:inset-0 xl:block xl:p-0">
-        <div className="flex max-w-[309px] flex-col gap-6 xl:absolute xl:max-wide:max-w-[264px] xl:top-[calc(50%+50.5px)] xl:left-12 xl:-translate-y-1/2">
+      <div className="relative flex flex-col gap-12 px-6 py-12 sm:px-10 sm:py-14 xl:h-full xl:flex-row xl:items-center xl:gap-10 xl:py-0 xl:pr-10 xl:pl-12 wide:gap-16 wide:pl-16">
+        <div className="flex max-w-[440px] flex-col gap-6 xl:w-[400px] xl:shrink-0 wide:w-[440px]">
+          <span className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1 pr-3 pl-1.5 text-[13px] text-white/80">
+            <span className="flex size-6 items-center justify-center rounded-full bg-home-primary/20 text-[#5EEAD4]">
+              <Sparkles aria-hidden className="size-3.5" strokeWidth={1.8} />
+            </span>
+            {c.eyebrow}
+          </span>
           <div className="flex flex-col gap-3 text-white">
-            <h2 className="text-[20px] leading-[1.15] font-medium">
+            <h2 className="text-[26px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[30px]">
               {c.titleLines[0]}
               <br />
-              {c.titleLines[1]}
+              <span className="bg-linear-to-r from-[#5EEAD4] to-[#7AA2FF] bg-clip-text text-transparent">{c.titleLines[1]}</span>
             </h2>
-            <p className="text-[14px] leading-[1.4] text-white/70">{c.text}</p>
+            <p className="text-[15px] leading-[1.6] text-white/70">{c.text}</p>
           </div>
           <PillButton href={LINKS.register} arrow external className="self-start">
             {c.button}
           </PillButton>
         </div>
-        <div className="relative aspect-[944/439] w-full overflow-hidden rounded-xl shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_24px_60px_rgba(0,0,0,0.45)] xl:absolute xl:top-[60px] xl:left-[340px] xl:w-[944px] wide:left-[409px]">
-          <div role="img" aria-label="Taskip dashboard overview" className="absolute inset-0">
-            <DashboardStill h={670} />
-          </div>
+        <div className="relative min-w-0 flex-1 xl:h-[362px]">
+          <CtaTaspi />
         </div>
       </div>
     </div>

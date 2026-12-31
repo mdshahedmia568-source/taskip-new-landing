@@ -44,6 +44,16 @@ export default function CtaWaves() {
           ].join(', '),
         }}
       />
+      {/* Faint dot grid, strongest behind the visual and fading out towards the edges */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.2px)',
+          backgroundSize: '22px 22px',
+          maskImage: 'radial-gradient(60% 75% at 68% 50%, #000, transparent)',
+          WebkitMaskImage: 'radial-gradient(60% 75% at 68% 50%, #000, transparent)',
+        }}
+      />
       <svg className="absolute inset-0 size-full" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" fill="none">
         <defs>
           <linearGradient id="cta-strand" x1="0" y1={H} x2={W} y2="0" gradientUnits="userSpaceOnUse">

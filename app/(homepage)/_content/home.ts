@@ -516,7 +516,8 @@ export const FAQ = {
 /* ── Footer ── */
 export const FOOTER = {
   cta: {
-    titleLines: ['Transform your workflow,', 'Smart automation, insights & tasks your team can rely on...'],
+    eyebrow: 'Meet Taspi, your AI agent',
+    titleLines: ['Transform your workflow with', 'smart automation, insights and tasks your team can rely on.'],
     text: 'See how Taskip helps your team manage work faster, stay organised, and get better results without extra effort.',
     button: 'Try Taskip for free',
   },
