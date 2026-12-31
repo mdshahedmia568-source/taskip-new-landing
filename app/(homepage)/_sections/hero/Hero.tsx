@@ -7,17 +7,6 @@ import { HERO, LINKS } from '../../_content/home';
 import ToolOrbit from './ToolOrbit';
 import HeroPreview from './HeroPreview';
 
-/** Small vertical gradient ticks floating near the column edges (desktop only). */
-function Tick({ offset, top }: { offset: number; top: number }) {
-  return (
-    <div
-      aria-hidden
-      className="absolute hidden h-[70px] w-px bg-linear-to-b from-[#EEEEEE] to-home-primary wide:block"
-      style={{ left: `calc(50% + ${offset}px)`, top }}
-    />
-  );
-}
-
 export default function Hero() {
   const [line1, line2] = HERO.titleLines;
   return (
@@ -43,9 +32,6 @@ export default function Hero() {
           </span>
         </div>
       </div>
-      <Tick offset={-529} top={413} />
-      <Tick offset={551} top={227} />
-
       <Container className="relative pt-6 pb-12 lg:pt-[33px] lg:pb-[84px]">
         <div className="mx-auto flex max-w-[787px] flex-col items-center gap-5">
           <ToolOrbit />
